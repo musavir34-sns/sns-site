@@ -306,6 +306,42 @@ HM.pbSecenek=function(sec){return HM.PB.map(function(p){return '<option value="'
 <a class="hm-arac" href="/hesaplama-merkezi/kar-marji/"><h3>Kâr marjı / kâr oranı</h3><p>Maliyetten hedef marja göre satış fiyatı, komisyon dahil; senaryo tablosu.</p><em>Aracı aç →</em></a>
 <a class="hm-arac" href="/hesaplama-merkezi/yurt-disi-proje-teklifi/"><h3>Yurt dışı proje teklif maliyeti</h3><p>Kurulum, montaj, etkinlik ve çekim işlerinde ekipman, lojistik, ekip, teminat mektubu, kur tamponu ve vade ile teklif fiyatı.</p><em>Aracı aç →</em></a>
 </div>
+<h2 id="mola">Mola</h2>
+<style>
+.nf{display:grid;grid-template-columns:1fr 260px;gap:32px;align-items:center;background:#FFFFFF;border:1px solid #E1E4DE;padding:32px 36px;margin:0 0 40px}
+.nf h3{font-family:Fraunces,serif;font-weight:400;font-size:28px;line-height:1.2;margin:0 0 12px}
+.nf p{margin:0 0 18px;font-size:16px;line-height:1.7;color:#3D4247}
+.nf-alt{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.nf button{font:600 15px Manrope,sans-serif;background:#157A4F;color:#fff;border:0;padding:12px 22px;cursor:pointer;min-height:44px}
+.nf button:hover,.nf button:focus-visible{background:#0F5E3C}
+.nf button:focus-visible{outline:3px solid #1FA86D;outline-offset:2px}
+.nf-sure{font-size:15px;color:#3D4247}.nf-sure b{font-variant-numeric:tabular-nums;color:#2B2F33}
+.nf-not{font-size:13.5px!important;color:#5F656B!important;margin:16px 0 0!important}
+.nf-sahne{position:relative;width:240px;height:240px;margin:0 auto}
+.nf-cember{position:absolute;inset:0;border:1px solid #C9CFC6;border-radius:50%}
+.nf-top{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:radial-gradient(circle,#BFE6D2 0%,#1FA86D 70%);opacity:.85;transform:scale(.7);transition:transform 4s ease-in-out}
+.nf-faz{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);margin:0!important;text-align:center;font:600 15px Manrope,sans-serif;color:#0F3D29;letter-spacing:.04em}
+@media (prefers-reduced-motion:reduce){.nf-top{transition:none}}
+@media (max-width:720px){.nf{grid-template-columns:1fr;padding:24px 20px}.nf-sahne{width:200px;height:200px}}
+</style>
+<div class="nf" id="nefes">
+<div>
+<h3>Üç dakikalık nefes molası</h3>
+<p>Beyanname ve kapanış günlerinde ekran başında kısa bir ara iyi gelir. Halkayı takip edin: 4 saniye nefes alın, 4 saniye tutun, 6 saniyede verin.</p>
+<div class="nf-alt"><button type="button" id="nf-btn" aria-controls="nefes">Molayı başlat</button><span class="nf-sure">Kalan süre: <b id="nf-sure">3:00</b></span></div>
+<p class="nf-not">Baş dönmesi veya rahatsızlık hissederseniz egzersizi bırakıp normal nefesinize dönün.</p>
+</div>
+<div class="nf-sahne"><div class="nf-cember" aria-hidden="true"></div><div class="nf-top" id="nf-top" aria-hidden="true"></div><p class="nf-faz" id="nf-faz" aria-live="polite"></p></div>
+</div>
+<script>
+(function(){var b=document.getElementById('nf-btn'),s=document.getElementById('nf-sure'),t=document.getElementById('nf-top'),f=document.getElementById('nf-faz');if(!b)return;
+var F=[['Nefes alın',4,1.25],['Tutun',4,1.25],['Verin',6,.7]],T=180,kalan,ti,fi,ft,calis=false;
+function yaz(){s.textContent=Math.floor(kalan/60)+':'+('0'+kalan%60).slice(-2)}
+function faz(){var x=F[fi];t.style.transitionDuration=x[1]+'s';t.style.transform='scale('+x[2]+')';f.textContent=x[0];ft=setTimeout(function(){fi=(fi+1)%3;faz()},x[1]*1000)}
+function dur(bitti){calis=false;clearInterval(ti);clearTimeout(ft);t.style.transitionDuration='1s';t.style.transform='scale(.7)';b.textContent='Molayı başlat';f.textContent=bitti?'Tamamlandı':'';kalan=T;yaz()}
+b.addEventListener('click',function(){if(calis){dur(false);return}calis=true;kalan=T;fi=0;yaz();b.textContent='Durdur';faz();ti=setInterval(function(){kalan--;yaz();if(kalan<=0)dur(true)},1000)});
+})();
+</script>
 <div class="hm-uyari">Araçlar bilgilendirme amaçlıdır; sonuçlar tahminidir. Vergi ve bordro parametreleri yürürlükteki mevzuata göre güncellenir, her araçta güncellik tarihi belirtilir.</div>
 </section>
 
@@ -321,7 +357,7 @@ HM.pbSecenek=function(sec){return HM.PB.map(function(p){return '<option value="'
 </section>
 <footer style="max-width: 1248px; margin: 0 auto; padding: 40px 24px 48px; display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; font-size: 14px; color: #666C72">
 <span>© 2026 SNS Danışmanlık</span>
-<span style="display: flex; flex-wrap: wrap; gap: 24px"><a href="/kvkk-ve-cerezler/#kvkk" style="color: #666C72">KVKK Aydınlatma Metni</a><a href="/kvkk-ve-cerezler/#cerez" style="color: #666C72">Çerez Politikası</a><a href="/erisilebilirlik/" style="color: #666C72">Erişilebilirlik</a><a href="https://www.linkedin.com/in/serdar-sara%C3%A7-3660466a/" style="color: #666C72">LinkedIn</a><a href="https://x.com/SerdarSaracmali" style="color: #666C72">X</a><a href="https://www.instagram.com/serdar.sarac2026/" style="color: #666C72">Instagram</a><a href="https://www.facebook.com/1380613971812372" style="color: #666C72">Facebook</a></span>
+<span style="display: flex; flex-wrap: wrap; gap: 24px"><a href="/kvkk-ve-cerezler/#kvkk" style="color: #666C72">KVKK Aydınlatma Metni</a><a href="/kvkk-ve-cerezler/#cerez" style="color: #666C72">Çerez Politikası</a><a href="/erisilebilirlik/" style="color: #666C72">Erişilebilirlik</a><a href="https://www.linkedin.com/in/serdar-sara%C3%A7-3660466a/" style="color: #666C72">LinkedIn</a><a href="https://x.com/SerdarSaracSMMM" style="color: #666C72">X</a><a href="https://www.instagram.com/serdar.sarac2026/" style="color: #666C72">Instagram</a><a href="https://www.facebook.com/1380613971812372" style="color: #666C72">Facebook</a></span>
 </footer>
 </div>
 </div>

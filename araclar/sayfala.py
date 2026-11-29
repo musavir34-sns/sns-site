@@ -171,7 +171,7 @@ ISLETME_LD = {
                    "KDV iadesi", "Libya, Katar, Irak, Mısır ve İran ile ticaret", "Yabancı sermayeli şirketler", "Şirket işlemleri ve genel kurul (TTK)"],
     # Büro sahibinin kimliği ve uzmanlık alanları (yapay zekâ aramalarının kişiyi uzmanlıkla eşleştirmesi için)
     "founder": {"@type": "Person", "@id": ALAN + "/#serdar-sarac", "name": "Serdar Saraç", "jobTitle": "Serbest Muhasebeci Mali Müşavir",
-                "url": ALAN + "/hakkimizda/", "sameAs": ["https://www.linkedin.com/in/serdar-sara%C3%A7-3660466a/", "https://x.com/SerdarSaracmali"],
+                "url": ALAN + "/hakkimizda/", "sameAs": ["https://www.linkedin.com/in/serdar-sara%C3%A7-3660466a/", "https://x.com/SerdarSaracSMMM"],
                 "alumniOf": {"@type": "CollegeOrUniversity", "name": "Anadolu Üniversitesi"},
                 "memberOf": {"@type": "Organization", "name": "İstanbul Serbest Muhasebeci Mali Müşavirler Odası", "alternateName": "İSMMMO"},
                 "hasCredential": [
@@ -424,7 +424,7 @@ DILLER = {
                    ("Address", "<span lang=\"tr\">Hamidiye Mah., Girne Cad. Çelik Özer İş Merkezi No: 49/1 İç Kapı No: 2, 34408 Kağıthane / İstanbul</span>, Türkiye"),
                    ("Contact", "+90 532 624 99 33 (also WhatsApp)<br/>info@snsdanismanlik.com.tr")],
            "alt_link": [("Privacy &amp; cookies", "/en/privacy/"), ("Accessibility (in Turkish)", "/erisilebilirlik/"),
-                        ("LinkedIn", "https://www.linkedin.com/in/serdar-sara%C3%A7-3660466a/"), ("X", "https://x.com/SerdarSaracmali"), ("Instagram", "https://www.instagram.com/serdar.sarac2026/"), ("Facebook", "https://www.facebook.com/1380613971812372")]},
+                        ("LinkedIn", "https://www.linkedin.com/in/serdar-sara%C3%A7-3660466a/"), ("X", "https://x.com/SerdarSaracSMMM"), ("Instagram", "https://www.instagram.com/serdar.sarac2026/"), ("Facebook", "https://www.facebook.com/1380613971812372")]},
     "ar": {"ad": "العربية", "kisa": "AR", "dir": "rtl", "locale": "ar_AR",
            "unvan": "محاسب قانوني معتمد",
            "menu": [("الخدمات", "/ar/services/"), ("التجارة الدولية", "/ar/international/"), ("من نحن", "/ar/about/")],
@@ -438,7 +438,7 @@ DILLER = {
                    ("العنوان", "<span lang=\"tr\" dir=\"ltr\">Hamidiye Mah., Girne Cad. Çelik Özer İş Merkezi No: 49/1 İç Kapı No: 2, 34408 Kağıthane / İstanbul</span>، تركيا"),
                    ("التواصل", "<span dir=\"ltr\">+90 532 624 99 33</span> (واتساب أيضاً)<br/><span dir=\"ltr\">info@snsdanismanlik.com.tr</span>")],
            "alt_link": [("الخصوصية وملفات تعريف الارتباط", "/ar/privacy/"), ("إمكانية الوصول (بالتركية)", "/erisilebilirlik/"),
-                        ("LinkedIn", "https://www.linkedin.com/in/serdar-sara%C3%A7-3660466a/"), ("X", "https://x.com/SerdarSaracmali"), ("Instagram", "https://www.instagram.com/serdar.sarac2026/"), ("Facebook", "https://www.facebook.com/1380613971812372")]},
+                        ("LinkedIn", "https://www.linkedin.com/in/serdar-sara%C3%A7-3660466a/"), ("X", "https://x.com/SerdarSaracSMMM"), ("Instagram", "https://www.instagram.com/serdar.sarac2026/"), ("Facebook", "https://www.facebook.com/1380613971812372")]},
     "fa": {"ad": "فارسی", "kisa": "FA", "dir": "rtl", "locale": "fa_IR",
            "unvan": "حسابدار رسمی و مشاور مالی",
            "menu": [("خدمات", "/fa/services/"), ("تجارت بین‌المللی", "/fa/international/"), ("درباره ما", "/fa/about/")],
@@ -452,7 +452,7 @@ DILLER = {
                    ("نشانی", "<span lang=\"tr\" dir=\"ltr\">Hamidiye Mah., Girne Cad. Çelik Özer İş Merkezi No: 49/1 İç Kapı No: 2, 34408 Kağıthane / İstanbul</span>، ترکیه"),
                    ("تماس", "<span dir=\"ltr\">+90 532 624 99 33</span> (واتس‌اپ)<br/><span dir=\"ltr\">info@snsdanismanlik.com.tr</span>")],
            "alt_link": [("حریم خصوصی و کوکی‌ها", "/fa/privacy/"), ("دسترس‌پذیری (به ترکی)", "/erisilebilirlik/"),
-                        ("LinkedIn", "https://www.linkedin.com/in/serdar-sara%C3%A7-3660466a/"), ("X", "https://x.com/SerdarSaracmali"), ("Instagram", "https://www.instagram.com/serdar.sarac2026/"), ("Facebook", "https://www.facebook.com/1380613971812372")]},
+                        ("LinkedIn", "https://www.linkedin.com/in/serdar-sara%C3%A7-3660466a/"), ("X", "https://x.com/SerdarSaracSMMM"), ("Instagram", "https://www.instagram.com/serdar.sarac2026/"), ("Facebook", "https://www.facebook.com/1380613971812372")]},
 }
 DIL_CSS = (".dl{background:#F4F4F2;color:#2B2F33;font-family:Manrope,sans-serif;min-height:100vh}"
            ".dl-ust{max-width:1248px;margin:0 auto;padding:28px 24px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}"
