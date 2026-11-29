@@ -227,6 +227,50 @@ PDF_ALT = ('<div class="pdf-alt">Bu belge snsdanismanlik.com.tr Hesaplama Merkez
 HM_PWA_HEAD = ('<link rel="manifest" href="/hesaplama-merkezi/manifest.webmanifest">\n'
                '<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="mobile-web-app-capable" content="yes">\n'
                '<meta name="apple-mobile-web-app-title" content="SNS Hesap">\n<meta name="apple-mobile-web-app-status-bar-style" content="black">\n')
+HM_KUR = r"""<style>
+.kur-bant{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:flex;align-items:center;gap:12px;padding:12px 12px 12px 14px;background:#fff;border:1px solid #E1E4DE;border-radius:16px;box-shadow:0 10px 30px rgba(43,47,51,.18);font-family:Manrope,sans-serif;max-width:560px;margin:0 auto}
+.kur-bant[hidden],.kur-pen[hidden]{display:none}
+.kur-bant img{width:40px;height:40px;border-radius:10px;flex:none}
+.kur-bant p{margin:0;flex:1;font-size:14px;line-height:1.35;color:#2B2F33}.kur-bant p small{display:block;color:#666C72;font-size:12.5px}
+.kur-bant .kur-ac{flex:none;border:0;background:#3DDC97;color:#14281E;font:600 14px Manrope,sans-serif;padding:10px 16px;border-radius:999px;cursor:pointer}
+.kur-bant .kur-x{flex:none;border:0;background:none;color:#8A9096;font-size:22px;line-height:1;padding:4px 6px;cursor:pointer}
+.kur-pen{position:fixed;inset:0;z-index:70;background:rgba(20,24,28,.55);display:flex;align-items:flex-end;justify-content:center}
+.kur-kutu{background:#fff;width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:22px 22px 28px;font-family:Manrope,sans-serif;color:#2B2F33}
+.kur-kutu h2{margin:0 0 4px;font:500 22px/1.3 Fraunces,serif}.kur-kutu>p{margin:0 0 16px;font-size:14px;color:#5F656B}
+.kur-kutu ol{list-style:none;margin:0;padding:0}.kur-kutu li{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid #EEF0EC;font-size:16px;line-height:1.4}
+.kur-kutu li b.n{flex:none;width:28px;height:28px;border-radius:50%;background:#2B2F33;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
+.kur-kutu svg{flex:none;width:26px;height:26px;color:#0A84FF}
+.kur-kutu .kur-tamam{margin-top:16px;width:100%;border:0;background:#2B2F33;color:#fff;font:600 15px Manrope,sans-serif;padding:14px;border-radius:12px;cursor:pointer}
+.kur-ok{position:fixed;bottom:4px;left:50%;transform:translateX(-50%);z-index:71;color:#fff;font-size:30px;line-height:1}
+@media print{.kur-bant,.kur-pen{display:none!important}}
+</style>
+<div class="kur-bant" id="kur-bant" role="region" aria-label="Uygulama olarak ekle" hidden><img src="/icon-192.png" alt=""><p><b>SNS Hesap</b><small>Hesaplama Merkezi'ni ana ekranınıza ekleyin; internetsiz de çalışır.</small></p><button type="button" class="kur-ac" id="kur-ac">Ekle</button><button type="button" class="kur-x" id="kur-x" aria-label="Kapat">×</button></div>
+<div class="kur-pen" id="kur-pen" hidden role="dialog" aria-modal="true" aria-labelledby="kur-b"><div class="kur-kutu"><h2 id="kur-b">Ana ekrana ekleyin</h2><p id="kur-not">Üç adımda telefonunuza uygulama olarak eklenir.</p><ol>
+<li><b class="n">1</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M6 10H5a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-1"/></svg><span id="kur-a1">Ekranın altındaki <b>Paylaş</b> simgesine dokunun.</span></li>
+<li><b class="n">2</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg><span>Listeyi kaydırıp <b>Ana Ekrana Ekle</b>'yi seçin.</span></li>
+<li><b class="n">3</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Sağ üstteki <b>Ekle</b>'ye dokunun. Ana ekranda <b>SNS Hesap</b> simgesi belirir.</span></li>
+</ol><button type="button" class="kur-tamam" id="kur-tamam">Anladım</button></div></div>
+<script>(function(){var B=document.getElementById('kur-bant'),P=document.getElementById('kur-pen'),ev=null,ua=navigator.userAgent;
+var kurulu=matchMedia('(display-mode: standalone)').matches||navigator.standalone;if(kurulu)return;
+var ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),mobil=ios||/android/i.test(ua)||matchMedia('(max-width:820px)').matches;
+var uygulamaIci=/FBAN|FBAV|Instagram|WhatsApp|Line\//i.test(ua);
+function kapali(){try{return +localStorage.getItem('kur-kapat')>Date.now()}catch(e){return false}}
+function goster(){if(!kapali())B.hidden=false}
+function ac(){if(ev){ev.prompt();ev.userChoice.then(function(){ev=null;B.hidden=true});return}
+ if(!ios)document.getElementById('kur-a1').innerHTML='Tarayıcı menüsünü (<b>⋮</b>) açın.',document.querySelector('#kur-pen li:nth-child(2) span').innerHTML='<b>Ana ekrana ekle</b> veya <b>Uygulamayı yükle</b>\'yi seçin.';
+ else if(uygulamaIci)document.getElementById('kur-not').innerHTML='Önce sayfayı <b>Safari</b>\'de açın: sağ alttaki pusula veya menüdeki <b>Safari\'de Aç</b>. Sonra:';
+ else if(/CriOS|EdgiOS|FxiOS/.test(ua))document.getElementById('kur-a1').innerHTML='Adres çubuğundaki <b>Paylaş</b> simgesine dokunun.';
+ P.hidden=false;document.getElementById('kur-tamam').focus()}
+function kapat(){P.hidden=true}
+document.getElementById('kur-ac').addEventListener('click',ac);
+document.getElementById('kur-tamam').addEventListener('click',kapat);P.addEventListener('click',function(e){if(e.target===P)kapat()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')kapat()});
+document.getElementById('kur-x').addEventListener('click',function(){B.hidden=true;try{localStorage.setItem('kur-kapat',Date.now()+30*864e5)}catch(e){}});
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e;goster()});
+addEventListener('appinstalled',function(){B.hidden=true;P.hidden=true});
+if(mobil)goster();
+if(/[?&]kur=1/.test(location.search)){B.hidden=false;ac()}})();</script>
+"""
 HM_SW_JS = "if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('/hesaplama-merkezi/sw.js',{scope:'/hesaplama-merkezi/'}).catch(function(){})})}"
 for dosya in sorted(glob.glob("kaynak/hesap/*.html")):
     metin = open(dosya, encoding="utf-8").read()
@@ -238,6 +282,7 @@ for dosya in sorted(glob.glob("kaynak/hesap/*.html")):
     sayfa = (bas_yap(meta["yol"], meta["baslik"], meta["aciklama"]) + govde_on + "<style>%s</style>\n" % ortak_css + govde + "\n"
              + "".join("<script>%s</script>\n" % x for x in [yeni_yonlendirme, canli_js, menu_js, HM_SW_JS]) + "</body>\n</html>\n")
     sayfa = sayfa.replace("</head>", HM_PWA_HEAD + "</head>", 1)
+    sayfa = sayfa.replace("</body>", HM_KUR + "</body>", 1)
     hedef = meta["yol"].strip("/") + "/index.html"
     os.makedirs(os.path.dirname(hedef), exist_ok=True)
     open(hedef, "w", encoding="utf-8").write(sayfa)
