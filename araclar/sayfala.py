@@ -597,6 +597,8 @@ def menu_etiket(html):
 EN_TERIM = ["Commercial Invoice", "Proforma Invoice", "Packing List", "packing list", "Origin Declaration", "Incoterms", "Cash Flow", "Notify"]
 _EN_RE = re.compile(r"\b(" + "|".join(re.escape(x) for x in sorted(EN_TERIM, key=len, reverse=True)) + r")\b")
 _ATLA = ("script", "style", "title", "option", "textarea", "head", "svg")
+# Metricool: sosyal medya + site ziyaret raporu (çerezsiz, IP saklamaz, cihaza veri yazmaz)
+METRICOOL = """<script>(function(){var s=document.createElement("script");s.src="https://tracker.metricool.com/resources/be.js";s.async=true;s.onload=function(){try{beTracker.t({hash:"de2276775d9301ec198b5cbb857b9904"})}catch(e){}};document.head.appendChild(s)})();</script>\n"""
 CF_ANALIZ = """<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5aa168602cf0464588b7ead2a05a12a6"}'></script>\n"""
 def ingilizce_isaretle(html):
     parca = re.split(r"(<[^>]+>)", html); ic = []; out = []
@@ -624,6 +626,8 @@ for h, y, n in uretilen:
     # ziyaret sayacı: Cloudflare Web Analytics (çerezsiz, kişiyi tanımlamaz)
     if "cloudflareinsights" not in t2:
         t2 = t2.replace("</body>", CF_ANALIZ + "</body>", 1)
+    if "tracker.metricool.com" not in t2:
+        t2 = t2.replace("</body>", METRICOOL + "</body>", 1)
     # erişilebilirlik: içeriğe geç bağlantısı, kur bandı etiketi, hesap sonuçlarının ekran okuyucuya bildirilmesi
     if 'class="atla"' not in t2:
         t2 = t2.replace("<body>\n", '<body>\n<a class="atla" href="#icerik">İçeriğe geç</a>\n', 1)
