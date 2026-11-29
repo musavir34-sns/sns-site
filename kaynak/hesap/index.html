@@ -3,6 +3,17 @@
 <p class="hm-ust">SNS İş Dünyası</p>
 <h1>Hesaplama Merkezi</h1>
 <p class="hm-giris">Dış ticaret, vergi, personel ve finans hesaplamaları. Her araçta formül, kaynak ve parametrelerin güncellik tarihi gösterilir; sonuçlar PDF olarak kaydedilebilir.</p>
+<div class="hm-kart" id="hm-kur" style="margin-bottom:28px"><p style="margin:0 0 6px;font-weight:600">Telefonunuza uygulama olarak ekleyin</p>
+<p class="hm-not" style="margin:0">Hesaplama Merkezi ana ekranınıza simgesiyle eklenir, tam ekran açılır ve bir kez açtığınız araçlar internet bağlantısı olmadan da çalışır. Mağaza veya üyelik gerekmez.</p>
+<div class="hm-dugmeler"><button type="button" class="hm-btn ana" id="kur-btn" hidden>Uygulamayı kur</button></div>
+<p class="hm-not" id="kur-ios" hidden style="margin:10px 0 0"><b>iPhone ve iPad:</b> Safari'de alttaki <b>Paylaş</b> simgesine dokunun, ardından <b>Ana Ekrana Ekle</b>'yi seçin.</p>
+<p class="hm-not" id="kur-diger" hidden style="margin:10px 0 0"><b>Android ve bilgisayar:</b> Chrome veya Edge menüsünden <b>Uygulamayı yükle</b> ya da <b>Ana ekrana ekle</b>'yi seçin.</p></div>
+<script>(function(){var k=document.getElementById('hm-kur');if(matchMedia('(display-mode: standalone)').matches||navigator.standalone){k.hidden=true;return}
+var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),ev=null,b=document.getElementById('kur-btn');
+document.getElementById(ios?'kur-ios':'kur-diger').hidden=false;
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e;b.hidden=false;document.getElementById('kur-diger').hidden=true});
+b.addEventListener('click',function(){if(!ev)return;ev.prompt();ev.userChoice.then(function(){ev=null;b.hidden=true})});
+addEventListener('appinstalled',function(){k.hidden=true})})();</script>
 <h2>Dış ticaret</h2>
 <div class="hm-katalog">
 <a class="hm-arac" href="/hesaplama-merkezi/ihracat-belgeleri/" style="border-color:#1FA86D"><h3>Commercial Invoice, Proforma ve Packing List</h3><p>Kendi logonuzla İngilizce ticari fatura, proforma fatura ve çeki listesi: kalemler, GTİP, ambalaj, ağırlık, hacim, banka bilgileri, menşe beyanı. PDF ve düzenlenebilir Excel.</p><em>Belgeyi hazırla →</em></a>
@@ -17,6 +28,7 @@
 <h2>Vergi</h2>
 <div class="hm-katalog">
 <a class="hm-arac" href="/pratik-bilgiler/#h-kdv"><h3>KDV dahil / hariç</h3><p>Matrah, KDV ve genel toplam.</p><em>Aracı aç →</em></a>
+<a class="hm-arac" href="/hesaplama-merkezi/yeniden-degerleme/"><h3>Yeniden değerleme (298/Ç)</h3><p>2026 yıl sonu %27,83 ile yeni değerler, 522 hesap, amortisman ve vergi etkisi, yevmiye kaydı.</p><em>Aracı aç →</em></a>
 <a class="hm-arac" href="/hesaplama-merkezi/kdv-tevkifati/"><h3>KDV tevkifatı</h3><p>Tevkif edilen ve satıcıya ödenecek KDV; işlem türüne göre oranlar, 2026 sınırı.</p><em>Aracı aç →</em></a>
 <a class="hm-arac" href="/pratik-bilgiler/#h-gv"><h3>Gelir vergisi</h3><p>2026 tarifesine göre kademeli vergi.</p><em>Aracı aç →</em></a>
 <a class="hm-arac" href="/pratik-bilgiler/#h-gz"><h3>Gecikme zammı</h3><p>Borç ve tarih aralığına göre hesaplama.</p><em>Aracı aç →</em></a>

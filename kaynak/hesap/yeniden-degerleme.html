@@ -1,0 +1,101 @@
+<!--META {"yol":"/hesaplama-merkezi/yeniden-degerleme/","baslik":"Yeniden değerleme hesaplama (VUK mük. 298/Ç) · SNS İş Dünyası Hesaplama Merkezi","aciklama":"Amortismana tabi kıymetlerin 2026 yıl sonu yeniden değerlemesi: %27,83 oranla yeni maliyet ve birikmiş amortisman, 522 hesaba alınacak değer artışı, 2026 amortismanı, ek amortisman ve vergi etkisi, yevmiye kaydı."} -->
+<section class="hm">
+<p class="hm-yol"><a href="/hesaplama-merkezi/">Hesaplama Merkezi</a> › Vergi › Yeniden değerleme</p>
+<!--PDFBASLIK-->
+<p class="hm-ust">Hesaplama Merkezi · Vergi</p>
+<h1>Yeniden değerleme (VUK mük. 298/Ç)</h1>
+<p class="hm-giris">2025–2027 hesap dönemlerinde enflasyon düzeltmesi yapılmadığı için amortismana tabi kıymetler isteğe bağlı olarak yeniden değerlenebilir. Kıymetlerinizi girin; yeni değerleri, 522 hesaba alınacak değer artışını, 2026 amortismanını ve vergi etkisini görün. Ayrıntılar için <a href="/yazilar/yil-sonu-yeniden-degerleme-2026/">yeniden değerleme yazımıza</a> bakabilirsiniz.</p>
+
+<div class="hm-kart"><div class="hm-ayar">
+<label>Yeniden değerleme oranı (%)<input id="r-oran" inputmode="decimal" value="27,83"></label>
+<label>Kurumlar / gelir vergisi oranı (%)<input id="r-kv" inputmode="decimal" value="25"></label>
+</div>
+<p class="hm-not">2026 oranı %27,83 (VUK Genel Tebliği Sıra No: 599). Değerleme 31.12.2026 tarihli yapılır; 2026 yılında aktife giren kıymetler, arsa ve araziler, emtia ve yapılmakta olan yatırımlar değerlenemez.</p></div>
+
+<h2>Kıymetler</h2>
+<div class="hm-tablo-kap"><table class="hm-tablo" style="min-width:900px"><caption class="sr">Kıymet listesi</caption>
+<thead><tr><th>Kıymet</th><th>Hesap</th><th class="sag">Maliyet (31.12.2025)</th><th class="sag">Birikmiş amortisman (31.12.2025)</th><th class="sag">Amortisman oranı (%)</th><th class="sag">Sonradan eklenen kur farkı / faiz</th><th></th></tr></thead>
+<tbody id="r-satir"></tbody></table></div>
+<div class="hm-dugmeler"><button type="button" class="hm-btn" id="r-ekle">Kıymet ekle</button><button type="button" class="hm-btn" id="r-ornek">Örnek veriyle doldur</button><button type="button" class="hm-btn" id="r-temiz">Temizle</button></div>
+
+<h2>Sonuç</h2>
+<div class="hm-izgara">
+<div class="hm-kutu vurgu"><small>Değer artışı (522 hesap)</small><b id="s-artis">–</b><span>vergilendirilmez</span></div>
+<div class="hm-kutu"><small>2026 amortismanı</small><b id="s-am">–</b><span id="s-am-a"></span></div>
+<div class="hm-kutu"><small>2026 vergi etkisi</small><b id="s-v26">–</b><span>ek amortisman × vergi oranı</span></div>
+<div class="hm-kutu"><small>Kalan ömür boyunca vergi etkisi</small><b id="s-vtop">–</b><span>kıymet elde tutulursa</span></div>
+</div>
+
+<h2>Kıymet bazında döküm</h2>
+<div class="hm-tablo-kap"><table class="hm-tablo" style="min-width:860px"><caption class="sr">Kıymet bazında döküm</caption>
+<thead><tr><th>Kıymet</th><th class="sag">Yeni maliyet</th><th class="sag">Yeni birikmiş amortisman</th><th class="sag">Değer artışı</th><th class="sag">2026 amortismanı (önce)</th><th class="sag">2026 amortismanı (sonra)</th><th class="sag">Ek amortisman</th></tr></thead>
+<tbody id="r-dok"></tbody></table></div>
+
+<h2>Yevmiye kaydı (31.12.2026)</h2>
+<div class="hm-tablo-kap"><table class="hm-tablo" style="min-width:520px"><caption class="sr">Yevmiye kaydı</caption>
+<thead><tr><th>Hesap</th><th class="sag">Borç</th><th class="sag">Alacak</th></tr></thead>
+<tbody id="r-kayit"></tbody></table></div>
+<div class="hm-dugmeler"><button type="button" class="hm-btn ana" id="r-pdf">PDF olarak kaydet</button></div>
+
+<h2>Nasıl hesaplanır?</h2>
+<div class="hm-formul"><b>Esas tutar</b> <code>= maliyet − sonradan eklenen kur farkı ve faiz</code>; birikmiş amortismandan da bunlara isabet eden kısım düşülür<br>
+<b>Yeni maliyet</b> <code>= esas maliyet × (1 + oran)</code> + kur farkı ve faiz<br>
+<b>Yeni birikmiş amortisman</b> <code>= esas birikmiş amortisman × (1 + oran)</code> + kur farkı ve faize isabet eden amortisman<br>
+<b>Değer artışı (522)</b> <code>= (yeni maliyet − yeni birikmiş amortisman) − (maliyet − birikmiş amortisman)</code><br>
+<b>2026 amortismanı</b> <code>= yeni maliyet × amortisman oranı</code>, kalan net değeri aşamaz<br>
+<b>Vergi etkisi</b> <code>= ek amortisman × vergi oranı</code>; kalan ömür boyunca toplam ek amortisman değer artışına eşittir</div>
+<ul class="hm-kaynak">
+<li>213 sayılı VUK mük. md. 298/Ç ve geçici md. 37 (7571 sayılı Kanun, RG 25.12.2025); 537 Sıra No.lu VUK Genel Tebliği; 599 Sıra No.lu VUK Genel Tebliği (2026 oranı %27,83).</li>
+<li>Amortisman hiç ayrılmamış veya eksik ayrılmışsa tebliğe göre tam ayrılmış sayılır; birikmiş amortisman alanına tam ayrılmış tutarı girin.</li>
+<li>Kıymet satılır veya işletmeden çekilirse 522 hesaptaki fon birikmiş amortisman gibi işlem görür; ek amortismanın vergi etkisi satışta geri alınır. Fon dağıtılır veya çekilirse vergilendirilir, sermayeye eklenirse vergilendirilmez.</li>
+<li>Hesap, normal (doğrusal) amortisman yöntemine göre yapılır. Azalan bakiyeler yöntemi ve kısıtlı gider yazılan binek otomobiller için sonuç ayrıca değerlendirilmelidir.</li>
+</ul>
+<p class="hm-not">Araç bilgilendirme amaçlıdır; sonuçlar tahminidir. Kayıtlar yasal defterlerle uyumlu bir yeniden değerleme tablosuyla desteklenmelidir.</p>
+<!--PDFALT-->
+</section>
+<script>
+(function(){var S=HM.sayi,F=HM.f,el=function(i){return document.getElementById(i)};
+ var HESAP={'252':'252 Binalar','253':'253 Tesis, Makine ve Cihazlar','254':'254 Taşıtlar','255':'255 Demirbaşlar','251':'251 Yeraltı ve Yerüstü Düzenleri','264':'264 Özel Maliyetler'};
+ var tb=el('r-satir');
+ function satir(v){v=v||{};var tr=document.createElement('tr');
+  var sec=Object.keys(HESAP).map(function(k){return '<option value="'+k+'"'+(k===(v.h||'253')?' selected':'')+'>'+HESAP[k]+'</option>'}).join('');
+  tr.innerHTML='<td><input aria-label="Kıymet adı" class="k-ad aciklama" value="'+(v.ad||'')+'" placeholder="Makine"></td><td><select aria-label="Hesap" class="k-h" style="min-width:170px">'+sec+'</select></td>'+
+   '<td><input aria-label="Maliyet" class="k-m" style="text-align:right" inputmode="decimal" value="'+(v.m||'')+'"></td><td><input aria-label="Birikmiş amortisman" class="k-b" style="text-align:right" inputmode="decimal" value="'+(v.b||'')+'"></td>'+
+   '<td><input aria-label="Amortisman oranı" class="k-o" style="text-align:right" inputmode="decimal" value="'+(v.o||'')+'" placeholder="10"></td><td><input aria-label="Sonradan eklenen kur farkı ve faiz" class="k-k" style="text-align:right" inputmode="decimal" value="'+(v.k||'')+'" placeholder="0"></td>'+
+   '<td><button type="button" class="hm-sil" aria-label="Satırı sil">×</button></td>';
+  tr.querySelector('.hm-sil').addEventListener('click',function(){tr.remove();if(!tb.children.length)satir();hes()});
+  tr.querySelectorAll('input,select').forEach(function(i){i.addEventListener('input',hes);i.addEventListener('change',hes)});
+  tb.appendChild(tr)}
+ function v(x){var n=S(x);return isFinite(n)?n:0}
+ function hes(){var r=v(el('r-oran').value)/100,kv=v(el('r-kv').value)/100,P=function(x){return F(x,2)+' TL'};
+  var top={art:0,once:0,sonra:0,ek:0},kay={},dok='';
+  [].forEach.call(tb.children,function(tr){var q=function(c){return tr.querySelector(c)};
+   var m=v(q('.k-m').value),b=Math.min(v(q('.k-b').value),m),o=v(q('.k-o').value)/100,k=Math.min(v(q('.k-k').value),m),h=q('.k-h').value,ad=q('.k-ad').value||HESAP[h];
+   if(!(m>0))return;
+   var bk=m>0?b*k/m:0;                       // kur farkı/faize isabet eden birikmiş amortisman (oransal)
+   var em=m-k,eb=b-bk;
+   var ym=em*(1+r)+k,yb=eb*(1+r)+bk,art=(ym-yb)-(m-b);
+   var once=Math.max(0,Math.min(m*o,m-b)),sonra=Math.max(0,Math.min(ym*o,ym-yb)),ek=sonra-once;
+   top.art+=art;top.once+=once;top.sonra+=sonra;top.ek+=ek;
+   kay[h]=kay[h]||{m:0,b:0};kay[h].m+=ym-m;kay[h].b+=yb-b;
+   dok+='<tr><td>'+ad.replace(/</g,'&lt;')+'</td><td class="sag">'+P(ym)+'</td><td class="sag">'+P(yb)+'</td><td class="sag">'+P(art)+'</td><td class="sag">'+P(once)+'</td><td class="sag">'+P(sonra)+'</td><td class="sag">'+P(ek)+'</td></tr>'});
+  var var_=top.art>0;
+  el('s-artis').textContent=var_?P(top.art):'–';
+  el('s-am').textContent=var_?P(top.sonra):'–';el('s-am-a').textContent=var_?'değerleme olmadan: '+P(top.once):'';
+  el('s-v26').textContent=var_?P(top.ek*kv):'–';el('s-vtop').textContent=var_?P(top.art*kv):'–';
+  el('r-dok').innerHTML=dok||'<tr><td colspan="7" style="color:#666C72">Maliyet girildiğinde döküm listelenir.</td></tr>';
+  var kr='',tb2=0;Object.keys(kay).sort().forEach(function(h){kr+='<tr><td>'+HESAP[h]+'</td><td class="sag">'+P(kay[h].m)+'</td><td></td></tr>';tb2+=kay[h].m});
+  if(var_){var ba=0;Object.keys(kay).forEach(function(h){ba+=kay[h].b});
+   kr+='<tr><td>257 Birikmiş Amortismanlar (−)</td><td></td><td class="sag">'+P(ba)+'</td></tr><tr><td>522 MDV Yeniden Değerleme Artışları</td><td></td><td class="sag">'+P(top.art)+'</td></tr>'+
+   '<tr><th>Toplam</th><th class="sag">'+P(tb2)+'</th><th class="sag">'+P(ba+top.art)+'</th></tr>'}
+  el('r-kayit').innerHTML=var_?kr:'<tr><td colspan="3" style="color:#666C72">Kıymet girildiğinde kayıt oluşur.</td></tr>'}
+ ['r-oran','r-kv'].forEach(function(i){el(i).addEventListener('input',hes)});
+ el('r-ekle').addEventListener('click',function(){satir();hes()});
+ el('r-temiz').addEventListener('click',function(){tb.innerHTML='';satir();hes()});
+ el('r-ornek').addEventListener('click',function(){tb.innerHTML='';
+  satir({ad:'Üretim makinesi',h:'253',m:'2.000.000',b:'600.000',o:'10'});
+  satir({ad:'Hizmet binası',h:'252',m:'8.500.000',b:'680.000',o:'2'});
+  satir({ad:'Ofis demirbaşları',h:'255',m:'450.000',b:'180.000',o:'20'});hes()});
+ el('r-pdf').addEventListener('click',function(){HM.pdf('Yeniden değerleme')});
+ satir();hes();})();
+</script>

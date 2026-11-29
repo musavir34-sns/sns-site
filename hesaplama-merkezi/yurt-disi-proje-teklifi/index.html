@@ -25,6 +25,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="SNS İş Dünyası Hesaplama Merkezi">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/hesaplama-merkezi/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SNS Hesap">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <style>.rh-bant{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;border:1px solid #1FA86D;padding:9px 16px;font-size:14px;line-height:1.3;background:#FFFFFF}.rh-e{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#157A4F;font-weight:600}.rh-bant a{color:#2B2F33;text-decoration:none;border-bottom:1px solid #1FA86D}.rh-bant a:hover,.rh-bant a:focus-visible{color:#157A4F}.rh-n{color:#8A9096}@media (max-width:640px){.rh-n,.rh-2{display:none}.rh-bant{padding:7px 12px}}</style>
 </head>
 <body>
@@ -532,7 +537,7 @@ Teminat masrafı, karşı ülke vergisi ve finansman maliyeti teklif tutarına b
     {b:'Yazılar · medya ve sinema',l:[['Türk dizi sektörünün finansal analizi','/yazilar/turk-dizi-sektorunun-finansal-analizi/'],['Yapım şirketlerinde mali yapı','/yazilar/kamera-arkasindaki-gizli-kahraman/'],['Sinema salonu işletmeciliği','/yazilar/sinema-salon-isletmeciligi/'],['Tüm yazılar','/yazilar/']]}]},
   '/pratik-bilgiler/':{t:'Hesaplama Merkezi',g:'SNS İş Dünyası Hesaplama Merkezi',a:'Dış ticaret, vergi, personel ve finans hesaplamaları; her araçta formül ve kaynak gösterilir.',h:'/hesaplama-merkezi/',k:[
     {b:'Dış ticaret',l:[['Commercial Invoice ve Packing List','/hesaplama-merkezi/ihracat-belgeleri/#commercial'],['Proforma Invoice','/hesaplama-merkezi/ihracat-belgeleri/#proforma'],['Incoterms 2020 rehberi','/hesaplama-merkezi/incoterms/'],['Taşıma şekli karşılaştırma','/hesaplama-merkezi/tasima-karsilastirma/'],['Packing list ve taşıma ağırlığı','/hesaplama-merkezi/packing-list/'],['CBM ve konteyner doluluğu','/hesaplama-merkezi/konteyner/'],['FOB · CFR · CIF kıymet','/hesaplama-merkezi/fob-cif/'],['İthalat maliyet tahmini','/hesaplama-merkezi/ithalat-maliyeti/'],['Kur dönüşümü','/hesaplama-merkezi/kur-donusumu/'],['Tüm araçlar','/hesaplama-merkezi/']]},
-    {b:'Vergi, personel ve finans',l:[['KDV tevkifatı','/hesaplama-merkezi/kdv-tevkifati/'],['Kâr marjı / kâr oranı','/hesaplama-merkezi/kar-marji/'],['Yurt dışı proje teklifi','/hesaplama-merkezi/yurt-disi-proje-teklifi/'],['KDV hesaplama','/pratik-bilgiler/#h-kdv'],['Net – brüt maaş','/pratik-bilgiler/#h-maas'],['Kıdem ve ihbar tazminatı','/pratik-bilgiler/#h-kidem'],['Gelir vergisi','/pratik-bilgiler/#h-gv'],['Gecikme zammı','/pratik-bilgiler/#h-gz'],['Damga vergisi','/pratik-bilgiler/#h-dv']]},
+    {b:'Vergi, personel ve finans',l:[['KDV tevkifatı','/hesaplama-merkezi/kdv-tevkifati/'],['Yeniden değerleme (298/Ç)','/hesaplama-merkezi/yeniden-degerleme/'],['Kâr marjı / kâr oranı','/hesaplama-merkezi/kar-marji/'],['Yurt dışı proje teklifi','/hesaplama-merkezi/yurt-disi-proje-teklifi/'],['KDV hesaplama','/pratik-bilgiler/#h-kdv'],['Net – brüt maaş','/pratik-bilgiler/#h-maas'],['Kıdem ve ihbar tazminatı','/pratik-bilgiler/#h-kidem'],['Gelir vergisi','/pratik-bilgiler/#h-gv'],['Gecikme zammı','/pratik-bilgiler/#h-gz'],['Damga vergisi','/pratik-bilgiler/#h-dv']]},
     {b:'Pratik bilgiler',l:[['Oranlar ve tutarlar 2026','/pratik-bilgiler/#oranlar'],['Vergi takvimi','/pratik-bilgiler/#takvim'],['Sık sorulan sorular','/pratik-bilgiler/#sss'],['Pişmanlık dilekçesi','/pratik-bilgiler/#pismanlik'],['Uzlaşma talebi','/pratik-bilgiler/#uzlasma'],['Şirket kuruluşu bilgileri','/pratik-bilgiler/#kurulus-listesi']]}]}
  };
  var ok='<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
@@ -564,6 +569,7 @@ Teminat masrafı, karşı ülke vergisi ve finansman maliyeti teklif tutarına b
  window.addEventListener('hashchange',kapat);
 })();
 </script>
+<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('/hesaplama-merkezi/sw.js',{scope:'/hesaplama-merkezi/'}).catch(function(){})})}</script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5aa168602cf0464588b7ead2a05a12a6"}'></script>
 </body>
 </html>

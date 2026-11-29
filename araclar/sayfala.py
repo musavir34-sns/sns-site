@@ -223,6 +223,11 @@ PDF_BASLIK = ('<div class="pdf-baslik"><svg aria-hidden="true" height="34" viewB
               '<div><b>SNS Danışmanlık</b> · Serdar Saraç, SMMM<br>snsdanismanlik.com.tr · Hesaplama tarihi: <span class="pdf-tarih"></span></div></div>')
 PDF_ALT = ('<div class="pdf-alt">Bu belge snsdanismanlik.com.tr Hesaplama Merkezi ile oluşturulmuştur. Tahmini hesaptır; resmî kayıt ve beyanlarda ilgili belgeler esastır. '
            'SNS Danışmanlık · Serdar Saraç, Serbest Muhasebeci Mali Müşavir · İSMMMO sicil no 60446</div>')
+# PWA: Hesaplama Merkezi telefona uygulama olarak kurulabilir (kapsam yalnızca /hesaplama-merkezi/)
+HM_PWA_HEAD = ('<link rel="manifest" href="/hesaplama-merkezi/manifest.webmanifest">\n'
+               '<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="mobile-web-app-capable" content="yes">\n'
+               '<meta name="apple-mobile-web-app-title" content="SNS Hesap">\n<meta name="apple-mobile-web-app-status-bar-style" content="black">\n')
+HM_SW_JS = "if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('/hesaplama-merkezi/sw.js',{scope:'/hesaplama-merkezi/'}).catch(function(){})})}"
 for dosya in sorted(glob.glob("kaynak/hesap/*.html")):
     metin = open(dosya, encoding="utf-8").read()
     m = re.match(r"<!--META (\{.*?\}) -->\n", metin, re.S)
@@ -231,11 +236,32 @@ for dosya in sorted(glob.glob("kaynak/hesap/*.html")):
     pid = "hesap-" + os.path.basename(dosya)[:-5]
     govde = re.sub(r'<div class="sayfa"[^>]*>', '<div class="sayfa" id="%s">' % pid, ust, count=1) + "\n<script>%s</script>\n" % ortak_js + icerik + "\n" + alt
     sayfa = (bas_yap(meta["yol"], meta["baslik"], meta["aciklama"]) + govde_on + "<style>%s</style>\n" % ortak_css + govde + "\n"
-             + "".join("<script>%s</script>\n" % x for x in [yeni_yonlendirme, canli_js, menu_js]) + "</body>\n</html>\n")
+             + "".join("<script>%s</script>\n" % x for x in [yeni_yonlendirme, canli_js, menu_js, HM_SW_JS]) + "</body>\n</html>\n")
+    sayfa = sayfa.replace("</head>", HM_PWA_HEAD + "</head>", 1)
     hedef = meta["yol"].strip("/") + "/index.html"
     os.makedirs(os.path.dirname(hedef), exist_ok=True)
     open(hedef, "w", encoding="utf-8").write(sayfa)
     uretilen.append((hedef, meta["yol"], len(sayfa))); ek_adresler.append(meta["yol"])
+
+import hashlib
+_hm_yollar = sorted(y for y in ek_adresler if y.startswith("/hesaplama-merkezi/"))
+_hm_surum = hashlib.sha1("".join(open(f, encoding="utf-8").read() for f in sorted(glob.glob("kaynak/hesap/*"))).encode()).hexdigest()[:10]
+open("hesaplama-merkezi/sw.js", "w", encoding="utf-8").write(
+    "/* SNS Hesaplama Merkezi, çevrimdışı önbellek. Önce ağ, ağ yoksa önbellek. Derleme: araclar/sayfala.py */\n"
+    "const V='hm-%s';\nconst CORE=%s;\n" % (_hm_surum, json.dumps(_hm_yollar + ["/kurlar.json", "/favicon.svg", "/icon-192.png", "/icon-512.png"]))
+    + "self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>Promise.all(CORE.map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting()))});\n"
+    "self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('hm-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});\n"
+    "self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);if(u.origin!==location.origin)return;\n"
+    "  e.respondWith(fetch(r).then(res=>{if(res.ok){const c=res.clone();caches.open(V).then(x=>x.put(r,c))}return res}).catch(()=>caches.match(r,{ignoreSearch:true}).then(m=>m||caches.match('/hesaplama-merkezi/'))))});\n")
+open("hesaplama-merkezi/manifest.webmanifest", "w", encoding="utf-8").write(json.dumps({
+    "name": "SNS Hesaplama Merkezi", "short_name": "SNS Hesap", "lang": "tr", "dir": "ltr",
+    "description": "Dış ticaret, vergi, personel ve finans hesaplamaları: packing list, CBM, FOB/CIF, ithalat maliyeti, KDV tevkifatı, yeniden değerleme, kâr marjı.",
+    "id": "/hesaplama-merkezi/", "start_url": "/hesaplama-merkezi/", "scope": "/hesaplama-merkezi/", "display": "standalone",
+    "background_color": "#F4F4F2", "theme_color": "#2B2F33",
+    "icons": [{"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"},
+              {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"},
+              {"src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]},
+    ensure_ascii=False, indent=1))
 
 # --- Yazı sayfaları (kaynak/yazilar/*.html) ---
 YAZI_SIRASI = re.findall(r'href="/yazilar/([a-z0-9-]+)/"', re.search(r"<ol\b.*?</ol>", s[bolumler["yazilar-sayfa"][0]:bolumler["yazilar-sayfa"][1]], re.S).group(0))
