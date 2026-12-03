@@ -1,0 +1,56 @@
+<!--META {"yol":"/hesaplama-merkezi/kira-stopaj/","baslik":"Kira stopajı ve brüt–net kira hesaplama · SNS İş Dünyası Hesaplama Merkezi","aciklama":"İşyeri kiralarında %20 gelir vergisi stopajı ile netten brüte ve brütten nete kira; kiraya veren KDV mükellefiyse %20 KDV; aylık ve yıllık toplamlar, muhtasar beyan tutarı."} -->
+<section class="hm">
+<p class="hm-yol"><a href="/hesaplama-merkezi/">Hesaplama Merkezi</a> › <a href="/hesaplama-merkezi/#k-gayrimenkul">Gayrimenkul ve araç</a> › Kira stopajı</p>
+<!--PDFBASLIK-->
+<p class="hm-ust">Hesaplama Merkezi · Gayrimenkul ve araç</p>
+<h1>Kira stopajı ve brüt–net kira</h1>
+<p class="hm-giris">Şirket veya defter tutan bir işletme, gerçek kişiden kiraladığı işyeri için ödediği kiradan %20 gelir vergisi stopajı keser. Kiraya veren KDV mükellefi bir işletmeyse stopaj yerine KDV hesaplanır. Sözleşmedeki tutarın net mi brüt mü olduğuna göre ödeme ve beyan tutarlarını bulun.</p>
+<div class="hm-kart"><div class="hm-ayar">
+<label>Kiraya veren<select id="k-ver"><option value="kisi">Gerçek kişi (mülk sahibi) — stopaj</option><option value="kdv">KDV mükellefi şirket / işletme — KDV</option></select></label>
+<label>Sözleşmedeki tutar<select id="k-sek"><option value="net">Net (mülk sahibinin eline geçecek)</option><option value="brut">Brüt (stopaj dahil)</option></select></label>
+<label id="k-tut-et">Aylık net kira (TL)<input id="k-tut" inputmode="decimal" placeholder="40.000"></label>
+<label>Ay sayısı<input id="k-ay" inputmode="numeric" value="12"></label>
+<label>Stopaj oranı (%)<input id="k-stp" inputmode="decimal" value="20"></label>
+<label>KDV oranı (%)<input id="k-kdv" inputmode="decimal" value="20"></label>
+</div>
+<p class="hm-not" id="k-not"></p>
+<div class="hm-dugmeler"><button type="button" class="hm-btn" id="k-ornek">Örnek veriyle doldur</button></div></div>
+<h2>Sonuç</h2>
+<div class="hm-izgara" aria-live="polite">
+<div class="hm-kutu vurgu"><small>Aylık brüt kira</small><b id="r-brut">–</b><span id="r-brut-alt"></span></div>
+<div class="hm-kutu"><small id="r-vergi-bas">Aylık stopaj</small><b id="r-vergi">–</b><span id="r-vergi-alt"></span></div>
+<div class="hm-kutu"><small>Kiraya verene aylık ödeme</small><b id="r-ode">–</b><span id="r-ode-alt"></span></div>
+<div class="hm-kutu"><small>Kiracının aylık toplam maliyeti</small><b id="r-mal">–</b><span id="r-mal-alt"></span></div>
+</div>
+<div class="hm-tablo-kap"><table class="hm-tablo" style="min-width:0"><caption class="sr">Aylık ve dönem toplamı</caption><thead><tr><th>Kalem</th><th class="sag">Aylık</th><th class="sag" id="k-don-bas">12 ay</th></tr></thead><tbody id="k-ozet"></tbody></table></div>
+<div class="hm-dugmeler"><button type="button" class="hm-btn ana" id="k-pdf">PDF olarak kaydet</button></div>
+<h2>Nasıl hesaplanır?</h2>
+<div class="hm-formul"><b>Gerçek kişiden kiralama</b> <code>brüt = net ÷ (1 − %20)</code> · <code>stopaj = brüt × %20</code> · <code>ödenecek = brüt − stopaj</code><br><b>KDV mükellefinden kiralama</b> <code>KDV = kira × %20</code> · <code>ödenecek = kira + KDV</code>; stopaj yapılmaz<br><b>Kiracının gideri</b> brüt kira bedelidir; stopaj kiracı tarafından vergi dairesine ödenir</div>
+<div class="hm-uyari">Stopaj, ödemenin yapıldığı ayı izleyen ayın 26'sına kadar muhtasar ve prim hizmet beyannamesiyle beyan edilip ödenir. Gerçek kişinin işletmesine dahil olmayan gayrimenkulün kiralanması KDV'den istisnadır. Kiraya veren gerçek kişi, stopajlı işyeri kira gelirini yıllık beyannameye dahil ettiğinde kesilen stopajı mahsup eder. Kira gelirinde konut istisnası ve beyan sınırları ayrıca değerlendirilmelidir. Araç bilgilendirme amaçlıdır.</div>
+<ul class="hm-kaynak"><li>193 sayılı Gelir Vergisi Kanunu md. 94/5-a ve 2009/14592 sayılı Bakanlar Kurulu Kararı: gayrimenkul kira ödemelerinde %20 stopaj</li><li>3065 sayılı KDV Kanunu md. 17/4-d: işletmeye dahil olmayan gayrimenkullerin kiralanması istisnası</li><li>GVK md. 98: muhtasar beyanname</li></ul>
+<p class="hm-not">Oranlar 03.12.2026 tarihine göredir; alanlardan değiştirilebilir.</p>
+<!--PDFALT-->
+</section>
+<script>
+(function(){var S=HM.sayi,F=HM.f,el=function(i){return document.getElementById(i)};
+ function v(i){var x=S(el(i).value);return isFinite(x)?x:NaN}
+ function hes(){var ver=el('k-ver').value,sek=el('k-sek').value,x=v('k-tut'),n=Math.max(1,Math.round(v('k-ay')||12)),s=(v('k-stp')||0)/100,k=(v('k-kdv')||0)/100,kisi=ver==='kisi';
+  el('k-sek').disabled=!kisi;if(!kisi)el('k-sek').value='brut';
+  el('k-tut-et').firstChild.textContent=kisi?(sek==='net'?'Aylık net kira (TL)':'Aylık brüt kira (TL)'):'Aylık kira, KDV hariç (TL)';
+  el('k-not').textContent=kisi?'Kiracı stopajı keser ve vergi dairesine öder; mülk sahibine net tutar ödenir.':'KDV mükellefi işletmeden kiralamada stopaj yapılmaz; fatura üzerinden KDV ödenir ve indirim hakkı varsa indirilir.';
+  el('r-vergi-bas').textContent=kisi?'Aylık stopaj':'Aylık KDV';el('k-don-bas').textContent=n+' ay';
+  if(!(x>0)){['r-brut','r-vergi','r-ode','r-mal'].forEach(function(i){el(i).textContent='–'});['r-brut-alt','r-vergi-alt','r-ode-alt','r-mal-alt'].forEach(function(i){el(i).textContent=''});el('k-ozet').innerHTML='<tr><td colspan="3" style="color:#666C72">Kira tutarı girildiğinde özet listelenir.</td></tr>';return}
+  var br,vg,od,mal,sat;
+  if(kisi){br=sek==='net'?x/(1-s):x;vg=br*s;od=br-vg;mal=br;
+   sat=[['Brüt kira (gider)',br],['Stopaj (muhtasar ile vergi dairesine)',vg],['Mülk sahibine ödenecek net',od]]}
+  else{br=x;vg=x*k;od=x+vg;mal=x;sat=[['Kira bedeli, KDV hariç (gider)',br],['KDV (indirilecek)',vg],['Kiraya verene ödenecek (KDV dahil)',od]]}
+  el('r-brut').textContent=F(br)+' TL';el('r-brut-alt').textContent=kisi?'stopaj matrahı':'KDV hariç';
+  el('r-vergi').textContent=F(vg)+' TL';el('r-vergi-alt').textContent=kisi?'%'+F(s*100,0)+' · izleyen ayın 26\'sına kadar':'%'+F(k*100,0)+' · indirim hakkı varsa indirilir';
+  el('r-ode').textContent=F(od)+' TL';el('r-ode-alt').textContent=kisi?'mülk sahibinin hesabına':'fatura toplamı';
+  el('r-mal').textContent=F(mal)+' TL';el('r-mal-alt').textContent=kisi?'brüt kira = gider':'KDV indirilebiliyorsa';
+  el('k-ozet').innerHTML=sat.map(function(r){return '<tr><td>'+r[0]+'</td><td class="sag">'+F(r[1])+' TL</td><td class="sag">'+F(r[1]*n)+' TL</td></tr>'}).join('')}
+ ['k-tut','k-ay','k-stp','k-kdv'].forEach(function(i){el(i).addEventListener('input',hes)});['k-ver','k-sek'].forEach(function(i){el(i).addEventListener('change',hes)});
+ el('k-ornek').addEventListener('click',function(){el('k-ver').value='kisi';el('k-sek').value='net';el('k-tut').value='40.000';el('k-ay').value='12';el('k-stp').value='20';el('k-kdv').value='20';hes()});
+ el('k-pdf').addEventListener('click',function(){HM.pdf('Kira stopajı')});
+ hes();})();
+</script>

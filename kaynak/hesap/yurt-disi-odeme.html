@@ -1,0 +1,85 @@
+<!--META {"yol":"/hesaplama-merkezi/yurt-disi-odeme-stopaj/","baslik":"Yurt dışı ödemelerde stopaj, gross-up ve sorumlu sıfatıyla KDV · SNS İş Dünyası Hesaplama Merkezi","aciklama":"Dar mükellef kurumlara yapılan serbest meslek, lisans, kira, kâr payı, internet reklamı ve faiz ödemelerinde KVK 30 stopajı, çifte vergilendirmeyi önleme anlaşması oranı, net tutardan brütleştirme (gross-up), 2 no.lu KDV ve TL karşılıkları."} -->
+<section class="hm">
+<p class="hm-yol"><a href="/hesaplama-merkezi/">Hesaplama Merkezi</a> › <a href="/hesaplama-merkezi/#k-uluslararasi">Uluslararası vergilendirme</a> › Yurt dışı ödemelerde stopaj</p>
+<!--PDFBASLIK-->
+<p class="hm-ust">Hesaplama Merkezi · Uluslararası vergilendirme</p>
+<h1>Yurt dışı ödemelerde stopaj ve gross-up</h1>
+<p class="hm-giris">Türkiye'de işyeri veya daimi temsilcisi olmayan yabancı kurumlara yapılan ödemelerde kesilecek kurumlar vergisi stopajını, karşı tarafa net tutar ödenecekse brüt bedeli (gross-up) ve hizmet ithalinde sorumlu sıfatıyla hesaplanacak KDV'yi bulun. Tutarlar döviz ve TL olarak gösterilir.</p>
+<div class="hm-kart"><div class="hm-ayar">
+<label>Ödemenin niteliği<select id="y-tur">
+<option value="sm">Serbest meslek (danışmanlık, mühendislik, tasarım vb.)</option>
+<option value="ghak">Gayrimaddi hak (lisans, royalty, marka, yazılım kullanım hakkı)</option>
+<option value="kira">Türkiye'deki gayrimenkulün kirası</option>
+<option value="kar">Kâr payı (temettü)</option>
+<option value="reklam">İnternet ortamında reklam hizmeti</option>
+<option value="vade">Mal tedarikinden doğan vade farkı</option>
+<option value="kredi">Yabancı banka / kuruluştan kredi faizi</option>
+<option value="ticari">Ticari hizmet (Türkiye'de işyeri yok)</option>
+</select></label>
+<label>Tutar şekli<select id="y-sekil"><option value="net">Karşı tarafa NET tutar ödenecek (gross-up)</option><option value="brut">Fatura BRÜT tutar, stopaj kesilecek</option></select></label>
+<label id="y-tut-et">Net tutar<input id="y-tut" inputmode="decimal" placeholder="10.000"></label>
+<label>Para birimi<select id="y-pb"></select></label>
+<label>İç mevzuat stopaj oranı (%)<input id="y-oran" inputmode="decimal"></label>
+<label>Anlaşma oranı (%) — varsa<input id="y-anl" inputmode="decimal" placeholder="mukimlik belgesi ile"></label>
+<label>Sorumlu sıfatıyla KDV<select id="y-kdv"><option value="20">%20 hesaplansın</option><option value="10">%10</option><option value="0">KDV yok / istisna</option></select></label>
+<label>Kur (TCMB döviz alış)<input id="y-kur" inputmode="decimal"></label>
+</div>
+<p class="hm-not" id="y-not"></p>
+<div class="hm-dugmeler"><button type="button" class="hm-btn" id="y-ornek">Örnek veriyle doldur</button></div></div>
+<h2>Sonuç</h2>
+<div class="hm-izgara" aria-live="polite">
+<div class="hm-kutu vurgu"><small>Brüt bedel (stopaj matrahı)</small><b id="r-brut">–</b><span id="r-brut-tl"></span></div>
+<div class="hm-kutu"><small>Kesilecek stopaj</small><b id="r-stp">–</b><span id="r-stp-tl"></span></div>
+<div class="hm-kutu"><small>Karşı tarafa ödenecek net</small><b id="r-net">–</b><span id="r-net-tl"></span></div>
+<div class="hm-kutu"><small>Sorumlu sıfatıyla KDV (2 no.)</small><b id="r-kdv">–</b><span id="r-kdv-tl"></span></div>
+</div>
+<div class="hm-tablo-kap"><table class="hm-tablo" style="min-width:0"><caption class="sr">Özet</caption><thead><tr><th>Kalem</th><th class="sag" id="y-pb-bas">Döviz</th><th class="sag">TL</th></tr></thead><tbody id="y-ozet"></tbody></table></div>
+<div class="hm-dugmeler"><button type="button" class="hm-btn ana" id="y-pdf">PDF olarak kaydet</button></div>
+<h2>Nasıl hesaplanır?</h2>
+<div class="hm-formul"><b>Uygulanacak oran</b> <code>s = anlaşma oranı girilmişse o, değilse iç mevzuat oranı</code><br><b>Net tutardan brüt (gross-up)</b> <code>brüt = net ÷ (1 − s)</code><br><b>Stopaj</b> <code>= brüt × s</code> · <b>Net</b> <code>= brüt − stopaj</code><br><b>Sorumlu sıfatıyla KDV</b> <code>= brüt × KDV oranı</code> — matrah, stopaj dahil brüt bedeldir; 2 no.lu KDV beyannamesiyle beyan edilir, indirim hakkı varsa aynı dönemde 1 no.lu beyannamede indirilir<br><b>TL karşılığı</b> <code>= döviz tutar × kur</code></div>
+<div class="hm-uyari">Ödemenin niteliği (serbest meslek, gayrimaddi hak, ticari kazanç) vergilendirmeyi belirler ve her sözleşmede ayrıca değerlendirilmelidir. Anlaşma oranının uygulanması için karşı tarafın mukimlik belgesi alınmalıdır. Stopaj, ödemenin yapıldığı ayı izleyen ayın muhtasar ve prim hizmet beyannamesiyle beyan edilir; TL karşılığında ödeme tarihindeki kur esas alınır. Araç bilgilendirme amaçlıdır.</div>
+<h2>KVK 30 kapsamında başlıca oranlar</h2>
+<div class="hm-tablo-kap"><table class="hm-tablo" style="min-width:0"><caption class="sr">Dar mükellef kurumlara yapılan ödemelerde stopaj oranları</caption><thead><tr><th>Ödeme</th><th class="sag">Oran</th></tr></thead><tbody>
+<tr><td>Serbest meslek kazançları</td><td class="sag">%20</td></tr>
+<tr><td>Gayrimaddi hak (telif, lisans, marka vb.) bedelleri</td><td class="sag">%20</td></tr>
+<tr><td>Gayrimenkul kira bedelleri</td><td class="sag">%20</td></tr>
+<tr><td>Kâr payı (22.12.2024'ten itibaren)</td><td class="sag">%15</td></tr>
+<tr><td>İnternet ortamında reklam hizmeti</td><td class="sag">%15</td></tr>
+<tr><td>Mal tedarikinden doğan vade farkı</td><td class="sag">%5</td></tr>
+<tr><td>Yabancı devlet, uluslararası kurum ve yabancı bankalardan alınan kredi faizi</td><td class="sag">%0</td></tr>
+</tbody></table></div>
+<ul class="hm-kaynak"><li>5520 sayılı Kurumlar Vergisi Kanunu md. 30 ve 2009/14594 sayılı Bakanlar Kurulu Kararı ile sonraki oran kararları (kâr payında 9286 sayılı Cumhurbaşkanı Kararı)</li><li>3065 sayılı KDV Kanunu md. 9: yurt dışından alınan hizmetlerde sorumlu sıfatıyla KDV; md. 21: matrah</li><li>Çifte vergilendirmeyi önleme anlaşmaları: anlaşma oranı, mukimlik belgesi ibrazı şartıyla uygulanır (KVK md. 30/9)</li><li>VUK md. 280: yabancı paraların değerlemesinde TCMB döviz alış kuru</li></ul>
+<p class="hm-not">Oranlar 03.12.2026 tarihine göredir; tüm oranlar alanlardan değiştirilebilir.</p>
+<!--PDFALT-->
+</section>
+<script>
+(function(){var S=HM.sayi,F=HM.f,el=function(i){return document.getElementById(i)},K=null;
+ var T={sm:{o:20,k:20,n:'Serbest meslek kazancı: %20 stopaj. Türkiye\'de faydalanılan hizmet için sorumlu sıfatıyla %20 KDV.'},
+  ghak:{o:20,k:20,n:'Gayrimaddi hak bedeli: %20 stopaj. Hak Türkiye\'de kullanılıyorsa sorumlu sıfatıyla %20 KDV.'},
+  kira:{o:20,k:20,n:'Türkiye\'deki gayrimenkulün kirası: %20 stopaj. Kiraya verenin KDV mükellefiyeti yoksa sorumlu sıfatıyla KDV hesaplanır (konut kirası istisna olabilir).'},
+  kar:{o:15,k:0,n:'Kâr payı: %15 stopaj (anlaşmada daha düşük oran olabilir). KDV konusu değildir.'},
+  reklam:{o:15,k:20,n:'İnternet reklam hizmeti: %15 stopaj ve sorumlu sıfatıyla %20 KDV.'},
+  vade:{o:5,k:0,n:'Mal tedarikinden doğan vade farkı: %5 stopaj. KDV, mal bedeliyle birlikte ithalatta değerlendirilir.'},
+  kredi:{o:0,k:0,n:'Yabancı devlet, uluslararası kurum veya yabancı bankadan alınan kredi faizi: %0 stopaj. Diğer kredi verenlerde oran farklı olabilir.'},
+  ticari:{o:0,k:20,n:'Türkiye\'de işyeri veya daimi temsilcisi olmayan yabancı kurumun ticari kazancı genel olarak stopaja tabi değildir; hizmet Türkiye\'de faydalanılıyorsa sorumlu sıfatıyla KDV hesaplanır. Nitelendirme sözleşmeye göre ayrıca değerlendirilmelidir.'}};
+ el('y-pb').innerHTML=HM.pbSecenek('USD');
+ function v(i){var x=S(el(i).value);return isFinite(x)?x:NaN}
+ function tur(){var t=T[el('y-tur').value];el('y-oran').value=F(t.o,0);el('y-kdv').value=String(t.k);el('y-not').textContent=t.n}
+ function kurYaz(){if(!K)return;var p=el('y-pb').value,k=K.kurlar&&K.kurlar[p];if(k)el('y-kur').value=F(+k,4)}
+ function hes(){var pb=el('y-pb').value,sek=el('y-sekil').value,x=v('y-tut'),ic=v('y-oran'),an=v('y-anl'),s=(isFinite(an)?an:(isFinite(ic)?ic:0))/100,kd=+el('y-kdv').value/100,kur=v('y-kur');
+  el('y-tut-et').firstChild.textContent=sek==='net'?'Net tutar (karşı tarafa ödenecek)':'Brüt tutar (fatura)';el('y-pb-bas').textContent=pb;
+  var br,st,nt;if(x>0){if(sek==='net'){br=s<1?x/(1-s):NaN;nt=x}else{br=x;nt=x*(1-s)}st=br*s}
+  var kdv=br*kd,tl=function(a){return isFinite(kur)&&kur>0&&isFinite(a)?F(a*kur)+' TL':''};
+  el('r-brut').textContent=isFinite(br)?F(br)+' '+pb:'–';el('r-brut-tl').textContent=tl(br);
+  el('r-stp').textContent=isFinite(st)?F(st)+' '+pb:'–';el('r-stp-tl').textContent=(isFinite(st)?'oran %'+F(s*100,s*100%1?1:0)+(isFinite(an)?' (anlaşma)':'')+' · ':'')+tl(st);
+  el('r-net').textContent=isFinite(nt)?F(nt)+' '+pb:'–';el('r-net-tl').textContent=tl(nt);
+  el('r-kdv').textContent=isFinite(kdv)?F(kdv)+' '+pb:'–';el('r-kdv-tl').textContent=kd>0?tl(kdv):'hesaplanmadı';
+  var sat=[['Brüt bedel',br],['Stopaj (muhtasar beyan)',st],['Yabancı kuruma transfer edilecek net',nt],['Sorumlu sıfatıyla KDV (2 no.)',kdv],['Şirkete toplam maliyet (brüt; KDV indirilebiliyorsa hariç)',br]];
+  el('y-ozet').innerHTML=x>0?sat.map(function(r){return '<tr><td>'+r[0]+'</td><td class="sag">'+F(r[1])+'</td><td class="sag">'+(isFinite(kur)&&kur>0?F(r[1]*kur):'–')+'</td></tr>'}).join(''):'<tr><td colspan="3" style="color:#666C72">Tutar girildiğinde özet listelenir.</td></tr>'}
+ ['y-tut','y-oran','y-anl','y-kur'].forEach(function(i){el(i).addEventListener('input',hes)});
+ ['y-sekil','y-kdv'].forEach(function(i){el(i).addEventListener('change',hes)});
+ el('y-tur').addEventListener('change',function(){tur();hes()});el('y-pb').addEventListener('change',function(){kurYaz();hes()});
+ el('y-ornek').addEventListener('click',function(){el('y-tur').value='sm';tur();el('y-sekil').value='net';el('y-tut').value='10.000';el('y-pb').value='USD';el('y-anl').value='';kurYaz();hes()});
+ el('y-pdf').addEventListener('click',function(){HM.pdf('Yurt dışı ödeme stopajı')});
+ tur();hes();HM.kurlar().then(function(k){K=k;kurYaz();hes()});})();
+</script>

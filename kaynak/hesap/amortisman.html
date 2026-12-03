@@ -1,0 +1,77 @@
+<!--META {"yol":"/hesaplama-merkezi/amortisman/","baslik":"Amortisman hesaplama: normal ve azalan bakiyeler, binek otomobil sınırı · SNS İş Dünyası Hesaplama Merkezi","aciklama":"Faydalı ömre göre normal veya azalan bakiyeler yöntemiyle yıllık amortisman tablosu; binek otomobilde kıst amortisman, 2026 amortisman sınırı ve kanunen kabul edilmeyen gider."} -->
+<section class="hm">
+<p class="hm-yol"><a href="/hesaplama-merkezi/">Hesaplama Merkezi</a> › <a href="/hesaplama-merkezi/#k-gayrimenkul">Gayrimenkul ve araç</a> › Amortisman</p>
+<!--PDFBASLIK-->
+<p class="hm-ust">Hesaplama Merkezi · Gayrimenkul ve araç</p>
+<h1>Amortisman hesaplama</h1>
+<p class="hm-giris">Maliyet bedelini ve faydalı ömrü girin; normal ya da azalan bakiyeler yöntemiyle yıl yıl amortisman tablosunu görün. Binek otomobillerde kıst amortisman ve 2026 yılı amortisman sınırı uygulanır, sınırı aşan kısım kanunen kabul edilmeyen gider olarak ayrıca gösterilir.</p>
+<div class="hm-kart"><div class="hm-ayar">
+<label>Varlık türü<select id="a-tur"><option value="genel">Genel (bina, makine, demirbaş vb.)</option><option value="binek">Binek otomobil</option></select></label>
+<label>Maliyet bedeli (TL)<input id="a-mal" inputmode="decimal" placeholder="1.000.000"></label>
+<label>Faydalı ömür (yıl)<input id="a-omur" inputmode="numeric" placeholder="5"></label>
+<label>Yöntem<select id="a-yon"><option value="normal">Normal (eşit tutarlı)</option><option value="azalan">Azalan bakiyeler (oran × 2, en çok %50)</option></select></label>
+<label>Aktife giriş yılı<input id="a-yil" inputmode="numeric" value="2026"></label>
+<label id="a-ay-et" hidden><span>Aktife giriş ayı (kıst amortisman)</span><select id="a-ay"></select></label>
+</div>
+<div class="hm-ayar" id="a-binek" hidden>
+<label>ÖTV ve KDV<select id="a-otv"><option value="gider">Gider yazılıyor (maliyete eklenmiyor)</option><option value="maliyet">Maliyete ekleniyor</option></select></label>
+<label>Amortisman sınırı (TL)<input id="a-sinir" inputmode="decimal"></label>
+<label>ÖTV + KDV tutarı (TL)<input id="a-vergi" inputmode="decimal" placeholder="gider yazılıyorsa"></label>
+</div>
+<p class="hm-not" id="a-not"></p>
+<div class="hm-dugmeler"><button type="button" class="hm-btn" id="a-ornek">Örnek veriyle doldur</button></div></div>
+<h2>Sonuç</h2>
+<div class="hm-izgara" aria-live="polite">
+<div class="hm-kutu vurgu"><small>İlk yıl amortismanı</small><b id="r-ilk">–</b><span id="r-ilk-alt"></span></div>
+<div class="hm-kutu"><small>Amortisman oranı</small><b id="r-oran">–</b><span id="r-oran-alt"></span></div>
+<div class="hm-kutu"><small>Gider yazılabilecek toplam</small><b id="r-gider">–</b><span id="r-gider-alt"></span></div>
+<div class="hm-kutu"><small>Kanunen kabul edilmeyen gider</small><b id="r-kkeg">–</b><span id="r-kkeg-alt"></span></div>
+</div>
+<h2>Amortisman tablosu</h2>
+<div class="hm-tablo-kap"><table class="hm-tablo" style="min-width:640px"><caption class="sr">Yıllara göre amortisman</caption><thead><tr><th>Yıl</th><th class="sag">Amortisman</th><th class="sag">Gider yazılabilir</th><th class="sag">KKEG</th><th class="sag">Birikmiş amortisman</th><th class="sag">Net değer</th></tr></thead><tbody id="a-tab"></tbody></table></div>
+<div class="hm-dugmeler"><button type="button" class="hm-btn ana" id="a-pdf">PDF olarak kaydet</button></div>
+<h2>Nasıl hesaplanır?</h2>
+<div class="hm-formul"><b>Normal oran</b> <code>= 1 ÷ faydalı ömür</code> · <b>Azalan bakiyeler oranı</b> <code>= normal oran × 2</code>, en çok %50<br><b>Normal yöntem</b> <code>her yıl = maliyet × oran</code><br><b>Azalan bakiyeler</b> <code>her yıl = net değer × oran</code>; son yılda kalan net değerin tamamı ayrılır<br><b>Binek otomobilde kıst amortisman</b> <code>ilk yıl = yıllık tutar × kalan ay ÷ 12</code>; ayrılamayan kısım ömrün sonunda ayrılır<br><b>Binek otomobil sınırı</b> <code>gider yazılabilir = amortisman × sınır ÷ maliyet</code> (maliyet sınırı aşıyorsa); farkı kanunen kabul edilmeyen gider</div>
+<div class="hm-uyari">Faydalı ömürler VUK Genel Tebliğleri ekindeki amortisman listesinden alınmalıdır. Amortisman, iktisadi kıymetin aktife girdiği yıldan itibaren yıllık olarak ayrılır; binek otomobiller dışında kıst amortisman uygulanmaz. Azalan bakiyeler yöntemi işletme hesabı esasında defter tutanlarca kullanılamaz. Binek otomobil sınırları iktisap yılına göre uygulanır. Araç bilgilendirme amaçlıdır.</div>
+<div class="hm-tablo-kap"><table class="hm-tablo" style="min-width:0"><caption class="sr">Binek otomobil sınırları</caption><thead><tr><th>Binek otomobil sınırı</th><th class="sag">2026</th><th class="sag">2025</th></tr></thead><tbody>
+<tr><td>Amortisman sınırı, ÖTV ve KDV gider yazılıyorsa (ÖTV/KDV hariç)</td><td class="sag">1.380.000 TL</td><td class="sag">1.100.000 TL</td></tr>
+<tr><td>Gider yazılabilecek ÖTV + KDV üst sınırı</td><td class="sag">1.200.000 TL</td><td class="sag">990.000 TL</td></tr>
+<tr><td>Amortisman sınırı, ÖTV ve KDV maliyete ekleniyorsa</td><td class="sag">2.600.000 TL</td><td class="sag">2.100.000 TL</td></tr>
+<tr><td>Kiralanan binek otomobilde aylık kira gideri sınırı</td><td class="sag">46.000 TL</td><td class="sag">37.000 TL</td></tr>
+</tbody></table></div>
+<ul class="hm-kaynak"><li>213 sayılı VUK md. 313–321: amortisman, normal ve azalan bakiyeler yöntemi, binek otomobillerde kıst amortisman (md. 320)</li><li>193 sayılı GVK md. 40/5 ve 68/7; 5520 sayılı KVK md. 11: binek otomobil amortisman ve gider sınırları</li><li>Gelir Vergisi Genel Tebliği (Seri No: 332): 2026 yılı binek otomobil tutarları</li></ul>
+<p class="hm-not">Tutarlar 03.12.2026 tarihine göredir; sınır alanı değiştirilebilir.</p>
+<!--PDFALT-->
+</section>
+<script>
+(function(){var S=HM.sayi,F=HM.f,el=function(i){return document.getElementById(i)};
+ var AYLAR=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+ el('a-ay').innerHTML=AYLAR.map(function(a,i){return '<option value="'+(i+1)+'">'+a+'</option>'}).join('');
+ var SIN={gider:1380000,maliyet:2600000};
+ function v(i){var x=S(el(i).value);return isFinite(x)?x:NaN}
+ function goster(id,on){el(id).hidden=!on;el(id).style.display=on?'':'none'}
+ function tur(){var b=el('a-tur').value==='binek';goster('a-binek',b);goster('a-ay-et',b);if(b){el('a-sinir').value=F(SIN[el('a-otv').value],0);if(!el('a-omur').value)el('a-omur').value='5'}}
+ function hes(){var b=el('a-tur').value==='binek',M=v('a-mal'),n=Math.round(v('a-omur')),az=el('a-yon').value==='azalan',y0=Math.round(v('a-yil'))||2026,ay=+el('a-ay').value;
+  if(!(M>0)||!(n>0)){['r-ilk','r-oran','r-gider','r-kkeg'].forEach(function(i){el(i).textContent='–'});['r-ilk-alt','r-oran-alt','r-gider-alt','r-kkeg-alt'].forEach(function(i){el(i).textContent=''});el('a-tab').innerHTML='<tr><td colspan="6" style="color:#666C72">Maliyet ve faydalı ömür girildiğinde tablo listelenir.</td></tr>';el('a-not').textContent='';return}
+  var oran=az?Math.min(2/n,0.5):1/n,kist=b?(13-ay)/12:1,sinir=v('a-sinir'),pay=b&&isFinite(sinir)&&M>sinir?sinir/M:1;
+  var rows=[],net=M,bir=0,tg=0,tk=0,yil=0,devir=0;
+  var son=b&&kist<1?n:n-1;
+  for(var k=0;k<=son&&net>0.005;k++){var a;
+   if(k===son)a=net;else if(az)a=net*oran*(k===0?kist:1);else a=M*oran*(k===0?kist:1);
+   a=Math.min(a,net);net-=a;bir+=a;var g=a*pay,kk=a-g;tg+=g;tk+=kk;
+   rows.push('<tr><td>'+(y0+k)+'</td><td class="sag">'+F(a)+'</td><td class="sag">'+F(g)+'</td><td class="sag">'+F(kk)+'</td><td class="sag">'+F(bir)+'</td><td class="sag">'+F(Math.max(net,0))+'</td></tr>');
+   if(k===0)yil=a}
+  el('a-tab').innerHTML=rows.join('');
+  el('r-ilk').textContent=F(yil)+' TL';el('r-ilk-alt').textContent=b&&kist<1?'kıst: '+(13-ay)+'/12 ay':'tam yıl';
+  el('r-oran').textContent='%'+F(oran*100,2);el('r-oran-alt').textContent=az?'azalan bakiyeler, normal oranın 2 katı':'normal, '+n+' yıl';
+  el('r-gider').textContent=F(tg)+' TL';el('r-gider-alt').textContent=pay<1?'sınır '+F(sinir,0)+' TL üzerinden':'maliyetin tamamı';
+  el('r-kkeg').textContent=F(tk)+' TL';el('r-kkeg-alt').textContent=pay<1?'sınırı aşan '+F(M-sinir,0)+' TL':'yok';
+  var not='';if(b){not='Binek otomobil: ilk yıl kıst amortisman uygulanır, ayrılamayan kısım ömür sonunda ayrılır.';
+   if(el('a-otv').value==='gider'){var vg=v('a-vergi');if(vg>0)not+=' ÖTV + KDV: '+F(Math.min(vg,1200000))+' TL gider yazılabilir'+(vg>1200000?', '+F(vg-1200000)+' TL kanunen kabul edilmeyen gider':'')+' (2026 sınırı 1.200.000 TL).'}}
+  el('a-not').textContent=not}
+ ['a-mal','a-omur','a-yil','a-sinir','a-vergi'].forEach(function(i){el(i).addEventListener('input',hes)});['a-yon','a-ay'].forEach(function(i){el(i).addEventListener('change',hes)});
+ el('a-tur').addEventListener('change',function(){tur();hes()});el('a-otv').addEventListener('change',function(){el('a-sinir').value=F(SIN[el('a-otv').value],0);hes()});
+ el('a-ornek').addEventListener('click',function(){el('a-tur').value='binek';tur();el('a-otv').value='gider';el('a-sinir').value=F(SIN.gider,0);el('a-mal').value='2.000.000';el('a-omur').value='5';el('a-yon').value='normal';el('a-yil').value='2026';el('a-ay').value='7';el('a-vergi').value='1.500.000';hes()});
+ el('a-pdf').addEventListener('click',function(){HM.pdf('Amortisman')});
+ tur();hes();})();
+</script>
