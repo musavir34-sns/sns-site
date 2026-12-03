@@ -1,0 +1,83 @@
+<!--META {"yol":"/hesaplama-merkezi/kredi-hesaplama/","baslik":"Kredi hesaplama: taksit, faiz, KKDF, BSMV ve ödeme planı · SNS İş Dünyası Hesaplama Merkezi","aciklama":"İhtiyaç, taşıt, konut ve KOBİ kredilerinde aylık faiz oranına göre taksit ya da taksite göre kredi tutarı; KKDF ve BSMV dahil toplam faiz, tahsis ücreti, yıllık maliyet oranı ve aylık ödeme planı."} -->
+<section class="hm">
+<p class="hm-yol"><a href="/hesaplama-merkezi/">Hesaplama Merkezi</a> › Finans › Kredi hesaplama</p>
+<!--PDFBASLIK-->
+<p class="hm-ust">Hesaplama Merkezi · Finans</p>
+<h1>Kredi hesaplama</h1>
+<p class="hm-giris">Kredi tutarı, vade ve bankanın açıkladığı aylık faiz oranıyla taksitinizi; ya da ödeyebileceğiniz taksitle çekebileceğiniz kredi tutarını hesaplayın. Bireysel kredilerde faize eklenen KKDF ve BSMV, tahsis ücreti, yıllık maliyet oranı ve ay ay ödeme planı birlikte gösterilir.</p>
+<div class="hm-kart"><div class="hm-ayar">
+<label>Hesap yöntemi<select id="c-yon"><option value="tutar">Faiz oranına göre (taksiti bul)</option><option value="taksit">Aylık taksite göre (kredi tutarını bul)</option></select></label>
+<label>Kredi türü<select id="c-tur"><option value="ihtiyac">İhtiyaç kredisi</option><option value="tasit">Taşıt kredisi</option><option value="konut">Konut kredisi</option><option value="ticari">KOBİ / ticari kredi (TL)</option></select></label>
+<label id="c-ana-et">Kredi tutarı (TL)<input id="c-ana" inputmode="decimal" placeholder="100.000"></label>
+<label>Vade (ay)<input id="c-vade" inputmode="numeric" placeholder="12"></label>
+<label>Aylık faiz oranı (%)<input id="c-faiz" inputmode="decimal" placeholder="2,49"></label>
+</div>
+<details class="hm-acilir"><summary>Vergi ve masraflar</summary>
+<div class="hm-ayar">
+<label>KKDF (faiz üzerinden %)<input id="c-kkdf" inputmode="decimal"></label>
+<label>BSMV (faiz üzerinden %)<input id="c-bsmv" inputmode="decimal"></label>
+<label>Tahsis ücreti (TL, vergi dahil)<input id="c-tah" inputmode="decimal" placeholder="otomatik"></label>
+<label>Diğer masraflar (sigorta, ekspertiz vb., TL)<input id="c-mas" inputmode="decimal" placeholder="0"></label>
+<label id="c-konut-et" hidden><span>Konut kredisinde BSMV istisnası</span><select id="c-konut"><option value="1">Adıma kayıtlı konut yok (istisna)</option><option value="0">Adıma kayıtlı konut var</option></select></label>
+</div>
+<p class="hm-not" id="c-tur-not"></p>
+</details>
+<div class="hm-dugmeler"><button type="button" class="hm-btn" id="c-ornek">Örnek veriyle doldur</button></div></div>
+<h2>Sonuç</h2>
+<div class="hm-izgara" aria-live="polite">
+<div class="hm-kutu vurgu"><small id="r-bas">Aylık taksit</small><b id="r-ana">–</b><span id="r-ana-alt"></span></div>
+<div class="hm-kutu"><small>Toplam faiz (KKDF ve BSMV dahil)</small><b id="r-faiz">–</b><span id="r-faiz-alt"></span></div>
+<div class="hm-kutu"><small>Toplam ödeme</small><b id="r-top">–</b><span id="r-top-alt"></span></div>
+<div class="hm-kutu"><small>Yıllık maliyet oranı</small><b id="r-ymo">–</b><span id="r-ymo-alt"></span></div>
+</div>
+<h2>Vadeye göre karşılaştırma</h2>
+<div class="hm-tablo-kap"><table class="hm-tablo" style="min-width:560px"><caption class="sr">Vadeye göre taksit ve toplam ödeme</caption><thead><tr><th>Vade</th><th class="sag">Aylık taksit</th><th class="sag">Toplam faiz</th><th class="sag">Toplam ödeme</th></tr></thead><tbody id="c-sen"></tbody></table></div>
+<p class="hm-not">Bankalar vadeye göre farklı faiz oranı uygulayabilir; tablo aynı aylık faiz oranıyla hesaplanmıştır. Tüketici kredilerinde azami vade kredi tutarına göre sınırlıdır; bankanızın sunduğu vadeleri esas alın.</p>
+<details class="hm-acilir"><summary>Ödeme planı (ay ay)</summary>
+<div class="hm-tablo-kap"><table class="hm-tablo" style="min-width:720px"><caption class="sr">Ödeme planı</caption><thead><tr><th>Ay</th><th class="sag">Taksit</th><th class="sag">Anapara</th><th class="sag">Faiz</th><th class="sag">KKDF</th><th class="sag">BSMV</th><th class="sag">Kalan anapara</th></tr></thead><tbody id="c-plan"></tbody></table></div>
+</details>
+<div class="hm-dugmeler"><button type="button" class="hm-btn ana" id="c-pdf">PDF olarak kaydet</button></div>
+<h2>Nasıl hesaplanır?</h2>
+<div class="hm-formul"><b>Vergili aylık oran</b> <code>i = aylık faiz × (1 + KKDF + BSMV)</code><br><b>Aylık taksit</b> <code>= kredi × i ÷ (1 − (1 + i)<sup>−vade</sup>)</code> — eşit taksitli (annüite) geri ödeme<br><b>Taksitten kredi tutarı</b> <code>= taksit × (1 − (1 + i)<sup>−vade</sup>) ÷ i</code><br><b>Her ayın faizi</b> <code>= kalan anapara × aylık faiz</code>; KKDF ve BSMV bu faiz üzerinden hesaplanır, taksitin kalanı anaparayı kapatır<br><b>Yıllık maliyet oranı</b> <code>= (1 + r)<sup>12</sup> − 1</code>; r, ele geçen tutar (kredi − tahsis ücreti − masraflar) ile taksitleri eşitleyen aylık orandır</div>
+<div class="hm-uyari">Araç bilgilendirme amaçlıdır; sonuçlar yaklaşıktır. Bankanın sözleşme öncesi bilgi formu ve ödeme planı esastır. Faiz oranı, vade sınırları, sigorta ve diğer masraflar bankadan bankaya değişir. KOBİ ve ticari kredilerde vergi oranlarını sözleşmenizden kontrol edin.</div>
+<ul class="hm-kaynak"><li>KKDF: 12.05.1988 tarihli ve 88/12944 sayılı Kaynak Kullanımını Destekleme Fonu Kararı ve sonraki oran kararları; tüketici kredilerinde %15, konut kredisi ve ticari TL kredilerde %0</li><li>BSMV: 6802 sayılı Gider Vergileri Kanunu md. 28–33 ve oran kararları; tüketici kredilerinde %15. 7491 sayılı Kanun ile adına kayıtlı konutu olmayanların konut kredileri BSMV'den istisna</li><li>Tahsis ücreti: TCMB'nin finansal tüketicilerden alınacak ücretlere ilişkin düzenlemesine göre tüketici kredilerinde kullandırılan anaparanın binde 5'ini aşamaz; vergisi ayrıca eklenir</li></ul>
+<p class="hm-not">Oran varsayılanları 03.12.2026 tarihine göredir; tüm oranlar alanlardan değiştirilebilir.</p>
+<!--PDFALT-->
+</section>
+<script>
+(function(){var S=HM.sayi,F=HM.f,el=function(i){return document.getElementById(i)};
+ var TUR={ihtiyac:{k:15,b:15,t:1,n:'Tüketici kredisi: faiz üzerinden %15 KKDF ve %15 BSMV; tahsis ücreti en fazla binde 5 (+%15 BSMV).'},
+  tasit:{k:15,b:15,t:1,n:'Taşıt kredisi (tüketici): faiz üzerinden %15 KKDF ve %15 BSMV; tahsis ücreti en fazla binde 5 (+%15 BSMV).'},
+  konut:{k:0,b:0,t:1,n:'Konut kredisinde KKDF yok. Kredi tarihinde adınıza kayıtlı konut yoksa BSMV de alınmaz; varsa BSMV uygulanır (varsayılan %15, ödeme planınızdan kontrol edin).'},
+  ticari:{k:0,b:5,t:0,n:'Ticari TL kredilerde KKDF %0; BSMV için varsayılan %5 alınmıştır. Oranı ve masrafları sözleşmenizden kontrol edin.'}};
+ var elle=false;
+ function v(i){var x=S(el(i).value);return isFinite(x)?x:0}
+ function turAyar(){var t=TUR[el('c-tur').value],k=el('c-tur').value==='konut';el('c-konut-et').hidden=!k;el('c-konut-et').style.display=k?'':'none';
+  el('c-kkdf').value=F(t.k,0);var b=t.b;if(k&&el('c-konut').value==='0')b=15;el('c-bsmv').value=F(b,0);el('c-tur-not').textContent=t.n}
+ function taksitHes(P,i,n){return i>0?P*i/(1-Math.pow(1+i,-n)):P/n}
+ function irr(net,T,n){var lo=0,hi=1;for(var k=0;k<200;k++){var m=(lo+hi)/2,pv=m>0?T*(1-Math.pow(1+m,-n))/m:T*n;if(pv>net)lo=m;else hi=m}return (lo+hi)/2}
+ function hes(){var yon=el('c-yon').value,n=Math.round(v('c-vade')),r=v('c-faiz')/100,kk=v('c-kkdf')/100,bs=v('c-bsmv')/100,i=r*(1+kk+bs),t=TUR[el('c-tur').value];
+  el('c-ana-et').firstChild.textContent=yon==='tutar'?'Kredi tutarı (TL)':'Ödeyebileceğiniz aylık taksit (TL)';
+  el('r-bas').textContent=yon==='tutar'?'Aylık taksit':'Çekilebilecek kredi tutarı';
+  var x=v('c-ana'),P,T;
+  if(!(x>0)||!(n>0)){['r-ana','r-faiz','r-top','r-ymo'].forEach(function(k){el(k).textContent='–'});['r-ana-alt','r-faiz-alt','r-top-alt','r-ymo-alt'].forEach(function(k){el(k).textContent=''});
+   el('c-sen').innerHTML='<tr><td colspan="4" style="color:#666C72">Tutar ve vade girildiğinde karşılaştırma listelenir.</td></tr>';el('c-plan').innerHTML='';return}
+  if(yon==='tutar'){P=x;T=taksitHes(P,i,n)}else{T=x;P=i>0?T*(1-Math.pow(1+i,-n))/i:T*n}
+  var tahG=el('c-tah').value.trim(),tah=tahG?v('c-tah'):(t.t?P*0.005*1.15:0),mas=v('c-mas'),top=T*n,fz=top-P,net=P-tah-mas;
+  var rows=[],kal=P,sf=0,sk=0,sb=0;for(var m=1;m<=n;m++){var f=kal*r,ka=f*kk,b=f*bs,ap=T-f-ka-b;if(m===n)ap=kal;kal-=ap;sf+=f;sk+=ka;sb+=b;
+   rows.push('<tr><td>'+m+'</td><td class="sag">'+F(T)+'</td><td class="sag">'+F(ap)+'</td><td class="sag">'+F(f)+'</td><td class="sag">'+F(ka)+'</td><td class="sag">'+F(b)+'</td><td class="sag">'+F(Math.max(kal,0))+'</td></tr>')}
+  el('r-ana').textContent=F(yon==='tutar'?T:P)+' TL';
+  el('r-ana-alt').textContent=yon==='tutar'?n+' ay · vergili aylık oran %'+F(i*100,3):'aylık '+F(T)+' TL taksitle, '+n+' ay';
+  el('r-faiz').textContent=F(fz)+' TL';el('r-faiz-alt').textContent='faiz '+F(sf)+' · KKDF '+F(sk)+' · BSMV '+F(sb);
+  el('r-top').textContent=F(top+tah+mas)+' TL';el('r-top-alt').textContent='taksitler '+F(top)+(tah?' + tahsis '+F(tah):'')+(mas?' + masraf '+F(mas):'')+' · ele geçen '+F(net)+' TL';
+  var mr=net>0?irr(net,T,n):NaN,ymo=Math.pow(1+mr,12)-1;el('r-ymo').textContent=isFinite(ymo)?'%'+F(ymo*100,2):'–';el('r-ymo-alt').textContent='yıllık nominal faiz %'+F(r*1200,2)+' (aylık × 12)';
+  var vs=[n-1,n+1].concat([3,6,12,18,24,36,48,60,120]).filter(function(a,ix,s){return a>0&&s.indexOf(a)===ix}).sort(function(a,b){return a-b});
+  el('c-sen').innerHTML=vs.map(function(a){var TT=yon==='tutar'?taksitHes(P,i,a):T,PP=yon==='tutar'?P:(i>0?T*(1-Math.pow(1+i,-a))/i:T*a);return '<tr'+(a===n?' style="font-weight:600"':'')+'><td>'+a+' ay'+(a===n?' (seçili)':'')+'</td><td class="sag">'+F(TT)+' TL</td><td class="sag">'+F(TT*a-PP)+' TL</td><td class="sag">'+F(TT*a)+' TL'+(yon==='taksit'?' · kredi '+F(PP)+' TL':'')+'</td></tr>'}).join('');
+  el('c-plan').innerHTML=rows.join('')}
+ ['c-ana','c-vade','c-faiz','c-kkdf','c-bsmv','c-tah','c-mas'].forEach(function(k){el(k).addEventListener('input',hes)});
+ el('c-yon').addEventListener('change',function(){el('c-ana').value='';hes()});
+ el('c-tur').addEventListener('change',function(){turAyar();hes()});el('c-konut').addEventListener('change',function(){turAyar();hes()});
+ el('c-ornek').addEventListener('click',function(){el('c-yon').value='tutar';el('c-tur').value='ihtiyac';turAyar();el('c-ana').value='100.000';el('c-vade').value='12';el('c-faiz').value='2,49';el('c-tah').value='';el('c-mas').value='';hes()});
+ el('c-pdf').addEventListener('click',function(){HM.pdf('Kredi hesaplama')});
+ turAyar();hes();})();
+</script>
