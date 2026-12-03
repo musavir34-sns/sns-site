@@ -2,39 +2,102 @@
 <section class="hm">
 <p class="hm-ust">SNS İş Dünyası</p>
 <h1>Hesaplama Merkezi</h1>
-<p class="hm-giris">Dış ticaret, vergi, personel ve finans hesaplamaları. Her araçta formül, kaynak ve parametrelerin güncellik tarihi gösterilir; sonuçlar PDF olarak kaydedilebilir.</p>
-<h2>Dış ticaret</h2>
-<div class="hm-katalog">
-<a class="hm-arac" href="/hesaplama-merkezi/ihracat-belgeleri/" style="border-color:#1FA86D"><h3>Commercial Invoice, Proforma ve Packing List</h3><p>Kendi logonuzla İngilizce ticari fatura, proforma fatura ve çeki listesi: kalemler, GTİP, ambalaj, ağırlık, hacim, banka bilgileri, menşe beyanı. PDF ve düzenlenebilir Excel.</p><em>Belgeyi hazırla →</em></a>
-<a class="hm-arac" href="/hesaplama-merkezi/incoterms/"><h3>Incoterms® 2020 rehberi</h3><p>11 teslim şeklinde navlun, sigorta, gümrük, vergi ve riskin kimde olduğu; kural seçme yardımcısı ve karşılaştırma tablosu.</p><em>Rehberi aç →</em></a>
+<p class="hm-giris">Profesyonel hesaplama, analiz ve karar destek araçları. Bir kategori seçin ya da aradığınız aracı yazın; her araçta formül, kaynak ve parametrelerin güncellik tarihi gösterilir, sonuçlar PDF olarak kaydedilebilir.</p>
+<style>
+.hk-ara{position:relative;margin:8px 0 18px}
+.hk-ara svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:#666C72}
+.hk-ara input{width:100%;box-sizing:border-box;min-height:52px;padding:12px 16px 12px 46px;border:1px solid #D5D9D2;border-radius:12px;background:#FFFFFF;font:400 16px Manrope,sans-serif;color:#2B2F33}
+.hk-ara input:focus{outline:3px solid #BFE6D2;border-color:#1FA86D}
+.hk-kat{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 28px;scroll-margin-top:120px}
+.hk-kart{display:flex;flex-direction:column;gap:6px;background:#FFFFFF;border:1px solid #E1E4DE;border-radius:14px;padding:20px 22px;text-decoration:none;color:#2B2F33;min-height:0;position:relative}
+.hk-kart svg{color:#157A4F;margin-bottom:10px}
+.hk-kart b{font:600 18px/1.3 Manrope,sans-serif}
+.hk-kart span{font-size:14.5px;line-height:1.45;color:#5F656B}
+.hk-kart em{position:absolute;top:20px;right:20px;font-style:normal;font:600 11.5px Manrope,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#157A4F}
+a.hk-kart:hover,a.hk-kart:focus-visible{border-color:#1FA86D;box-shadow:0 6px 18px rgba(43,47,51,.08)}
+a.hk-kart:focus-visible{outline:3px solid #1FA86D;outline-offset:2px}
+a.hk-kart.secili{border-color:#1FA86D;background:#F1FAF5;box-shadow:inset 0 0 0 1px #1FA86D}
+.hk-kart.hazir{opacity:.62}.hk-kart.hazir em{color:#666C72}
+.hk-bolum{scroll-margin-top:120px;margin:0 0 32px}
+.hk-bolum h2{margin-top:6px}
+.hk-geri{margin:0;font-size:14px}.hk-geri a{color:#157A4F;font-weight:600}
+.js-hk .hk-bolum{display:none}.js-hk .hk-bolum.acik{display:block}
+@media (max-width:900px){.hk-kat{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.hk-kat{grid-template-columns:1fr 1fr;gap:10px}.hk-kart{padding:14px;min-height:0}.hk-kart svg{width:24px;height:24px;margin-bottom:4px}.hk-kart b{font-size:15px}.hk-kart span{font-size:13px}.hk-kart em{position:static;font-size:10.5px;margin-top:2px}}
+@media print{.hk-ara,.hk-kat{display:none}.js-hk .hk-bolum{display:block}}
+</style>
+<div class="hk-ara"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="search" id="hk-ara" placeholder="Hesaplama aracı ara…" aria-label="Hesaplama aracı ara" autocomplete="off"></div>
+<nav class="hk-kat" aria-label="Hesaplama kategorileri">
+<a class="hk-kart" href="#k-dis-ticaret" data-k="k-dis-ticaret"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16l2.2 4h13.6L21 16z"/><path d="M5 16v-5h14v5"/><path d="M8 11V7.5h8V11"/><path d="M12 4.5v3"/></svg><b>Dış ticaret ve lojistik</b><span>İthalat, ihracat, navlun</span><em>8 araç</em></a>
+<a class="hk-kart" href="#k-vergi" data-k="k-vergi"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5h18L12 4z"/><path d="M5.5 9.5v8M9.8 9.5v8M14.2 9.5v8M18.5 9.5v8"/><path d="M3 20.5h18"/></svg><b>Vergi ve muhasebe</b><span>Vergiler, oranlar, beyan</span><em>7 araç</em></a>
+<a class="hk-kart" href="#k-finans" data-k="k-finans"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-7h3.5v7M10.25 20V5h3.5v15M15.5 20v-10H19v10"/><path d="M3 20.5h18"/></svg><b>Finans ve yatırım</b><span>Kredi, faiz, kârlılık</span><em>2 araç</em></a>
+<a class="hk-kart" href="#k-personel" data-k="k-personel"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.2" cy="9" r="2.5"/><path d="M16.3 14.3c2.7.4 4.7 2.8 4.7 5.7"/></svg><b>Personel ve SGK</b><span>Maaş, tazminat</span><em>2 araç</em></a>
+<a class="hk-kart" href="#k-sirket" data-k="k-sirket"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 21V5.5l8-2.5v18"/><path d="M12.5 9.5h7v11.5"/><path d="M3 21h18"/><path d="M7.5 8.5h2M7.5 12.5h2M7.5 16.5h2M15 13h2M15 17h2"/></svg><b>Şirket yönetimi</b><span>Kuruluş, teklif, işlemler</span><em>3 araç</em></a>
+<div class="hk-kart hazir" aria-disabled="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><b>Uluslararası vergilendirme</b><span>Stopaj, anlaşmalar, gross-up</span><em>Hazırlanıyor</em></div>
+<div class="hk-kart hazir" aria-disabled="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5l9-7.5 9 7.5"/><path d="M5.5 9.8V20h13V9.8"/><path d="M10 20v-5.5h4V20"/></svg><b>Gayrimenkul ve araç</b><span>Kira, satış, amortisman</span><em>Hazırlanıyor</em></div>
+<a class="hk-kart" href="#k-belge" data-k="k-belge"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h7M9 16h5"/></svg><b>Belge ve dilekçeler</b><span>Formlar ve şablonlar</span><em>3 araç</em></a>
+<a class="hk-kart" href="#k-pratik" data-k="k-pratik"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M7.5 13.5h2M11 13.5h2M14.5 13.5h2M7.5 17h2M11 17h2"/></svg><b>Pratik bilgiler</b><span>Takvim, oranlar, mevzuat</span><em>3 araç</em></a>
+</nav>
+<div class="hk-sonuc" id="hk-sonuc" hidden><h2 id="hk-sonuc-bas">Arama sonuçları</h2><div class="hm-katalog" id="hk-sonuc-liste"></div><p class="hm-not" id="hk-yok" hidden>Bu aramaya uygun araç bulunamadı.</p></div>
+<section class="hk-bolum" id="k-dis-ticaret" aria-labelledby="k-dis-ticaret-b"><p class="hk-geri"><a href="#hesaplama-kategorileri">← Tüm kategoriler</a></p><h2 id="k-dis-ticaret-b">Dış ticaret ve lojistik</h2><div class="hm-katalog">
+<a class="hm-arac" href="/hesaplama-merkezi/ihracat-belgeleri/"><h3>Commercial Invoice, Proforma ve Packing List</h3><p>Kendi logonuzla İngilizce ticari fatura, proforma fatura ve çeki listesi; PDF ve düzenlenebilir Excel.</p><em>Aracı aç →</em></a>
+<a class="hm-arac" href="/hesaplama-merkezi/incoterms/"><h3>Incoterms® 2020 rehberi</h3><p>11 teslim şeklinde navlun, sigorta, gümrük, vergi ve riskin kimde olduğu; kural seçme yardımcısı.</p><em>Aracı aç →</em></a>
 <a class="hm-arac" href="/hesaplama-merkezi/packing-list/"><h3>Packing list ve taşıma ağırlığı</h3><p>Koli ölçülerinden hacim (CBM), brüt/net ağırlık, desi; ekspres, hava, karayolu ve deniz yolu esas ağırlığı.</p><em>Aracı aç →</em></a>
-<a class="hm-arac" href="/hesaplama-merkezi/tasima-karsilastirma/"><h3>Taşıma şekli karşılaştırma</h3><p>Ekspres, hava, karayolu, LCL ve FCL tekliflerini yan yana: esas birim, navlun, transit süre, yoldaki stokun finansman maliyeti, ithalatta vergi etkisi.</p><em>Aracı aç →</em></a>
+<a class="hm-arac" href="/hesaplama-merkezi/tasima-karsilastirma/"><h3>Taşıma şekli karşılaştırma</h3><p>Ekspres, hava, karayolu, LCL ve FCL tekliflerini yan yana: navlun, transit süre, stok finansman maliyeti.</p><em>Aracı aç →</em></a>
 <a class="hm-arac" href="/hesaplama-merkezi/konteyner/"><h3>CBM ve konteyner doluluğu</h3><p>20′, 40′, 40′ HC ve tırda hacim/ağırlık doluluğu, gereken araç sayısı, sığan koli adedi.</p><em>Aracı aç →</em></a>
 <a class="hm-arac" href="/hesaplama-merkezi/fob-cif/"><h3>FOB · CFR · CIF kıymet</h3><p>Navlun ve sigorta ile teslim şekilleri arasında kıymet dönüşümü; %110 teminat kuralı.</p><em>Aracı aç →</em></a>
 <a class="hm-arac" href="/hesaplama-merkezi/ithalat-maliyeti/"><h3>İthalat maliyet tahmini</h3><p>Gümrük kıymeti, GV, İGV, ÖTV, KDV ve masraflarla toplam ve birim maliyet.</p><em>Aracı aç →</em></a>
 <a class="hm-arac" href="/hesaplama-merkezi/kur-donusumu/"><h3>Kur dönüşümü</h3><p>TCMB döviz alış ve satış kurlarıyla döviz–TL dönüşümü.</p><em>Aracı aç →</em></a>
-</div>
-<h2>Vergi</h2>
-<div class="hm-katalog">
+</div></section>
+<section class="hk-bolum" id="k-vergi" aria-labelledby="k-vergi-b"><p class="hk-geri"><a href="#hesaplama-kategorileri">← Tüm kategoriler</a></p><h2 id="k-vergi-b">Vergi ve muhasebe</h2><div class="hm-katalog">
 <a class="hm-arac" href="/pratik-bilgiler/#h-kdv"><h3>KDV dahil / hariç</h3><p>Matrah, KDV ve genel toplam.</p><em>Aracı aç →</em></a>
-<a class="hm-arac" href="/hesaplama-merkezi/yeniden-degerleme/"><h3>Yeniden değerleme (298/Ç)</h3><p>2026 yıl sonu %27,83 ile yeni değerler, 522 hesap, amortisman ve vergi etkisi, yevmiye kaydı.</p><em>Aracı aç →</em></a>
-<a class="hm-arac" href="/hesaplama-merkezi/likidite-orani/"><h3>Likidite oranı ve taksit süresi</h3><p>Bilanço veya işletme hesabı esasında likidite oranı; %18 tecil faiziyle 48, 60 veya 72 ay taksit süresi ve yaklaşık ödeme planı.</p><em>Aracı aç →</em></a>
 <a class="hm-arac" href="/hesaplama-merkezi/kdv-tevkifati/"><h3>KDV tevkifatı</h3><p>Tevkif edilen ve satıcıya ödenecek KDV; işlem türüne göre oranlar, 2026 sınırı.</p><em>Aracı aç →</em></a>
 <a class="hm-arac" href="/pratik-bilgiler/#h-gv"><h3>Gelir vergisi</h3><p>2026 tarifesine göre kademeli vergi.</p><em>Aracı aç →</em></a>
 <a class="hm-arac" href="/pratik-bilgiler/#h-gz"><h3>Gecikme zammı</h3><p>Borç ve tarih aralığına göre hesaplama.</p><em>Aracı aç →</em></a>
 <a class="hm-arac" href="/pratik-bilgiler/#h-dv"><h3>Damga vergisi</h3><p>Sözleşme ve belgelerde damga vergisi.</p><em>Aracı aç →</em></a>
-</div>
-<h2>Personel</h2>
-<div class="hm-katalog">
+<a class="hm-arac" href="/hesaplama-merkezi/yeniden-degerleme/"><h3>Yeniden değerleme (298/Ç)</h3><p>2026 yıl sonu %27,83 ile yeni değerler, 522 hesap, amortisman ve vergi etkisi, yevmiye kaydı.</p><em>Aracı aç →</em></a>
+<a class="hm-arac" href="/hesaplama-merkezi/likidite-orani/"><h3>Likidite oranı ve taksit süresi</h3><p>Vergi borcunda %18 tecil faiziyle 48, 60 veya 72 ay taksit süresi ve yaklaşık ödeme planı.</p><em>Aracı aç →</em></a>
+</div></section>
+<section class="hk-bolum" id="k-finans" aria-labelledby="k-finans-b"><p class="hk-geri"><a href="#hesaplama-kategorileri">← Tüm kategoriler</a></p><h2 id="k-finans-b">Finans ve yatırım</h2><div class="hm-katalog">
+<a class="hm-arac" href="/hesaplama-merkezi/kredi-hesaplama/"><h3>Kredi hesaplama</h3><p>Bireysel ve ticari kredilerde taksit, KKDF, BSMV, yıllık maliyet oranı, vadeye göre maliyet grafiği ve ödeme planı.</p><em>Aracı aç →</em></a>
+<a class="hm-arac" href="/hesaplama-merkezi/kar-marji/"><h3>Kâr marjı / kâr oranı</h3><p>Maliyetten hedef marja göre satış fiyatı, komisyon dahil; senaryo tablosu.</p><em>Aracı aç →</em></a>
+</div></section>
+<section class="hk-bolum" id="k-personel" aria-labelledby="k-personel-b"><p class="hk-geri"><a href="#hesaplama-kategorileri">← Tüm kategoriler</a></p><h2 id="k-personel-b">Personel ve SGK</h2><div class="hm-katalog">
 <a class="hm-arac" href="/pratik-bilgiler/#h-maas"><h3>Brüt / net maaş</h3><p>Bordro kesintileri ve net ücret.</p><em>Aracı aç →</em></a>
 <a class="hm-arac" href="/pratik-bilgiler/#h-kidem"><h3>Kıdem ve ihbar tazminatı</h3><p>Hizmet süresi ve ücret üzerinden hesaplama.</p><em>Aracı aç →</em></a>
-</div>
-<h2>Finans</h2>
-<div class="hm-katalog">
-<a class="hm-arac" href="/hesaplama-merkezi/kredi-hesaplama/"><h3>Kredi hesaplama</h3><p>Bireysel, TL ve döviz ticari, rotatif, spot ve ihracat kredilerinde taksit; KKDF, BSMV, tahsis ücreti, yıllık maliyet oranı, vadeye göre maliyet grafiği ve ödeme planı.</p><em>Aracı aç →</em></a>
-<a class="hm-arac" href="/hesaplama-merkezi/kar-marji/"><h3>Kâr marjı / kâr oranı</h3><p>Maliyetten hedef marja göre satış fiyatı, komisyon dahil; senaryo tablosu.</p><em>Aracı aç →</em></a>
-<a class="hm-arac" href="/hesaplama-merkezi/yurt-disi-proje-teklifi/"><h3>Yurt dışı proje teklif maliyeti</h3><p>Kurulum, montaj, etkinlik ve çekim işlerinde ekipman, lojistik, ekip, teminat mektubu, kur tamponu ve vade ile teklif fiyatı.</p><em>Aracı aç →</em></a>
-</div>
+</div></section>
+<section class="hk-bolum" id="k-sirket" aria-labelledby="k-sirket-b"><p class="hk-geri"><a href="#hesaplama-kategorileri">← Tüm kategoriler</a></p><h2 id="k-sirket-b">Şirket yönetimi</h2><div class="hm-katalog">
+<a class="hm-arac" href="/hesaplama-merkezi/yurt-disi-proje-teklifi/"><h3>Yurt dışı proje teklif maliyeti</h3><p>Kurulum, montaj, etkinlik ve çekim işlerinde ekipman, lojistik, ekip, teminat mektubu ve kur tamponu ile teklif fiyatı.</p><em>Aracı aç →</em></a>
+<a class="hm-arac" href="/pratik-bilgiler/#kurulus-listesi"><h3>Şirket kuruluşu bilgileri</h3><p>Kuruluşta gereken belgeler ve adımlar.</p><em>Aracı aç →</em></a>
+<a class="hm-arac" href="/sirket-islemleri-rehberi/"><h3>Şirket işlemleri rehberi</h3><p>Genel kurul, pay devri, yeni ortak girişi ve tescil işlemleri.</p><em>Aracı aç →</em></a>
+</div></section>
+<section class="hk-bolum" id="k-belge" aria-labelledby="k-belge-b"><p class="hk-geri"><a href="#hesaplama-kategorileri">← Tüm kategoriler</a></p><h2 id="k-belge-b">Belge ve dilekçeler</h2><div class="hm-katalog">
+<a class="hm-arac" href="/hesaplama-merkezi/ihracat-belgeleri/"><h3>Commercial Invoice, Proforma ve Packing List</h3><p>Kendi logonuzla dış ticaret belgeleri; PDF ve Excel.</p><em>Aracı aç →</em></a>
+<a class="hm-arac" href="/pratik-bilgiler/#pismanlik"><h3>Pişmanlık dilekçesi</h3><p>Pişmanlıkla beyan için dilekçe örneği.</p><em>Aracı aç →</em></a>
+<a class="hm-arac" href="/pratik-bilgiler/#uzlasma"><h3>Uzlaşma talebi</h3><p>Uzlaşma talep dilekçesi örneği.</p><em>Aracı aç →</em></a>
+</div></section>
+<section class="hk-bolum" id="k-pratik" aria-labelledby="k-pratik-b"><p class="hk-geri"><a href="#hesaplama-kategorileri">← Tüm kategoriler</a></p><h2 id="k-pratik-b">Pratik bilgiler</h2><div class="hm-katalog">
+<a class="hm-arac" href="/pratik-bilgiler/#oranlar"><h3>Oranlar ve tutarlar 2026</h3><p>Vergi, SGK ve bordroda yıl içinde geçerli oran ve tutarlar.</p><em>Aracı aç →</em></a>
+<a class="hm-arac" href="/pratik-bilgiler/#takvim"><h3>Vergi takvimi</h3><p>Beyan ve ödeme son günleri.</p><em>Aracı aç →</em></a>
+<a class="hm-arac" href="/pratik-bilgiler/#sss"><h3>Sık sorulan sorular</h3><p>Mükelleflerin sık sorduğu konular.</p><em>Aracı aç →</em></a>
+</div></section>
+<script>
+(function(){var kok=document.querySelector('.hm');if(!kok)return;kok.classList.add('js-hk');
+ var kartlar=[].slice.call(document.querySelectorAll('a.hk-kart')),bolumler=[].slice.call(document.querySelectorAll('.hk-bolum')),ara=document.getElementById('hk-ara'),son=document.getElementById('hk-sonuc'),liste=document.getElementById('hk-sonuc-liste'),yok=document.getElementById('hk-yok'),kat=document.querySelector('.hk-kat');
+ kat.id='hesaplama-kategorileri';
+ function sec(id,kaydir){bolumler.forEach(function(b){b.classList.toggle('acik',b.id===id)});kartlar.forEach(function(k){var s=k.getAttribute('data-k')===id;k.classList.toggle('secili',s);if(s)k.setAttribute('aria-current','true');else k.removeAttribute('aria-current')});
+  var b=document.getElementById(id);if(b&&kaydir)b.scrollIntoView({behavior:'smooth',block:'start'})}
+ function hashten(kaydir){var h=location.hash.slice(1);if(h&&document.getElementById(h)&&/^k-/.test(h)){sec(h,kaydir)}else sec(null)}
+ window.addEventListener('hashchange',function(){if(location.hash==='#hesaplama-kategorileri'){sec(null);kat.scrollIntoView({behavior:'smooth',block:'start'});return}hashten(true)});
+ hashten(!!location.hash);
+ function norm(s){return s.toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i')}
+ var tum=[],gor={};bolumler.forEach(function(b){var kb=b.querySelector('h2').textContent;b.querySelectorAll('.hm-arac').forEach(function(a){var h=a.getAttribute('href');if(gor[h])return;gor[h]=1;tum.push({el:a,m:norm(a.textContent+' '+kb)})})});
+ ara.addEventListener('input',function(){var q=norm(ara.value.trim());if(!q){son.hidden=true;kat.hidden=false;hashten(false);return}
+  var kel=q.split(/\s+/),bul=tum.filter(function(x){return kel.every(function(k){return x.m.indexOf(k)>=0})});
+  kat.hidden=true;bolumler.forEach(function(b){b.classList.remove('acik')});son.hidden=false;liste.innerHTML='';bul.forEach(function(x){liste.appendChild(x.el.cloneNode(true))});
+  yok.hidden=bul.length>0;document.getElementById('hk-sonuc-bas').textContent=bul.length?'Arama sonuçları ('+bul.length+')':'Arama sonuçları'});
+})();
+</script>
 <h2 id="mola">Mola</h2>
 <style>
 .nf{display:grid;grid-template-columns:1fr 260px;gap:32px;align-items:center;background:#FFFFFF;border:1px solid #E1E4DE;padding:32px 36px;margin:0 0 40px}
