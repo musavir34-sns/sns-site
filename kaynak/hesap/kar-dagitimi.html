@@ -1,0 +1,91 @@
+<!--META {"yol":"/hesaplama-merkezi/kar-dagitimi/","baslik":"Kâr dağıtımı ve temettü vergisi: ortağın eline geçecek net tutar · SNS İş Dünyası Hesaplama Merkezi","aciklama":"Dönem kârından yedek akçeleri ayırarak dağıtılabilir kârı bulun; her ortak için %15 stopaj, kâr payının yarısı istisnası, 400.000 TL beyan sınırı, mahsup ve iadeyle ortağın eline geçecek net tutarı hesaplayın. Kurum ve yurt dışı ortaklar dahil."} -->
+<section class="hm">
+<p class="hm-yol"><a href="/hesaplama-merkezi/">Hesaplama Merkezi</a> › <a href="/hesaplama-merkezi/#k-sirket">Şirket yönetimi</a> › Kâr dağıtımı</p>
+<!--PDFBASLIK-->
+<p class="hm-ust">Hesaplama Merkezi · Şirket yönetimi</p>
+<h1>Kâr dağıtımı ve temettü vergisi</h1>
+<p class="hm-giris">Anonim veya limited şirketinizin kârını dağıtmadan önce ortakların eline ne geçeceğini görün. Araç dönem kârından geçmiş yıl zararlarını ve kanuni yedek akçeleri düşerek dağıtılacak tutarı bulur; her ortak için %15 stopajı, kâr payının yarısına uygulanan istisnayı, yıllık beyan farkını ve iadeyi hesaplar.</p>
+<div class="hm-kart">
+<h2 style="margin-top:0">1. Dağıtılacak tutar</h2>
+<div class="hm-ayar">
+<label>Hesap şekli<select id="d-mod"><option value="k">Dönem kârından hesapla</option><option value="d">Dağıtılacak brüt tutarı doğrudan gir</option></select></label>
+</div>
+<div class="hm-ayar" id="d-kar">
+<label>Ticari bilanço net dönem kârı, vergi sonrası (TL)<input id="d-nk" inputmode="decimal" placeholder="0,00"></label>
+<label>Mahsup edilecek geçmiş yıl zararları (TL)<input id="d-gz" inputmode="decimal" placeholder="0,00"></label>
+<label>Ödenmiş sermaye (TL)<input id="d-sr" inputmode="decimal" placeholder="0,00"></label>
+<label>Mevcut genel kanuni yedek akçe (TL)<input id="d-ky" inputmode="decimal" placeholder="0,00"></label>
+<label>Dağıtılabilir kârın dağıtılacak kısmı (%)<input id="d-or" inputmode="decimal" value="100"></label>
+<label>İkinci tertip yedek akçe<select id="d-t2"><option value="1">Ayrılsın (TTK 519/2-c)</option><option value="0">Ayrılmasın</option></select></label>
+</div>
+<div class="hm-ayar" id="d-dog" hidden>
+<label>Ortaklara dağıtılacak brüt kâr payı (TL)<input id="d-br" inputmode="decimal" placeholder="0,00"></label>
+</div>
+<h2>2. Ortaklar</h2>
+<div class="kd-ort" id="d-ort"></div>
+<p class="hm-not" id="d-pnot"></p>
+<p class="hm-not">Diğer gelir: ortağın aynı yıl beyannameye girecek diğer gelirlerinin matrahı (ör. serbest meslek kazancı, birden fazla işverenden ücret). Yalnızca vergi dilimini belirlemek için kullanılır. Dar mükellef ortaklarda çifte vergilendirmeyi önleme anlaşmasındaki oranı yazın; anlaşmadan yararlanmak için mukimlik belgesi gerekir.</p>
+<div class="hm-dugmeler"><button type="button" class="hm-btn" id="d-ornek">Örnek veriyle doldur</button></div></div>
+<h2>Sonuç</h2>
+<div class="hm-izgara" aria-live="polite">
+<div class="hm-kutu"><small>Dağıtılacak brüt kâr payı</small><b id="r-br">–</b><span id="r-br-alt"></span></div>
+<div class="hm-kutu"><small>Şirketin keseceği stopaj</small><b id="r-st">–</b><span id="r-st-alt"></span></div>
+<div class="hm-kutu"><small>Yıllık beyan farkı</small><b id="r-bey">–</b><span id="r-bey-alt"></span></div>
+<div class="hm-kutu vurgu"><small>Ortakların eline geçen net</small><b id="r-net">–</b><span id="r-net-alt"></span></div>
+</div>
+<div id="d-ytab"></div>
+<h2>Ortak bazında</h2>
+<div class="hm-tablo-kap"><table class="hm-tablo" style="min-width:820px"><caption class="sr">Ortak bazında kâr payı, stopaj, beyan ve net tutar</caption><thead><tr><th>Ortak</th><th class="sag">Pay</th><th class="sag">Brüt kâr payı</th><th class="sag">Stopaj</th><th class="sag">Eline geçen (stopaj sonrası)</th><th>Yıllık beyan</th><th class="sag">Beyan farkı</th><th class="sag">Nihai net</th></tr></thead><tbody id="d-tab"></tbody><tfoot id="d-top"></tfoot></table></div>
+<div class="hm-dugmeler"><button type="button" class="hm-btn ana" id="d-pdf">PDF olarak kaydet</button></div>
+<h2>Nasıl hesaplanır?</h2>
+<div class="hm-formul"><b>Birinci tertip yedek akçe</b> <code>= (net kâr − geçmiş yıl zararları) × %5</code>, genel kanuni yedek akçe ödenmiş sermayenin %20'sine ulaşıncaya kadar<br><b>İkinci tertip yedek akçe</b> pay sahiplerine sermayenin %5'i oranında kâr payı ödendikten sonra <code>dağıtılacak tutar − sermaye × %5</code> üzerinden %10; üst sınırı yoktur<br><b>Stopaj</b> tam mükellef gerçek kişi ve dar mükellef ortaklara <code>brüt kâr payı × %15</code> (dar mükellefte anlaşma oranı); tam mükellef kurum ortaklara stopaj yapılmaz<br><b>Yıllık beyan</b> gerçek kişi ortakta brüt kâr payının yarısı istisnadır; kalan yarısı 400.000 TL'yi aşarsa beyan edilir: <code>tarife(kâr payı ÷ 2 + diğer gelir) − tarife(diğer gelir) − kesilen stopajın tamamı</code>; eksi çıkan tutar mahsup veya iade edilir<br><b>2026 tarifesi</b> <code>190.000'e kadar %15 · 400.000'e kadar %20 · 1.000.000'a kadar %27 · 5.300.000'e kadar %35 · fazlası %40</code></div>
+<div class="hm-uyari">Stopaj, kâr payının nakden ödendiği tarihe bakılmaksızın genel kurulun dağıtım kararı tarihinde doğar ve izleyen ayın muhtasar beyannamesiyle beyan edilir. Kârın sermayeye eklenmesi kâr dağıtımı sayılmaz ve stopaja tabi değildir. Dağıtım, vergi sonrası ticari bilanço kârından yapılır; enflasyon düzeltmesi farkları ve sermaye kaybı (TTK 376) durumu ayrıca değerlendirilmelidir. Örtülü kazanç dağıtımı ve ortaklara verilen borçlar bu hesabın dışındadır. Hesap 2026 yılında yapılan dağıtımlar ve Mart 2027 beyanı içindir. Araç bilgilendirme amaçlıdır.</div>
+<ul class="hm-kaynak"><li>6102 sayılı Türk Ticaret Kanunu md. 507–523 (kâr payı, yedek akçeler; md. 519 genel kanuni yedek akçe, md. 523 yedek akçeler ayrılmadıkça kâr payı belirlenemez); limited şirketlerde de anonim şirket yedek akçe hükümleri uygulanır</li><li>193 sayılı Gelir Vergisi Kanunu md. 22/3 (kâr payının yarısı istisna), md. 75/2-1, md. 86/1-c (beyan sınırı, 2026 için 400.000 TL), md. 94/6-b (stopaj), md. 103 (tarife), md. 121 (mahsup ve iade)</li><li>Cumhurbaşkanı Kararı: kâr payı stopajı 22.12.2024'ten itibaren %15</li><li>5520 sayılı Kurumlar Vergisi Kanunu md. 5/1-a (iştirak kazancı istisnası), md. 30/3 (dar mükelleflere dağıtılan kâr payı)</li></ul>
+<!--PDFALT-->
+</section>
+<style>
+.kd-ort{display:grid;gap:8px;margin:8px 0}
+.kd-ort .kd-s{display:grid;grid-template-columns:1.4fr 90px 1.6fr 100px 1.2fr;gap:8px;align-items:center}
+.kd-ort select,.kd-ort input{min-height:44px;border:1px solid #D5D9D2;border-radius:10px;padding:8px 10px;font:400 15px Manrope,sans-serif;background:#FFFFFF;color:#2B2F33;box-sizing:border-box;width:100%}
+.kd-ort .kd-bas{font:600 13px Manrope,sans-serif;color:#666C72}
+.kd-ort input:disabled{background:#F1F3EF;color:#8A9096}
+@media (max-width:700px){.kd-ort .kd-s{grid-template-columns:1fr 1fr;padding-bottom:10px;border-bottom:1px solid #E1E4DE}.kd-ort .kd-s .kd-ad{grid-column:1/-1}.kd-ort .kd-bas{display:none}}
+</style>
+<script>
+(function(){var S=HM.sayi,F=HM.f,el=function(i){return document.getElementById(i)};
+ var ST=0.15,BS=400000,D=[[190000,0.15],[400000,0.20],[1000000,0.27],[5300000,0.35],[Infinity,0.40]],N=5;
+ el('d-ort').innerHTML='<div class="kd-s kd-bas" aria-hidden="true"><span class="kd-ad">Ortak</span><span>Pay (%)</span><span>Tür</span><span>Stopaj (%)</span><span>Diğer gelir (TL)</span></div>'+Array.apply(null,{length:N}).map(function(_,i){var n=i+1;return '<div class="kd-s"><input id="o'+i+'a" class="kd-ad" aria-label="'+n+'. ortak adı" placeholder="'+n+'. ortak"><input id="o'+i+'p" inputmode="decimal" aria-label="'+n+'. ortak payı (%)" placeholder="pay %"><select id="o'+i+'t" aria-label="'+n+'. ortak türü"><option value="g">Tam mükellef gerçek kişi</option><option value="k">Tam mükellef kurum</option><option value="dg">Dar mükellef gerçek kişi</option><option value="dk">Dar mükellef kurum</option></select><input id="o'+i+'s" inputmode="decimal" aria-label="'+n+'. ortak stopaj oranı (%)" value="15"><input id="o'+i+'d" inputmode="decimal" aria-label="'+n+'. ortak diğer gelir matrahı" placeholder="diğer gelir"></div>'}).join('');
+ function v(i){var x=S(el(i).value);return isFinite(x)?x:0}
+ function tarife(m){var t=0,alt=0;if(!(m>0))return 0;for(var i=0;i<D.length;i++){var ust=D[i][0],o=D[i][1];if(m>ust){t+=(ust-alt)*o;alt=ust}else{t+=(m-alt)*o;break}}return t}
+ function goster(id,on){var e=el(id);e.hidden=!on;e.style.display=on?'':'none'}
+ function hes(){var mod=el('d-mod').value;goster('d-kar',mod==='k');goster('d-dog',mod==='d');
+  var br=0,yt='';
+  if(mod==='k'){var nk=v('d-nk'),gz=v('d-gz'),sr=v('d-sr'),ky=v('d-ky'),or=Math.min(100,Math.max(0,v('d-or')))/100,t2=el('d-t2').value==='1';
+   var baz=Math.max(0,nk-gz),y1=Math.min(baz*0.05,Math.max(0,sr*0.2-ky)),dk=baz-y1,A=dk*or,s5=sr*0.05,x=A,y2=0;
+   if(t2&&A>s5){x=(A+0.1*s5)/1.1;y2=A-x}br=x;
+   if(nk>0)yt='<h2>Dağıtılabilir kâr</h2><div class="hm-tablo-kap"><table class="hm-tablo" style="min-width:0"><caption class="sr">Dağıtılabilir kâr hesabı</caption><tbody>'+
+    [['Net dönem kârı (vergi sonrası)',nk],['− Geçmiş yıl zararları',gz>0?-Math.min(gz,nk):0],['Yedek akçeye esas kâr',baz],['− Birinci tertip yedek akçe (%5, sermayenin %20\'sine kadar)',-y1],['Dağıtılabilir kâr',dk],['Dağıtıma ayrılan (%'+F(or*100,0)+')',A],['− İkinci tertip yedek akçe',-y2],['<b>Ortaklara dağıtılacak brüt kâr payı</b>',x],['Şirkette kalan (olağanüstü yedek veya geçmiş yıl kârı)',dk-A]].map(function(r){return '<tr><td>'+r[0]+'</td><td class="sag">'+(r[0].indexOf('<b>')===0?'<b>'+F(r[1])+'</b>':F(r[1]))+'</td></tr>'}).join('')+'</tbody></table></div>'+(sr>0&&ky+y1>=sr*0.2?'<p class="hm-not">Genel kanuni yedek akçe ödenmiş sermayenin %20\'sine ulaştığı için birinci tertip yedek akçe ayrılması '+(y1>0?'bu yıl tamamlanıyor':'gerekmiyor')+'.</p>':'')}
+  else br=v('d-br');
+  el('d-ytab').innerHTML=yt;
+  var O=[],top=0;for(var i=0;i<N;i++){var p=v('o'+i+'p'),t=el('o'+i+'t').value,s=el('o'+i+'s'),onc=s.getAttribute('data-t');if(onc!==t){s.value=t==='k'?'0':'15';s.setAttribute('data-t',t)}s.disabled=t==='g'||t==='k';
+   if(p>0){O.push({ad:el('o'+i+'a').value.trim()||(i+1)+'. ortak',p:p,t:t,s:t==='k'?0:t==='g'?ST:v('o'+i+'s')/100,dg:v('o'+i+'d')});top+=p}}
+  el('d-pnot').textContent=O.length?(Math.abs(top-100)>0.01?'Payların toplamı %'+F(top,2)+'; %100 olmalı.':'Payların toplamı %100.'):'';
+  if(!(br>0)||!O.length){['r-br','r-st','r-bey','r-net'].forEach(function(k){el(k).textContent='–';el(k+'-alt').textContent=''});el('d-tab').innerHTML='<tr><td colspan="8" style="color:#666C72">'+(br>0?'Ortakların paylarını girin.':'Dağıtılacak kâr oluştuğunda ortak bazında hesap listelenir.')+'</td></tr>';el('d-top').innerHTML='';return}
+  var T={b:0,st:0,e:0,f:0,n:0},rows=[],tur={g:'Gerçek kişi',k:'Kurum',dg:'Dar mük. gerçek kişi',dk:'Dar mük. kurum'};
+  O.forEach(function(o){var b=br*o.p/100,st=b*o.s,e=b-st,f=0,bey='–';
+   if(o.t==='g'){var y=b/2;if(y>BS){f=tarife(y+o.dg)-tarife(o.dg)-st;bey='Beyan gerekir (yarısı '+F(y,0)+' TL)'}else bey='Beyan gerekmez; stopaj nihai'}
+   else if(o.t==='k')bey='İştirak kazancı istisnası (KVK 5/1-a)';else bey='Stopaj nihai vergi';
+   var n=e-f;T.b+=b;T.st+=st;T.e+=e;T.f+=f;T.n+=n;
+   rows.push('<tr><td>'+o.ad.replace(/</g,'&lt;')+'<br><span style="color:#666C72;font-size:13px">'+tur[o.t]+'</span></td><td class="sag">%'+F(o.p,2)+'</td><td class="sag">'+F(b)+'</td><td class="sag">'+F(st)+(o.s&&o.s!==ST?' <small>(%'+F(o.s*100,1)+')</small>':'')+'</td><td class="sag">'+F(e)+'</td><td>'+bey+'</td><td class="sag">'+(f>0.5?F(f)+' ek vergi':f<-0.5?F(-f)+' iade':'–')+'</td><td class="sag"><b>'+F(n)+'</b></td></tr>')});
+  el('d-tab').innerHTML=rows.join('');
+  el('d-top').innerHTML='<tr><th scope="row" colspan="2">Toplam</th><td class="sag">'+F(T.b)+'</td><td class="sag">'+F(T.st)+'</td><td class="sag">'+F(T.e)+'</td><td></td><td class="sag">'+(T.f>0.5?F(T.f)+' ek vergi':T.f<-0.5?F(-T.f)+' iade':'–')+'</td><td class="sag"><b>'+F(T.n)+'</b></td></tr>';
+  el('r-br').textContent=F(br)+' TL';el('r-br-alt').textContent=O.length+' ortak'+(mod==='k'?' · yedek akçeler ayrıldıktan sonra':'');
+  el('r-st').textContent=F(T.st)+' TL';el('r-st-alt').textContent='dağıtım kararını izleyen ayın muhtasar beyannamesiyle';
+  el('r-bey').textContent=Math.abs(T.f)<0.5?'Yok':(T.f>0?F(T.f)+' TL ek vergi':F(-T.f)+' TL iade');el('r-bey-alt').textContent=Math.abs(T.f)<0.5?'beyan gerekmiyor ya da fark çıkmıyor':'Mart 2027 yıllık beyanname';
+  el('r-net').textContent=F(T.n)+' TL';el('r-net-alt').textContent='toplam vergi yükü %'+F((T.b-T.n)/T.b*100,2)+' (stopaj + beyan farkı)'}
+ document.querySelector('.hm-kart').addEventListener('input',hes);document.querySelector('.hm-kart').addEventListener('change',hes);
+ el('d-ornek').addEventListener('click',function(){el('d-mod').value='k';el('d-nk').value='6.000.000';el('d-gz').value='';el('d-sr').value='2.000.000';el('d-ky').value='150.000';el('d-or').value='100';el('d-t2').value='1';
+  var V=[['Ortak A','60','g','',''],['Ortak B','30','g','','450.000'],['ABC Holding A.Ş.','10','k','','']];for(var i=0;i<N;i++){var r=V[i]||['','','g','',''];el('o'+i+'a').value=r[0];el('o'+i+'p').value=r[1];el('o'+i+'t').value=r[2];el('o'+i+'s').value='15';el('o'+i+'d').value=r[4]}hes()});
+ el('d-pdf').addEventListener('click',function(){HM.pdf('Kâr dağıtımı ve temettü vergisi')});
+ hes();})();
+</script>
