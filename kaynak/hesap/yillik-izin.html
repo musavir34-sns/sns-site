@@ -1,0 +1,66 @@
+<!--META {"yol":"/hesaplama-merkezi/yillik-izin/","baslik":"Yıllık izin hakkı hesaplama: kıdem ve yaşa göre izin günü · SNS İş Dünyası Hesaplama Merkezi","aciklama":"İşe giriş ve doğum tarihinize göre her hizmet yılı için yıllık ücretli izin hakkınızı (14, 20, 26 gün; 18 yaş ve altı ile 50 yaş ve üstüne en az 20 gün; yer altında +4 gün), kalan izni ve kullanılmayan izin ücretini hesaplayın."} -->
+<section class="hm">
+<p class="hm-yol"><a href="/hesaplama-merkezi/">Hesaplama Merkezi</a> › <a href="/hesaplama-merkezi/#k-personel">Personel ve SGK</a> › Yıllık izin hakkı</p>
+<!--PDFBASLIK-->
+<p class="hm-ust">Hesaplama Merkezi · Personel ve SGK</p>
+<h1>Yıllık izin hakkı</h1>
+<p class="hm-giris">İşe giriş ve doğum tarihini girin; her hizmet yılı için kazanılan yıllık ücretli izin gününü, toplam hakkı, kullanılan izin düşüldükten sonra kalan izni ve iş sözleşmesi sona ererse ödenecek kullanılmayan izin ücretini görün. Süreler 4857 sayılı İş Kanunu'ndaki asgari sürelerdir.</p>
+<div class="hm-kart"><div class="hm-ayar">
+<label>İşe giriş tarihi<input id="y-g" type="date" min="1970-01-01" max="2030-12-31"></label>
+<label>Doğum tarihi<input id="y-d" type="date" min="1940-01-01" max="2015-12-31"></label>
+<label>Hesap tarihi (bugün ya da çıkış tarihi)<input id="y-h" type="date" min="1970-01-01" max="2035-12-31"></label>
+<label>Kullanılan toplam izin (iş günü)<input id="y-k" inputmode="numeric" placeholder="0"></label>
+<label>Son aylık brüt ücret (TL)<input id="y-u" inputmode="decimal" placeholder="isteğe bağlı"></label>
+<label>Yer altı işi<select id="y-ya"><option value="0">Hayır</option><option value="1">Evet (+4 gün)</option></select></label>
+<label>Sözleşme veya TİS ile yıllık ek gün<input id="y-ek" inputmode="numeric" placeholder="0"></label>
+</div>
+<p class="hm-not">Aynı işverenin farklı işyerlerinde geçen süreler birleştirilir; hizmet süresini o işverendeki ilk giriş tarihinden başlatın. Deneme süresi hizmet süresine dahildir.</p>
+<div class="hm-dugmeler"><button type="button" class="hm-btn" id="y-ornek">Örnek veriyle doldur</button></div></div>
+<h2>Sonuç</h2>
+<div class="hm-izgara" aria-live="polite">
+<div class="hm-kutu"><small>Hizmet süresi</small><b id="r-hz">–</b><span id="r-hz-alt"></span></div>
+<div class="hm-kutu"><small>Hak edilen toplam izin</small><b id="r-hak">–</b><span id="r-hak-alt"></span></div>
+<div class="hm-kutu vurgu"><small>Kalan izin</small><b id="r-kal">–</b><span id="r-kal-alt"></span></div>
+<div class="hm-kutu"><small>Kullanılmayan izin ücreti (brüt)</small><b id="r-uc">–</b><span id="r-uc-alt"></span></div>
+</div>
+<h2>Hizmet yıllarına göre izin hakkı</h2>
+<div class="hm-tablo-kap"><table class="hm-tablo" style="min-width:0"><caption class="sr">Hizmet yıllarına göre yıllık izin hakkı</caption><thead><tr><th>Hizmet yılı</th><th>Hak kazanma tarihi</th><th class="sag">Yaş</th><th class="sag">İzin (iş günü)</th><th>Dayanak</th></tr></thead><tbody id="y-tab"></tbody><tfoot id="y-top"></tfoot></table></div>
+<div class="hm-dugmeler"><button type="button" class="hm-btn ana" id="y-pdf">PDF olarak kaydet</button></div>
+<h2>Nasıl hesaplanır?</h2>
+<div class="hm-formul"><b>Hak kazanma</b> işe başladığı günden itibaren, deneme süresi dahil en az bir yıl çalışan işçi yıllık ücretli izne hak kazanır; her yıl dönümünde yeni izin hakkı doğar<br><b>Süre</b> <code>hizmet süresi 1–5 yıl (5 dahil): 14 gün · 5 yıldan fazla 15 yıldan az: 20 gün · 15 yıl ve fazlası: 26 gün</code><br><b>Yaş</b> 18 ve daha küçük ya da 50 ve daha büyük yaştaki işçiye <code>en az 20 gün</code>; yaş, hak kazanma tarihine göre değerlendirilir<br><b>Yer altı işleri</b> <code>+4 gün</code><br><b>Kullanılmayan izin ücreti</b> <code>= kalan gün × son brüt ücret ÷ 30</code>; yalnızca iş sözleşmesi herhangi bir nedenle sona erdiğinde ödenir</div>
+<div class="hm-uyari">Hafta tatili, ulusal bayram ve genel tatil günleri izin süresinden sayılmaz; izin iş günü üzerinden kullanılır. Kullanılmayan izin ücreti gelir vergisi, damga vergisi ve SGK primine tabidir; araç brüt tutarı gösterir. İzin hakkından vazgeçilemez; çalışma devam ederken kullanılmayan izin paraya çevrilemez. Kullanılmayan izin ücretinde zamanaşımı sözleşmenin sona erdiği tarihten itibaren 5 yıldır. Kalan izin, kullanılan izin kayıtlarına (izin defteri, imzalı izin formları) göre kontrol edilmelidir.</div>
+<ul class="hm-kaynak"><li>4857 sayılı İş Kanunu md. 53 (izin hakkı ve süreleri), 54 (hak kazanma süresinin hesabı), 56 (iznin uygulanması), 57 (izin ücreti), 59 (sözleşme sona erdiğinde izin ücreti)</li><li>Yıllık Ücretli İzin Yönetmeliği</li><li>7578 sayılı Kanun (RG 01.05.2026) doğum ve babalık izinlerini değiştirmiştir; yıllık izin süreleri değişmemiştir</li></ul>
+<!--PDFALT-->
+</section>
+<script>
+(function(){var S=HM.sayi,F=HM.f,el=function(i){return document.getElementById(i)};
+ function v(i){var x=S(el(i).value);return isFinite(x)?x:0}
+ function tarih(i){var s=el(i).value;if(!/^\d{4}-\d{2}-\d{2}$/.test(s))return null;var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
+ function ekle(d,y){var x=new Date(d.getFullYear()+y,d.getMonth(),d.getDate());if(x.getMonth()!==d.getMonth())x=new Date(d.getFullYear()+y,d.getMonth()+1,0);return x}
+ function yas(dg,t){var a=t.getFullYear()-dg.getFullYear();if(t<ekle(dg,a))a--;return a}
+ function tf(d){return ('0'+d.getDate()).slice(-2)+'.'+('0'+(d.getMonth()+1)).slice(-2)+'.'+d.getFullYear()}
+ var bug=new Date();el('y-h').value=bug.getFullYear()+'-'+('0'+(bug.getMonth()+1)).slice(-2)+'-'+('0'+bug.getDate()).slice(-2);
+ function hes(){var g=tarih('y-g'),dg=tarih('y-d'),h=tarih('y-h'),kul=Math.round(v('y-k')),u=v('y-u'),ya=el('y-ya').value==='1',ek=Math.round(v('y-ek'));
+  if(!g||!h||h<g){['r-hz','r-hak','r-kal','r-uc'].forEach(function(i){el(i).textContent='–';el(i+'-alt').textContent=''});el('y-tab').innerHTML='<tr><td colspan="5" style="color:#666C72">'+(g&&h&&h<g?'Hesap tarihi işe giriş tarihinden önce olamaz.':'İşe giriş tarihi girildiğinde hizmet yılları listelenir.')+'</td></tr>';el('y-top').innerHTML='';return}
+  var n=0;while(ekle(g,n+1)<=h)n++;
+  var son=ekle(g,n),ay=0;var t=new Date(son);while(true){var nx=new Date(t.getFullYear(),t.getMonth()+1,t.getDate());if(nx>h)break;t=nx;ay++}var gk=Math.round((h-t)/864e5);
+  el('r-hz').textContent=n+' yıl '+ay+' ay';el('r-hz-alt').textContent=gk+' gün · işe giriş '+tf(g);
+  var rows=[],top=0;
+  for(var k=1;k<=n;k++){var d=ekle(g,k),b=k<=5?14:k<15?20:26,a=dg?yas(dg,d):null,ne=k<=5?'1–5 yıl':k<15?'5–15 yıl':'15 yıl ve üzeri',z=b;
+   if(a!=null&&(a<=18||a>=50)&&z<20){z=20;ne+=' · yaş '+(a<=18?'18 ve altı':'50 ve üstü')+' en az 20'}
+   if(ya){z+=4;ne+=' · yer altı +4'}if(ek>0){z+=ek;ne+=' · sözleşme +'+ek}top+=z;
+   rows.push('<tr><td>'+k+'. yıl</td><td>'+tf(d)+'</td><td class="sag">'+(a!=null?a:'–')+'</td><td class="sag"><b>'+z+'</b></td><td>'+ne+'</td></tr>')}
+  var sk=n+1,sd=ekle(g,sk),sb=sk<=5?14:sk<15?20:26,sa=dg?yas(dg,sd):null;if(sa!=null&&(sa<=18||sa>=50)&&sb<20)sb=20;if(ya)sb+=4;if(ek>0)sb+=ek;
+  rows.push('<tr style="color:#666C72"><td>'+sk+'. yıl</td><td>'+tf(sd)+'</td><td class="sag">'+(sa!=null?sa:'–')+'</td><td class="sag">'+sb+'</td><td>henüz hak kazanılmadı</td></tr>');
+  el('y-tab').innerHTML=rows.join('');el('y-top').innerHTML='<tr><th scope="row" colspan="3">Toplam hak</th><td class="sag"><b>'+top+'</b></td><td></td></tr>';
+  var kal=top-kul;
+  el('r-hak').textContent=top+' gün';el('r-hak-alt').textContent=n?n+' hizmet yılı için':'bir yıl dolmadığı için henüz izin hakkı yok';
+  el('r-kal').textContent=kal+' gün';el('r-kal-alt').textContent=(kul?'kullanılan '+kul+' gün düşüldü · ':'')+'sonraki hak: '+tf(sd)+' ('+sb+' gün)';
+  if(kal<0)el('r-kal-alt').textContent='kullanılan izin hakkı aşıyor; avans izin kullanılmış olabilir';
+  if(u>0&&kal>0){el('r-uc').textContent=F(kal*u/30)+' TL';el('r-uc-alt').textContent=kal+' gün × '+F(u/30)+' TL günlük brüt · sözleşme sona ererse'}else{el('r-uc').textContent='–';el('r-uc-alt').textContent=u>0?'kalan izin yok':'ücret girilirse hesaplanır'}}
+ ['y-k','y-u','y-ek'].forEach(function(i){el(i).addEventListener('input',hes)});
+ ['y-g','y-d','y-h','y-ya'].forEach(function(i){el(i).addEventListener('change',hes)});
+ el('y-ornek').addEventListener('click',function(){el('y-g').value='2018-03-15';el('y-d').value='1977-06-10';el('y-k').value='60';el('y-u').value='60.000';el('y-ya').value='0';el('y-ek').value='';hes()});
+ el('y-pdf').addEventListener('click',function(){HM.pdf('Yıllık izin hakkı')});
+ hes();})();
+</script>

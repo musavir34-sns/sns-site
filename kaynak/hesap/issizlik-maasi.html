@@ -1,0 +1,94 @@
+<!--META {"yol":"/hesaplama-merkezi/issizlik-maasi/","baslik":"İşsizlik maaşı hesaplama 2026: hak kazanma şartları ve tahmini ödeme · SNS İş Dünyası Hesaplama Merkezi","aciklama":"İşten ayrılma nedeni, son 3 yıldaki prim günü ve son 120 gün şartıyla işsizlik ödeneğine hak kazanıp kazanmadığınızı, kaç ay alacağınızı ve son 4 aylık brüt kazanca göre aylık ödeneği hesaplayın; 2026 tavanı 26.424 TL brüt."} -->
+<section class="hm">
+<p class="hm-yol"><a href="/hesaplama-merkezi/">Hesaplama Merkezi</a> › <a href="/hesaplama-merkezi/#k-personel">Personel ve SGK</a> › İşsizlik maaşı</p>
+<!--PDFBASLIK-->
+<p class="hm-ust">Hesaplama Merkezi · Personel ve SGK</p>
+<h1>İşsizlik maaşı</h1>
+<p class="hm-giris">İşsizlik ödeneğine hak kazanıp kazanmadığınızı ve tahmini tutarı görün: işten ayrılma nedeni, son üç yıldaki prim günü, son 120 gün şartı ve İŞKUR'a başvuru süresi kontrol edilir; aylık ödenek son dört aylık brüt kazancınızın %40'ı olarak, 2026 tavanıyla hesaplanır.</p>
+<div class="hm-kart"><div class="hm-ayar">
+<label>İşten ayrılma nedeni<select id="i-ned">
+<optgroup label="Hak kazandıran">
+<option value="ivf">İşveren feshi (haklı neden bildirilmeden ya da geçerli nedenle)</option>
+<option value="bs">Belirli süreli sözleşmenin sona ermesi</option>
+<option value="kap">İşyerinin kapanması, işin sona ermesi, el değiştirmesi</option>
+<option value="ih">İşçinin haklı nedenle feshi (İş K. md. 24: sağlık, ahlak ve iyi niyet, zorlayıcı sebep)</option>
+<option value="i25">İşveren feshi, İş K. md. 25'in I, III veya IV. bendi (sağlık, zorlayıcı sebep, gözaltı)</option>
+<option value="oz">Özelleştirme nedeniyle işten çıkarılma</option>
+</optgroup>
+<optgroup label="Hak kazandırmayan">
+<option value="ist">İstifa (haklı neden olmadan)</option>
+<option value="den">Deneme süresinde fesih (işveren veya işçi tarafından; çıkış kodu 01/02)</option>
+<option value="ahl">İşveren feshi, ahlak ve iyi niyet kurallarına aykırılık (İş K. md. 25/II)</option>
+<option value="emk">Emeklilik veya yaşlılık aylığı için ayrılma</option>
+<option value="ika">İkale (karşılıklı anlaşma); işten çıkış kodu nedenine bağlı</option>
+</optgroup></select></label>
+<label>Son 3 yılda işsizlik sigortası prim günü<input id="i-gun" inputmode="numeric" placeholder="ör. 1080"></label>
+<label>Ayrılmadan önceki son 120 gün kesintisiz çalıştınız mı?<select id="i-120"><option value="1">Evet</option><option value="0">Hayır</option></select></label>
+</div>
+<h2>Son 4 ayın brüt kazancı (prime esas kazanç)</h2>
+<div class="hm-ayar">
+<label>1. ay (TL)<input id="i-k1" inputmode="decimal" placeholder="0,00"></label>
+<label>2. ay (TL)<input id="i-k2" inputmode="decimal" placeholder="0,00"></label>
+<label>3. ay (TL)<input id="i-k3" inputmode="decimal" placeholder="0,00"></label>
+<label>4. ay (TL)<input id="i-k4" inputmode="decimal" placeholder="0,00"></label>
+</div>
+<p class="hm-not">SGK hizmet dökümündeki prime esas kazançları girin; ikramiye ve primler dahildir. Yalnızca birini doldurursanız o tutar ortalama kabul edilir.</p>
+<details class="hm-acilir"><summary>Başvuru süresi</summary>
+<div class="hm-ayar">
+<label>İşten ayrılış tarihi<input id="i-ay" type="date" min="2023-01-01" max="2028-12-31"></label>
+<label>İŞKUR başvuru tarihi<input id="i-bs" type="date" min="2023-01-01" max="2028-12-31"></label>
+</div>
+<p class="hm-not">Başvuru, işten ayrıldıktan sonra 30 gün içinde yapılmalıdır; geçerli mazeret olmadan geciken her gün ödenek süresinden düşülür.</p>
+</details>
+<div class="hm-dugmeler"><button type="button" class="hm-btn" id="i-ornek">Örnek veriyle doldur</button></div></div>
+<h2>Sonuç</h2>
+<div class="hm-izgara" aria-live="polite">
+<div class="hm-kutu"><small>Hak kazanma</small><b id="r-hak">–</b><span id="r-hak-alt"></span></div>
+<div class="hm-kutu"><small>Ödenek süresi</small><b id="r-sur">–</b><span id="r-sur-alt"></span></div>
+<div class="hm-kutu vurgu"><small>Aylık net ödenek</small><b id="r-ayl">–</b><span id="r-ayl-alt"></span></div>
+<div class="hm-kutu"><small>Toplam net ödeme</small><b id="r-top">–</b><span id="r-top-alt"></span></div>
+</div>
+<h2>Şart kontrolü</h2>
+<div class="hm-tablo-kap"><table class="hm-tablo" style="min-width:0"><caption class="sr">İşsizlik ödeneği şartları</caption><thead><tr><th>Şart</th><th>Durum</th></tr></thead><tbody id="i-sart"></tbody></table></div>
+<h2>Ödeme planı</h2>
+<div class="hm-tablo-kap"><table class="hm-tablo" style="min-width:0"><caption class="sr">Aylara göre işsizlik ödeneği</caption><thead><tr><th>Ödeme</th><th class="sag">Gün</th><th class="sag">Brüt</th><th class="sag">Damga vergisi</th><th class="sag">Net</th></tr></thead><tbody id="i-plan"></tbody><tfoot id="i-ptop"></tfoot></table></div>
+<div class="hm-dugmeler"><button type="button" class="hm-btn ana" id="i-pdf">PDF olarak kaydet</button></div>
+<h2>Nasıl hesaplanır?</h2>
+<div class="hm-formul"><b>Şartlar</b> kendi istek ve kusuru dışında işsiz kalmak; son 120 gün kesintisiz hizmet akdiyle çalışmış olmak; son 3 yılda en az 600 gün işsizlik sigortası primi; 30 gün içinde İŞKUR'a başvurmak<br><b>Süre</b> <code>600 gün → 180 gün · 900 gün → 240 gün · 1080 gün → 300 gün</code><br><b>Aylık ödenek</b> <code>= son 4 ayın ortalama brüt kazancı × %40</code>, üst sınır <code>brüt asgari ücretin %80'i = 26.424 TL</code> (2026)<br><b>Kesinti</b> yalnızca <code>binde 7,59 damga vergisi</code></div>
+<div class="hm-uyari">Hak kazanma kararını İŞKUR, işverenin SGK'ya bildirdiği işten çıkış koduna göre verir; kod gerçek nedeni yansıtmıyorsa düzeltilmesi gerekir. Kıdem tazminatı almak ödeneğe engel değildir. Ödenek alınırken yeni bir işe girilir, emekli aylığı bağlanır veya İŞKUR'un önerdiği uygun iş ya da eğitim geçerli neden olmadan reddedilirse ödenek kesilir. Ödenek süresince genel sağlık sigortası primi İŞKUR tarafından ödenir. Asgari ücret 2027'de değişirse Ocak 2027'den sonraki aylarda tavan da değişir. Araç bilgilendirme amaçlıdır.</div>
+<ul class="hm-kaynak"><li>4447 sayılı İşsizlik Sigortası Kanunu md. 48 (başvuru), 50 (hak kazanma, süre ve miktar), 51 (hizmet akdinin sona erme halleri), 52 (kesilme halleri)</li><li>4857 sayılı İş Kanunu md. 24, 25, 39</li><li>2026 brüt asgari ücret 33.030 TL; ödenek tavanı brüt 26.424 TL, damga vergisi sonrası 26.223,44 TL; asgari ücretle çalışanda ödenek brüt 13.212 TL, net 13.111,72 TL</li></ul>
+<!--PDFALT-->
+</section>
+<script>
+(function(){var S=HM.sayi,F=HM.f,el=function(i){return document.getElementById(i)};
+ var ASG=33030,TAV=ASG*0.8,DV=0.00759,PEK=297270;
+ var NED={ivf:1,bs:1,kap:1,ih:1,i25:1,den:0,oz:1,ist:0,ahl:0,emk:0,ika:2};
+ function v(i){var x=S(el(i).value);return isFinite(x)?x:0}
+ function tarih(i){var s=el(i).value;if(!/^\d{4}-\d{2}-\d{2}$/.test(s))return null;var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
+ function satir(a,ok,not){return '<tr><td>'+a+'</td><td><b style="color:'+(ok===true?'#157A4F':ok===false?'#B3261E':'#8A5A00')+'">'+(ok===true?'✓ Sağlanıyor':ok===false?'✗ Sağlanmıyor':'? Kontrol edin')+'</b>'+(not?' · '+not:'')+'</td></tr>'}
+ function hes(){var ned=el('i-ned').value,n=NED[ned],gun=Math.round(v('i-gun')),k120=el('i-120').value==='1',ks=['i-k1','i-k2','i-k3','i-k4'].map(v).filter(function(x){return x>0}).map(function(x){return Math.min(x,PEK)}),ay=tarih('i-ay'),bs=tarih('i-bs');
+  var gec=0;if(ay&&bs){var fark=Math.round((bs-ay)/864e5);gec=Math.max(0,fark-30)}
+  var sure=gun>=1080?300:gun>=900?240:gun>=600?180:0,hakS=Math.max(0,sure-gec);
+  var R=[satir('Kendi istek ve kusuru dışında işsiz kalma',n===1?true:n===0?false:null,n===2?'ikale, işten çıkış kodu işveren feshi olarak bildirilmişse hak doğabilir':el('i-ned').selectedOptions[0].textContent),
+   satir('Son 120 gün kesintisiz hizmet akdi',k120),
+   satir('Son 3 yılda en az 600 gün prim',gun?gun>=600:null,gun?F(gun,0)+' gün':'prim günü girin'),
+   satir('30 gün içinde İŞKUR başvurusu',ay&&bs?gec===0:null,ay&&bs?(gec?gec+' gün gecikme; süreden düşülür':Math.round((bs-ay)/864e5)+'. günde başvuru'):'tarih girilirse kontrol edilir')];
+  el('i-sart').innerHTML=R.join('');
+  var hak=n!==0&&k120&&sure>0&&hakS>0;
+  el('r-hak').textContent=n===0||!k120||(gun&&sure===0)?'Hak kazanılmıyor':!gun?'–':n===2?'Çıkış koduna bağlı':'Hak kazanılıyor';
+  el('r-hak-alt').textContent=n===0?'ayrılma nedeni hak kazandırmıyor':!k120?'son 120 gün şartı sağlanmıyor':gun&&sure===0?'son 3 yılda 600 gün prim yok':'';
+  var red=n===0||!k120;
+  el('r-sur').textContent=sure&&!red?hakS+' gün':'–';el('r-sur-alt').textContent=red&&sure?'şartlar sağlansaydı '+hakS+' gün':sure?(Math.floor(hakS/30))+' ay'+(hakS%30?' '+hakS%30+' gün':'')+(gec?' · gecikme nedeniyle '+gec+' gün düşüldü':''):'';
+  if(!ks.length){['r-ayl','r-top'].forEach(function(i){el(i).textContent='–';el(i+'-alt').textContent=''});el('i-plan').innerHTML='<tr><td colspan="5" style="color:#666C72">Brüt kazanç girildiğinde ödeme planı listelenir.</td></tr>';el('i-ptop').innerHTML='';return}
+  var ort=ks.reduce(function(a,x){return a+x},0)/ks.length,ham=ort*0.4,br=Math.min(ham,TAV),dv=br*DV,net=br-dv;
+  el('r-ayl').textContent=F(net)+' TL';el('r-ayl-alt').textContent='brüt '+F(br)+(ham>TAV?' (tavana takıldı; hesaplanan '+F(ham)+')':'')+' · damga vergisi '+F(dv);
+  if(!(hak||n===2)||!hakS){el('r-top').textContent='–';el('r-top-alt').textContent='şartlar sağlanırsa '+F(net)+' TL/ay';el('i-plan').innerHTML='<tr><td colspan="5">Şartlar sağlanmadığı için ödeme planı oluşmuyor.</td></tr>';el('i-ptop').innerHTML='';return}
+  var rows=[],kal=hakS,i=1,T={g:0,b:0,d:0,n:0};while(kal>0){var g=Math.min(30,kal),b=br*g/30,d=b*DV;rows.push('<tr><td>'+i+'. ay</td><td class="sag">'+g+'</td><td class="sag">'+F(b)+'</td><td class="sag">'+F(d)+'</td><td class="sag"><b>'+F(b-d)+'</b></td></tr>');T.g+=g;T.b+=b;T.d+=d;T.n+=b-d;kal-=g;i++}
+  el('i-plan').innerHTML=rows.join('');el('i-ptop').innerHTML='<tr><th scope="row">Toplam</th><td class="sag">'+T.g+'</td><td class="sag">'+F(T.b)+'</td><td class="sag">'+F(T.d)+'</td><td class="sag"><b>'+F(T.n)+'</b></td></tr>';
+  el('r-top').textContent=F(T.n)+' TL';el('r-top-alt').textContent=hakS+' gün · son 4 ay ortalama brüt '+F(ort)+(n===2?' · çıkış koduna bağlı':'')}
+ ['i-gun','i-k1','i-k2','i-k3','i-k4'].forEach(function(i){el(i).addEventListener('input',hes)});
+ ['i-ned','i-120','i-ay','i-bs'].forEach(function(i){el(i).addEventListener('change',hes)});
+ el('i-ornek').addEventListener('click',function(){el('i-ned').value='ivf';el('i-gun').value='1080';el('i-120').value='1';['i-k1','i-k2','i-k3','i-k4'].forEach(function(i,k){el(i).value=['55.000','55.000','62.000','55.000'][k]});el('i-ay').value='2026-11-20';el('i-bs').value='2026-12-04';hes()});
+ el('i-pdf').addEventListener('click',function(){HM.pdf('İşsizlik maaşı')});
+ hes();})();
+</script>
