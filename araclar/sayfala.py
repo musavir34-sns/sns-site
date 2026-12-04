@@ -271,17 +271,68 @@ addEventListener('appinstalled',function(){B.hidden=true;P.hidden=true});
 if(mobil)goster();
 if(/[?&]kur=1/.test(location.search)){B.hidden=false;ac()}})();</script>
 """
+# --- Arama motorları için: araç sayfalarında yapılandırılmış veri, güncelleme tarihi ve ilgili araçlar ---
+import subprocess, datetime
+def _git_tarih(yol):
+    try:
+        s = subprocess.run(["git", "log", "-1", "--format=%cs", "--", yol], capture_output=True, text=True).stdout.strip()
+        return s or datetime.date.today().isoformat()
+    except Exception:
+        return datetime.date.today().isoformat()
+_hub = open("kaynak/hesap/index.html", encoding="utf-8").read()
+HM_KAT = {}    # kategori kimliği -> (ad, [(href, başlık), ...])
+HM_ARAC = {}   # href -> (başlık, [kategori kimlikleri])
+for _m in re.finditer(r'<section class="hk-bolum" id="(k-[a-z-]+)".*?<h2 id="[^"]+">(.*?)</h2>(.*?)</section>', _hub, re.S):
+    _kid, _kad, _ic = _m.group(1), re.sub(r"<[^>]+>", "", _m.group(2)).strip(), _m.group(3)
+    _lst = re.findall(r'<a class="hm-arac" href="([^"]+)"><h3>(.*?)</h3>', _ic)
+    HM_KAT[_kid] = (_kad, _lst)
+    for _h, _b in _lst:
+        HM_ARAC.setdefault(_h, (_b, []))[1].append(_kid)
+def hm_ilgili(yol, n=4):
+    if yol not in HM_ARAC: return ""
+    sec = []
+    for kid in HM_ARAC[yol][1]:
+        for h, b in HM_KAT[kid][1]:
+            if h != yol and h not in [x[0] for x in sec]:
+                sec.append((h, b))
+    sec = sec[:n]
+    if not sec: return ""
+    return ('<nav class="hm-ilgili" aria-label="İlgili araçlar"><h2>İlgili araçlar</h2><ul>' + "".join('<li><a href="%s">%s</a></li>' % x for x in sec)
+            + '</ul><p>Sonucu kendi durumunuza göre birlikte değerlendirmek isterseniz <a href="/iletisim/">bize yazın</a>.</p></nav>\n')
+HM_ILGILI_CSS = (".hm-ilgili{margin:28px 0 8px;padding:18px 20px;background:#FFFFFF;border-radius:14px}.hm-ilgili h2{margin:0 0 10px;font:500 20px/1.3 Fraunces,serif}"
+                 ".hm-ilgili ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px 18px}"
+                 ".hm-ilgili li a{color:#157A4F;font-weight:600}.hm-ilgili p{margin:12px 0 0;color:#4A5055;font-size:14.5px}"
+                 ".hm-guncel{margin:-4px 0 18px;color:#666C72;font-size:13.5px}@media print{.hm-ilgili{display:none}}")
+def hm_ld(yol, baslik, aciklama, tarih):
+    kat = HM_ARAC.get(yol, (None, []))[1]
+    kad, kid = (HM_KAT[kat[0]][0], kat[0]) if kat else ("Hesaplama Merkezi", None)
+    ad = baslik.split(" · ")[0]
+    uyg = {"@context": "https://schema.org", "@type": "WebApplication", "name": ad, "url": ALAN + yol, "description": aciklama,
+           "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "tr", "isAccessibleForFree": True,
+           "dateModified": tarih, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TRY"},
+           "author": {"@id": ALAN + "/#serdar-sarac"}, "publisher": {"@id": ALAN + "/#buro"}}
+    iz = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Hesaplama Merkezi", "item": ALAN + "/hesaplama-merkezi/"}]
+        + ([{"@type": "ListItem", "position": 2, "name": kad, "item": ALAN + "/hesaplama-merkezi/#" + kid}] if kid else [])
+        + [{"@type": "ListItem", "position": 3 if kid else 2, "name": ad}]}
+    return "".join('<script type="application/ld+json">%s</script>\n' % json.dumps(x, ensure_ascii=False) for x in (uyg, iz))
+HM_TARIH = {}
 HM_SW_JS = "if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('/hesaplama-merkezi/sw.js',{scope:'/hesaplama-merkezi/'}).catch(function(){})})}"
 for dosya in sorted(glob.glob("kaynak/hesap/*.html")):
     metin = open(dosya, encoding="utf-8").read()
     m = re.match(r"<!--META (\{.*?\}) -->\n", metin, re.S)
     meta = json.loads(m.group(1)); icerik = metin[m.end():]
+    tarih = _git_tarih(dosya); HM_TARIH[meta["yol"]] = tarih
+    if meta["yol"] != "/hesaplama-merkezi/":
+        gt = datetime.date.fromisoformat(tarih).strftime("%d.%m.%Y")
+        icerik = re.sub(r'(<p class="hm-giris">.*?</p>)', r'\1\n<p class="hm-guncel">Son güncelleme: ' + gt + ' · Hazırlayan: <a href="/hakkimizda/">Serdar Saraç, Serbest Muhasebeci Mali Müşavir</a></p>', icerik, count=1, flags=re.S)
+        icerik = icerik.replace("<!--PDFALT-->", hm_ilgili(meta["yol"]) + "<!--PDFALT-->", 1)
     icerik = icerik.replace("<!--PDFBASLIK-->", PDF_BASLIK).replace("<!--PDFALT-->", PDF_ALT)
     pid = "hesap-" + os.path.basename(dosya)[:-5]
     govde = re.sub(r'<div class="sayfa"[^>]*>', '<div class="sayfa" id="%s">' % pid, ust, count=1) + "\n<script>%s</script>\n" % ortak_js + icerik + "\n" + alt
     sayfa = (bas_yap(meta["yol"], meta["baslik"], meta["aciklama"]) + govde_on + "<style>%s</style>\n" % ortak_css + govde + "\n"
              + "".join("<script>%s</script>\n" % x for x in [yeni_yonlendirme, canli_js, menu_js, HM_SW_JS]) + "</body>\n</html>\n")
-    sayfa = sayfa.replace("</head>", HM_PWA_HEAD + "</head>", 1)
+    sayfa = sayfa.replace("</head>", HM_PWA_HEAD + "<style>" + HM_ILGILI_CSS + "</style>\n" + (hm_ld(meta["yol"], meta["baslik"], meta["aciklama"], tarih) if meta["yol"] != "/hesaplama-merkezi/" else "") + "</head>", 1)
     sayfa = sayfa.replace("</body>", HM_KUR + "</body>", 1)
     hedef = meta["yol"].strip("/") + "/index.html"
     os.makedirs(os.path.dirname(hedef), exist_ok=True)
@@ -675,7 +726,7 @@ for h, y, n in uretilen:
 
 open("sitemap.xml", "w", encoding="utf-8").write(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    + "".join("  <url><loc>%s%s</loc></url>\n" % (ALAN, y) for y in [v[0] for v in SAYFALAR.values()] + ek_adresler)
+    + "".join("  <url><loc>%s%s</loc>%s</url>\n" % (ALAN, y, ("<lastmod>%s</lastmod>" % HM_TARIH[y]) if y in HM_TARIH else "") for y in [v[0] for v in SAYFALAR.values()] + ek_adresler)
     + "</urlset>\n")
 open("robots.txt", "w", encoding="utf-8").write("User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % ALAN)
 
