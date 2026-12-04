@@ -459,6 +459,128 @@ for dosya in sorted(glob.glob("kaynak/sayfalar/*.html")):
     open(hedef, "w", encoding="utf-8").write(sayfa)
     uretilen.append((hedef, meta["yol"], len(sayfa))); ek_adresler.append(meta["yol"])
 
+# --- Aylık bülten (kaynak/bulten/<yyyy-aa>.html): /bulten/ arşivi ve ay sayfaları; ayrıca A4 baskı HTML'i (PDF için) ---
+BT_AYLAR = {"01": ("Ocak", "Ocak"), "02": ("Şubat", "Subat"), "03": ("Mart", "Mart"), "04": ("Nisan", "Nisan"), "05": ("Mayıs", "Mayis"), "06": ("Haziran", "Haziran"),
+            "07": ("Temmuz", "Temmuz"), "08": ("Ağustos", "Agustos"), "09": ("Eylül", "Eylul"), "10": ("Ekim", "Ekim"), "11": ("Kasım", "Kasim"), "12": ("Aralık", "Aralik")}
+BT_CSS = (".yz.bt{max-width:980px}.bt-eylem{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin:-14px 0 30px}"
+          ".bt-eylem .yz-dugme{padding:14px 22px}.bt-eylem a.bt-ikinci{color:#157A4F;font-weight:600}"
+          ".bt-govde .kutu{background:#FFF;border:1px solid #E1E4DE;border-radius:14px;padding:22px 24px;margin:0 0 20px}"
+          ".bt-govde .koyu{background:#2B2F33;border:0;color:#F4F4F2}"
+          ".bt-govde h2{display:flex;align-items:center;gap:10px;margin:0 0 14px;font:400 22px/1.3 Fraunces,serif;color:inherit}"
+          ".bt-govde h2:before{content:'';flex:none;width:4px;height:20px;border-radius:2px;background:#1FA86D}.bt-govde .koyu h2:before{background:#3DDC97}"
+          ".bt-govde h3{margin:0 0 6px;font:500 18px/1.35 Fraunces,serif}"
+          ".bt-tablo{overflow-x:auto}.yz .bt-govde table{min-width:0;width:100%;border-collapse:collapse;font-size:15px;line-height:1.5}"
+          ".bt-govde th{padding:8px 10px;border-bottom:2px solid #1FA86D;text-align:left;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#5F656B}"
+          ".bt-govde td{padding:9px 10px;border-bottom:1px solid #E9EBE6;vertical-align:top}.bt-govde tr:last-child td{border-bottom:0}"
+          ".bt-govde .sag{text-align:right;white-space:nowrap}"
+          ".bt-govde .rakgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}"
+          ".bt-govde .rak{display:flex;flex-direction:column;gap:4px;background:#F4F4F2;border-radius:10px;padding:14px}"
+          ".bt-govde .rak span{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#5F656B}"
+          ".bt-govde .rak b{font:500 21px/1.2 Fraunces,serif}.bt-govde .rak i{font-style:normal;font-size:13px;color:#666C72}"
+          ".bt-govde .iki{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:0 0 20px}.bt-govde .iki .kutu{margin:0}"
+          ".yz .bt-govde p{margin:0;font-size:15.5px;line-height:1.65;color:#3A3F44}.yz .bt-govde p.not{margin-top:10px;font-size:13.5px;color:#666C72}"
+          ".yz .bt-govde ol.gundem{margin:0;padding-left:22px}.yz .bt-govde .gundem li{margin:0 0 12px;font-size:16px;line-height:1.65;color:#E4E5E2}.bt-govde .gundem b{color:#3DDC97}"
+          ".yz .bt-govde ul.liste{margin:0;padding-left:20px}.yz .bt-govde .liste li{margin:0 0 6px;font-size:15.5px;line-height:1.6}"
+          ".bt-govde .tek{display:grid;gap:16px}"
+          ".bt-son{margin:10px 0 0;font-size:14px;line-height:1.7;color:#5F656B}"
+          ".bt-gezin{display:flex;justify-content:space-between;gap:16px;margin:34px 0 0;padding-top:18px;border-top:1px solid #2B2F33}"
+          ".bt-gezin a{color:#2B2F33;text-decoration:none;font:400 18px/1.4 Fraunces,serif}.bt-gezin a:hover{color:#157A4F}.bt-gezin small{display:block;font:600 11.5px/1.3 Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#666C72}"
+          ".bt-one{display:block;margin:0 0 40px;padding:30px 32px;border-radius:16px;background:#2B2F33;color:#F4F4F2;text-decoration:none;position:relative;overflow:hidden}"
+          ".bt-one:after{content:'';position:absolute;left:0;right:0;bottom:0;height:5px;background:#3DDC97}"
+          ".bt-one small{font-size:12px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:#3DDC97}"
+          ".bt-one h2{margin:8px 0 14px;font:300 clamp(30px,4vw,44px)/1.15 Fraunces,serif;color:#F4F4F2}"
+          ".yz .bt-one ul{margin:0 0 22px;padding-left:20px}.yz .bt-one li{color:#E4E5E2;font-size:16px;margin:0 0 6px}"
+          ".bt-one .yz-dugme{display:inline-block}.bt-one:hover .yz-dugme{background:#FFF;color:#14281E}"
+          ".bt-arsiv h2{margin:0 0 6px;font:400 22px/1.3 Fraunces,serif}.bt-yil{margin:30px 0 8px;font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#157A4F}"
+          ".yz ul.bt-liste{list-style:none;margin:0;padding:0;border-top:1px solid #E1E4DE}.yz .bt-liste li{margin:0;border-bottom:1px solid #E1E4DE;font-size:15px}"
+          ".bt-liste li{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 18px;padding:14px 0}"
+          ".bt-liste a.bt-ad{color:#2B2F33;text-decoration:none;font:400 21px/1.3 Fraunces,serif}.bt-liste a.bt-ad:hover{color:#157A4F}"
+          ".bt-liste span{flex:1 1 320px;color:#5F656B;font-size:14.5px;line-height:1.55}.bt-liste a.bt-pdf{color:#157A4F;font-weight:600;font-size:14px;white-space:nowrap}"
+          "@media(max-width:760px){.bt-govde .sag{font-size:13px}.bt-govde th,.bt-govde td{padding:8px 6px}.bt-govde .iki{grid-template-columns:1fr}.bt-govde .rakgrid{grid-template-columns:1fr 1fr}.bt-govde .kutu{padding:18px 16px}.bt-govde table{font-size:14px}.bt-one{padding:24px 20px}}")
+BT_BASKI_CSS = ("@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;font-family:Manrope,sans-serif;color:#2B2F33;background:#fff}"
+    ".s{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always;background:#F4F4F2}"
+    ".ust{background:#2B2F33;color:#F4F4F2;display:flex;justify-content:space-between;align-items:center;padding:9mm 13mm 8mm;position:relative}"
+    ".ust:after{content:'';position:absolute;left:0;right:0;bottom:-1.6mm;height:1.6mm;background:#3DDC97}"
+    ".ub{text-align:right;display:flex;flex-direction:column;gap:1mm}.ub span{font-size:7.5pt;letter-spacing:.28em;color:#3DDC97;font-weight:700}.ub b{font-family:Fraunces;font-weight:400;font-size:21pt}.ub i{font-style:normal;font-size:7.5pt;color:#B9BEC2}"
+    ".ic{padding:6mm 13mm 0}.kutu{background:#fff;border-radius:3.5mm;padding:4.5mm 6mm;margin-bottom:4mm;border:0.25mm solid #E1E4DE}"
+    ".koyu{background:#2B2F33;color:#F4F4F2;border:0}.koyu li{color:#E4E5E2}"
+    "h2{font-family:Fraunces;font-weight:400;font-size:14.5pt;margin:0 0 3mm;display:flex;align-items:center;gap:2.5mm}h2:before{content:'';width:1mm;height:5mm;background:#1FA86D;border-radius:1mm}.koyu h2:before{background:#3DDC97}"
+    "h3{font-family:Fraunces;font-weight:500;font-size:11pt;margin:0 0 1.5mm}"
+    "table{width:100%;border-collapse:collapse;font-size:8.6pt}th{font-size:7pt;letter-spacing:.12em;text-transform:uppercase;color:#5F656B;font-weight:700;padding:1.6mm 2mm;border-bottom:0.4mm solid #1FA86D;text-align:left}td{padding:1.35mm 2mm;border-bottom:0.2mm solid #E9EBE6}tr:last-child td{border-bottom:0}.sag{text-align:right;white-space:nowrap}"
+    ".rakgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5mm}.rak{background:#F4F4F2;border-radius:2.5mm;padding:3mm;display:flex;flex-direction:column;gap:.8mm}.rak span{font-size:6.8pt;letter-spacing:.06em;text-transform:uppercase;color:#5F656B;font-weight:600}.rak b{font-family:Fraunces;font-weight:500;font-size:13pt}.rak i{font-style:normal;font-size:7pt;color:#666C72}"
+    ".iki{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-bottom:4mm}.iki .kutu{margin-bottom:0}"
+    ".gundem{margin:0;padding-left:5mm;font-size:9pt;line-height:1.55}.gundem li{margin-bottom:2mm}.gundem b{color:#3DDC97}"
+    ".liste{margin:0;padding-left:4.5mm;font-size:8.8pt;line-height:1.6}.tek{display:grid;gap:3mm}.tek p{margin:0;font-size:8.4pt;line-height:1.5;color:#3A3F44}"
+    ".alt{position:absolute;left:0;right:0;bottom:0;padding:4mm 13mm 5mm;font-size:6.8pt;line-height:1.55;color:#4A5056;border-top:0.3mm solid #E1E4DE;background:#F4F4F2}.alt .uy{color:#666C72;margin-top:1mm}"
+    ".not{font-size:7pt;color:#666C72;margin:2mm 0 0}")
+BT_LOGO = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 76" width="190" height="60"><rect width="80" height="10" fill="#3DDC97"/><rect width="10" height="38" fill="#3DDC97"/>'
+           '<rect y="33" width="80" height="10" fill="#F4F4F2"/><rect x="70" y="38" width="10" height="38" fill="#3DDC97"/><rect y="66" width="80" height="10" fill="#3DDC97"/>'
+           '<text x="104" y="42" font-family="Fraunces" font-size="40" fill="#F4F4F2">SNS</text><text x="105" y="68" font-family="Manrope" font-size="11.5" letter-spacing="3.4" fill="#A9AEB3">DANIŞMANLIK</text></svg>')
+BT_ALT = ('<div><b>SNS Danışmanlık</b> · Serdar Saraç, Serbest Muhasebeci Mali Müşavir · İSMMMO Sicil No 60446</div>'
+          '<div>Hamidiye Mah., Girne Cad. Çelik Özer İş Merkezi No: 49/1 İç Kapı No: 2, 34408 Kâğıthane / İstanbul · +90 532 624 99 33 · 0212 444 88 87 · serdar.sarac@snsdanismanlik.com.tr · snsdanismanlik.com.tr</div>'
+          '<div class="uy">Bu bülten genel bilgilendirme amacıyla hazırlanmıştır; mali veya hukuki görüş niteliği taşımaz. Somut işlemler için lütfen bizimle görüşünüz.</div>')
+bultenler = []
+for dosya in sorted(glob.glob("kaynak/bulten/[0-9]*.html"), reverse=True):
+    metin = open(dosya, encoding="utf-8").read()
+    m = re.match(r"<!--META (\{.*?\}) -->\n", metin, re.S)
+    meta = json.loads(m.group(1)); govde = metin[m.end():]
+    yil, ay = meta["ay"].split("-")
+    for isaret, ek in (("<!--TABLOLAR2026-->", "kaynak/bulten/_tablolar-%s.html" % yil), ("<!--SURELER-->", "kaynak/bulten/_sureler.html")):
+        if isaret in govde:
+            govde = govde.replace(isaret, open(ek, encoding="utf-8").read())
+    meta["parcalar"] = [p.strip() for p in govde.split("<!--SAYFA-->")]
+    meta["yol"] = "/bulten/%s/" % meta["ay"]
+    meta["pdf"] = "/bulten/pdf/SNS-Bulten-%s-%s.pdf" % (BT_AYLAR[ay][1], yil)
+    bultenler.append(meta)
+    # A4 baskı HTML'i: araclar/bulten_pdf.js bunu PDF'e çevirir
+    os.makedirs("araclar/bulten-baski", exist_ok=True)
+    n = len(meta["parcalar"])
+    sayfalar = "".join('<div class="s"><div class="ust"><div>%s</div><div class="ub"><span>AYLIK BÜLTEN</span><b>%s</b><i>%d / %d</i></div></div><div class="ic">\n%s\n</div><div class="alt">%s</div></div>'
+                       % (BT_LOGO, meta["ad"], i + 1, n, p, BT_ALT) for i, p in enumerate(meta["parcalar"]))
+    open("araclar/bulten-baski/%s.html" % meta["ay"], "w", encoding="utf-8").write(
+        '<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>SNS Aylık Bülten %s</title><style>%s</style></head><body>%s</body></html>\n'
+        % (meta["ad"], BT_BASKI_CSS, sayfalar))
+def bt_sayfa(yol, baslik, aciklama, ic, kimlik):
+    govde = (re.sub(r'<div class="sayfa"[^>]*>', '<div class="sayfa" id="%s">' % kimlik, yz_ust, count=1)
+             + '\n<article class="yz bt">' + ic + '</article>\n' + yz_alt)
+    sayfa = (bas_yap(yol, baslik, aciklama) + govde_on + "<style>%s%s</style>\n" % (YZ_CSS, BT_CSS) + govde + "\n"
+             + "".join("<script>%s</script>\n" % x for x in [yeni_yonlendirme, canli_js, menu_js]) + "</body>\n</html>\n")
+    hedef = yol.strip("/") + "/index.html"
+    os.makedirs(os.path.dirname(hedef), exist_ok=True)
+    open(hedef, "w", encoding="utf-8").write(sayfa)
+    uretilen.append((hedef, yol, len(sayfa))); ek_adresler.append(yol)
+def bt_pdf_bag(b, sinif="bt-ikinci"):
+    return ('<a class="%s" href="%s" download>PDF olarak indir</a>' % (sinif, b["pdf"])) if os.path.exists(b["pdf"].lstrip("/")) else ""
+for i, b in enumerate(bultenler):
+    yeni = bultenler[i - 1] if i > 0 else None; eski = bultenler[i + 1] if i + 1 < len(bultenler) else None
+    tablolu = "\n".join(b["parcalar"]).replace("<table>", '<div class="bt-tablo" tabindex="0" role="region" aria-label="Tablo"><table>').replace("</table>", "</table></div>")
+    gezin = ('<nav class="bt-gezin" aria-label="Diğer bültenler">'
+             + ('<a href="%s"><small>← Önceki bülten</small>%s</a>' % (eski["yol"], eski["ad"]) if eski else "<span></span>")
+             + ('<a href="%s" style="text-align:right"><small>Sonraki bülten →</small>%s</a>' % (yeni["yol"], yeni["ad"]) if yeni else '<a href="/bulten/" style="text-align:right"><small>Arşiv</small>Tüm bültenler</a>')
+             + '</nav>')
+    ic = ('<p class="yz-yol"><a href="/">Ana sayfa</a> › <a href="/bulten/">Aylık bülten</a> › %s</p><p class="yz-ust">Aylık bülten</p><h1>%s bülteni</h1>'
+          '<p class="yz-meta">Hazırlayan: Serdar Saraç, Serbest Muhasebeci Mali Müşavir</p>'
+          '<div class="bt-eylem">%s<a class="bt-ikinci" href="/bulten/">Tüm bültenler</a></div>\n<div class="bt-govde">\n%s\n</div>'
+          '<p class="bt-son">Bu bülten genel bilgilendirme amacıyla hazırlanmıştır; mali veya hukuki görüş niteliği taşımaz. Tarih ve tutarlar bültenin hazırlandığı aydaki mevzuata göredir.</p>%s'
+          % (b["ad"], b["ad"], bt_pdf_bag(b, "yz-dugme"), tablolu, gezin))
+    bt_sayfa(b["yol"], "%s aylık bülteni: vergi takvimi ve önemli gelişmeler · SNS Danışmanlık" % b["ad"], b["ozet"], ic, "bulten-" + b["ay"])
+if bultenler:
+    s0 = bultenler[0]
+    one = ('<a class="bt-one" href="%s"><small>Son bülten · yeni</small><h2>%s</h2><ul>%s</ul><span class="yz-dugme">Bülteni oku →</span></a>'
+           % (s0["yol"], s0["ad"], "".join("<li>%s</li>" % x for x in s0.get("basliklar", []))))
+    arsiv, son_yil = "", None
+    for b in bultenler:
+        y = b["ay"][:4]
+        if y != son_yil:
+            arsiv += ("</ul>" if son_yil else "") + '<p class="bt-yil">%s</p><ul class="bt-liste">' % y; son_yil = y
+        arsiv += '<li><a class="bt-ad" href="%s">%s</a><span>%s</span>%s</li>' % (b["yol"], b["ad"], esc(b["ozet"]), bt_pdf_bag(b, "bt-pdf"))
+    arsiv += "</ul>"
+    ic = ('<p class="yz-yol"><a href="/">Ana sayfa</a> › Aylık bülten</p><p class="yz-ust">Gündem</p><h1>Aylık bülten</h1>'
+          '<p class="yz-meta">Her ayın başında: vergi ve SGK takvimi, geçerli tutarlar ve ayın öne çıkan düzenlemeleri</p>'
+          + one + '<section class="bt-arsiv" aria-labelledby="bt-arsiv-b"><h2 id="bt-arsiv-b">Tüm bültenler</h2>' + arsiv + '</section>')
+    bt_sayfa("/bulten/", "Aylık bülten: vergi takvimi ve mevzuat özeti · SNS Danışmanlık",
+             "SNS Danışmanlık aylık bülteni: ayın vergi ve SGK takvimi, geçerli tutarlar ve öne çıkan mevzuat değişiklikleri; en güncelden geriye arşiv.", one and ic, "bulten")
+
 # --- Yabancı dil sayfaları (kaynak/en/*.html, kaynak/ar/*.html) ---
 # Her kaynak dosya: <!--META {"yol": "/en/...", "tr": "/turkce-karsiligi/", "baslik": ..., "aciklama": ..., "tur": "sayfa"|"yazi"} --> + gövde
 DILLER = {
@@ -669,7 +791,7 @@ def ingilizce_isaretle(html):
 RH_CSS = (".rh-bant{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;border:1px solid #1FA86D;padding:9px 16px;font-size:14px;line-height:1.3;background:#FFFFFF}"
           ".rh-e{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#157A4F;font-weight:600}"
           ".rh-bant a{color:#2B2F33;text-decoration:none;border-bottom:1px solid #1FA86D}.rh-bant a:hover,.rh-bant a:focus-visible{color:#157A4F}"
-          ".rh-n{color:#8A9096}@media (max-width:640px){.rh-n,.rh-2{display:none}.rh-bant{padding:7px 12px}}")
+          ".rh-n{color:#8A9096}.rh-3{font-weight:600}@media (max-width:640px){.rh-n,.rh-2{display:none}.rh-3{margin-left:6px}.rh-bant{padding:7px 12px}}")
 for h, y, n in uretilen:
     t = open(h, encoding="utf-8").read()
     t2 = menu_etiket(kur_bandi(t))
@@ -711,7 +833,8 @@ for h, y, n in uretilen:
         if mh:
             bant = ('\n<nav class="rh-bant" aria-label="Rehberler"><span class="rh-e">Rehberler</span>'
                     '<a href="/sirket-islemleri-rehberi/">Şirket işlemleri</a><span class="rh-n" aria-hidden="true">·</span>'
-                    '<a class="rh-2" href="/yazilar/yabancilarin-turkiyede-sirket-kurmasi/">Yabancılar için şirket kurma</a></nav>')
+                    '<a class="rh-2" href="/yazilar/yabancilarin-turkiyede-sirket-kurmasi/">Yabancılar için şirket kurma</a><span class="rh-n" aria-hidden="true">·</span>'
+                    '<a class="rh-3" href="/bulten/">Aylık bülten</a></nav>')
             t2 = t2[:mh.end()] + bant + t2[mh.end():]
             t2 = t2.replace("</head>", "<style>" + RH_CSS + "</style>\n</head>", 1)
     # SSS: data-sss işaretli bölümdeki soru-cevaplardan FAQPage yapılandırılmış verisi
