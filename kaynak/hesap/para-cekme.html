@@ -1,0 +1,81 @@
+<!--META {"yol":"/hesaplama-merkezi/sirketten-para-cekme/","baslik":"Şirketimden nasıl para çekmeliyim? Ücret, huzur hakkı ve kâr payı karşılaştırması · SNS İş Dünyası Hesaplama Merkezi","aciklama":"Şirketin ortağa aktaracağı tutarı ücret, huzur hakkı, kâr payı ya da ikisinin karması olarak ödediğinizde şirket ve ortak üzerindeki toplam vergiyi ve ortağın eline geçen net tutarı karşılaştırın; en verimli karma 2026 tarifeleriyle bulunur."} -->
+<section class="hm">
+<p class="hm-yol"><a href="/hesaplama-merkezi/">Hesaplama Merkezi</a> › <a href="/hesaplama-merkezi/#k-sirket">Şirket yönetimi</a> › Şirketten para çekme</p>
+<!--PDFBASLIK-->
+<p class="hm-ust">Hesaplama Merkezi · Şirket yönetimi</p>
+<h1>Şirketimden nasıl para çekmeliyim?</h1>
+<p class="hm-giris">Şirketinizin bir yıl içinde size aktarabileceği vergi öncesi tutarı girin. Bu tutar ücret, huzur hakkı veya kâr payı olarak ödendiğinde ya da ikisi karıştırıldığında şirkette ve sizde doğan toplam vergiyi ve elinize geçen net parayı görün. Araç, 2026 tarifeleriyle en verimli ücret ve kâr payı dağılımını da bulur.</p>
+<div class="hm-kart"><div class="hm-ayar">
+<label>Şirketin ayırabileceği yıllık tutar, vergi öncesi (TL)<input id="p-b" inputmode="decimal" placeholder="3.000.000"></label>
+<label>Sigortalılık durumunuz<select id="p-sgk"><option value="b">Ortak / müdür, Bağ-Kur'lu (4/b): ücrete SGK kesilmez</option><option value="a">Hizmet akdiyle çalışan (4/a): ücrete SGK kesilir</option></select></label>
+<label>Asgari ücret istisnası<select id="p-ist"><option value="1">Uygulanır (başka işverenden ücret almıyorum)</option><option value="0">Uygulanmaz (istisna başka işverende kullanılıyor)</option></select></label>
+<label>Yıllık beyana girecek diğer gelirleriniz, matrah (TL)<input id="p-dg" inputmode="decimal" placeholder="0"></label>
+</div>
+<details class="hm-acilir"><summary>Oranlar</summary>
+<div class="hm-ayar">
+<label>Kurumlar vergisi oranı (%)<input id="p-kv" inputmode="decimal" value="25"></label>
+<label>Kâr payı stopajı (%)<input id="p-st" inputmode="decimal" value="15"></label>
+<label>SGK işveren oranı (4/a için, %)<input id="p-sr" inputmode="decimal" value="21,75"></label>
+</div></details>
+<div class="hm-dugmeler"><button type="button" class="hm-btn" id="p-ornek">Örnek veriyle doldur</button></div></div>
+<h2>Sonuç</h2>
+<div class="hm-izgara" aria-live="polite">
+<div class="hm-kutu"><small>Tamamı ücret veya huzur hakkı</small><b id="r-u">–</b><span id="r-u-alt"></span></div>
+<div class="hm-kutu"><small>Tamamı kâr payı</small><b id="r-k">–</b><span id="r-k-alt"></span></div>
+<div class="hm-kutu vurgu"><small>En verimli karma</small><b id="r-o">–</b><span id="r-o-alt"></span></div>
+<div class="hm-kutu"><small>Karmanın kazancı</small><b id="r-f">–</b><span id="r-f-alt"></span></div>
+</div>
+<div id="p-graf"></div>
+<h2>Kalem kalem</h2>
+<div class="hm-tablo-kap"><table class="hm-tablo" style="min-width:640px"><caption class="sr">Ödeme şekillerine göre vergi ve net tutar</caption><thead><tr><th>Kalem</th><th class="sag">Ücret / huzur hakkı</th><th class="sag">Kâr payı</th><th class="sag">En verimli karma</th></tr></thead><tbody id="p-tab"></tbody></table></div>
+<p class="hm-not" id="p-not"></p>
+<div class="hm-dugmeler"><button type="button" class="hm-btn ana" id="p-pdf">PDF olarak kaydet</button></div>
+<h2>Nasıl hesaplanır?</h2>
+<div class="hm-formul"><b>Ücret ve huzur hakkı</b> vergi kanunları bakımından ücrettir: şirkette gider yazılır, kurumlar vergisi doğmaz; ortakta <code>ücret tarifesiyle gelir vergisi − asgari ücret istisnası + binde 7,59 damga vergisi</code>, 4/a'da ayrıca %15 işçi ve işveren SGK primi<br><b>Kâr payı</b> <code>tutar × %25 kurumlar vergisi</code>, kalan <code>× %15 stopaj</code>; kâr payının yarısı 400.000 TL'yi aşarsa beyan edilir ve stopaj mahsup edilir, fazlası iade alınır<br><b>En verimli karma</b> ücret tutarı 0'dan tamamına kadar taranır, ortağın eline geçen net tutarı en yüksek yapan dağılım seçilir<br><b>2026 ücret tarifesi</b> <code>190.000'e kadar %15 · 400.000'e kadar %20 · 1.500.000'e kadar %27 · 5.300.000'e kadar %35 · fazlası %40</code></div>
+<div class="hm-uyari">Ücret ödenebilmesi için ortağın şirkette fiilen çalışması ya da müdür olması, huzur hakkı için genel kurul kararı gerekir; tutarın yapılan işe ve emsallerine uygun olması beklenir. Kâr payı, yedek akçeler ayrıldıktan sonra genel kurul kararıyla dağıtılır. Ortağın şirketten borç alması (ortaklar cari hesabı) bu seçeneklere alternatif değildir: emsal faiz hesaplanması gerekir, örtülü kazanç dağıtımı ve anonim şirketlerde TTK md. 358 kapsamında borçlanma yasağı riski doğar. Bağ-Kur primi her seçenekte ayrıca ödenir. Ücret tek işverenden alınıp 5.300.000 TL'yi aşarsa yıllık beyana girer. Araç bilgilendirme amaçlıdır.</div>
+<ul class="hm-kaynak"><li>193 sayılı Gelir Vergisi Kanunu md. 61 (ücret ve huzur hakları), md. 23/18 (asgari ücret istisnası), md. 22/3 ve 86/1-c (kâr payı istisnası ve 400.000 TL beyan sınırı), md. 94 (stopaj), md. 103 ve 104 (tarife)</li><li>5520 sayılı Kurumlar Vergisi Kanunu md. 32 (%25), md. 13 (örtülü kazanç dağıtımı)</li><li>488 sayılı Damga Vergisi Kanunu (1) sayılı tablo IV-1 (binde 7,59)</li><li>6102 sayılı Türk Ticaret Kanunu md. 358 (pay sahiplerinin şirkete borçlanma yasağı), md. 394 (huzur hakkı)</li><li>2026 SGK işveren oranı: teşviksiz %23,75; imalat dışı 2 puan teşvikle %21,75; imalatta 5 puan teşvikle %18,75</li></ul>
+<!--PDFALT-->
+</section>
+<style>
+.pc{margin:6px 0 18px}.pc-sat{display:grid;grid-template-columns:170px 1fr;gap:10px;align-items:center;margin:10px 0;font:500 14px Manrope,sans-serif;color:#2B2F33}
+.pc-cub{display:flex;gap:2px;height:22px;border-radius:4px;overflow:hidden;background:#FFFFFF}.pc-cub span{display:block;height:100%}
+.pc-lej{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;font:500 13px Manrope,sans-serif;color:#2B2F33}.pc-lej i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+@media (max-width:560px){.pc-sat{grid-template-columns:1fr;gap:4px}}
+</style>
+<script>
+(function(){var S=HM.sayi,F=HM.f,el=function(i){return document.getElementById(i)};
+ var ASG=33030,AM=ASG*0.85,DV=0.00759,TAV=297270*12,BS=400000,
+  DU=[[190000,0.15],[400000,0.20],[1500000,0.27],[5300000,0.35],[Infinity,0.40]],DD=[[190000,0.15],[400000,0.20],[1000000,0.27],[5300000,0.35],[Infinity,0.40]];
+ function v(i){var x=S(el(i).value);return isFinite(x)?x:0}
+ function tarife(m,D){var t=0,alt=0;if(!(m>0))return 0;for(var i=0;i<D.length;i++){var ust=D[i][0],o=D[i][1];if(m>ust){t+=(ust-alt)*o;alt=ust}else{t+=(m-alt)*o;break}}return t}
+ var ISTY=tarife(12*AM,DU);
+ function ucret(C,o){if(!(C>0))return {C:0,W:0,isv:0,isc:0,gv:0,dv:0,net:0,vergi:0};
+  var W=C;if(o.sgk==='a'){var lo=0,hi=C;for(var k=0;k<60;k++){var m=(lo+hi)/2;if(m+Math.min(m,TAV)*o.sr>C)hi=m;else lo=m}W=lo}
+  var isv=o.sgk==='a'?Math.min(W,TAV)*o.sr:0,isc=o.sgk==='a'?Math.min(W,TAV)*0.15:0,mat=W-isc,g=tarife(mat,DU),ist=o.ist?Math.min(g,ISTY):0,gv=g-ist,dv=(o.ist?Math.max(0,W-12*ASG):W)*DV;
+  return {C:C,W:W,isv:isv,isc:isc,gv:gv,dv:dv,net:W-isc-gv-dv,vergi:isv+isc+gv+dv}}
+ function karpayi(P,o){if(!(P>0))return {P:0,kv:0,D:0,st:0,ek:0,net:0,vergi:0,bey:false};
+  var kv=P*o.kv,D=P-kv,st=D*o.st,y=D/2,bey=y>BS,ek=bey?tarife(y+o.dg,DD)-tarife(o.dg,DD)-st:0;
+  return {P:P,kv:kv,D:D,st:st,ek:ek,net:D-st-ek,vergi:kv+st+ek,bey:bey}}
+ var son=null;
+ function hes(){var B=v('p-b'),o={sgk:el('p-sgk').value,ist:el('p-ist').value==='1',dg:v('p-dg'),kv:v('p-kv')/100,st:v('p-st')/100,sr:v('p-sr')/100};
+  if(!(B>0)){['r-u','r-k','r-o','r-f'].forEach(function(i){el(i).textContent='–';el(i+'-alt').textContent=''});el('p-tab').innerHTML='<tr><td colspan="4" style="color:#666C72">Tutar girildiğinde karşılaştırma listelenir.</td></tr>';el('p-graf').innerHTML='';el('p-not').textContent='';return}
+  var U=ucret(B,o),K=karpayi(B,o),best=null,N=400;
+  for(var i=0;i<=N;i++){var x=B*i/N,u=ucret(x,o),k=karpayi(B-x,o),n=u.net+k.net;if(!best||n>best.n+0.005)best={x:x,u:u,k:k,n:n}}
+  var lo=Math.max(0,best.x-B/N),hi=Math.min(B,best.x+B/N);for(var j=0;j<=100;j++){var x2=lo+(hi-lo)*j/100,u2=ucret(x2,o),k2=karpayi(B-x2,o),n2=u2.net+k2.net;if(n2>best.n+0.005)best={x:x2,u:u2,k:k2,n:n2}}
+  var O=best,bestTek=Math.max(U.net,K.net);
+  el('r-u').textContent=F(U.net)+' TL';el('r-u-alt').textContent='net · toplam vergi ve prim %'+F((B-U.net)/B*100,1);
+  el('r-k').textContent=F(K.net)+' TL';el('r-k-alt').textContent='net · toplam vergi %'+F((B-K.net)/B*100,1)+(K.bey?' · beyan '+(K.ek>=0?'ek vergi':'iade'):'');
+  el('r-o').textContent=F(O.n)+' TL';el('r-o-alt').textContent=O.x<0.5?'tamamı kâr payı':O.x>B-0.5?'tamamı ücret':F(O.x,0)+' TL ücret + '+F(B-O.x,0)+' TL kâr payı';
+  el('r-f').textContent=F(O.n-bestTek)+' TL';el('r-f-alt').textContent=O.n-bestTek<1?'tek bir yöntem zaten en verimli':'tek yöntemin en iyisine göre fazladan net';
+  function s(u,k){return [u.C+k.P,u.W,u.isv,u.isc,u.gv,u.dv,k.kv,k.D,k.st,k.ek,u.vergi+k.vergi,u.net+k.net]}
+  var A=s(U,karpayi(0,o)),Bk=s(ucret(0,o),K),C=s(O.u,O.k),L=['Şirketin ayırdığı tutar','Brüt ücret / huzur hakkı','SGK işveren payı','SGK işçi payı','Gelir vergisi (istisna sonrası)','Damga vergisi','Kurumlar vergisi','Brüt kâr payı','Kâr payı stopajı','Yıllık beyan farkı (eksi: iade)','<b>Toplam vergi ve prim</b>','<b>Ortağın eline geçen net</b>'];
+  el('p-tab').innerHTML=L.map(function(l,i){var b=i>=10;return '<tr><td>'+l+'</td>'+[A,Bk,C].map(function(r){var x=r[i];return '<td class="sag">'+(b?'<b>':'')+(Math.abs(x)<0.5?'–':F(x))+(b?'</b>':'')+'</td>'}).join('')+'</tr>'}).join('')+
+   '<tr><td>Toplam yük oranı</td>'+[A,Bk,C].map(function(r){return '<td class="sag">%'+F(r[10]/B*100,1)+'</td>'}).join('')+'</tr>';
+  el('p-not').textContent='Ücret ile huzur hakkı vergi kanunları bakımından aynı şekilde (ücret olarak) vergilenir; aralarındaki fark hukuki dayanak ve SGK durumundadır. '+(o.sgk==='a'?'4/a sigortalılıkta ücret ve huzur hakkına SGK primi uygulanır.':'Bağ-Kur\'lu ortakta ücrete SGK primi kesilmez.');
+  var mx=B,R=[['Ücret / huzur hakkı',U.net,U.vergi],['Kâr payı',K.net,K.vergi],['En verimli karma',O.n,O.u.vergi+O.k.vergi]];
+  el('p-graf').innerHTML='<div class="pc" role="img" aria-label="'+R.map(function(r){return r[0]+': net '+F(r[1],0)+' TL, vergi ve prim '+F(r[2],0)+' TL'}).join('; ')+'">'+R.map(function(r){return '<div class="pc-sat"><span>'+r[0]+'</span><div class="pc-cub"><span style="flex:'+Math.max(r[1],0)+';background:#1FA86D"></span><span style="flex:'+Math.max(r[2],0)+';background:#C98A1B"></span></div></div>'}).join('')+'<div class="pc-lej"><span><i style="background:#1FA86D"></i>Ortağın eline geçen</span><span><i style="background:#C98A1B"></i>Vergi ve SGK primi</span></div></div>'}
+ document.querySelector('.hm-kart').addEventListener('input',hes);document.querySelector('.hm-kart').addEventListener('change',hes);
+ el('p-ornek').addEventListener('click',function(){el('p-b').value='3.000.000';el('p-sgk').value='b';el('p-ist').value='1';el('p-dg').value='';hes()});
+ el('p-pdf').addEventListener('click',function(){HM.pdf('Şirketimden nasıl para çekmeliyim?')});
+ hes();})();
+</script>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Şahıs şirketi mi, limited şirket mi? 2026 vergi yükü karşılaştırma · SNS İş Dünyası Hesaplama Merkezi</title>
-<meta name="description" content="Aynı kâr için şahıs işletmesinde gelir vergisi ile limited şirkette kurumlar vergisi, kâr payı stopajı, beyan ve ortak müdür ücreti dahil toplam vergi yükünü karşılaştırın; kâr seviyesine göre grafik.">
+<meta name="description" content="Ciro, gider, personel ve beklenen kârınızla şahıs işletmesi ile limited şirketi karşılaştırın: gelir vergisi, kurumlar vergisi, kâr payı stopajı, beyan, ortak müdür ücreti, kuruluş ve yıllık işletme maliyetleri; kâr seviyesine göre grafik.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -12,7 +12,7 @@
 <link rel="canonical" href="https://snsdanismanlik.com.tr/hesaplama-merkezi/sahis-limited-karsilastirma/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Şahıs şirketi mi, limited şirket mi? 2026 vergi yükü karşılaştırma · SNS İş Dünyası Hesaplama Merkezi">
-<meta property="og:description" content="Aynı kâr için şahıs işletmesinde gelir vergisi ile limited şirkette kurumlar vergisi, kâr payı stopajı, beyan ve ortak müdür ücreti dahil toplam vergi yükünü karşılaştırın; kâr seviyesine göre grafik.">
+<meta property="og:description" content="Ciro, gider, personel ve beklenen kârınızla şahıs işletmesi ile limited şirketi karşılaştırın: gelir vergisi, kurumlar vergisi, kâr payı stopajı, beyan, ortak müdür ücreti, kuruluş ve yıllık işletme maliyetleri; kâr seviyesine göre grafik.">
 <meta property="og:url" content="https://snsdanismanlik.com.tr/hesaplama-merkezi/sahis-limited-karsilastirma/">
 <meta property="og:locale" content="tr_TR">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -295,26 +295,39 @@ HM.pbSecenek=function(sec){return HM.PB.map(function(p){return '<option value="'
 <div class="pdf-baslik"><svg aria-hidden="true" height="34" viewBox="8 10 80 76" width="36"><rect fill="#1FA86D" height="10" width="80" x="8" y="10"></rect><rect fill="#1FA86D" height="38" width="10" x="8" y="10"></rect><rect fill="#2B2F33" height="10" width="80" x="8" y="43"></rect><rect fill="#1FA86D" height="38" width="10" x="78" y="48"></rect><rect fill="#1FA86D" height="10" width="80" x="8" y="76"></rect></svg><div><b>SNS Danışmanlık</b> · Serdar Saraç, SMMM<br>snsdanismanlik.com.tr · Hesaplama tarihi: <span class="pdf-tarih"></span></div></div>
 <p class="hm-ust">Hesaplama Merkezi · Şirket yönetimi</p>
 <h1>Şahıs şirketi mi, limited şirket mi?</h1>
-<p class="hm-giris">Aynı yıllık kâr için şahıs işletmesinde ödenecek gelir vergisini, limited şirkette ödenecek kurumlar vergisi, kâr payı stopajı ve gerekiyorsa yıllık beyan farkıyla karşılaştırın. Ortak müdüre ücret ödenmesi ve şirketin ek maliyetleri de hesaba katılabilir. 2026 tarifeleri esas alınır.</p>
-<div class="hm-kart"><div class="hm-ayar">
-<label>Yıllık vergi öncesi kâr (TL)<input id="s-kar" inputmode="decimal" placeholder="3.000.000"></label>
+<p class="hm-giris">Yıllık cironuzu, giderlerinizi, personel sayınızı ve beklenen kârınızı girin; şahıs işletmesinde ödenecek gelir vergisini, limited şirkette ödenecek kurumlar vergisi, kâr payı stopajı ve yıllık beyan farkıyla karşılaştırın. Her iki yapının kuruluş ve yıllık işletme maliyetleri de hesaba katılır. 2026 tarifeleri esas alınır.</p>
+<div class="hm-kart"><h2 style="margin-top:0">İşletme bilgileri</h2><div class="hm-ayar">
+<label>Yıllık ciro, KDV hariç (TL)<input id="s-ciro" inputmode="decimal" placeholder="0,00"></label>
+<label>Yıllık giderler, personel hariç (TL)<input id="s-gid" inputmode="decimal" placeholder="0,00"></label>
+<label>Personel sayısı<input id="s-per" inputmode="numeric" placeholder="0"></label>
+<label>Personelin ortalama aylık brüt ücreti (TL)<input id="s-pu" inputmode="decimal" placeholder="33.030"></label>
+<label>SGK işveren prim oranı<select id="s-sgk"><option value="0.2175">%21,75 (2 puan teşvikli, imalat dışı)</option><option value="0.1875">%18,75 (5 puan teşvikli, imalat)</option><option value="0.2375">%23,75 (teşviksiz)</option></select></label>
+<label>Beklenen yıllık kâr (TL)<input id="s-kar" inputmode="decimal" placeholder="boşsa ciro − gider − personel"></label>
 <label>Kârın ortaklara dağıtılan kısmı (%)<input id="s-dag" inputmode="decimal" value="100"></label>
 <label>Ortak sayısı (eşit pay)<input id="s-ort" inputmode="numeric" value="1"></label>
 </div>
+<p class="hm-not" id="s-knot"></p>
+<h2>İşletme maliyetleri</h2>
+<div class="hm-ayar">
+<label>Şahıs işletmesi · kuruluş (tek seferlik, TL)<input id="s-ks" inputmode="decimal" placeholder="0,00"></label>
+<label>Limited şirket · kuruluş (tek seferlik, TL)<input id="s-kl" inputmode="decimal" placeholder="0,00"></label>
+<label>Şahıs işletmesi · yıllık işletme maliyeti (TL)<input id="s-ms" inputmode="decimal" placeholder="0,00"></label>
+<label>Limited şirket · yıllık işletme maliyeti (TL)<input id="s-ek" inputmode="decimal" placeholder="0,00"></label>
+</div>
+<p class="hm-not">Kuruluş: ticaret sicili tescili, ilan, noter, Rekabet Kurumu payı (limitedde sermayenin on binde dördü), oda kaydı ve kuruluş hizmeti. Limited şirkette asgari sermaye 50.000 TL'dir; gider değildir ve tescilden sonra 24 ay içinde ödenebilir. Yıllık işletme maliyeti: muhasebe hizmeti, defter tasdiki, oda aidatı, e-dönüşüm, KEP ve benzeri yapıya özgü giderler. Muhasebe hizmet bedeli için teklif alın; TÜRMOB asgari ücret tarifesi yapıya göre farklıdır.</p>
 <details class="hm-acilir"><summary>Limited şirkete özgü kalemler</summary>
 <div class="hm-ayar">
 <label>Ortak müdüre yıllık brüt ücret (TL)<input id="s-ucr" inputmode="decimal" placeholder="0"></label>
-<label>Şirketin şahıs işletmesine göre ek yıllık maliyeti (TL)<input id="s-ek" inputmode="decimal" placeholder="0"></label>
 <label>Kurumlar vergisi oranı (%)<input id="s-kv" inputmode="decimal" value="25"></label>
 <label>Kâr payı stopajı (%)<input id="s-st" inputmode="decimal" value="15"></label>
 </div>
-<p class="hm-not">Ek maliyet: ticaret sicili, noter, defter tasdiki, muhasebe ücreti farkı gibi şirket yapısından kaynaklanan giderler. Gider yazıldığı için kurumlar vergisi matrahını da azaltır. Ortak müdür ücreti şirkette gider, ortak için ücret gelirdir; asgari ücret istisnası uygulanır varsayılmıştır.</p>
+<p class="hm-not">Ortak müdür ücreti şirkette gider, ortak için ücret gelirdir; asgari ücret istisnası uygulanır varsayılmıştır.</p>
 </details>
 <div class="hm-dugmeler"><button type="button" class="hm-btn" id="s-ornek">Örnek veriyle doldur</button></div></div>
 <h2>Sonuç</h2>
 <div class="hm-izgara" aria-live="polite">
-<div class="hm-kutu"><small>Şahıs işletmesi · toplam vergi</small><b id="r-sv">–</b><span id="r-sv-alt"></span></div>
-<div class="hm-kutu"><small>Limited şirket · vergi + ek maliyet</small><b id="r-lv">–</b><span id="r-lv-alt"></span></div>
+<div class="hm-kutu"><small>Şahıs işletmesi · vergi + işletme maliyeti</small><b id="r-sv">–</b><span id="r-sv-alt"></span></div>
+<div class="hm-kutu"><small>Limited şirket · vergi + işletme maliyeti</small><b id="r-lv">–</b><span id="r-lv-alt"></span></div>
 <div class="hm-kutu vurgu"><small>Fark</small><b id="r-fark">–</b><span id="r-fark-alt"></span></div>
 <div class="hm-kutu"><small>Şirkette kalan kâr</small><b id="r-kal">–</b><span id="r-kal-alt"></span></div>
 </div>
@@ -325,10 +338,10 @@ HM.pbSecenek=function(sec){return HM.PB.map(function(p){return '<option value="'
 <details class="hm-acilir"><summary>Kâr seviyesine göre tablo</summary>
 <div class="hm-tablo-kap"><table class="hm-tablo" style="min-width:600px"><caption class="sr">Kâr seviyesine göre şahıs ve limited toplam yük</caption><thead><tr><th>Yıllık kâr</th><th class="sag">Şahıs vergi</th><th class="sag">Şahıs oran</th><th class="sag">Limited yük</th><th class="sag">Limited oran</th><th class="sag">Kâr şirkette kalırsa</th></tr></thead><tbody id="s-sen"></tbody></table></div>
 </details>
-<p class="hm-not">Grafik ve tablo; dağıtım oranı, ortak sayısı, ücret ve ek maliyet için girdiğiniz değerlerle, yalnızca kâr tutarı değiştirilerek hesaplanmıştır.</p>
+<p class="hm-not">Grafik ve tablo; dağıtım oranı, ortak sayısı, ücret ve yıllık işletme maliyetleri için girdiğiniz değerlerle, yalnızca kâr tutarı değiştirilerek hesaplanmıştır.</p>
 <div class="hm-dugmeler"><button type="button" class="hm-btn ana" id="s-pdf">PDF olarak kaydet</button></div>
 <h2>Nasıl hesaplanır?</h2>
-<div class="hm-formul"><b>Şahıs işletmesi</b> <code>gelir vergisi = tarife(kâr)</code>; 2026 tarifesi <code>190.000'e kadar %15 · 400.000'e kadar %20 · 1.000.000'a kadar %27 · 5.300.000'e kadar %35 · fazlası %40</code><br><b>Limited · kurumlar vergisi</b> <code>= (kâr − ortak müdür ücreti − ek maliyet) × %25</code><br><b>Kâr payı stopajı</b> <code>= dağıtılan kâr × %15</code><br><b>Yıllık beyan</b> ortak başına brüt kâr payının yarısı istisnadır; kalan yarısı 400.000 TL'yi aşarsa beyan edilir: <code>ek vergi = tarife(kâr payı ÷ 2) − kesilen stopajın tamamı</code>; sonuç eksiyse fark mahsup veya iade konusu olur<br><b>Ortak müdür ücreti</b> ücret tarifesiyle vergilenir, asgari ücret istisnası düşülür, 33.030 TL'yi aşan aylık kısım için binde 7,59 damga vergisi</div>
+<div class="hm-formul"><b>Şahıs işletmesi</b> <code>gelir vergisi = tarife(kâr)</code>; 2026 tarifesi <code>190.000'e kadar %15 · 400.000'e kadar %20 · 1.000.000'a kadar %27 · 5.300.000'e kadar %35 · fazlası %40</code><br><b>Kâr</b> <code>= ciro − giderler − personel maliyeti</code>; personel maliyeti <code>= kişi × brüt ücret × (1 + SGK işveren oranı) × 12</code> ve her iki yapıda aynıdır<br><b>Şahıs · gelir vergisi</b> <code>= tarife(kâr − yıllık işletme maliyeti)</code><br><b>Limited · kurumlar vergisi</b> <code>= (kâr − ortak müdür ücreti − yıllık işletme maliyeti) × %25</code><br><b>Kâr payı stopajı</b> <code>= dağıtılan kâr × %15</code><br><b>Yıllık beyan</b> ortak başına brüt kâr payının yarısı istisnadır; kalan yarısı 400.000 TL'yi aşarsa beyan edilir: <code>ek vergi = tarife(kâr payı ÷ 2) − kesilen stopajın tamamı</code>; sonuç eksiyse fark mahsup veya iade konusu olur<br><b>Ortak müdür ücreti</b> ücret tarifesiyle vergilenir, asgari ücret istisnası düşülür, 33.030 TL'yi aşan aylık kısım için binde 7,59 damga vergisi</div>
 <div class="hm-uyari">Karşılaştırma yalnızca vergi yüküne bakar. Bağ-Kur primi her iki yapıda da ödendiği için dahil edilmemiştir. Şahıs işletmesinde işletme sahibi borçlardan sınırsız sorumludur; limited şirkette sorumluluk kural olarak sermaye ile sınırlıdır, ancak ortaklar amme alacakları için 6183 sayılı Kanun md. 35 ve mükerrer 35 uyarınca sorumlu tutulabilir. Kârın şirkette bırakılması stopajı ortadan kaldırmaz, erteler; kâr dağıtıldığında stopaj doğar. Ortakların başka gelirleri, geçmiş yıl zararları, genç girişimci istisnası, ihracat ve üretim kazançlarındaki kurumlar vergisi indirimleri (sanayi sicil belgeli üretim kazancında 2027'den itibaren %12,5) hesaba katılmamıştır. Karar için ayrıca değerlendirme yapın.</div>
 <ul class="hm-kaynak"><li>193 sayılı Gelir Vergisi Kanunu md. 103 (2026 tarifesi), md. 22/3 (kâr payının yarısı istisna), md. 86/1-c ve 2026 için 400.000 TL beyan sınırı, md. 94/6-b-i (kâr payı stopajı), md. 121 (mahsup ve iade)</li><li>5520 sayılı Kurumlar Vergisi Kanunu md. 32 (%25)</li><li>Cumhurbaşkanı Kararı ile kâr payı stopajı 22.12.2024'ten itibaren %15</li><li>7582 sayılı Kanun (RG 04.06.2026): sanayi sicil belgeli mükelleflerin üretim kazançlarında 2027'den itibaren %12,5 kurumlar vergisi</li><li>GVK md. 23/18: asgari ücret istisnası</li></ul>
 <p class="hm-not">Parametreler 2026 takvim yılı içindir.</p>
@@ -353,7 +366,7 @@ HM.pbSecenek=function(sec){return HM.PB.map(function(p){return '<option value="'
  function v(i){var x=S(el(i).value);return isFinite(x)?x:0}
  function tarife(m,D){var t=0,alt=0;if(!(m>0))return 0;for(var i=0;i<D.length;i++){var ust=D[i][0],o=D[i][1];if(m>ust){t+=(ust-alt)*o;alt=ust}else{t+=(m-alt)*o;break}}return t}
  var ISTY=tarife(12*AM,DU);
- function sahis(K){var g=tarife(K,DD);return {gv:g,net:K-g}}
+ function sahis(K,M){M=M||0;var m=Math.max(0,K-M),g=tarife(m,DD);return {gv:g,m:m,M:M,yuk:g+M,net:K-M-g}}
  function limited(K,o,n,W,E,kv,st){var ug=W>0?tarife(W,DU)-Math.min(tarife(W,DU),ISTY):0,ud=Math.max(0,W-12*ASG)*DV,
   m=Math.max(0,K-W-E),kvv=m*kv,NK=m-kvv,D=NK*o,sto=D*st,d=n>0?D/n:0,yari=d/2,bey=yari>BS,ek=bey?(tarife(yari,DD)-d*st)*n:0,
   vergi=kvv+sto+ek+ug+ud,yuk=vergi+E;
@@ -379,24 +392,27 @@ HM.pbSecenek=function(sec){return HM.PB.map(function(p){return '<option value="'
   function gizle(){ip.style.display='none';cz.setAttribute('opacity','0')}
   G.querySelectorAll('g.sg-x').forEach(function(g){g.addEventListener('mouseenter',function(){goster(g)});g.addEventListener('mouseleave',gizle);g.addEventListener('focus',function(){goster(g)});g.addEventListener('blur',gizle);g.addEventListener('touchstart',function(){goster(g)},{passive:true})})}
  var son=null;
- function hes(){var K=v('s-kar'),o=Math.min(100,Math.max(0,v('s-dag')))/100,n=Math.max(1,Math.round(v('s-ort'))||1),W=v('s-ucr'),E=v('s-ek'),kv=v('s-kv')/100,st=v('s-st')/100;
+ function hes(){var ciro=v('s-ciro'),gid=v('s-gid'),per=Math.round(v('s-per')),pu=v('s-pu')||33030,sgk=+el('s-sgk').value,pm=per*pu*(1+sgk)*12,kh=ciro>0?ciro-gid-pm:0,Ms=v('s-ms'),Kus=v('s-ks'),Kul=v('s-kl');
+  var K=el('s-kar').value.trim()?v('s-kar'):kh;
+  el('s-knot').textContent=ciro>0?('Ciro − giderler − personel maliyeti = '+F(kh,0)+' TL kâr (kâr marjı %'+F(kh/ciro*100,1)+')'+(per?'; personel maliyeti yıllık '+F(pm,0)+' TL ('+per+' kişi), iki yapıda aynı':'')+(el('s-kar').value.trim()?'. Hesapta girdiğiniz beklenen kâr ('+F(K,0)+' TL) kullanılıyor.':'.')):'Ciro ve giderleri girerseniz kâr otomatik hesaplanır; isterseniz beklenen kârı doğrudan yazın.';
+  var o=o=Math.min(100,Math.max(0,v('s-dag')))/100,n=Math.max(1,Math.round(v('s-ort'))||1),W=v('s-ucr'),E=v('s-ek'),kv=v('s-kv')/100,st=v('s-st')/100;
   if(!(K>0)){['r-sv','r-lv','r-fark','r-kal'].forEach(function(i){el(i).textContent='–'});['r-sv-alt','r-lv-alt','r-fark-alt','r-kal-alt'].forEach(function(i){el(i).textContent=''});el('s-tab').innerHTML='<tr><td colspan="3" style="color:#666C72">Kâr tutarı girildiğinde karşılaştırma listelenir.</td></tr>';el('s-sen').innerHTML='';grafik([]);son=null;return}
-  var a=sahis(K),b=limited(K,o,n,W,E,kv,st),fark=b.yuk-a.gv;
-  el('r-sv').textContent=F(a.gv)+' TL';el('r-sv-alt').textContent='efektif %'+F(a.gv/K*100,1)+' · elde kalan '+F(a.net)+' TL';
+  var a=sahis(K,Ms),b=limited(K,o,n,W,E,kv,st),fark=b.yuk-a.yuk;
+  el('r-sv').textContent=F(a.yuk)+' TL';el('r-sv-alt').textContent='efektif %'+F(a.yuk/K*100,1)+' · elde kalan '+F(a.net)+' TL';
   el('r-lv').textContent=F(b.yuk)+' TL';el('r-lv-alt').textContent='efektif %'+F(b.yuk/K*100,1)+' · ortakların eline geçen '+F(b.eline)+' TL';
   el('r-fark').textContent=(Math.abs(fark)<0.5?'Eşit':(fark>0?'Şahıs ':'Limited ')+F(Math.abs(fark))+' TL avantajlı');
-  el('r-fark-alt').textContent=o<1?'Limited tarafında dağıtılmayan kâr için stopaj henüz doğmadı; dağıtıldığında ek %'+F(st*100,0)+' stopaj çıkar':'kârın tamamı dağıtıldığında';
+  el('r-fark-alt').textContent=(Kus||Kul?'ilk yıl kuruluş maliyetleriyle: '+(Math.abs(fark+Kul-Kus)<0.5?'eşit':((fark+Kul-Kus)>0?'şahıs ':'limited ')+F(Math.abs(fark+Kul-Kus))+' TL avantajlı')+' · ':'')+(o<1?'Limited tarafında dağıtılmayan kâr için stopaj henüz doğmadı; dağıtıldığında ek %'+F(st*100,0)+' stopaj çıkar':'kârın tamamı dağıtıldığında');
   el('r-kal').textContent=F(b.R)+' TL';el('r-kal-alt').textContent=b.R>0?'dağıtılırsa ek stopaj '+F(b.R*st)+' TL':'kârın tamamı dağıtılıyor';
-  var R=[['Vergi öncesi kâr',F(K),F(K)],['Ortak müdür ücreti (gider)','–',W?F(W):'0,00'],['Ek maliyet (gider)','–',E?F(E):'0,00'],['Vergi matrahı',F(K),F(b.m)],['Gelir vergisi / kurumlar vergisi',F(a.gv),F(b.kv)],['Dağıtılan kâr payı (brüt)','–',F(b.D)],['Kâr payı stopajı','–',F(b.sto)],
-   ['Yıllık beyan farkı (kâr payı)','–',b.bey?(b.ek>=0?F(b.ek)+' ek vergi':F(-b.ek)+' mahsup / iade'):'beyan gerekmez'],['Ücret gelir ve damga vergisi','–',F(b.ug+b.ud)],['<b>Toplam vergi</b>','<b>'+F(a.gv)+'</b>','<b>'+F(b.vergi)+'</b>'],['<b>Toplam yük (vergi + ek maliyet)</b>','<b>'+F(a.gv)+'</b>','<b>'+F(b.yuk)+'</b>'],['Sahip / ortakların eline geçen',F(a.net),F(b.eline)],['Şirkette kalan','–',F(b.R)]];
+  var R=[['Vergi ve işletme maliyeti öncesi kâr',F(K),F(K)],['Yıllık işletme maliyeti (gider)',F(Ms),F(E)],['Ortak müdür ücreti (gider)','–',W?F(W):'0,00'],['Vergi matrahı',F(a.m),F(b.m)],['Gelir vergisi / kurumlar vergisi',F(a.gv),F(b.kv)],['Dağıtılan kâr payı (brüt)','–',F(b.D)],['Kâr payı stopajı','–',F(b.sto)],
+   ['Yıllık beyan farkı (kâr payı)','–',b.bey?(b.ek>=0?F(b.ek)+' ek vergi':F(-b.ek)+' mahsup / iade'):'beyan gerekmez'],['Ücret gelir ve damga vergisi','–',F(b.ug+b.ud)],['<b>Toplam vergi</b>','<b>'+F(a.gv)+'</b>','<b>'+F(b.vergi)+'</b>'],['<b>Toplam yük (vergi + işletme maliyeti)</b>','<b>'+F(a.yuk)+'</b>','<b>'+F(b.yuk)+'</b>'],['Kuruluş maliyeti (ilk yıl, tek seferlik)',F(Kus),F(Kul)],['Sahip / ortakların eline geçen',F(a.net),F(b.eline)],['Şirkette kalan','–',F(b.R)]];
   el('s-tab').innerHTML=R.map(function(r){return '<tr><td>'+r[0]+'</td><td class="sag">'+r[1]+'</td><td class="sag">'+r[2]+'</td></tr>'}).join('');
   var Ks=[250000,500000,750000,1000000,1500000,2000000,3000000,5000000,7500000,10000000,15000000,20000000],veri=[];
   if(Ks.indexOf(K)<0&&K>=100000&&K<=50000000){Ks.push(K);Ks.sort(function(x,y){return x-y})}
-  Ks.forEach(function(k){var sa=sahis(k),li=limited(k,o,n,W,E,kv,st),lk=limited(k,0,n,W,E,kv,st);veri.push({K:k,s:sa.gv/k,l:li.yuk/k,k:lk.yuk/k,sv:sa.gv,lv:li.yuk,kv:lk.yuk})});
+  Ks.forEach(function(k){var sa=sahis(k,Ms),li=limited(k,o,n,W,E,kv,st),lk=limited(k,0,n,W,E,kv,st);veri.push({K:k,s:sa.yuk/k,l:li.yuk/k,k:lk.yuk/k,sv:sa.yuk,lv:li.yuk,kv:lk.yuk})});
   el('s-sen').innerHTML=veri.map(function(d){var b=d.K===K?'<b>':'',e=d.K===K?'</b>':'';return '<tr><td>'+b+F(d.K,0)+' TL'+e+'</td><td class="sag">'+F(d.sv,0)+'</td><td class="sag">%'+F(d.s*100,1)+'</td><td class="sag">'+F(d.lv,0)+'</td><td class="sag">%'+F(d.l*100,1)+'</td><td class="sag">%'+F(d.k*100,1)+'</td></tr>'}).join('');
   son=veri;grafik(veri)}
- ['s-kar','s-dag','s-ort','s-ucr','s-ek','s-kv','s-st'].forEach(function(i){el(i).addEventListener('input',hes)});
- el('s-ornek').addEventListener('click',function(){el('s-kar').value='3.000.000,00';el('s-dag').value='100';el('s-ort').value='1';el('s-ucr').value='';el('s-ek').value='';hes()});
+ document.querySelector('.hm-kart').addEventListener('input',hes);document.querySelector('.hm-kart').addEventListener('change',hes);
+ el('s-ornek').addEventListener('click',function(){var D={'s-ciro':'12.000.000','s-gid':'6.500.000','s-per':'4','s-pu':'45.000','s-kar':'','s-dag':'100','s-ort':'1','s-ucr':'','s-ks':'15.000','s-kl':'35.000','s-ms':'90.000','s-ek':'150.000'};for(var k in D)el(k).value=D[k];el('s-sgk').value='0.2175';hes()});
  el('s-pdf').addEventListener('click',function(){HM.pdf('Şahıs şirketi mi, limited şirket mi?')});
  var zt;window.addEventListener('resize',function(){clearTimeout(zt);zt=setTimeout(function(){if(son)grafik(son)},150)});
  hes();})();
@@ -571,8 +587,8 @@ HM.pbSecenek=function(sec){return HM.PB.map(function(p){return '<option value="'
     {b:'Büro',l:[['Büro ve oda bilgileri','/hakkimizda/#hak-buro'],['İletişim ve konum','/iletisim/'],['Okuyucu soruları','/okuyucu-sorulari/'],['Erişilebilirlik','/erisilebilirlik/']]},
     {b:'Yasal bilgiler',l:[['KVKK aydınlatma metni','/kvkk-ve-cerezler/#kvkk'],['Çerez politikası','/kvkk-ve-cerezler/#cerez']]}]},
   '/pratik-bilgiler/':{t:'Hesaplama Merkezi',g:'SNS İş Dünyası Hesaplama Merkezi',a:'Dokuz kategoride hesaplama, analiz ve karar destek araçları; her araçta formül ve kaynak gösterilir.',h:'/hesaplama-merkezi/',
-    c:[['Dış ticaret ve lojistik','İthalat, ihracat, navlun','/hesaplama-merkezi/#k-dis-ticaret','dis'],['Vergi ve muhasebe','Vergiler, oranlar, beyan','/hesaplama-merkezi/#k-vergi','vergi'],['Finans ve yatırım','Nakit akışı, oranlar, değerleme','/hesaplama-merkezi/#k-finans','finans'],['Personel ve SGK','Maaş, izin, işsizlik maaşı','/hesaplama-merkezi/#k-personel','personel'],['Şirket yönetimi','Kâr dağıtımı, şahıs/limited','/hesaplama-merkezi/#k-sirket','sirket'],['Uluslararası vergilendirme','Stopaj, anlaşmalar, gross-up','/hesaplama-merkezi/#k-uluslararasi','ulus'],['Gayrimenkul ve araç','Kira vergisi, değer artışı, amortisman','/hesaplama-merkezi/#k-gayrimenkul','gayri'],['Belge ve dilekçeler','Formlar ve şablonlar','/hesaplama-merkezi/#k-belge','belge'],['Pratik bilgiler','Takvim, oranlar, mevzuat','/hesaplama-merkezi/#k-pratik','pratik']],
-    s:[['Kredi hesaplama','/hesaplama-merkezi/kredi-hesaplama/'],['Şahıs mı, limited mi?','/hesaplama-merkezi/sahis-limited-karsilastirma/'],['Araç almak mı, kiralamak mı?','/hesaplama-merkezi/arac-al-kirala/'],['Kâr dağıtımı ve temettü vergisi','/hesaplama-merkezi/kar-dagitimi/'],['Vergi borcu taksitlendirme','/hesaplama-merkezi/vergi-borcu-taksitlendirme/'],['KDV tevkifatı','/hesaplama-merkezi/kdv-tevkifati/'],['İthalat maliyet tahmini','/hesaplama-merkezi/ithalat-maliyeti/'],['Telefona uygulama olarak ekle','/hesaplama-merkezi/?kur=1']],k:[]}
+    c:[['Dış ticaret ve lojistik','İthalat, ihracat, navlun','/hesaplama-merkezi/#k-dis-ticaret','dis'],['Vergi ve muhasebe','Vergiler, oranlar, beyan','/hesaplama-merkezi/#k-vergi','vergi'],['Finans ve yatırım','Nakit akışı, oranlar, değerleme','/hesaplama-merkezi/#k-finans','finans'],['Personel ve SGK','Maaş, izin, işsizlik maaşı','/hesaplama-merkezi/#k-personel','personel'],['Şirket yönetimi','Kâr dağıtımı, şahıs/limited','/hesaplama-merkezi/#k-sirket','sirket'],['Uluslararası vergilendirme','Stopaj, gross-up, iş kurma','/hesaplama-merkezi/#k-uluslararasi','ulus'],['Gayrimenkul ve araç','Kira vergisi, değer artışı, amortisman','/hesaplama-merkezi/#k-gayrimenkul','gayri'],['Belge ve dilekçeler','Formlar ve şablonlar','/hesaplama-merkezi/#k-belge','belge'],['Pratik bilgiler','Takvim, oranlar, mevzuat','/hesaplama-merkezi/#k-pratik','pratik']],
+    s:[['Kredi hesaplama','/hesaplama-merkezi/kredi-hesaplama/'],['Şahıs mı, limited mi?','/hesaplama-merkezi/sahis-limited-karsilastirma/'],['Araç almak mı, kiralamak mı?','/hesaplama-merkezi/arac-al-kirala/'],['Kâr dağıtımı ve temettü vergisi','/hesaplama-merkezi/kar-dagitimi/'],['Şirketimden nasıl para çekmeliyim?','/hesaplama-merkezi/sirketten-para-cekme/'],['Şirketim ne kadar eder?','/hesaplama-merkezi/sirketim-ne-kadar-eder/'],['Vergi borcu taksitlendirme','/hesaplama-merkezi/vergi-borcu-taksitlendirme/'],['KDV tevkifatı','/hesaplama-merkezi/kdv-tevkifati/'],['İthalat maliyet tahmini','/hesaplama-merkezi/ithalat-maliyeti/'],['Telefona uygulama olarak ekle','/hesaplama-merkezi/?kur=1']],k:[]}
  };
  var IK={dis:'<path d="M3 16l2.2 4h13.6L21 16z"/><path d="M5 16v-5h14v5"/><path d="M8 11V7.5h8V11"/><path d="M12 4.5v3"/>',vergi:'<path d="M3 9.5h18L12 4z"/><path d="M5.5 9.5v8M9.8 9.5v8M14.2 9.5v8M18.5 9.5v8"/><path d="M3 20.5h18"/>',finans:'<path d="M5 20v-7h3.5v7M10.25 20V5h3.5v15M15.5 20v-10H19v10"/><path d="M3 20.5h18"/>',personel:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.2" cy="9" r="2.5"/><path d="M16.3 14.3c2.7.4 4.7 2.8 4.7 5.7"/>',sirket:'<path d="M4.5 21V5.5l8-2.5v18"/><path d="M12.5 9.5h7v11.5"/><path d="M3 21h18"/><path d="M7.5 8.5h2M7.5 12.5h2M7.5 16.5h2M15 13h2M15 17h2"/>',ulus:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/>',gayri:'<path d="M3 11.5l9-7.5 9 7.5"/><path d="M5.5 9.8V20h13V9.8"/><path d="M10 20v-5.5h4V20"/>',belge:'<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h7M9 16h5"/>',pratik:'<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M7.5 13.5h2M11 13.5h2M14.5 13.5h2M7.5 17h2M11 17h2"/>'};
  var ok='<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';

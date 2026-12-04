@@ -1,0 +1,76 @@
+<!--META {"yol":"/hesaplama-merkezi/gercek-vergi-yuku/","baslik":"Şirketimin gerçek vergi yükü: kurumlar vergisi, asgari vergi, KKEG ve diğer vergilerle efektif oran · SNS İş Dünyası Hesaplama Merkezi","aciklama":"Ticari kâr, kanunen kabul edilmeyen giderler, istisna ve indirimler, geçmiş yıl zararları, yurt içi asgari kurumlar vergisi, SGK işveren payı, damga, emlak ve diğer vergiler ile kâr payı stopajı dahil şirketinizin gerçek vergi yükünü ve efektif oranını hesaplayın."} -->
+<section class="hm">
+<p class="hm-yol"><a href="/hesaplama-merkezi/">Hesaplama Merkezi</a> › <a href="/hesaplama-merkezi/#k-vergi">Vergi ve muhasebe</a> › Gerçek vergi yükü</p>
+<!--PDFBASLIK-->
+<p class="hm-ust">Hesaplama Merkezi · Vergi ve muhasebe</p>
+<h1>Şirketimin gerçek vergi yükü</h1>
+<p class="hm-giris">Kurumlar vergisi oranı %25 olsa da şirketin gerçekte ödediği vergi; kanunen kabul edilmeyen giderler, istisnalar, geçmiş yıl zararları, asgari kurumlar vergisi, gider olarak ödenen diğer vergiler ve kâr dağıtımındaki stopajla farklılaşır. Tutarlarınızı girin; kurumlar vergisinin efektif oranını ve devlete giden toplam payı görün.</p>
+<div class="hm-kart">
+<h2 style="margin-top:0">Kurumlar vergisi</h2>
+<div class="hm-ayar">
+<label>Ticari bilanço kârı, vergi öncesi (TL, ±)<input id="g-tk" inputmode="decimal" placeholder="0,00"></label>
+<label>Kanunen kabul edilmeyen giderler (TL)<input id="g-kk" inputmode="decimal" placeholder="0,00"></label>
+<label>Asgari vergide de düşülen istisnalar: iştirak kazancı vb. (TL)<input id="g-ia" inputmode="decimal" placeholder="0,00"></label>
+<label>Asgari vergide düşülmeyen istisna ve indirimler: yatırım indirimi, yurt dışı kazanç vb. (TL)<input id="g-ib" inputmode="decimal" placeholder="0,00"></label>
+<label>Mahsup edilecek geçmiş yıl zararları (TL)<input id="g-gz" inputmode="decimal" placeholder="0,00"></label>
+<label>Kurumlar vergisi oranı (%)<input id="g-kv" inputmode="decimal" value="25"></label>
+<label>Asgari kurumlar vergisi<select id="g-akv"><option value="1">Uygulanır</option><option value="0">Uygulanmaz (kuruluşun ilk 3 hesap dönemi vb.)</option></select></label>
+</div>
+<h2>Gider olarak ödenen diğer vergi ve yükler (yıllık)</h2>
+<div class="hm-ayar">
+<label>SGK işveren payı ve işsizlik primi (TL)<input id="g-sgk" inputmode="decimal" placeholder="0,00"></label>
+<label>Damga vergisi (TL)<input id="g-dv" inputmode="decimal" placeholder="0,00"></label>
+<label>Emlak vergisi, MTV, harçlar (TL)<input id="g-em" inputmode="decimal" placeholder="0,00"></label>
+<label>BSMV, KKDF ve diğer (TL)<input id="g-bs" inputmode="decimal" placeholder="0,00"></label>
+</div>
+<p class="hm-not">Bu kalemler ticari kârı zaten azaltmıştır; araç bunları devlete giden pay olarak ayrıca gösterir. Gelir vergisi stopajları (ücret, kira, serbest meslek) çalışana veya hak sahibine ait vergi olduğundan dahil edilmez.</p>
+<h2>Kâr dağıtımı</h2>
+<div class="hm-ayar">
+<label>Net kârın dağıtılacak kısmı (%)<input id="g-dg" inputmode="decimal" value="0"></label>
+<label>Kâr payı stopajı (%)<input id="g-st" inputmode="decimal" value="15"></label>
+</div>
+<div class="hm-dugmeler"><button type="button" class="hm-btn" id="g-ornek">Örnek veriyle doldur</button></div></div>
+<h2>Sonuç</h2>
+<div class="hm-izgara" aria-live="polite">
+<div class="hm-kutu"><small>Ödenecek kurumlar vergisi</small><b id="r-kv">–</b><span id="r-kv-alt"></span></div>
+<div class="hm-kutu"><small>Kurumlar vergisinin efektif oranı</small><b id="r-ef">–</b><span id="r-ef-alt"></span></div>
+<div class="hm-kutu"><small>KKEG'nin vergi maliyeti</small><b id="r-kk">–</b><span id="r-kk-alt"></span></div>
+<div class="hm-kutu vurgu"><small>Gerçek toplam vergi yükü</small><b id="r-top">–</b><span id="r-top-alt"></span></div>
+</div>
+<div id="g-graf"></div>
+<h2>Hesap tablosu</h2>
+<div class="hm-tablo-kap"><table class="hm-tablo" style="min-width:0"><caption class="sr">Kurumlar vergisi ve asgari kurumlar vergisi hesabı</caption><thead><tr><th>Kalem</th><th class="sag">Kurumlar vergisi</th><th class="sag">Asgari kurumlar vergisi</th></tr></thead><tbody id="g-tab"></tbody></table></div>
+<div class="hm-tablo-kap"><table class="hm-tablo" style="min-width:0"><caption class="sr">Toplam vergi yükü</caption><tbody id="g-tab2"></tbody></table></div>
+<div class="hm-dugmeler"><button type="button" class="hm-btn ana" id="g-pdf">PDF olarak kaydet</button></div>
+<h2>Nasıl hesaplanır?</h2>
+<div class="hm-formul"><b>Kurumlar vergisi matrahı</b> <code>= ticari kâr + KKEG − istisna ve indirimler − geçmiş yıl zararları</code><br><b>Asgari kurumlar vergisi matrahı</b> <code>= ticari kâr + KKEG − asgari vergide düşülebilen istisnalar − geçmiş yıl zararları</code>, oran %10; ödenecek vergi ikisinden yüksek olanıdır<br><b>Efektif oran</b> <code>= ödenecek kurumlar vergisi ÷ ticari kâr</code><br><b>Gerçek toplam vergi yükü</b> <code>= (kurumlar vergisi + diğer vergi ve yükler + kâr payı stopajı) ÷ (ticari kâr + diğer vergi ve yükler)</code>; yani vergiler ödenmeden önceki kazancın devlete giden payı</div>
+<div class="hm-uyari">Asgari kurumlar vergisinde hangi istisna ve indirimlerin düşülebileceği KVK md. 32/C'de sınırlı olarak sayılmıştır; yatırım indirimi gibi kalemler düşülemez. Geçmiş yıl zararlarının asgari vergi matrahından düşülmesini engelleyen tebliğ hükmü Danıştay kararıyla iptal edildiği için araç geçmiş yıl zararlarını her iki hesapta da düşer. Yeni kurulan şirketler ilk üç hesap döneminde asgari vergi hesaplamaz. Teşvik belgeli yatırımlarda indirimli kurumlar vergisi ve geçici vergi mahsubu bu hesabın dışındadır. Araç bilgilendirme amaçlıdır.</div>
+<ul class="hm-kaynak"><li>5520 sayılı Kurumlar Vergisi Kanunu md. 6 (safi kurum kazancı), 9 (zarar mahsubu), 11 (kanunen kabul edilmeyen giderler), 32 (%25), 32/C (yurt içi asgari kurumlar vergisi, %10)</li><li>Kurumlar Vergisi Genel Tebliği (Seri No: 23 ve 25) ve Danıştay kararı (25.11.2025, E.2024/5700, K.2025/4831): geçmiş yıl zararları</li><li>193 sayılı Gelir Vergisi Kanunu md. 94/6-b (kâr payı stopajı %15)</li></ul>
+<!--PDFALT-->
+</section>
+<style>
+.gy{margin:6px 0 18px}.gy-bas{font:600 14px Manrope,sans-serif;color:#2B2F33;margin:0 0 8px}
+.gy-cub{display:flex;gap:2px;height:24px;border-radius:4px;overflow:hidden;background:#FFFFFF}.gy-cub span{display:block;height:100%;min-width:2px}
+.gy-lej{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font:500 13px/1.4 Manrope,sans-serif;color:#2B2F33}.gy-lej i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+</style>
+<script>
+(function(){var S=HM.sayi,F=HM.f,el=function(i){return document.getElementById(i)};
+ function v(i){var x=S(el(i).value);return isFinite(x)?x:0}
+ function hes(){var tk=v('g-tk'),kk=v('g-kk'),ia=v('g-ia'),ib=v('g-ib'),gz=v('g-gz'),kvo=v('g-kv')/100,akv=el('g-akv').value==='1',dig=v('g-sgk')+v('g-dv')+v('g-em')+v('g-bs'),dg=Math.min(100,Math.max(0,v('g-dg')))/100,sto=v('g-st')/100;
+  if(!tk&&!kk){['r-kv','r-ef','r-kk','r-top'].forEach(function(i){el(i).textContent='–';el(i+'-alt').textContent=''});el('g-tab').innerHTML='<tr><td colspan="3" style="color:#666C72">Ticari kâr girildiğinde hesap listelenir.</td></tr>';el('g-tab2').innerHTML='';el('g-graf').innerHTML='';return}
+  var k0=tk+kk,m1=Math.max(0,k0-ia-ib-gz),kv1=m1*kvo,m2=Math.max(0,k0-ia-gz),kv2=akv?m2*0.10:0,kv=Math.max(kv1,kv2),fark=kv-kv1,nk=tk-kv,dag=Math.max(0,nk)*dg,st=dag*sto,top=kv+dig+st,taban=tk+dig;
+  el('r-kv').textContent=F(kv)+' TL';el('r-kv-alt').textContent=fark>0.5?'asgari vergi devrede: normal hesaba göre +'+F(fark)+' TL':'normal hesap; asgari vergi '+(akv?'daha düşük':'uygulanmıyor');
+  el('r-ef').textContent=tk>0?'%'+F(kv/tk*100,1):'–';el('r-ef-alt').textContent='yasal oran %'+F(kvo*100,0)+(tk>0?(kv/tk>kvo?' · KKEG oranı yükseltiyor':' · istisna/zarar oranı düşürüyor'):'');
+  el('r-kk').textContent=F(kk*kvo)+' TL';el('r-kk-alt').textContent=kk?F(kk,0)+' TL KKEG × %'+F(kvo*100,0):'KKEG yok';
+  el('r-top').textContent=taban>0?'%'+F(top/taban*100,1):'–';el('r-top-alt').textContent=F(top,0)+' TL devlete · '+F(taban-top,0)+' TL şirkette ve ortakta';
+  var R=[['Ticari bilanço kârı',F(tk),F(tk)],['+ Kanunen kabul edilmeyen giderler',F(kk),F(kk)],['− Asgari vergide de düşülen istisnalar',F(ia),F(ia)],['− Diğer istisna ve indirimler',F(ib),'düşülmez'],['− Geçmiş yıl zararları',F(Math.min(gz,Math.max(0,k0-ia-ib))),F(Math.min(gz,Math.max(0,k0-ia)))],['Matrah',F(m1),akv?F(m2):'–'],['Oran','%'+F(kvo*100,0),akv?'%10':'–'],['<b>Hesaplanan vergi</b>','<b>'+F(kv1)+'</b>','<b>'+(akv?F(kv2):'–')+'</b>']];
+  el('g-tab').innerHTML=R.map(function(r){return '<tr><td>'+r[0]+'</td><td class="sag">'+r[1]+'</td><td class="sag">'+r[2]+'</td></tr>'}).join('')+'<tr><td colspan="3"><b>Ödenecek kurumlar vergisi: '+F(kv)+' TL</b> ('+(fark>0.5?'asgari kurumlar vergisi':'normal hesap')+')</td></tr>';
+  var R2=[['Kurumlar vergisi',kv],['SGK işveren payı ve işsizlik primi',v('g-sgk')],['Damga vergisi',v('g-dv')],['Emlak vergisi, MTV, harçlar',v('g-em')],['BSMV, KKDF ve diğer',v('g-bs')],['Kâr payı stopajı ('+F(dg*100,0)+'% dağıtım)',st]];
+  el('g-tab2').innerHTML=R2.map(function(r){return '<tr><td>'+r[0]+'</td><td class="sag">'+F(r[1])+'</td><td class="sag">'+(taban>0?'%'+F(r[1]/taban*100,1):'–')+'</td></tr>'}).join('')+'<tr><td><b>Devlete giden toplam</b></td><td class="sag"><b>'+F(top)+'</b></td><td class="sag"><b>'+(taban>0?'%'+F(top/taban*100,1):'–')+'</b></td></tr><tr><td>Vergiler öncesi kazanç (ticari kâr + diğer vergi ve yükler)</td><td class="sag">'+F(taban)+'</td><td></td></tr>';
+  if(taban>0){var P=[['Kurumlar vergisi',kv,'#C98A1B'],['Diğer vergi ve yükler',dig,'#E2B866'],['Kâr payı stopajı',st,'#3D6FB0'],['Şirkette ve ortakta kalan',Math.max(0,taban-top),'#1FA86D']].filter(function(p){return p[1]>0.5});
+   el('g-graf').innerHTML='<div class="gy"><p class="gy-bas">Vergiler öncesi kazancın dağılımı</p><div class="gy-cub" role="img" aria-label="'+P.map(function(p){return p[0]+' '+F(p[1],0)+' TL'}).join(', ')+'">'+P.map(function(p){return '<span style="flex:'+p[1]+';background:'+p[2]+'"></span>'}).join('')+'</div><div class="gy-lej">'+P.map(function(p){return '<span><i style="background:'+p[2]+'"></i>'+p[0]+': '+F(p[1],0)+' TL (%'+F(p[1]/taban*100,1)+')</span>'}).join('')+'</div></div>'}else el('g-graf').innerHTML=''}
+ document.querySelector('.hm-kart').addEventListener('input',hes);document.querySelector('.hm-kart').addEventListener('change',hes);
+ el('g-ornek').addEventListener('click',function(){var D={'g-tk':'10.000.000','g-kk':'800.000','g-ia':'500.000','g-ib':'6.000.000','g-gz':'1.000.000','g-kv':'25','g-sgk':'2.400.000','g-dv':'120.000','g-em':'180.000','g-bs':'90.000','g-dg':'50','g-st':'15'};for(var k in D)el(k).value=D[k];el('g-akv').value='1';hes()});
+ el('g-pdf').addEventListener('click',function(){HM.pdf('Şirketimin gerçek vergi yükü')});
+ hes();})();
+</script>

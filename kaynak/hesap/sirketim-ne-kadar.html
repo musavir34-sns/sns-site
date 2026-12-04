@@ -1,0 +1,82 @@
+<!--META {"yol":"/hesaplama-merkezi/sirketim-ne-kadar-eder/","baslik":"Şirketim ne kadar eder? Ciro, EBITDA ve sektör çarpanlarıyla değer aralığı · SNS İş Dünyası Hesaplama Merkezi","aciklama":"Sektörünüzü seçin; ciro, FAVÖK (EBITDA), reel büyüme ve net borçla şirketinizin tahmini değer aralığını görün. Sektör çarpanları Damodaran (Ocak 2026) verisine dayanır; halka açık olmama ve ölçek iskontosu ayarlanabilir."} -->
+<section class="hm">
+<p class="hm-yol"><a href="/hesaplama-merkezi/">Hesaplama Merkezi</a> › <a href="/hesaplama-merkezi/#k-finans">Finans ve yatırım</a> › Şirketim ne kadar eder?</p>
+<!--PDFBASLIK-->
+<p class="hm-ust">Hesaplama Merkezi · Finans</p>
+<h1>Şirketim ne kadar eder?</h1>
+<p class="hm-giris">Sektörünüzü seçin, ciro ve FAVÖK (EBITDA) tutarınızı, beklenen reel büyümeyi ve net borcunuzu girin; şirketinizin tahmini değer aralığını görün. Hesap, sektörün firma değeri / FAVÖK ve firma değeri / satış çarpanlarını kullanır; halka açık olmayan bir KOBİ için iskontolar uygulanır. Ayrıntılı analiz için <a href="/hesaplama-merkezi/sirket-degerleme/">şirket değerleme</a> aracını (indirgenmiş nakit akışı dahil) kullanın.</p>
+<div class="hm-kart"><div class="hm-ayar">
+<label>Sektör<select id="w-sek"></select></label>
+<label>Yıllık ciro, KDV hariç (TL)<input id="w-c" inputmode="decimal" placeholder="0,00"></label>
+<label>Yıllık FAVÖK / EBITDA (TL, ±)<input id="w-e" inputmode="decimal" placeholder="0,00"></label>
+<label>Beklenen yıllık reel büyüme, enflasyon hariç (%)<input id="w-g" inputmode="decimal" value="5"></label>
+<label>Net borç: finansal borçlar − nakit (TL, ±)<input id="w-nb" inputmode="decimal" placeholder="0,00"></label>
+<label>Değerlenen pay oranı (%)<input id="w-pay" inputmode="decimal" value="100"></label>
+</div>
+<details class="hm-acilir"><summary>Çarpanlar ve iskontolar</summary>
+<div class="hm-ayar">
+<label>Firma değeri / FAVÖK çarpanı (baz)<input id="w-me" inputmode="decimal"></label>
+<label>Firma değeri / satış çarpanı (baz)<input id="w-ms" inputmode="decimal"></label>
+<label>Halka açık olmama (likidite) iskontosu (%)<input id="w-li" inputmode="decimal" value="30"></label>
+<label>Ölçek ve ülke riski iskontosu (%)<input id="w-ul" inputmode="decimal" value="30"></label>
+</div>
+<p class="hm-not" id="w-cnot"></p>
+</details>
+<div class="hm-dugmeler"><button type="button" class="hm-btn" id="w-ornek">Örnek veriyle doldur</button></div></div>
+<h2>Sonuç</h2>
+<div class="hm-izgara" aria-live="polite">
+<div class="hm-kutu vurgu"><small id="r-d-bas">Tahmini özkaynak değeri</small><b id="r-d">–</b><span id="r-d-alt"></span></div>
+<div class="hm-kutu"><small>Firma değeri (borç dahil)</small><b id="r-fd">–</b><span id="r-fd-alt"></span></div>
+<div class="hm-kutu"><small>Uygulanan FAVÖK çarpanı</small><b id="r-m">–</b><span id="r-m-alt"></span></div>
+<div class="hm-kutu"><small>FAVÖK marjınız</small><b id="r-mj">–</b><span id="r-mj-alt"></span></div>
+</div>
+<div id="w-graf"></div>
+<h2>Hesap adımları</h2>
+<div class="hm-tablo-kap"><table class="hm-tablo" style="min-width:0"><caption class="sr">Değer hesabının adımları</caption><tbody id="w-tab"></tbody></table></div>
+<div class="hm-dugmeler"><button type="button" class="hm-btn ana" id="w-pdf">PDF olarak kaydet</button></div>
+<h2>Nasıl hesaplanır?</h2>
+<div class="hm-formul"><b>Uygulanan çarpan</b> <code>= baz çarpan × (1 − likidite iskontosu) × (1 − ölçek ve ülke iskontosu) × büyüme düzeltmesi</code><br><b>Büyüme düzeltmesi</b> reel büyüme %5'in üzerindeki her puan için +%3, altındaki her puan için −%3; en az 0,80, en çok 1,30<br><b>FAVÖK yöntemi</b> <code>firma değeri = FAVÖK × uygulanan çarpan</code>, aralık ±%15<br><b>Satış yöntemi</b> <code>firma değeri = ciro × uygulanan satış çarpanı × (FAVÖK marjınız ÷ sektör faaliyet marjı)</code>, marj düzeltmesi 0,5–1,5 aralığında; FAVÖK pozitifse ağırlığı %25<br><b>Özkaynak değeri</b> <code>= firma değeri − net borç</code>, ardından pay oranı uygulanır</div>
+<div class="hm-uyari">Sonuç bir ön tahmindir, değerleme raporu değildir. Baz çarpanlar ABD'de halka açık şirketlerin Ocak 2026 sektör değerleridir; Türkiye'deki halka açık olmayan, daha küçük ölçekli şirketlere doğrudan uygulanamaz, bu nedenle iskontolar ayarlanabilir bırakılmıştır. Gerçek alım satımlarda müşteri yoğunluğu, ortaklara bağımlılık, kayıt dışılık, vergi riskleri, sözleşmeler ve sektördeki emsal işlemler değeri belirgin biçimde değiştirir. Pay devri, birleşme veya ayni sermaye işlemlerinde bağımsız değerleme ya da bilirkişi raporu gerekir.</div>
+<ul class="hm-kaynak"><li>Aswath Damodaran, NYU Stern: Enterprise Value Multiples by Sector (US) ve Price and Value to Sales Ratios by Sector (US), Ocak 2026 verisi</li><li>Uluslararası Değerleme Standartları (UDS/IVS 105): pazar yaklaşımı</li></ul>
+<!--PDFALT-->
+</section>
+<style>
+.wr{margin:10px 0 18px}.wr-sat{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center;margin:12px 0;font:500 14px Manrope,sans-serif;color:#2B2F33}
+.wr-eks{position:relative;height:26px;background:#FFFFFF;border-radius:4px}.wr-eks span{position:absolute;top:5px;height:16px;border-radius:4px}
+.wr-eks em{position:absolute;top:0;font:600 12px Manrope,sans-serif;color:#2B2F33;font-style:normal;white-space:nowrap;transform:translateY(-110%)}
+.wr-alt{display:flex;justify-content:space-between;font:500 12px Manrope,sans-serif;color:#666C72;margin-left:162px}
+@media (max-width:560px){.wr-sat{grid-template-columns:1fr;gap:18px}.wr-alt{margin-left:0}}
+</style>
+<script>
+(function(){var S=HM.sayi,F=HM.f,el=function(i){return document.getElementById(i)};
+ var SEK=[['Bilişim hizmetleri',14.10,1.48,7.63],['Bilgi hizmetleri',11.50,2.21,12.45],['Eğitim',9.26,1.99,13.54],['Eğlence, medya ve prodüksiyon',19.41,4.33,10.38],['Elektrikli ekipman',24.59,4.42,9.75],['Gayrimenkul geliştirme',10.23,3.03,21.19],['Gemi inşa ve denizcilik',7.95,1.74,13.52],['Gıda üretimi',10.01,1.47,10.77],['Gıda toptan ticareti',11.08,0.46,2.55],['Hazır giyim ve tekstil',10.30,1.59,9.89],['İş ve tüketici hizmetleri',14.26,2.53,12.32],['Kimya',8.57,0.85,2.86],['Makine',16.22,3.43,16.06],['Market ve gıda perakendesi',8.94,0.49,1.85],['Mühendislik ve inşaat',17.18,1.74,6.75],['Otel ve turizm',14.93,4.33,16.44],['Otomotiv yan sanayi',6.43,0.82,5.80],['Perakende (genel)',17.38,2.11,6.50],['Reklam ve iletişim',12.00,2.12,10.05],['Restoran ve yeme içme',17.49,4.17,13.79],['Sağlık destek hizmetleri',11.17,0.46,2.99],['Çelik',11.59,1.17,4.11],['Taşımacılık ve lojistik',12.55,1.64,7.64],['Karayolu taşımacılığı',10.41,1.74,7.31],['Toptan ticaret ve dağıtım',13.71,1.89,10.32],['Yapı malzemeleri',11.61,2.05,12.80],['Yazılım',24.48,11.41,33.21],['Tüm piyasa ortalaması',19.73,3.97,12.75]];
+ var SON=SEK.pop();SEK.sort(function(a,b){return a[0].localeCompare(b[0],'tr')});SEK.push(SON);
+ el('w-sek').innerHTML=SEK.map(function(s,i){return '<option value="'+i+'">'+s[0]+'</option>'}).join('');el('w-sek').value=String(SEK.length-1);
+ function v(i){var x=S(el(i).value);return isFinite(x)?x:0}
+ function kisa(x){var a=Math.abs(x),s=x<0?'−':'';if(a>=1e9)return s+F(a/1e9,1)+' Mr';if(a>=1e6)return s+F(a/1e6,1)+' Mn';if(a>=1e3)return s+F(a/1e3,0)+' bin';return s+F(a,0)}
+ function sekDoldur(){var s=SEK[+el('w-sek').value];el('w-me').value=F(s[1],2);el('w-ms').value=F(s[2],2);el('w-cnot').textContent=s[0]+' için baz değerler: firma değeri / FAVÖK '+F(s[1],2)+', firma değeri / satış '+F(s[2],2)+', sektör faaliyet kâr marjı %'+F(s[3],2)+' (Damodaran, ABD, Ocak 2026). Kendi emsal çarpanınız varsa değiştirebilirsiniz.'}
+ function hes(){var s=SEK[+el('w-sek').value],C=v('w-c'),E=v('w-e'),g=v('w-g'),nb=v('w-nb'),pay=Math.min(100,Math.max(0,v('w-pay')||100))/100,me=v('w-me'),ms=v('w-ms'),li=v('w-li')/100,ul=v('w-ul')/100;
+  var ga=Math.max(0.8,Math.min(1.3,1+0.03*(g-5))),k=(1-li)*(1-ul)*ga,mE=me*k,mS=ms*k,mj=C?E/C:NaN,madj=isFinite(mj)?Math.max(0.5,Math.min(1.5,mj/(s[3]/100))):1;
+  if(!(C>0)&&!(E>0)){['r-d','r-fd','r-m','r-mj'].forEach(function(i){el(i).textContent='–';el(i+'-alt').textContent=''});el('w-graf').innerHTML='';el('w-tab').innerHTML='<tr><td style="color:#666C72">Ciro ve FAVÖK girildiğinde değer aralığı hesaplanır.</td></tr>';return}
+  var M=[];if(E>0)M.push({ad:'FAVÖK yöntemi',a:E*mE*0.85,o:E*mE,u:E*mE*1.15,w:0.75,r:'#157A4F'});
+  if(C>0){var sv=C*mS*madj;M.push({ad:'Satış yöntemi',a:sv*0.85,o:sv,u:sv*1.15,w:E>0?0.25:1,r:'#3D6FB0'})}
+  var top=M.reduce(function(a,m){return a+m.w},0),fdO=M.reduce(function(a,m){return a+m.o*m.w},0)/top,fdA=M.reduce(function(a,m){return a+m.a*m.w},0)/top,fdU=M.reduce(function(a,m){return a+m.u*m.w},0)/top;
+  var dA=(fdA-nb)*pay,dO=(fdO-nb)*pay,dU=(fdU-nb)*pay;
+  el('r-d-bas').textContent=pay<1?'Tahmini değer · %'+F(pay*100,pay*100%1?2:0)+' pay':'Tahmini özkaynak değeri';
+  el('r-d').textContent=kisa(dA)+' – '+kisa(dU)+' TL';el('r-d-alt').textContent='orta nokta '+F(dO,0)+' TL'+(dA<0?' · borç firma değerini aşabiliyor':'');
+  el('r-fd').textContent=kisa(fdA)+' – '+kisa(fdU)+' TL';el('r-fd-alt').textContent='net borç '+F(nb,0)+' TL düşülmeden';
+  el('r-m').textContent=F(mE,2)+'x';el('r-m-alt').textContent='baz '+F(me,2)+'x · iskonto ve büyüme düzeltmesi sonrası';
+  el('r-mj').textContent=isFinite(mj)?'%'+F(mj*100,1):'–';el('r-mj-alt').textContent='sektör faaliyet marjı %'+F(s[3],1)+(isFinite(mj)?(mj*100>s[3]?' · sektörün üzerinde':' · sektörün altında'):'');
+  var lo=Math.min(0,Math.min.apply(null,M.map(function(m){return m.a}))),hi=Math.max.apply(null,M.map(function(m){return m.u}).concat([fdU])),sc=function(x){return (x-lo)/(hi-lo)*100};
+  var R=M.concat([{ad:'Firma değeri aralığı',a:fdA,o:fdO,u:fdU,r:'#2B2F33'}]);
+  el('w-graf').innerHTML='<div class="wr" role="img" aria-label="Firma değeri aralıkları: '+R.map(function(m){return m.ad+' '+F(m.a,0)+' – '+F(m.u,0)+' TL'}).join('; ')+'">'+R.map(function(m){return '<div class="wr-sat"><span>'+m.ad+'</span><div class="wr-eks"><span style="left:'+sc(m.a)+'%;width:'+Math.max(1,sc(m.u)-sc(m.a))+'%;background:'+m.r+'"></span><em style="left:'+Math.min(80,sc(m.a))+'%">'+kisa(m.a)+' – '+kisa(m.u)+'</em></div></div>'}).join('')+'<div class="wr-alt"><span>'+kisa(lo)+' TL</span><span>'+kisa(hi)+' TL</span></div></div>';
+  var T=[['Sektör',s[0]],['Baz FAVÖK çarpanı',F(me,2)+'x'],['Likidite iskontosu','%'+F(li*100,0)],['Ölçek ve ülke iskontosu','%'+F(ul*100,0)],['Büyüme düzeltmesi (reel %'+F(g,1)+')','× '+F(ga,2)],['Uygulanan FAVÖK çarpanı',F(mE,2)+'x'],['Uygulanan satış çarpanı (marj düzeltmesi × '+F(madj,2)+')',F(mS*madj,2)+'x']];
+  M.forEach(function(m){T.push([m.ad+' (ağırlık %'+F(m.w/top*100,0)+')',F(m.o,0)+' TL'])});
+  T.push(['Firma değeri (orta nokta)',F(fdO,0)+' TL'],['− Net borç',F(nb,0)+' TL'],['<b>Özkaynak değeri (orta nokta)</b>','<b>'+F(fdO-nb,0)+' TL</b>']);if(pay<1)T.push(['Pay değeri (%'+F(pay*100,2)+')',F(dO,0)+' TL']);
+  el('w-tab').innerHTML=T.map(function(r){return '<tr><td>'+r[0]+'</td><td class="sag">'+r[1]+'</td></tr>'}).join('')}
+ el('w-sek').addEventListener('change',function(){sekDoldur();hes()});
+ document.querySelector('.hm-kart').addEventListener('input',hes);
+ el('w-ornek').addEventListener('click',function(){el('w-sek').value=String(SEK.findIndex(function(s){return s[0]==='Makine'}));sekDoldur();el('w-c').value='60.000.000';el('w-e').value='9.000.000';el('w-g').value='8';el('w-nb').value='6.000.000';el('w-pay').value='100';el('w-li').value='30';el('w-ul').value='30';hes()});
+ el('w-pdf').addEventListener('click',function(){HM.pdf('Şirketim ne kadar eder?')});
+ sekDoldur();hes();})();
+</script>
