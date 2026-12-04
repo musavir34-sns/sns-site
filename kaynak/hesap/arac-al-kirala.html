@@ -1,0 +1,117 @@
+<!--META {"yol":"/hesaplama-merkezi/arac-al-kirala/","baslik":"Şirkete araç almak mı, kiralamak mı? 2026 binek otomobil karşılaştırması · SNS İş Dünyası Hesaplama Merkezi","aciklama":"Peşin alım, kredili alım ve operasyonel kiralamayı karşılaştırın: 2026 binek otomobil sınırları (amortisman 1.380.000 / 2.600.000 TL, ÖTV+KDV 1.200.000 TL, kira 46.000 TL), %70 gider kısıtı, KDV indirimi, ikinci el satış ve bugünkü değer."} -->
+<section class="hm">
+<p class="hm-yol"><a href="/hesaplama-merkezi/">Hesaplama Merkezi</a> › <a href="/hesaplama-merkezi/#k-gayrimenkul">Gayrimenkul ve araç</a> › Araç almak mı, kiralamak mı?</p>
+<!--PDFBASLIK-->
+<p class="hm-ust">Hesaplama Merkezi · Gayrimenkul ve araç</p>
+<h1>Şirkete araç almak mı, kiralamak mı?</h1>
+<p class="hm-giris">Binek otomobilde peşin alım, kredili alım ve operasyonel kiralamayı aynı süre için karşılaştırın. Araç hesaplamada 2026 gider ve amortisman sınırlarını, %70 gider kısıtını, KDV indirimini, dönem sonunda aracın satışını ve paranın zaman değerini dikkate alır.</p>
+<div class="hm-kart">
+<h2 style="margin-top:0">Araç ve süre</h2>
+<div class="hm-ayar">
+<label>Anahtar teslim fiyat, ÖTV ve KDV dahil (TL)<input id="a-p" inputmode="decimal" placeholder="2.400.000"></label>
+<label>ÖTV oranı (%)<input id="a-otv" inputmode="decimal" placeholder="80"></label>
+<label>Kullanım süresi (yıl, 1–5)<input id="a-n" inputmode="numeric" value="3"></label>
+<label>Süre sonunda tahmini satış bedeli, KDV hariç (TL)<input id="a-r" inputmode="decimal" placeholder="1.600.000"></label>
+<label>ÖTV ve KDV'nin muhasebeleştirilmesi<select id="a-tr"><option value="o">Otomatik (avantajlı olan)</option><option value="g">İlk yıl gider (sınır 1.200.000 TL)</option><option value="m">Maliyete ekle (amortisman sınırı 2.600.000 TL)</option></select></label>
+<label>Yıllık sahiplik giderleri: kasko, trafik sigortası, MTV, bakım (TL)<input id="a-s" inputmode="decimal" placeholder="120.000"></label>
+</div>
+<h2>Kredi (kredili alım için)</h2>
+<div class="hm-ayar">
+<label>Kredi tutarı (TL)<input id="a-l" inputmode="decimal" placeholder="1.200.000"></label>
+<label>Aylık faiz oranı (%)<input id="a-i" inputmode="decimal" placeholder="3,00"></label>
+<label>Vade (ay)<input id="a-v" inputmode="numeric" placeholder="24"></label>
+<label>BSMV (faiz üzerinden %)<input id="a-b" inputmode="decimal" value="5"></label>
+</div>
+<h2>Kiralama</h2>
+<div class="hm-ayar">
+<label>Aylık kira, KDV hariç (TL)<input id="a-k" inputmode="decimal" placeholder="75.000"></label>
+<label>Kiranın yıllık artışı (%)<input id="a-kg" inputmode="decimal" value="25"></label>
+<label>Kiralamada size kalan yıllık giderler (TL)<input id="a-ke" inputmode="decimal" placeholder="0"></label>
+</div>
+<details class="hm-acilir"><summary>Vergi ve finansman varsayımları</summary>
+<div class="hm-ayar">
+<label>Vergi oranı (%)<input id="a-t" inputmode="decimal" value="25"></label>
+<label>İskonto oranı, yıllık (%)<input id="a-d" inputmode="decimal" value="30"></label>
+<label>Fiyat ve sınırların yıllık artışı (%)<input id="a-g" inputmode="decimal" value="25"></label>
+</div>
+<p class="hm-not">Vergi oranı kurumlar için %25; şahıs işletmesinde gelir vergisi diliminizi yazın. İskonto oranı paranın şirketteki alternatif getirisi ya da borçlanma maliyetidir. Fiyat artışı sahiplik giderlerine ve her yıl yeniden değerlenen 46.000 TL kira sınırına uygulanır.</p>
+</details>
+<div class="hm-dugmeler"><button type="button" class="hm-btn" id="a-ornek">Örnek veriyle doldur</button></div></div>
+<h2>Sonuç</h2>
+<div class="hm-izgara" aria-live="polite">
+<div class="hm-kutu" id="k-pesin"><small>Peşin alım</small><b id="r-a">–</b><span id="r-a-alt"></span></div>
+<div class="hm-kutu" id="k-kredi"><small>Kredili alım</small><b id="r-b">–</b><span id="r-b-alt"></span></div>
+<div class="hm-kutu" id="k-kira"><small>Kiralama</small><b id="r-c">–</b><span id="r-c-alt"></span></div>
+<div class="hm-kutu vurgu"><small>En düşük maliyet</small><b id="r-en">–</b><span id="r-en-alt"></span></div>
+</div>
+<p class="hm-not">Kutulardaki tutar, vergi tasarrufu, KDV indirimi ve süre sonundaki satış dahil net maliyetin bugünkü değeridir.</p>
+<div id="a-graf"></div>
+<h2>Yıllara göre net nakit çıkışı</h2>
+<div class="hm-tablo-kap"><table class="hm-tablo" style="min-width:560px"><caption class="sr">Seçeneklere göre yıllık net nakit çıkışı</caption><thead><tr><th>Dönem</th><th class="sag">Peşin alım</th><th class="sag">Kredili alım</th><th class="sag">Kiralama</th></tr></thead><tbody id="a-yil"></tbody><tfoot id="a-top"></tfoot></table></div>
+<p class="hm-not">Parantez içindeki tutarlar net nakit girişidir (vergi tasarrufu veya aracın satışı giderleri aşıyor).</p>
+<h2>Vergi kalemleri</h2>
+<div class="hm-tablo-kap"><table class="hm-tablo" style="min-width:0"><caption class="sr">Seçeneklere göre gider, kanunen kabul edilmeyen gider ve KDV</caption><thead><tr><th>Kalem</th><th class="sag">Peşin alım</th><th class="sag">Kredili alım</th><th class="sag">Kiralama</th></tr></thead><tbody id="a-ver"></tbody></table></div>
+<p class="hm-not" id="a-not"></p>
+<div class="hm-dugmeler"><button type="button" class="hm-btn ana" id="a-pdf">PDF olarak kaydet</button></div>
+<h2>Nasıl hesaplanır?</h2>
+<div class="hm-formul"><b>Alımda KDV</b> binek otomobil alımında ödenen KDV indirilemez; ÖTV ile birlikte ya ilk yıl gider yazılır (toplam 1.200.000 TL'ye kadar) ya da maliyete eklenir<br><b>Amortisman</b> 5 yıl, yıllık %20; gider yazılabilen kısım <code>= amortisman × sınır ÷ amortismana esas bedel</code>; sınır ÖTV ve KDV gider yazıldıysa 1.380.000 TL (vergiler hariç bedel), maliyete eklendiyse 2.600.000 TL<br><b>Sahiplik giderleri ve kredi faizi</b> <code>en fazla %70'i gider</code>; alım yılının faizi maliyete eklenir<br><b>Kira</b> her araç için aylık <code>46.000 TL'ye kadar</code> gider; bu kısmın KDV'si indirilir, aşan kira ve KDV'si kanunen kabul edilmeyen gider<br><b>Süre sonu</b> <code>satış bedeli − vergi × (satış bedeli − net defter değeri)</code><br><b>Bugünkü değer</b> <code>Σ net nakit çıkışı<sub>y</sub> ÷ (1 + iskonto)<sup>y</sup></code></div>
+<div class="hm-uyari">Hesap yıllık dönemlerle yapılır; alımın yıl başında yapıldığı, vergi tasarrufunun aynı yıl gerçekleştiği ve indirilecek KDV'nin hesaplanan KDV'den mahsup edilebildiği varsayılır. Binek otomobilde ilk yıl kıst amortisman uygulanır; alım ayı amortismanı dağıtır, toplamı değiştirmez. Yakıt her seçenekte aynı olduğu için dahil edilmemiştir. Satışta hesaplanacak KDV ve matrahı, finansal kiralama, kamyonet ve ticari araçlar (87.03 dışı) bu hesabın dışındadır; ticari araçlarda gider kısıtı uygulanmaz ve alış KDV'si indirilebilir. Araç bilgilendirme amaçlıdır.</div>
+<ul class="hm-kaynak"><li>193 sayılı Gelir Vergisi Kanunu md. 40/1, 40/5, 40/7 ve 68; 5520 sayılı Kurumlar Vergisi Kanunu md. 8 ve 11: binek otomobil kira, gider ve amortisman sınırları</li><li>332 Seri No.lu Gelir Vergisi Genel Tebliği (RG 31.12.2025): 2026 için aylık kira 46.000 TL, ÖTV+KDV gider 1.200.000 TL, amortisman 1.380.000 / 2.600.000 TL</li><li>3065 sayılı KDV Kanunu md. 30/b (binek otomobil alış KDV'si indirilemez) ve 30/d (kanunen kabul edilmeyen giderlere ait KDV)</li><li>213 sayılı Vergi Usul Kanunu md. 313–320 ve 333 Sıra No.lu VUK Genel Tebliği (binek otomobil faydalı ömrü 5 yıl)</li><li>GİB özelgeleri: aktifleştirmeyi izleyen dönemlerde binek otomobil kredi faizinin en fazla %70'i gider; kira bedeline %70 kısıtı uygulanmaz, aylık tutar sınırı uygulanır</li></ul>
+<p class="hm-not">Parametreler 2026 içindir.</p>
+<!--PDFALT-->
+</section>
+<style>
+.ab{margin:6px 0 18px}.ab-sat{display:grid;grid-template-columns:120px 1fr auto;gap:10px;align-items:center;margin:8px 0;font:500 14px Manrope,sans-serif;color:#2B2F33}
+.ab-cub{height:18px;background:#FFFFFF;border-radius:4px;overflow:hidden}.ab-cub span{display:block;height:100%;border-radius:4px}
+.ab-sat b{font-weight:700;white-space:nowrap}
+@media (max-width:560px){.ab-sat{grid-template-columns:88px 1fr;font-size:13px}.ab-sat b{grid-column:2}}
+</style>
+<script>
+(function(){var S=HM.sayi,F=HM.f,el=function(i){return document.getElementById(i)};
+ var KIRA=46000,OKG=1200000,AL1=1380000,AL2=2600000,KS=0.70,KDV=0.20;
+ function v(i){var x=S(el(i).value);return isFinite(x)?x:0}
+ function kredi(L,r,n,bs){var i=r*(1+bs),T=i>0?L*i/(1-Math.pow(1+i,-n)):L/n,kal=L,y=[];for(var m=1;m<=n;m++){var f=kal*i,ap=T-f;if(m===n)ap=kal;kal-=ap;var k=Math.ceil(m/12);y[k]=y[k]||{od:0,fz:0};y[k].od+=ap+f;y[k].fz+=f;y[k].kal=kal}return y}
+ function satinAl(o){var P=o.P,B0=P/((1+o.otv)*(1+KDV)),OK=P-B0,N=o.N,t=o.t,cf=[],ded=0,kkeg=0,ky=o.kredi||[];
+  var fz1=ky[1]?ky[1].fz:0,gider=o.tr==='g',base=(gider?B0:P)+fz1,lim=gider?AL1:AL2,oran=Math.min(1,lim/base),okg=gider?Math.min(OK,OKG):0;
+  cf[0]=-(P-(o.L||0));
+  for(var y=1;y<=N;y++){var s=o.s*Math.pow(1+o.g,y-1),am=base/5,amD=am*oran,fz=ky[y]&&y>1?ky[y].fz:0,od=ky[y]?ky[y].od:0,d=amD+KS*s+KS*fz+(y===1?okg:0);
+   kkeg+=(am-amD)+(1-KS)*s+(1-KS)*fz+(y===1&&gider?OK-okg:0);ded+=d;
+   var c=-s-od+t*d;
+   if(y===N){var nbv=base*(1-N/5),kal=ky[N]?Math.max(0,ky[N].kal):0;
+    c+=o.R-t*(o.R-nbv)-kal;o._nbv=nbv;o._kal=kal}
+   cf[y]=c}
+  return {cf:cf,ded:ded,kkeg:kkeg,okKkeg:gider?OK-okg:0,base:base,oran:oran,fz:ky.reduce(function(a,x){return a+(x?x.fz:0)},0),kdvInd:0}}
+ function kirala(o){var cf=[0],ded=0,kkeg=0,ind=0;for(var y=1;y<=o.N;y++){var k=o.k*Math.pow(1+o.kg,y-1),lim=KIRA*Math.pow(1+o.g,y-1),dk=Math.min(k,lim)*12,K=k*12,e=o.e*Math.pow(1+o.g,y-1),ki=dk*KDV;
+   ded+=dk+KS*e;kkeg+=(K-dk)*(1+KDV)+(1-KS)*e;ind+=ki;cf[y]=-K*(1+KDV)+ki-e+o.t*(dk+KS*e)}
+  return {cf:cf,ded:ded,kkeg:kkeg,kdvInd:ind}}
+ function bd(cf,d){return cf.reduce(function(a,c,y){return a+c/Math.pow(1+d,y)},0)}
+ function topla(cf){return cf.reduce(function(a,c){return a+c},0)}
+ function hes(){var P=v('a-p'),otv=v('a-otv')/100,N=Math.min(5,Math.max(1,Math.round(v('a-n'))||3)),R=v('a-r'),s=v('a-s'),t=v('a-t')/100,d=v('a-d')/100,g=v('a-g')/100,L=Math.min(v('a-l'),P),ir=v('a-i')/100,vd=Math.round(v('a-v')),bs=v('a-b')/100,k=v('a-k'),kg=v('a-kg')/100,ke=v('a-ke');
+  var bos=function(){['r-a','r-b','r-c','r-en'].forEach(function(i){el(i).textContent='–';el(i+'-alt').textContent=''});el('a-yil').innerHTML='<tr><td colspan="4" style="color:#666C72">Araç fiyatı ve kira girildiğinde karşılaştırma listelenir.</td></tr>';el('a-top').innerHTML='';el('a-ver').innerHTML='';el('a-graf').innerHTML='';el('a-not').textContent=''};
+  if(!(P>0)){bos();return}
+  function al(tr,kr){var o={P:P,otv:otv,N:N,R:R,s:s,t:t,g:g,tr:tr,L:kr?L:0,kredi:kr&&L>0&&vd>0?kredi(L,ir,vd,bs):[]};var r=satinAl(o);r.nbv=o._nbv;r.kal=o._kal;r.bd=bd(r.cf,d);r.tr=tr;return r}
+  function sec(kr){var tr=el('a-tr').value;if(tr!=='o')return al(tr,kr);var x=al('g',kr),y=al('m',kr);return x.bd>=y.bd?x:y}
+  var A=sec(false),B=L>0&&vd>0?sec(true):null,C=k>0?kirala({k:k,kg:kg,e:ke,t:t,g:g,N:N}):null;if(C)C.bd=bd(C.cf,d);
+  function yaz(id,r,ad){if(!r){el(id).textContent='–';el(id+'-alt').textContent=ad;return}el(id).textContent=F(-r.bd,0)+' TL';el(id+'-alt').textContent='nominal net '+F(-topla(r.cf),0)+' TL'+(r.tr?' · ÖTV/KDV '+(r.tr==='g'?'gider':'maliyet'):'')}
+  yaz('r-a',A,'');yaz('r-b',B,'kredi bilgisi girin');yaz('r-c',C,'kira tutarı girin');
+  var S=[['Peşin alım',A,'k-pesin'],['Kredili alım',B,'k-kredi'],['Kiralama',C,'k-kira']].filter(function(x){return x[1]});S.sort(function(a,b){return b[1].bd-a[1].bd});
+  ['k-pesin','k-kredi','k-kira'].forEach(function(i){el(i).style.boxShadow=''});
+  el('r-en').textContent=S[0][0];el('r-en-alt').textContent=S.length>1?'ikinci sıradakinden '+F(S[0][1].bd-S[1][1].bd,0)+' TL daha ucuz (bugünkü değerle)':'karşılaştırma için kira veya kredi girin';
+  el(S[0][2]).style.boxShadow='inset 0 0 0 2px #1FA86D';
+  function nk(x){x=-(x||0);return Math.abs(x)<0.5?'0':x<0?'('+F(-x,0)+')':F(x,0)}
+ var rows=[];for(var y=0;y<=N;y++){rows.push('<tr><td>'+(y===0?'Başlangıç':y+'. yıl'+(y===N?' (satış dahil)':''))+'</td><td class="sag">'+nk(A.cf[y])+'</td><td class="sag">'+(B?nk(B.cf[y]):'–')+'</td><td class="sag">'+(C?nk(C.cf[y]):'–')+'</td></tr>')}
+  el('a-yil').innerHTML=rows.join('');
+  el('a-top').innerHTML='<tr><th scope="row">Nominal toplam</th><td class="sag">'+F(-topla(A.cf),0)+'</td><td class="sag">'+(B?F(-topla(B.cf),0):'–')+'</td><td class="sag">'+(C?F(-topla(C.cf),0):'–')+'</td></tr><tr><th scope="row">Bugünkü değer</th><td class="sag"><b>'+F(-A.bd,0)+'</b></td><td class="sag"><b>'+(B?F(-B.bd,0):'–')+'</b></td><td class="sag"><b>'+(C?F(-C.bd,0):'–')+'</b></td></tr>';
+  function c(r,f){return r?f(r):'–'}
+  var V=[['Gider yazılan toplam',function(r){return F(r.ded,0)}],['Kanunen kabul edilmeyen gider',function(r){return F(r.kkeg,0)}],['Bunun ÖTV ve KDV kısmı',function(r){return r.okKkeg!=null?F(r.okKkeg,0):'–'}],['Amortismanın gider yazılabilen oranı',function(r){return r.oran!=null?'%'+F(r.oran*100,1):'–'}],['Kredi faizi ve BSMV',function(r){return r.fz?F(r.fz,0):'–'}],['İndirilen KDV',function(r){return r.kdvInd?F(r.kdvInd,0):'0'}],['Süre sonu net defter değeri',function(r){return r.nbv!=null?F(r.nbv,0):'–'}]];
+  el('a-ver').innerHTML=V.map(function(x){return '<tr><td>'+x[0]+'</td><td class="sag">'+c(A,x[1])+'</td><td class="sag">'+c(B,x[1])+'</td><td class="sag">'+c(C,x[1])+'</td></tr>'}).join('');
+  var B0=P/((1+otv)*(1+KDV));el('a-not').textContent='Araç bedeli ÖTV ve KDV hariç '+F(B0,0)+' TL; ÖTV '+F(B0*otv,0)+' TL; KDV '+F(B0*(1+otv)*KDV,0)+' TL.'+(B&&B.kal>0?' Kredi süre sonunda kapanmadığı için kalan '+F(B.kal,0)+' TL anapara son yılda ödenmiş sayıldı.':'');
+  var mx=Math.max.apply(null,S.map(function(x){return -x[1].bd})),ren={'Peşin alım':'#7FC4A2','Kredili alım':'#3D6FB0','Kiralama':'#C98A1B'};
+  var ord=[['Peşin alım',A],['Kredili alım',B],['Kiralama',C]].filter(function(x){return x[1]});
+  el('a-graf').innerHTML='<div class="ab" role="img" aria-label="Net maliyetin bugünkü değeri: '+ord.map(function(x){return x[0]+' '+F(-x[1].bd,0)+' TL'}).join(', ')+'">'+ord.map(function(x){var w=mx>0?Math.max(0,-x[1].bd)/mx*100:0;return '<div class="ab-sat"><span>'+x[0]+'</span><div class="ab-cub"><span style="width:'+w+'%;background:'+ren[x[0]]+'"></span></div><b>'+F(-x[1].bd,0)+' TL</b></div>'}).join('')+'</div>'}
+ ['a-p','a-otv','a-n','a-r','a-s','a-l','a-i','a-v','a-b','a-k','a-kg','a-ke','a-t','a-d','a-g'].forEach(function(i){el(i).addEventListener('input',hes)});
+ el('a-tr').addEventListener('change',hes);
+ el('a-ornek').addEventListener('click',function(){el('a-p').value='2.400.000';el('a-otv').value='80';el('a-n').value='3';el('a-r').value='1.600.000';el('a-tr').value='o';el('a-s').value='120.000';el('a-l').value='1.200.000';el('a-i').value='3,00';el('a-v').value='24';el('a-k').value='75.000';el('a-kg').value='25';el('a-ke').value='';hes()});
+ el('a-pdf').addEventListener('click',function(){HM.pdf('Şirkete araç almak mı, kiralamak mı?')});
+ hes();})();
+</script>
