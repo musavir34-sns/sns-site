@@ -473,7 +473,7 @@ DILLER = {
                    ("Professional chamber", "Istanbul Chamber of Certified Public Accountants (<span lang=\"tr\">İSMMMO</span>)<br/>Reg. no 60446 · Licence no 342135321<br/>Registered: 05.03.2024"),
                    ("Languages", "Turkish · English"),
                    ("Address", "<span lang=\"tr\">Hamidiye Mah., Girne Cad. Çelik Özer İş Merkezi No: 49/1 İç Kapı No: 2, 34408 Kağıthane / İstanbul</span>, Türkiye"),
-                   ("Contact", "+90 532 624 99 33 (also WhatsApp)<br/>info@snsdanismanlik.com.tr")],
+                   ("Contact", "+90 532 624 99 33 (also WhatsApp)<br/>serdar.sarac@snsdanismanlik.com.tr<br/>info@snsdanismanlik.com.tr")],
            "alt_link": [("Privacy &amp; cookies", "/en/privacy/"), ("Accessibility (in Turkish)", "/erisilebilirlik/"),
                         ("LinkedIn", "https://www.linkedin.com/in/serdar-sara%C3%A7-3660466a/"), ("X", "https://x.com/SerdarSaracSMMM"), ("Instagram", "https://www.instagram.com/serdar.sarac2026/"), ("Facebook", "https://www.facebook.com/serdarsaracsmmm")]},
     "ar": {"ad": "العربية", "kisa": "AR", "dir": "rtl", "locale": "ar_AR",
@@ -487,7 +487,7 @@ DILLER = {
                    ("الغرفة المهنية", "غرفة المحاسبين القانونيين المعتمدين في إسطنبول (<span lang=\"tr\">İSMMMO</span>)<br/>رقم التسجيل 60446 · رقم الترخيص 342135321<br/>تاريخ التسجيل: 05.03.2024"),
                    ("لغات العمل", "التركية · الإنجليزية"),
                    ("العنوان", "<span lang=\"tr\" dir=\"ltr\">Hamidiye Mah., Girne Cad. Çelik Özer İş Merkezi No: 49/1 İç Kapı No: 2, 34408 Kağıthane / İstanbul</span>، تركيا"),
-                   ("التواصل", "<span dir=\"ltr\">+90 532 624 99 33</span> (واتساب أيضاً)<br/><span dir=\"ltr\">info@snsdanismanlik.com.tr</span>")],
+                   ("التواصل", "<span dir=\"ltr\">+90 532 624 99 33</span> (واتساب أيضاً)<br/><span dir=\"ltr\">serdar.sarac@snsdanismanlik.com.tr</span><br/><span dir=\"ltr\">info@snsdanismanlik.com.tr</span>")],
            "alt_link": [("الخصوصية وملفات تعريف الارتباط", "/ar/privacy/"), ("إمكانية الوصول (بالتركية)", "/erisilebilirlik/"),
                         ("LinkedIn", "https://www.linkedin.com/in/serdar-sara%C3%A7-3660466a/"), ("X", "https://x.com/SerdarSaracSMMM"), ("Instagram", "https://www.instagram.com/serdar.sarac2026/"), ("Facebook", "https://www.facebook.com/serdarsaracsmmm")]},
     "fa": {"ad": "فارسی", "kisa": "FA", "dir": "rtl", "locale": "fa_IR",
@@ -501,7 +501,7 @@ DILLER = {
                    ("کانون حرفه‌ای", "کانون حسابداران رسمی و مشاوران مالی استانبول (<span lang=\"tr\">İSMMMO</span>)<br/>شماره عضویت 60446 · شماره پروانه 342135321<br/>تاریخ ثبت: 05.03.2024"),
                    ("زبان‌های کاری", "ترکی · انگلیسی"),
                    ("نشانی", "<span lang=\"tr\" dir=\"ltr\">Hamidiye Mah., Girne Cad. Çelik Özer İş Merkezi No: 49/1 İç Kapı No: 2, 34408 Kağıthane / İstanbul</span>، ترکیه"),
-                   ("تماس", "<span dir=\"ltr\">+90 532 624 99 33</span> (واتس‌اپ)<br/><span dir=\"ltr\">info@snsdanismanlik.com.tr</span>")],
+                   ("تماس", "<span dir=\"ltr\">+90 532 624 99 33</span> (واتس‌اپ)<br/><span dir=\"ltr\">serdar.sarac@snsdanismanlik.com.tr</span><br/><span dir=\"ltr\">info@snsdanismanlik.com.tr</span>")],
            "alt_link": [("حریم خصوصی و کوکی‌ها", "/fa/privacy/"), ("دسترس‌پذیری (به ترکی)", "/erisilebilirlik/"),
                         ("LinkedIn", "https://www.linkedin.com/in/serdar-sara%C3%A7-3660466a/"), ("X", "https://x.com/SerdarSaracSMMM"), ("Instagram", "https://www.instagram.com/serdar.sarac2026/"), ("Facebook", "https://www.facebook.com/serdarsaracsmmm")]},
 }
@@ -749,7 +749,7 @@ _llms = ("# SNS Danışmanlık · Serdar Saraç, Serbest Muhasebeci Mali Müşav
          "Muhasebe, vergi, SGK ve bordro, dış ticaret ve şirket işlemleri konularında hizmet verir. "
          "Sitedeki yazılar ve okuyucu soruları genel bilgilendirme amaçlıdır; somut bir olaya ilişkin mesleki görüş yerine geçmez.\n\n"
          "Adres: Hamidiye Mah. Girne Cad. Çelik Özer İş Merkezi No: 49/1 İç Kapı No: 2, 34408 Kağıthane / İstanbul · "
-         "E-posta: info@snsdanismanlik.com.tr · Telefon: +90 532 624 99 33\n")
+         "E-posta: serdar.sarac@snsdanismanlik.com.tr, info@snsdanismanlik.com.tr · Telefon: +90 532 624 99 33\n")
 for _ad, _f in _gruplar:
     _llms += "\n## %s\n\n" % _ad + "".join("- [%s](%s%s): %s\n" % (*_baslik_aciklama(y)[:1], ALAN, y, _baslik_aciklama(y)[1]) for y in _tum if _f(y))
 open("llms.txt", "w", encoding="utf-8").write(_llms)

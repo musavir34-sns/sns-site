@@ -1,0 +1,106 @@
+<!--META {"yol":"/hesaplama-merkezi/uluslararasi-proje-karliligi/","baslik":"Uluslararası proje kârlılığı: yerel vergiler, proje giderleri ve Türkiye'de kurumlar vergisi · SNS İş Dünyası Hesaplama Merkezi","aciklama":"Yurt dışında üstlenilen inşaat, montaj, teknik hizmet ve diğer projelerde sözleşme bedeli, proje giderleri, yerel stopaj ve kurumlar vergisi ile Türkiye'deki vergilendirme (KVK 5/1-h, 5/1-g, 10/1-ğ ve 33. madde mahsubu) sonrasında net kâr ve marj."} -->
+<section class="hm">
+<p class="hm-yol"><a href="/hesaplama-merkezi/">Hesaplama Merkezi</a> › <a href="/hesaplama-merkezi/#k-uluslararasi">Uluslararası vergilendirme</a> › Uluslararası proje kârlılığı</p>
+<!--PDFBASLIK-->
+<p class="hm-ust">Hesaplama Merkezi · Uluslararası vergilendirme</p>
+<h1>Uluslararası proje kârlılığı</h1>
+<p class="hm-giris">Yurt dışında üstlendiğiniz bir projenin sözleşme bedelinden proje giderlerini, proje ülkesinde ödenecek vergileri ve Türkiye'deki kurumlar vergisini düşerek şirkette kalacak net kârı ve kâr marjını görün. Yurt dışı inşaat ve teknik hizmet istisnası, yurt dışı işyeri istisnası, hizmet ihracatı indirimi ve yurt dışında ödenen vergilerin mahsubu dikkate alınır.</p>
+<div class="hm-kart">
+<h2 style="margin-top:0">Proje ve vergi bilgileri</h2>
+<div class="hm-ayar">
+<label>Para birimi<select id="p-pb"></select></label>
+<label>Kur (TCMB döviz alış)<input id="p-kur" inputmode="decimal"></label>
+<label>Proje ülkesi<select id="p-ulke"></select></label>
+<label>Sözleşme bedeli (KDV hariç)<input id="p-bedel" inputmode="decimal" placeholder="1.000.000"></label>
+<label>İşin niteliği<select id="p-tur">
+<option value="h">Yurt dışında inşaat, onarım, montaj veya teknik hizmet</option>
+<option value="d">Diğer hizmet veya ticari faaliyet</option>
+</select></label>
+<label>Proje ülkesinde işyeri (şube, şantiye) oluşuyor mu?<select id="p-pe"><option value="1">Evet, işyeri oluşuyor</option><option value="0">Hayır, işyeri oluşmuyor</option></select></label>
+<label id="p-ihr-et">Hizmet Türkiye'de üretilip yurt dışında mı kullanılıyor?<select id="p-ihr"><option value="0">Hayır</option><option value="1">Evet (hizmet ihracatı, KVK 10/1-ğ)</option></select></label>
+<label>Yerel stopaj (bedel üzerinden, %)<input id="p-w" inputmode="decimal"></label>
+<label id="p-lc-et">Yerel kurumlar vergisi (kâr üzerinden, %)<input id="p-lc" inputmode="decimal"></label>
+<label id="p-mh-et">Stopaj yerel kurumlar vergisinden düşülüyor mu?<select id="p-mh"><option value="1">Evet, mahsup ediliyor</option><option value="0">Hayır, stopaj ayrı ve nihai</option></select></label>
+<label>Diğer yerel vergi ve harçlar (bedelin %'si)<input id="p-dv" inputmode="decimal" placeholder="damga, belediye vb."></label>
+<label id="p-tr-et">Kâr Türkiye'ye aktarılacak mı?<select id="p-tr"><option value="1">Evet, genel sonuç hesaplarına aktarılacak</option><option value="0">Hayır</option></select></label>
+<label>Türkiye kurumlar vergisi oranı (%)<input id="p-kv" inputmode="decimal" value="25"></label>
+<label>Asgari kurumlar vergisi kontrolü<select id="p-akv"><option value="0">Hayır, şirketin diğer kazançları karşılıyor</option><option value="1">Evet, proje kârı üzerinden %10 ile kontrol et</option></select></label>
+</div>
+<p class="hm-not" id="p-not"></p>
+<h2>Proje giderleri</h2>
+<div class="hm-ayar">
+<label>Malzeme ve ekipman<input id="g-mlz" inputmode="decimal"></label>
+<label>Navlun, gümrük ve sigorta<input id="g-nav" inputmode="decimal"></label>
+<label>Türkiye'den giden ekip ücretleri<input id="g-ekip" inputmode="decimal"></label>
+<label>Yerel işçilik ve taşeron<input id="g-yerel" inputmode="decimal"></label>
+<label>Konaklama, seyahat, harcırah<input id="g-kon" inputmode="decimal"></label>
+<label>Teminat mektubu ve sigorta<input id="g-tem" inputmode="decimal"></label>
+<label>Finansman gideri<input id="g-fin" inputmode="decimal"></label>
+<label>Diğer doğrudan giderler<input id="g-dig" inputmode="decimal"></label>
+<label>Genel gider payı (doğrudan giderin %'si)<input id="g-gg" inputmode="decimal" placeholder="5"></label>
+<label>Beklenmeyen giderler (doğrudan giderin %'si)<input id="g-bk" inputmode="decimal" placeholder="5"></label>
+</div>
+<div class="hm-dugmeler"><button type="button" class="hm-btn" id="p-ornek">Örnek veriyle doldur</button></div></div>
+<h2>Sonuç</h2>
+<div class="hm-izgara" aria-live="polite">
+<div class="hm-kutu vurgu"><small>Şirkette kalan net kâr</small><b id="r-net">–</b><span id="r-net-tl"></span></div>
+<div class="hm-kutu"><small>Net kâr marjı</small><b id="r-marj">–</b><span id="r-marj-alt"></span></div>
+<div class="hm-kutu"><small>Toplam vergi (yerel + Türkiye)</small><b id="r-vergi">–</b><span id="r-vergi-alt"></span></div>
+<div class="hm-kutu"><small>Vergi öncesi proje kârı</small><b id="r-vok">–</b><span id="r-vok-tl"></span></div>
+</div>
+<div class="hm-tablo-kap"><table class="hm-tablo" style="min-width:0"><caption class="sr">Proje kârlılık özeti</caption><thead><tr><th>Kalem</th><th class="sag" id="p-pb-bas">Döviz</th><th class="sag">TL</th><th class="sag">Bedele oranı</th></tr></thead><tbody id="p-ozet"></tbody></table></div>
+<p class="hm-not" id="p-tr-not"></p>
+<div class="hm-dugmeler"><button type="button" class="hm-btn ana" id="p-pdf">PDF olarak kaydet</button></div>
+<h2>Nasıl hesaplanır?</h2>
+<div class="hm-formul"><b>Proje gideri</b> <code>C = doğrudan giderler + genel gider payı + beklenmeyen giderler</code><br><b>Vergi öncesi kâr</b> <code>P = bedel − C − diğer yerel vergiler</code><br><b>Yerel vergi, işyeri varsa</b> <code>stopaj mahsup ediliyorsa: büyük olanı (stopaj, P × yerel KV); edilmiyorsa: stopaj + P × yerel KV</code><br><b>Yerel vergi, işyeri yoksa</b> <code>= bedel × yerel stopaj oranı</code><br><b>Türkiye'de vergi</b> <code>istisna veya indirim varsa 0; yoksa P × %25 − yurt dışında ödenen vergi (en fazla P × %25)</code><br><b>Net kâr</b> <code>= P − yerel vergiler − Türkiye'de vergi</code></div>
+<div class="hm-formul"><b>Türkiye tarafında hangi kural?</b><br>• <b>Yurt dışı inşaat, onarım, montaj ve teknik hizmet</b>: kazanç Türkiye'de kurumlar vergisinden istisnadır (KVK 5/1-h). Vergi yükü veya transfer şartı yoktur; kazanç genel sonuç hesaplarına aktarılır. Zarar Türkiye'deki kazançtan düşülemez (KVK 5/3), yurt dışında ödenen vergi de mahsup edilemez.<br>• <b>Diğer faaliyet, yurt dışında işyeri var</b>: işyeri kazancı, o ülkede en az %15 vergi yükü taşıyorsa ve Türkiye'ye aktarılırsa istisnadır (KVK 5/1-g). Şartlar sağlanmazsa kazanç %25 ile vergilenir, yurt dışında ödenen vergi Türkiye'deki vergiden mahsup edilir (KVK 33).<br>• <b>Diğer faaliyet, işyeri yok</b>: kazanç Türkiye'de vergilenir; karşı ülkede kesilen stopaj, bu kazanca isabet eden Türk vergisini aşmamak üzere mahsup edilir (KVK 33). Aşan kısım maliyettir.<br>• <b>Hizmet ihracatı</b>: Türkiye'de üretilip yurt dışında kullanılan mimarlık, mühendislik, tasarım, yazılım, muhasebe kaydı, veri işleme, eğitim gibi hizmetlerde 01.01.2026'dan itibaren kazancın %100'ü indirilebilir (KVK 10/1-ğ). Türkiye'de vergi çıkmadığından karşı ülkede kesilen stopaj maliyet olarak kalır.</div>
+<div class="hm-uyari">İşyerinin oluşup oluşmadığı, çifte vergilendirmeyi önleme anlaşmasının ilgili maddesine (inşaat ve montaj işlerinde çoğunlukla 6 ila 12 ay süre şartı) ve proje ülkesinin mevzuatına göre ayrıca belirlenmelidir. Asgari kurumlar vergisi şirket geneli için hesaplanır: KVK 5/1-h ve 10/1-ğ kazançları asgari vergi matrahından indirilebilecekler arasında sayılmamıştır; idare görüşlerinde yurt dışında ödenen vergiye isabet eden kısmın dikkate alınabileceği belirtilmektedir. Yeni kurulan şirketler ilk üç hesap döneminde asgari vergiden muaftır. Kur farkı, yerel KDV ve iade süreleri, kâr transferinde yerel kâr payı stopajı bu araçta yoktur. Araç bilgilendirme amaçlıdır; teklif vermeden önce proje özelinde değerlendirme yapılmalıdır.</div>
+<p class="hm-not">Karşı ülkede uygulanacak oranlar için <a href="/hesaplama-merkezi/cifte-vergilendirme-anlasmalari/">ülke bazlı çifte vergilendirme anlaşmaları rehberine</a>, teklif fiyatını giderlerden hesaplamak için <a href="/hesaplama-merkezi/yurt-disi-proje-teklifi/">yurt dışı proje teklifi aracına</a> bakabilirsiniz.</p>
+<ul class="hm-kaynak"><li>5520 sayılı Kurumlar Vergisi Kanunu md. 5/1-g (yurt dışı işyeri kazançları), 5/1-h (yurt dışı inşaat, onarım, montaj ve teknik hizmet kazançları), 5/3 (istisna kapsamındaki zararlar)</li><li>KVK md. 10/1-ğ ve 11257 sayılı Cumhurbaşkanı Kararı (RG 30.04.2026): hizmet ihracatında %100 indirim, 01.01.2026'dan itibaren</li><li>KVK md. 32 ve 32/C: kurumlar vergisi oranı %25, yurt içi asgari kurumlar vergisi %10</li><li>KVK md. 33: yurt dışında ödenen vergilerin mahsubu</li><li>Türkiye'nin taraf olduğu çifte vergilendirmeyi önleme anlaşmaları, md. 5 (işyeri) ve md. 7 (ticari kazançlar)</li></ul>
+<p class="hm-not">Oranlar 04.12.2026 tarihine göredir; tüm oranlar alanlardan değiştirilebilir.</p>
+<!--PDFALT-->
+</section>
+<script>
+(function(){var S=HM.sayi,F=HM.f,el=function(i){return document.getElementById(i)},K=null;
+ var U=[['Anlaşma yok veya listede değil',0],['ABD',1],['Almanya',1],['Arnavutluk',1],['Avustralya',1],['Avusturya',1],['Azerbaycan',1],['Bahreyn',1],['Belçika',1],['Birleşik Arap Emirlikleri',1],['Birleşik Krallık',1],['Bosna-Hersek',1],['Bulgaristan',1],['Cezayir',1],['Çad',1],['Çin',1],['Etiyopya',1],['Fas',1],['Fransa',1],['Gürcistan',1],['Hırvatistan',1],['Hollanda',1],['İran',1],['İspanya',1],['İtalya',1],['Kanada',1],['Katar',1],['Kazakistan',1],['KKTC',1],['Kosova',1],['Kuveyt',1],['Kırgızistan',1],['Mısır',1],['Kuzey Makedonya',1],['Özbekistan',1],['Pakistan',1],['Polonya',1],['Romanya',1],['Ruanda',1],['Rusya',1],['Sırbistan ve Karadağ',1],['Sudan',1],['Suudi Arabistan',1],['Tacikistan',1],['Tunus',1],['Türkmenistan',1],['Ukrayna',1],['Umman',1],['Ürdün',1],['Yemen',1],['Diğer anlaşmalı ülke',1]];
+ el('p-pb').innerHTML=HM.pbSecenek('USD');
+ el('p-ulke').innerHTML=U.map(function(u,i){return '<option value="'+i+'">'+u[0]+'</option>'}).join('');
+ function v(i){var x=S(el(i).value);return isFinite(x)?x:0}
+ function goster(id,on){var e=el(id);e.hidden=!on;e.style.display=on?'':'none'}
+ function kurYaz(){if(!K)return;var p=el('p-pb').value,k=K.kurlar&&K.kurlar[p];if(k)el('p-kur').value=F(+k,4)}
+ var G=['g-mlz','g-nav','g-ekip','g-yerel','g-kon','g-tem','g-fin','g-dig'];
+ function hes(){
+  var pb=el('p-pb').value,kur=S(el('p-kur').value),R=v('p-bedel'),tur=el('p-tur').value,pe=el('p-pe').value==='1',ihr=el('p-ihr').value==='1',
+   w=v('p-w')/100,lc=v('p-lc')/100,mh=el('p-mh').value==='1',dv=v('p-dv')/100,trf=el('p-tr').value==='1',kv=v('p-kv')/100,akv=el('p-akv').value==='1',ul=U[+el('p-ulke').value];
+  goster('p-lc-et',pe);goster('p-mh-et',pe);goster('p-ihr-et',tur==='d'&&!pe);goster('p-tr-et',tur==='d'&&pe);
+  el('p-pb-bas').textContent=pb;
+  var D=G.reduce(function(a,i){return a+v(i)},0),GG=D*v('g-gg')/100,BK=D*v('g-bk')/100,C=D+GG+BK,DV=R*dv,P=R-C-DV,W=R*w,LK=pe?Math.max(0,P)*lc:0,
+   YV=pe?(mh?Math.max(W,LK):W+LK):W,TR=0,kural='',ak=0,not=[];
+  if(tur==='h'){kural='KVK 5/1-h istisnası: proje kazancı Türkiye\'de kurumlar vergisinden istisna. Yerel vergiler mahsup edilemez, maliyettir.';if(P<0)not.push('Proje zararı Türkiye\'deki kazançlardan düşülemez (KVK 5/3).');
+   if(!pe)not.push('İşyeri oluşmayan teknik hizmet, Türkiye\'den verilip yurt dışında kullanılıyorsa hizmet ihracatı (KVK 10/1-ğ) olarak da değerlendirilebilir; sonuç vergi açısından aynıdır.')}
+  else if(pe){var ef=P>0?YV/P:0;
+   if(trf&&P>0&&ef>=0.15){kural='KVK 5/1-g istisnası: yurt dışı işyeri kazancı en az %15 vergi yükü taşıyor (%'+F(ef*100,1)+') ve Türkiye\'ye aktarılıyor.'}
+   else{var h=Math.max(0,P)*kv,m=Math.min(YV,h);TR=h-m;kural='Yurt dışı işyeri istisnası şartları sağlanmıyor ('+(P<=0?'kâr yok':(ef<0.15?'yerel vergi yükü %'+F(ef*100,1)+', %15\'in altında':'kâr Türkiye\'ye aktarılmıyor'))+'). Kazanç %'+F(kv*100,0)+' ile vergilenir, yurt dışında ödenen '+F(m)+' '+pb+' mahsup edilir (KVK 33).'}}
+  else if(ihr){kural='Hizmet ihracatı indirimi (KVK 10/1-ğ, %100): Türkiye\'de kurumlar vergisi çıkmaz. Karşı ülkede kesilen stopaj mahsup edilemediğinden maliyettir.'}
+  else{var h2=Math.max(0,P)*kv,m2=Math.min(W,h2);TR=h2-m2;kural='Kazanç Türkiye\'de %'+F(kv*100,0)+' ile vergilenir; yerel stopajın '+F(m2)+' '+pb+' kadarı mahsup edilir (KVK 33)'+(W>m2?', aşan '+F(W-m2)+' '+pb+' maliyettir.':'.');if(P<0)not.push('Proje zararı Türkiye\'deki diğer kazançlardan düşülebilir; bu vergi avantajı tabloya yansıtılmamıştır.')}
+  if(akv&&P>0){var ab=P*0.10-YV,top=TR;ak=Math.max(0,ab-top);if(ak>0)not.push('Asgari kurumlar vergisi kontrolü: proje kârının %10\'u ('+F(P*0.10)+' '+pb+') yurt dışında ödenen vergiler ve hesaplanan vergiden fazla olduğundan '+F(ak)+' '+pb+' ek vergi eklendi (yaklaşık).');else not.push('Asgari kurumlar vergisi kontrolü: ek vergi çıkmıyor.')}
+  TR+=ak;
+  if(!ul[1])not.push('Proje ülkesiyle yürürlükte bir çifte vergilendirmeyi önleme anlaşması yoksa, işyeri tanımı ve stopaj oranları yalnızca o ülkenin iç mevzuatına göre belirlenir.');
+  if(pe&&tur==='d'&&!trf)not.push('Kâr aktarılmadığı için 5/1-g istisnası uygulanmadı.');
+  var NET=P-YV-TR,VT=YV+TR+DV,tl=function(a){return isFinite(kur)&&kur>0?F(a*kur)+' TL':''},oran=function(a){return R>0?'%'+F(a/R*100,1):'–'};
+  if(!(R>0)){['r-net','r-marj','r-vergi','r-vok'].forEach(function(i){el(i).textContent='–'});['r-net-tl','r-marj-alt','r-vergi-alt','r-vok-tl'].forEach(function(i){el(i).textContent=''});
+   el('p-ozet').innerHTML='<tr><td colspan="4" style="color:#666C72">Sözleşme bedeli girildiğinde özet listelenir.</td></tr>';el('p-tr-not').textContent='';el('p-not').textContent=kural;return}
+  el('r-net').textContent=F(NET)+' '+pb;el('r-net-tl').textContent=tl(NET);
+  el('r-marj').textContent=oran(NET);el('r-marj-alt').textContent='vergi öncesi marj '+oran(P);
+  el('r-vergi').textContent=F(VT)+' '+pb;el('r-vergi-alt').textContent=P>0?'vergi öncesi kârın %'+F(VT/P*100,1)+'\'i':'';
+  el('r-vok').textContent=F(P)+' '+pb;el('r-vok-tl').textContent=tl(P);
+  var sat=[['Sözleşme bedeli',R,1],['Doğrudan proje giderleri',-D],['Genel gider payı',-GG],['Beklenmeyen giderler',-BK],['Diğer yerel vergi ve harçlar',-DV],['Vergi öncesi proje kârı',P,1],['Yerel stopaj',-(pe&&mh?Math.min(W,YV):W)],['Yerel kurumlar vergisi'+(pe&&mh?' (stopaj mahsubundan sonra)':''),-(YV-(pe&&mh?Math.min(W,YV):W))],['Türkiye\'de kurumlar vergisi',-TR],['Şirkette kalan net kâr',NET,1]];
+  el('p-ozet').innerHTML=sat.filter(function(r){return r[2]||Math.abs(r[1])>0.004}).map(function(r){var b=r[2]?'<b>':'',e=r[2]?'</b>':'';return '<tr><td>'+b+r[0]+e+'</td><td class="sag">'+b+F(r[1])+e+'</td><td class="sag">'+(isFinite(kur)&&kur>0?F(r[1]*kur):'–')+'</td><td class="sag">'+oran(r[1])+'</td></tr>'}).join('');
+  el('p-not').textContent=kural;el('p-tr-not').textContent=not.join(' ')}
+ document.querySelector('.hm-kart').addEventListener('input',hes);document.querySelector('.hm-kart').addEventListener('change',hes);
+ el('p-pb').addEventListener('change',function(){kurYaz();hes()});
+ el('p-ornek').addEventListener('click',function(){el('p-pb').value='USD';kurYaz();el('p-ulke').value=String(U.findIndex(function(u){return u[0]==='Cezayir'}));el('p-tur').value='h';el('p-pe').value='1';el('p-bedel').value='2.500.000';el('p-w').value='0';el('p-lc').value='23';el('p-mh').value='1';el('p-dv').value='1';
+  var o={'g-mlz':'820.000','g-nav':'95.000','g-ekip':'310.000','g-yerel':'420.000','g-kon':'85.000','g-tem':'30.000','g-fin':'45.000','g-dig':'40.000','g-gg':'5','g-bk':'4'};for(var k in o)el(k).value=o[k];hes()});
+ el('p-pdf').addEventListener('click',function(){HM.pdf('Uluslararası proje kârlılığı')});
+ hes();HM.kurlar().then(function(k){K=k;kurYaz();hes()});})();
+</script>
