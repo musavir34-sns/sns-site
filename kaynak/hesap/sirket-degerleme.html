@@ -1,0 +1,116 @@
+<!--META {"yol":"/hesaplama-merkezi/sirket-degerleme/","baslik":"Şirket değerleme: net aktif değer, FAVÖK çarpanı ve indirgenmiş nakit akışı · SNS İş Dünyası Hesaplama Merkezi","aciklama":"Pay devri, ortak girişi veya satış görüşmesi öncesinde şirketinizin değer aralığını üç yöntemle görün: net aktif değer, FD/FAVÖK çarpanı ve 5 yıllık indirgenmiş nakit akışı; duyarlılık tablosu ve grafik."} -->
+<section class="hm">
+<p class="hm-yol"><a href="/hesaplama-merkezi/">Hesaplama Merkezi</a> › <a href="/hesaplama-merkezi/#k-finans">Finans ve yatırım</a> › Şirket değerleme</p>
+<!--PDFBASLIK-->
+<p class="hm-ust">Hesaplama Merkezi · Finans</p>
+<h1>Şirket değerleme</h1>
+<p class="hm-giris">Pay devri, yeni ortak girişi veya satış görüşmesi öncesinde şirketin değer aralığını üç yaygın yöntemle görün: net aktif değer, FD/FAVÖK çarpanı ve indirgenmiş nakit akışı (İNA). Kullanmadığınız yöntemin alanlarını boş bırakabilirsiniz. Sonuç bir ön tahmindir; bağımsız değerleme raporunun yerini tutmaz.</p>
+<div class="hm-kart">
+<h2 style="margin-top:0">1. Net aktif değer</h2>
+<div class="hm-ayar">
+<label>Özkaynaklar (bilanço, TL)<input id="d-oz" inputmode="decimal" placeholder="0,00"></label>
+<label>Varlıkların piyasa değeri ile kayıtlı değeri farkı (TL, ±)<input id="d-duz" inputmode="decimal" placeholder="0,00"></label>
+</div>
+<p class="hm-not">Örneğin gayrimenkulün ekspertiz değeri kayıtlı değerinden 5 milyon TL fazlaysa 5.000.000, tahsil edilemeyecek alacak 1 milyon TL ise −1.000.000 yazın; farklar toplanarak girilir.</p>
+<h2>2. FD/FAVÖK çarpanı</h2>
+<div class="hm-ayar">
+<label>Son 12 ay FAVÖK (TL)<input id="d-fav" inputmode="decimal" placeholder="0,00"></label>
+<label>Çarpan, alt<input id="d-ca" inputmode="decimal" placeholder="4"></label>
+<label>Çarpan, üst<input id="d-cu" inputmode="decimal" placeholder="6"></label>
+<label>Net borç (finansal borçlar − nakit, TL, ±)<input id="d-nb" inputmode="decimal" placeholder="0,00"></label>
+</div>
+<p class="hm-not">FAVÖK: faiz, amortisman ve vergi öncesi kâr. Net borç hem çarpan hem İNA yönteminde firma değerinden düşülür; nakit fazlası varsa eksi yazın.</p>
+<h2>3. İndirgenmiş nakit akışı</h2>
+<div class="hm-ayar">
+<label>1. yıl serbest nakit akışı (TL)<input id="d-fcf" inputmode="decimal" placeholder="0,00"></label>
+<label>2–5. yıl yıllık büyüme (%)<input id="d-gr" inputmode="decimal" placeholder="20"></label>
+<label>İskonto oranı (AOSM, %)<input id="d-w" inputmode="decimal" placeholder="35"></label>
+<label>Uç dönem büyüme (%)<input id="d-tg" inputmode="decimal" placeholder="15"></label>
+</div>
+<p class="hm-not">Nakit akışı, büyüme ve iskonto oranı aynı bazda olmalıdır: TL nominal tahmin yapıyorsanız iskonto oranı da TL nominal olmalı (enflasyonu içerir); reel tahminde reel oran kullanılır. Uç dönem büyüme iskonto oranından küçük olmalıdır.</p>
+<h2>4. Değerlenen pay</h2>
+<div class="hm-ayar">
+<label>Pay oranı (%)<input id="d-pay" inputmode="decimal" value="100"></label>
+</div>
+<div class="hm-dugmeler"><button type="button" class="hm-btn" id="d-ornek">Örnek veriyle doldur</button></div></div>
+<h2>Sonuç</h2>
+<div class="hm-izgara" aria-live="polite">
+<div class="hm-kutu"><small>Net aktif değer</small><b id="r-nad">–</b><span id="r-nad-alt"></span></div>
+<div class="hm-kutu"><small>FD/FAVÖK çarpanı</small><b id="r-car">–</b><span id="r-car-alt"></span></div>
+<div class="hm-kutu"><small>İndirgenmiş nakit akışı</small><b id="r-ina">–</b><span id="r-ina-alt"></span></div>
+<div class="hm-kutu vurgu"><small id="r-gen-bas">Genel değer aralığı</small><b id="r-gen">–</b><span id="r-gen-alt"></span></div>
+</div>
+<h2>Yöntemlere göre değer aralığı</h2>
+<div class="dg" id="d-graf"></div>
+<details class="hm-acilir"><summary>İNA hesap tablosu ve duyarlılık</summary>
+<div class="hm-tablo-kap"><table class="hm-tablo" style="min-width:520px"><caption class="sr">İndirgenmiş nakit akışı hesap tablosu</caption><thead><tr><th>Yıl</th><th class="sag">Serbest nakit akışı</th><th class="sag">İskonto çarpanı</th><th class="sag">Bugünkü değer</th></tr></thead><tbody id="d-ina"></tbody></table></div>
+<h3>Duyarlılık: özkaynak değeri (pay oranı uygulanmadan)</h3>
+<div class="hm-tablo-kap"><table class="hm-tablo" style="min-width:480px"><caption class="sr">İskonto oranı ve uç dönem büyümeye göre özkaynak değeri</caption><thead id="d-dub"></thead><tbody id="d-duy"></tbody></table></div>
+</details>
+<div class="hm-dugmeler"><button type="button" class="hm-btn ana" id="d-pdf">PDF olarak kaydet</button></div>
+<h2>Nasıl hesaplanır?</h2>
+<div class="hm-formul"><b>Net aktif değer</b> <code>= özkaynaklar + piyasa değeri düzeltmeleri</code><br><b>Çarpan yöntemi</b> <code>özkaynak değeri = FAVÖK × FD/FAVÖK çarpanı − net borç</code><br><b>İNA</b> <code>firma değeri = Σ SNA<sub>t</sub> ÷ (1 + i)<sup>t</sup> + uç değer ÷ (1 + i)<sup>5</sup></code>, <code>uç değer = SNA<sub>5</sub> × (1 + g) ÷ (i − g)</code>; <code>özkaynak değeri = firma değeri − net borç</code><br><b>İNA aralığı</b> iskonto oranı ±2 puan ve uç dönem büyüme ±1 puan duyarlılığının en düşük ve en yüksek değeri<br><b>Pay değeri</b> <code>= özkaynak değeri × pay oranı</code></div>
+<div class="hm-uyari">Bu araç bir ön tahmin aracıdır ve değerleme raporu değildir. Sonuç girilen varsayımlara çok duyarlıdır; özellikle iskonto oranı ve uç dönem büyümedeki küçük değişiklikler değeri büyük ölçüde değiştirir. Azınlık payı ve likidite iskontosu, kontrol primi, şarta bağlı borçlar, vergi riskleri ve sektör çarpanlarının güncelliği hesaba katılmamıştır. Pay devrinde vergi matrahı, sermaye artırımında ayni sermaye konulması veya birleşme gibi işlemlerde mevzuatın aradığı değerleme ya da bilirkişi raporu ayrıca hazırlanmalıdır.</div>
+<ul class="hm-kaynak"><li>Uluslararası Değerleme Standartları (UDS/IVS 105): pazar, gelir ve maliyet yaklaşımları</li><li>Sermaye Piyasası Kurulu tarafından kabul edilen değerleme standartları</li><li>Ayni sermayenin değerlemesi: 6102 sayılı Türk Ticaret Kanunu md. 343</li></ul>
+<!--PDFALT-->
+</section>
+<style>
+.dg{position:relative;background:#FFFFFF;padding:14px 12px 8px;margin:8px 0 12px}
+.dg svg{display:block;width:100%;height:auto}
+.dg .dg-ipucu{position:absolute;pointer-events:none;background:#2B2F33;color:#FFFFFF;font:500 12.5px/1.5 Manrope,sans-serif;padding:8px 10px;border-radius:6px;white-space:nowrap;transform:translate(-50%,-100%);display:none;z-index:2}
+.dg g.dg-s{outline:none}
+.dg g.dg-s:focus .dg-hit,.dg g.dg-s:hover .dg-hit{fill:#F1F3EF}
+@media print{.dg .dg-ipucu{display:none!important}}
+</style>
+<script>
+(function(){var S=HM.sayi,F=HM.f,el=function(i){return document.getElementById(i)};
+ function v(i){var x=S(el(i).value);return isFinite(x)?x:0}
+ function dolu(i){return el(i).value.trim()!==''}
+ function ina(fcf,gr,w,tg){if(!(w>tg)||w<=-1)return null;var akis=[],pv=0,f=fcf;for(var t=1;t<=5;t++){if(t>1)f=f*(1+gr);var df=1/Math.pow(1+w,t);akis.push([t,f,df,f*df]);pv+=f*df}
+  var tv=f*(1+tg)/(w-tg),tvp=tv/Math.pow(1+w,5);return {akis:akis,pv:pv,tv:tv,tvp:tvp,fd:pv+tvp}}
+ function kisa(x){var a=Math.abs(x),s=x<0?'−':'';if(a>=1e9)return s+F(a/1e9,1)+' Mr';if(a>=1e6)return s+F(a/1e6,a>=1e8||Math.abs(a/1e6-Math.round(a/1e6))<0.05?0:1)+' Mn';if(a>=1e3)return s+F(a/1e3,0)+' bin';return s+F(a,0)}
+ function tick(r){var ham=r/5,us=Math.pow(10,Math.floor(Math.log10(ham)));return [1,2,2.5,5,10].map(function(k){return k*us}).find(function(k){return k>=ham})}
+ function grafik(sat){var G=el('d-graf');if(!sat.length){G.innerHTML='<p class="hm-not">Bir yöntemin alanları doldurulduğunda grafik çizilir.</p>';return}
+  var W=Math.max(300,(G.clientWidth||640)-24),dar=W<520,ml=dar?14:150,mr=dar?22:32,mt=8,sh=dar?58:48,mb=28,H=mt+sh*sat.length+mb,pw=W-ml-mr;
+  var lo=Math.min(0,Math.min.apply(null,sat.map(function(d){return d.a}))),hi=Math.max.apply(null,sat.map(function(d){return d.u}));if(hi<=lo)hi=lo+1;
+  var st=tick(hi-lo),x0=Math.floor(lo/st)*st,x1=Math.ceil(hi/st)*st,x=function(z){return ml+(z-x0)/(x1-x0)*pw};
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Yöntemlere göre değer aralığı: '+sat.map(function(d){return d.ad+' '+F(d.a,0)+' – '+F(d.u,0)+' TL'}).join('; ')+'">';
+  for(var t=x0;t<=x1+1e-6;t+=st){var xx=x(t);s+='<line x1="'+xx+'" x2="'+xx+'" y1="'+mt+'" y2="'+(H-mb)+'" stroke="'+(Math.abs(t)<1e-9?'#C9CDC6':'#ECEEE9')+'"/>';if(!dar||Math.round((t-x0)/st)%2===0)s+='<text x="'+xx+'" y="'+(H-10)+'" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11" fill="#666C72">'+kisa(t)+'</text>'}
+  sat.forEach(function(d,k){var y=mt+sh*k,bh=16,yb=dar?y+28:y+(sh-bh)/2,xa=x(d.a),xu=x(d.u),w=Math.max(4,xu-xa);
+   s+='<g class="dg-s" tabindex="0" data-k="'+k+'" aria-label="'+d.ad+': '+F(d.a,0)+' – '+F(d.u,0)+' TL'+(d.o!=null?', esas '+F(d.o,0)+' TL':'')+'"><rect class="dg-hit" x="0" y="'+y+'" width="'+W+'" height="'+sh+'" fill="transparent"/>'+
+    (dar?'<text x="'+ml+'" y="'+(y+18)+'" font-family="Manrope,sans-serif" font-size="12.5" font-weight="600" fill="#2B2F33">'+d.ad+'</text>':'<text x="'+(ml-10)+'" y="'+(y+sh/2+4)+'" text-anchor="end" font-family="Manrope,sans-serif" font-size="13" fill="#2B2F33">'+d.ad+'</text>')+
+    (xu-xa<1?'<circle cx="'+xa+'" cy="'+(yb+bh/2)+'" r="7" fill="#157A4F" stroke="#FFFFFF" stroke-width="2"/>':'<rect x="'+xa+'" y="'+yb+'" width="'+w+'" height="'+bh+'" rx="4" fill="'+(d.ana?'#157A4F':'#7FC4A2')+'"/>')+
+    (d.o!=null&&xu-xa>=1?'<line x1="'+x(d.o)+'" x2="'+x(d.o)+'" y1="'+(yb-4)+'" y2="'+(yb+bh+4)+'" stroke="#2B2F33" stroke-width="2"/>':'')+'</g>'});
+  s+='</svg>';G.innerHTML=s+'<div class="dg-ipucu" role="status"></div>';
+  var ip=G.querySelector('.dg-ipucu'),svg=G.querySelector('svg');
+  function goster(g){var d=sat[+g.getAttribute('data-k')],gb=G.getBoundingClientRect(),bb=g.getBoundingClientRect();
+   ip.innerHTML='<b>'+d.ad+'</b><br>'+(d.a===d.u?F(d.a,0)+' TL':F(d.a,0)+' – '+F(d.u,0)+' TL')+(d.o!=null&&d.a!==d.u?'<br>Esas: '+F(d.o,0)+' TL':'');
+   ip.style.display='block';var sb=svg.getBoundingClientRect(),o=sb.width/W,xx=sb.left-gb.left+(x((d.a+d.u)/2))*o;xx=Math.max(ip.offsetWidth/2,Math.min(gb.width-ip.offsetWidth/2,xx));ip.style.left=xx+'px';ip.style.top=(bb.top-gb.top+4)+'px'}
+  function gizle(){ip.style.display='none'}
+  G.querySelectorAll('g.dg-s').forEach(function(g){g.addEventListener('mouseenter',function(){goster(g)});g.addEventListener('mouseleave',gizle);g.addEventListener('focus',function(){goster(g)});g.addEventListener('blur',gizle);g.addEventListener('touchstart',function(){goster(g)},{passive:true})})}
+ var son=null;
+ function bos(i){el(i).textContent='–';el(i+'-alt').textContent=''}
+ function hes(){var pay=Math.min(100,Math.max(0,v('d-pay')||100))/100,nb=v('d-nb'),sat=[],tum=[];
+  el('r-gen-bas').textContent=pay<1?'Genel aralık · %'+F(pay*100,pay*100%1?2:0)+' pay':'Genel değer aralığı';
+  if(dolu('d-oz')){var n=v('d-oz')+v('d-duz');el('r-nad').textContent=F(n*pay,0)+' TL';el('r-nad-alt').textContent='özkaynak '+F(v('d-oz'),0)+' + düzeltme '+F(v('d-duz'),0);sat.push({ad:'Net aktif değer',a:n*pay,u:n*pay,o:n*pay});tum.push(n*pay)}else bos('r-nad');
+  var fav=v('d-fav'),ca=v('d-ca'),cu=v('d-cu')||ca;if(fav&&ca>0){if(cu<ca){var z=ca;ca=cu;cu=z}var a=(fav*ca-nb)*pay,u=(fav*cu-nb)*pay;el('r-car').textContent=kisa(a)+' – '+kisa(u)+' TL';el('r-car-alt').textContent='çarpan '+F(ca,1)+'–'+F(cu,1)+' · firma değeri '+kisa(fav*ca)+' – '+kisa(fav*cu);sat.push({ad:'FD/FAVÖK çarpanı',a:a,u:u,o:(a+u)/2});tum.push(a,u)}else bos('r-car');
+  var fcf=v('d-fcf'),gr=v('d-gr')/100,w=v('d-w')/100,tg=v('d-tg')/100,b=null;
+  if(fcf&&dolu('d-w')){b=ina(fcf,gr,w,tg);if(!b){el('r-ina').textContent='–';el('r-ina-alt').textContent='İskonto oranı uç dönem büyümeden büyük olmalı';el('d-ina').innerHTML='';el('d-duy').innerHTML='';el('d-dub').innerHTML=''}
+   else{var oz=b.fd-nb,ws=[w-0.02,w,w+0.02],gs=[tg-0.01,tg,tg+0.01],dz=[];
+    el('d-dub').innerHTML='<tr><th>İskonto ↓ · uç büyüme →</th>'+gs.map(function(g){return '<th class="sag">%'+F(g*100,1)+'</th>'}).join('')+'</tr>';
+    el('d-duy').innerHTML=ws.map(function(ww){return '<tr><th scope="row">%'+F(ww*100,1)+'</th>'+gs.map(function(g){var r=ina(fcf,gr,ww,g);if(r)dz.push(r.fd-nb);var c=ww===w&&g===tg;return '<td class="sag">'+(r?(c?'<b>':'')+F(r.fd-nb,0)+(c?'</b>':''):'–')+'</td>'}).join('')+'</tr>'}).join('');
+    var mn=Math.min.apply(null,dz)*pay,mx=Math.max.apply(null,dz)*pay;
+    el('r-ina').textContent=F(oz*pay,0)+' TL';el('r-ina-alt').textContent='aralık '+kisa(mn)+' – '+kisa(mx)+' · uç değerin payı %'+F(b.tvp/b.fd*100,0);
+    sat.push({ad:'İndirgenmiş nakit akışı',a:mn,u:mx,o:oz*pay});tum.push(mn,mx);
+    el('d-ina').innerHTML=b.akis.map(function(r){return '<tr><td>'+r[0]+'. yıl</td><td class="sag">'+F(r[1],0)+'</td><td class="sag">'+F(r[2],4)+'</td><td class="sag">'+F(r[3],0)+'</td></tr>'}).join('')+
+     '<tr><td>Uç değer</td><td class="sag">'+F(b.tv,0)+'</td><td class="sag">'+F(1/Math.pow(1+w,5),4)+'</td><td class="sag">'+F(b.tvp,0)+'</td></tr><tr><th scope="row">Firma değeri</th><td></td><td></td><td class="sag"><b>'+F(b.fd,0)+'</b></td></tr><tr><td>− Net borç</td><td></td><td></td><td class="sag">'+F(nb,0)+'</td></tr><tr><th scope="row">Özkaynak değeri</th><td></td><td></td><td class="sag"><b>'+F(oz,0)+'</b></td></tr>'}}
+  else{bos('r-ina');el('d-ina').innerHTML='<tr><td colspan="4" style="color:#666C72">Serbest nakit akışı ve iskonto oranı girildiğinde tablo listelenir.</td></tr>';el('d-duy').innerHTML='';el('d-dub').innerHTML=''}
+  if(tum.length){var gmn=Math.min.apply(null,tum),gmx=Math.max.apply(null,tum);el('r-gen').textContent=gmn===gmx?F(gmn,0)+' TL':kisa(gmn)+' – '+kisa(gmx)+' TL';el('r-gen-alt').textContent=sat.length+' yöntem · tüm sonuçların en düşüğü ve en yükseği';
+   if(sat.length>1)sat.push({ad:'Genel aralık',a:gmn,u:gmx,o:null,ana:true})}else bos('r-gen');
+  son=sat;grafik(sat)}
+ ['d-oz','d-duz','d-fav','d-ca','d-cu','d-nb','d-fcf','d-gr','d-w','d-tg','d-pay'].forEach(function(i){el(i).addEventListener('input',hes)});
+ el('d-ornek').addEventListener('click',function(){el('d-oz').value='18.000.000';el('d-duz').value='6.000.000';el('d-fav').value='9.000.000';el('d-ca').value='4';el('d-cu').value='6';el('d-nb').value='5.000.000';el('d-fcf').value='6.000.000';el('d-gr').value='25';el('d-w').value='38';el('d-tg').value='18';el('d-pay').value='100';hes()});
+ el('d-pdf').addEventListener('click',function(){HM.pdf('Şirket değerleme')});
+ var zt;window.addEventListener('resize',function(){clearTimeout(zt);zt=setTimeout(function(){if(son)grafik(son)},150)});
+ hes();})();
+</script>

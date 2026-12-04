@@ -1,0 +1,112 @@
+<!--META {"yol":"/hesaplama-merkezi/sahis-limited-karsilastirma/","baslik":"Şahıs şirketi mi, limited şirket mi? 2026 vergi yükü karşılaştırma · SNS İş Dünyası Hesaplama Merkezi","aciklama":"Aynı kâr için şahıs işletmesinde gelir vergisi ile limited şirkette kurumlar vergisi, kâr payı stopajı, beyan ve ortak müdür ücreti dahil toplam vergi yükünü karşılaştırın; kâr seviyesine göre grafik."} -->
+<section class="hm">
+<p class="hm-yol"><a href="/hesaplama-merkezi/">Hesaplama Merkezi</a> › <a href="/hesaplama-merkezi/#k-sirket">Şirket yönetimi</a> › Şahıs mı, limited mi?</p>
+<!--PDFBASLIK-->
+<p class="hm-ust">Hesaplama Merkezi · Şirket yönetimi</p>
+<h1>Şahıs şirketi mi, limited şirket mi?</h1>
+<p class="hm-giris">Aynı yıllık kâr için şahıs işletmesinde ödenecek gelir vergisini, limited şirkette ödenecek kurumlar vergisi, kâr payı stopajı ve gerekiyorsa yıllık beyan farkıyla karşılaştırın. Ortak müdüre ücret ödenmesi ve şirketin ek maliyetleri de hesaba katılabilir. 2026 tarifeleri esas alınır.</p>
+<div class="hm-kart"><div class="hm-ayar">
+<label>Yıllık vergi öncesi kâr (TL)<input id="s-kar" inputmode="decimal" placeholder="3.000.000"></label>
+<label>Kârın ortaklara dağıtılan kısmı (%)<input id="s-dag" inputmode="decimal" value="100"></label>
+<label>Ortak sayısı (eşit pay)<input id="s-ort" inputmode="numeric" value="1"></label>
+</div>
+<details class="hm-acilir"><summary>Limited şirkete özgü kalemler</summary>
+<div class="hm-ayar">
+<label>Ortak müdüre yıllık brüt ücret (TL)<input id="s-ucr" inputmode="decimal" placeholder="0"></label>
+<label>Şirketin şahıs işletmesine göre ek yıllık maliyeti (TL)<input id="s-ek" inputmode="decimal" placeholder="0"></label>
+<label>Kurumlar vergisi oranı (%)<input id="s-kv" inputmode="decimal" value="25"></label>
+<label>Kâr payı stopajı (%)<input id="s-st" inputmode="decimal" value="15"></label>
+</div>
+<p class="hm-not">Ek maliyet: ticaret sicili, noter, defter tasdiki, muhasebe ücreti farkı gibi şirket yapısından kaynaklanan giderler. Gider yazıldığı için kurumlar vergisi matrahını da azaltır. Ortak müdür ücreti şirkette gider, ortak için ücret gelirdir; asgari ücret istisnası uygulanır varsayılmıştır.</p>
+</details>
+<div class="hm-dugmeler"><button type="button" class="hm-btn" id="s-ornek">Örnek veriyle doldur</button></div></div>
+<h2>Sonuç</h2>
+<div class="hm-izgara" aria-live="polite">
+<div class="hm-kutu"><small>Şahıs işletmesi · toplam vergi</small><b id="r-sv">–</b><span id="r-sv-alt"></span></div>
+<div class="hm-kutu"><small>Limited şirket · vergi + ek maliyet</small><b id="r-lv">–</b><span id="r-lv-alt"></span></div>
+<div class="hm-kutu vurgu"><small>Fark</small><b id="r-fark">–</b><span id="r-fark-alt"></span></div>
+<div class="hm-kutu"><small>Şirkette kalan kâr</small><b id="r-kal">–</b><span id="r-kal-alt"></span></div>
+</div>
+<h2>Kalem kalem karşılaştırma</h2>
+<div class="hm-tablo-kap"><table class="hm-tablo" style="min-width:0"><caption class="sr">Şahıs işletmesi ve limited şirket vergi kalemleri</caption><thead><tr><th>Kalem</th><th class="sag">Şahıs işletmesi</th><th class="sag">Limited şirket</th></tr></thead><tbody id="s-tab"></tbody></table></div>
+<h2>Kâr seviyesine göre toplam yük oranı</h2>
+<div class="sg" id="s-graf"></div>
+<details class="hm-acilir"><summary>Kâr seviyesine göre tablo</summary>
+<div class="hm-tablo-kap"><table class="hm-tablo" style="min-width:600px"><caption class="sr">Kâr seviyesine göre şahıs ve limited toplam yük</caption><thead><tr><th>Yıllık kâr</th><th class="sag">Şahıs vergi</th><th class="sag">Şahıs oran</th><th class="sag">Limited yük</th><th class="sag">Limited oran</th><th class="sag">Kâr şirkette kalırsa</th></tr></thead><tbody id="s-sen"></tbody></table></div>
+</details>
+<p class="hm-not">Grafik ve tablo; dağıtım oranı, ortak sayısı, ücret ve ek maliyet için girdiğiniz değerlerle, yalnızca kâr tutarı değiştirilerek hesaplanmıştır.</p>
+<div class="hm-dugmeler"><button type="button" class="hm-btn ana" id="s-pdf">PDF olarak kaydet</button></div>
+<h2>Nasıl hesaplanır?</h2>
+<div class="hm-formul"><b>Şahıs işletmesi</b> <code>gelir vergisi = tarife(kâr)</code>; 2026 tarifesi <code>190.000'e kadar %15 · 400.000'e kadar %20 · 1.000.000'a kadar %27 · 5.300.000'e kadar %35 · fazlası %40</code><br><b>Limited · kurumlar vergisi</b> <code>= (kâr − ortak müdür ücreti − ek maliyet) × %25</code><br><b>Kâr payı stopajı</b> <code>= dağıtılan kâr × %15</code><br><b>Yıllık beyan</b> ortak başına brüt kâr payının yarısı istisnadır; kalan yarısı 400.000 TL'yi aşarsa beyan edilir: <code>ek vergi = tarife(kâr payı ÷ 2) − kesilen stopajın tamamı</code>; sonuç eksiyse fark mahsup veya iade konusu olur<br><b>Ortak müdür ücreti</b> ücret tarifesiyle vergilenir, asgari ücret istisnası düşülür, 33.030 TL'yi aşan aylık kısım için binde 7,59 damga vergisi</div>
+<div class="hm-uyari">Karşılaştırma yalnızca vergi yüküne bakar. Bağ-Kur primi her iki yapıda da ödendiği için dahil edilmemiştir. Şahıs işletmesinde işletme sahibi borçlardan sınırsız sorumludur; limited şirkette sorumluluk kural olarak sermaye ile sınırlıdır, ancak ortaklar amme alacakları için 6183 sayılı Kanun md. 35 ve mükerrer 35 uyarınca sorumlu tutulabilir. Kârın şirkette bırakılması stopajı ortadan kaldırmaz, erteler; kâr dağıtıldığında stopaj doğar. Ortakların başka gelirleri, geçmiş yıl zararları, genç girişimci istisnası, ihracat ve üretim kazançlarındaki kurumlar vergisi indirimleri (sanayi sicil belgeli üretim kazancında 2027'den itibaren %12,5) hesaba katılmamıştır. Karar için ayrıca değerlendirme yapın.</div>
+<ul class="hm-kaynak"><li>193 sayılı Gelir Vergisi Kanunu md. 103 (2026 tarifesi), md. 22/3 (kâr payının yarısı istisna), md. 86/1-c ve 2026 için 400.000 TL beyan sınırı, md. 94/6-b-i (kâr payı stopajı), md. 121 (mahsup ve iade)</li><li>5520 sayılı Kurumlar Vergisi Kanunu md. 32 (%25)</li><li>Cumhurbaşkanı Kararı ile kâr payı stopajı 22.12.2024'ten itibaren %15</li><li>7582 sayılı Kanun (RG 04.06.2026): sanayi sicil belgeli mükelleflerin üretim kazançlarında 2027'den itibaren %12,5 kurumlar vergisi</li><li>GVK md. 23/18: asgari ücret istisnası</li></ul>
+<p class="hm-not">Parametreler 2026 takvim yılı içindir.</p>
+<!--PDFALT-->
+</section>
+<style>
+.sg{position:relative;background:#FFFFFF;padding:14px 12px 8px;margin:8px 0 12px}
+.sg svg{display:block;width:100%;height:auto}
+.sg .sg-lej{display:flex;gap:18px;flex-wrap:wrap;font:500 13px/1.3 Manrope,sans-serif;color:#2B2F33;margin:0 4px 8px}
+.sg .sg-lej i{display:inline-block;width:18px;height:0;border-top:2px solid;margin-right:6px;vertical-align:4px}
+.sg .sg-ipucu{position:absolute;pointer-events:none;background:#2B2F33;color:#FFFFFF;font:500 12.5px/1.5 Manrope,sans-serif;padding:8px 10px;border-radius:6px;white-space:nowrap;transform:translate(-50%,-100%);display:none;z-index:2}
+.sg g.sg-x{outline:none}
+.sg g.sg-x:focus .sg-hit,.sg g.sg-x:hover .sg-hit{fill:#F1F3EF}
+@media print{.sg .sg-ipucu{display:none!important}}
+</style>
+<script>
+(function(){var S=HM.sayi,F=HM.f,el=function(i){return document.getElementById(i)};
+ var ASG=33030,AM=ASG*0.85,DV=0.00759,BS=400000,
+  DU=[[190000,0.15],[400000,0.20],[1500000,0.27],[5300000,0.35],[Infinity,0.40]],
+  DD=[[190000,0.15],[400000,0.20],[1000000,0.27],[5300000,0.35],[Infinity,0.40]];
+ var RS='#C98A1B',RL='#157A4F',RK='#3D6FB0';
+ function v(i){var x=S(el(i).value);return isFinite(x)?x:0}
+ function tarife(m,D){var t=0,alt=0;if(!(m>0))return 0;for(var i=0;i<D.length;i++){var ust=D[i][0],o=D[i][1];if(m>ust){t+=(ust-alt)*o;alt=ust}else{t+=(m-alt)*o;break}}return t}
+ var ISTY=tarife(12*AM,DU);
+ function sahis(K){var g=tarife(K,DD);return {gv:g,net:K-g}}
+ function limited(K,o,n,W,E,kv,st){var ug=W>0?tarife(W,DU)-Math.min(tarife(W,DU),ISTY):0,ud=Math.max(0,W-12*ASG)*DV,
+  m=Math.max(0,K-W-E),kvv=m*kv,NK=m-kvv,D=NK*o,sto=D*st,d=n>0?D/n:0,yari=d/2,bey=yari>BS,ek=bey?(tarife(yari,DD)-d*st)*n:0,
+  vergi=kvv+sto+ek+ug+ud,yuk=vergi+E;
+  return {ug:ug,ud:ud,m:m,kv:kvv,NK:NK,D:D,sto:sto,bey:bey,ek:ek,R:NK-D,vergi:vergi,yuk:yuk,eline:W-ug-ud+D-sto-ek,dKisi:d}}
+ function kisa(x){var a=Math.abs(x);if(a>=1e6)return F(x/1e6,a%1e6?1:0)+' Mn';if(a>=1e3)return F(x/1e3,0)+' bin';return F(x,0)}
+ function grafik(veri){var G=el('s-graf');if(!veri.length){G.innerHTML='';return}
+  var W=Math.max(300,(G.clientWidth||640)-24),dar=W<520,H=dar?250:300,ml=42,mr=12,mt=16,mb=dar?44:34,pw=W-ml-mr,ph=H-mt-mb;
+  var mx=0;veri.forEach(function(d){mx=Math.max(mx,d.s,d.l,d.k)});var ust=Math.max(10,Math.ceil(mx*100/10)*10),y=function(p){return mt+ph-(p*100/ust)*ph},bw=pw/veri.length,cx=function(k){return ml+bw*k+bw/2};
+  function yol(a){return veri.map(function(d,k){return (k?'L':'M')+cx(k).toFixed(1)+','+y(d[a]).toFixed(1)}).join('')}
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Kâr seviyesine göre toplam yük oranı: '+veri.map(function(d){return kisa(d.K)+' TL kârda şahıs %'+F(d.s*100,1)+', limited %'+F(d.l*100,1)}).join('; ')+'">';
+  for(var t=0;t<=ust;t+=10){var yy=y(t/100);s+='<line x1="'+ml+'" x2="'+(W-mr)+'" y1="'+yy+'" y2="'+yy+'" stroke="'+(t===0?'#C9CDC6':'#ECEEE9')+'"/><text x="'+(ml-8)+'" y="'+(yy+4)+'" text-anchor="end" font-family="Manrope,sans-serif" font-size="11" fill="#666C72">%'+t+'</text>'}
+  veri.forEach(function(d,k){var lb=!dar||k%2===0;s+='<g class="sg-x" tabindex="0" data-k="'+k+'" aria-label="'+F(d.K,0)+' TL kâr: şahıs %'+F(d.s*100,1)+', limited %'+F(d.l*100,1)+', kâr şirkette kalırsa %'+F(d.k*100,1)+'"><rect class="sg-hit" x="'+(ml+bw*k)+'" y="'+mt+'" width="'+bw+'" height="'+ph+'" fill="transparent"/>'+(lb?'<text x="'+cx(k)+'" y="'+(H-(dar?26:12))+'" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11" fill="#2B2F33">'+kisa(d.K)+'</text>':'')+'</g>'});
+  if(dar)s+='<text x="'+(ml+pw/2)+'" y="'+(H-6)+'" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11" fill="#666C72">Yıllık kâr (TL)</text>';
+  s+='<path d="'+yol('k')+'" fill="none" stroke="'+RK+'" stroke-width="2" stroke-dasharray="5 4" pointer-events="none"/><path d="'+yol('s')+'" fill="none" stroke="'+RS+'" stroke-width="2" pointer-events="none"/><path d="'+yol('l')+'" fill="none" stroke="'+RL+'" stroke-width="2" pointer-events="none"/>';
+  veri.forEach(function(d,k){[['s',RS],['l',RL]].forEach(function(z){s+='<circle cx="'+cx(k)+'" cy="'+y(d[z[0]])+'" r="4" fill="'+z[1]+'" stroke="#FFFFFF" stroke-width="2" pointer-events="none"/>'})});
+  s+='<line class="sg-cz" x1="0" x2="0" y1="'+mt+'" y2="'+(mt+ph)+'" stroke="#2B2F33" stroke-width="1" opacity="0" pointer-events="none"/></svg>';
+  G.innerHTML='<div class="sg-lej"><span><i style="border-color:'+RS+'"></i>Şahıs işletmesi</span><span><i style="border-color:'+RL+'"></i>Limited (seçilen dağıtım oranı)</span><span><i style="border-color:'+RK+';border-top-style:dashed"></i>Limited (kâr şirkette kalırsa)</span></div>'+s+'<div class="sg-ipucu" role="status"></div>';
+  var ip=G.querySelector('.sg-ipucu'),cz=G.querySelector('.sg-cz'),svg=G.querySelector('svg');
+  function goster(g){var k=+g.getAttribute('data-k'),d=veri[k],gb=G.getBoundingClientRect(),sb=svg.getBoundingClientRect(),olc=sb.width/W;
+   cz.setAttribute('x1',cx(k));cz.setAttribute('x2',cx(k));cz.setAttribute('opacity','.35');
+   ip.innerHTML='<b>'+F(d.K,0)+' TL kâr</b><br>Şahıs: %'+F(d.s*100,1)+' · '+F(d.sv,0)+' TL<br>Limited: %'+F(d.l*100,1)+' · '+F(d.lv,0)+' TL<br>Kâr şirkette: %'+F(d.k*100,1);
+   ip.style.display='block';var x=sb.left-gb.left+cx(k)*olc;x=Math.max(ip.offsetWidth/2,Math.min(gb.width-ip.offsetWidth/2,x));ip.style.left=x+'px';ip.style.top=(sb.top-gb.top+(mt+8)*olc+ip.offsetHeight)+'px'}
+  function gizle(){ip.style.display='none';cz.setAttribute('opacity','0')}
+  G.querySelectorAll('g.sg-x').forEach(function(g){g.addEventListener('mouseenter',function(){goster(g)});g.addEventListener('mouseleave',gizle);g.addEventListener('focus',function(){goster(g)});g.addEventListener('blur',gizle);g.addEventListener('touchstart',function(){goster(g)},{passive:true})})}
+ var son=null;
+ function hes(){var K=v('s-kar'),o=Math.min(100,Math.max(0,v('s-dag')))/100,n=Math.max(1,Math.round(v('s-ort'))||1),W=v('s-ucr'),E=v('s-ek'),kv=v('s-kv')/100,st=v('s-st')/100;
+  if(!(K>0)){['r-sv','r-lv','r-fark','r-kal'].forEach(function(i){el(i).textContent='–'});['r-sv-alt','r-lv-alt','r-fark-alt','r-kal-alt'].forEach(function(i){el(i).textContent=''});el('s-tab').innerHTML='<tr><td colspan="3" style="color:#666C72">Kâr tutarı girildiğinde karşılaştırma listelenir.</td></tr>';el('s-sen').innerHTML='';grafik([]);son=null;return}
+  var a=sahis(K),b=limited(K,o,n,W,E,kv,st),fark=b.yuk-a.gv;
+  el('r-sv').textContent=F(a.gv)+' TL';el('r-sv-alt').textContent='efektif %'+F(a.gv/K*100,1)+' · elde kalan '+F(a.net)+' TL';
+  el('r-lv').textContent=F(b.yuk)+' TL';el('r-lv-alt').textContent='efektif %'+F(b.yuk/K*100,1)+' · ortakların eline geçen '+F(b.eline)+' TL';
+  el('r-fark').textContent=(Math.abs(fark)<0.5?'Eşit':(fark>0?'Şahıs ':'Limited ')+F(Math.abs(fark))+' TL avantajlı');
+  el('r-fark-alt').textContent=o<1?'Limited tarafında dağıtılmayan kâr için stopaj henüz doğmadı; dağıtıldığında ek %'+F(st*100,0)+' stopaj çıkar':'kârın tamamı dağıtıldığında';
+  el('r-kal').textContent=F(b.R)+' TL';el('r-kal-alt').textContent=b.R>0?'dağıtılırsa ek stopaj '+F(b.R*st)+' TL':'kârın tamamı dağıtılıyor';
+  var R=[['Vergi öncesi kâr',F(K),F(K)],['Ortak müdür ücreti (gider)','–',W?F(W):'0,00'],['Ek maliyet (gider)','–',E?F(E):'0,00'],['Vergi matrahı',F(K),F(b.m)],['Gelir vergisi / kurumlar vergisi',F(a.gv),F(b.kv)],['Dağıtılan kâr payı (brüt)','–',F(b.D)],['Kâr payı stopajı','–',F(b.sto)],
+   ['Yıllık beyan farkı (kâr payı)','–',b.bey?(b.ek>=0?F(b.ek)+' ek vergi':F(-b.ek)+' mahsup / iade'):'beyan gerekmez'],['Ücret gelir ve damga vergisi','–',F(b.ug+b.ud)],['<b>Toplam vergi</b>','<b>'+F(a.gv)+'</b>','<b>'+F(b.vergi)+'</b>'],['<b>Toplam yük (vergi + ek maliyet)</b>','<b>'+F(a.gv)+'</b>','<b>'+F(b.yuk)+'</b>'],['Sahip / ortakların eline geçen',F(a.net),F(b.eline)],['Şirkette kalan','–',F(b.R)]];
+  el('s-tab').innerHTML=R.map(function(r){return '<tr><td>'+r[0]+'</td><td class="sag">'+r[1]+'</td><td class="sag">'+r[2]+'</td></tr>'}).join('');
+  var Ks=[250000,500000,750000,1000000,1500000,2000000,3000000,5000000,7500000,10000000,15000000,20000000],veri=[];
+  if(Ks.indexOf(K)<0&&K>=100000&&K<=50000000){Ks.push(K);Ks.sort(function(x,y){return x-y})}
+  Ks.forEach(function(k){var sa=sahis(k),li=limited(k,o,n,W,E,kv,st),lk=limited(k,0,n,W,E,kv,st);veri.push({K:k,s:sa.gv/k,l:li.yuk/k,k:lk.yuk/k,sv:sa.gv,lv:li.yuk,kv:lk.yuk})});
+  el('s-sen').innerHTML=veri.map(function(d){var b=d.K===K?'<b>':'',e=d.K===K?'</b>':'';return '<tr><td>'+b+F(d.K,0)+' TL'+e+'</td><td class="sag">'+F(d.sv,0)+'</td><td class="sag">%'+F(d.s*100,1)+'</td><td class="sag">'+F(d.lv,0)+'</td><td class="sag">%'+F(d.l*100,1)+'</td><td class="sag">%'+F(d.k*100,1)+'</td></tr>'}).join('');
+  son=veri;grafik(veri)}
+ ['s-kar','s-dag','s-ort','s-ucr','s-ek','s-kv','s-st'].forEach(function(i){el(i).addEventListener('input',hes)});
+ el('s-ornek').addEventListener('click',function(){el('s-kar').value='3.000.000,00';el('s-dag').value='100';el('s-ort').value='1';el('s-ucr').value='';el('s-ek').value='';hes()});
+ el('s-pdf').addEventListener('click',function(){HM.pdf('Şahıs şirketi mi, limited şirket mi?')});
+ var zt;window.addEventListener('resize',function(){clearTimeout(zt);zt=setTimeout(function(){if(son)grafik(son)},150)});
+ hes();})();
+</script>

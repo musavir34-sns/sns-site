@@ -1,0 +1,82 @@
+<!--META {"yol":"/hesaplama-merkezi/vergi-borcu-taksitlendirme/","baslik":"Vergi borcu taksitlendirme (72 ay, %18) ve likidite oranı · SNS İş Dünyası Hesaplama Merkezi","aciklama":"Tahsilat Genel Tebliği (Seri: B Sıra No: 21) ile vergi borcunu %18 tecil faiziyle taksitlendirin: likidite oranına göre 48, 60 veya 72 ay, KDV 36 ay; Şubat 2027'den itibaren ay ay ödeme planı."} -->
+<section class="hm">
+<p class="hm-yol"><a href="/hesaplama-merkezi/">Hesaplama Merkezi</a> › <a href="/hesaplama-merkezi/#k-vergi">Vergi ve muhasebe</a> › Vergi borcu taksitlendirme</p>
+<!--PDFBASLIK-->
+<p class="hm-ust">Hesaplama Merkezi · Vergi ve muhasebe</p>
+<h1>Vergi borcu taksitlendirme</h1>
+<p class="hm-giris">Vadesi 30 Kasım 2026 ve öncesi olan vergi borçları yıllık %18 tecil faiziyle taksitlendirilebiliyor. Defter tutan faal mükelleflerde süre likidite oranına göre belirleniyor (0,50 ve üzeri 48 ay, 0,30–0,50 arası 60 ay, 0,30 ve altı 72 ay); KDV en fazla 36 ay. Kayıtlarınızı ve borçlarınızı girin; likidite oranınızı ve Şubat 2027'den başlayan ay ay ödeme planınızı görün. Son başvuru 5 Şubat 2027.</p>
+<div class="hm-kart"><div class="hm-ayar">
+<label>Borçlu<select id="l-tur"><option value="b">Defter tutan faal mükellef · bilanço esası</option><option value="i">Defter tutan faal mükellef · işletme hesabı esası</option><option value="d">Defter tutmayan / diğer borçlu (60 ay)</option></select></label>
+</div>
+<div class="hm-ayar" id="l-b">
+<label>Dönen varlıklar toplamı (I. grup)<input id="l-dv" inputmode="decimal" placeholder="0,00"></label>
+<label>Stoklar (15 grubu)<input id="l-st" inputmode="decimal" placeholder="0,00"></label>
+<label>Kısa vadeli yabancı kaynaklar (III. grup)<input id="l-kvyk" inputmode="decimal" placeholder="0,00"></label>
+</div>
+<div class="hm-ayar" id="l-i" hidden>
+<label>Kasa<input id="l-ka" inputmode="decimal" placeholder="0,00"></label>
+<label>Banka<input id="l-ba" inputmode="decimal" placeholder="0,00"></label>
+<label>Kısa vadeli alacaklar<input id="l-al" inputmode="decimal" placeholder="0,00"></label>
+<label>Kısa vadeli borçlar<input id="l-kb" inputmode="decimal" placeholder="0,00"></label>
+</div>
+<div class="hm-ayar" id="l-vb-et">
+<label>Kayıtlarda yer almayan vergi borcu (varsa)<input id="l-vb" inputmode="decimal" placeholder="0,00"></label>
+</div>
+<p class="hm-not" id="l-vb-not">Vergi dairesine olan borç, kısa vadeli borç olarak hesaba girer. Kayıtlarınızda yer almıyorsa bu alana yazın; kısa vadeli borçlara eklenir.</p>
+<h2 style="margin-top:8px">Taksitlendirilecek borçlar</h2>
+<div class="hm-ayar">
+<label>KDV ve bağlı gecikme zammı / ceza (TL)<input id="l-kdv" inputmode="decimal" placeholder="0,00"></label>
+<label>Diğer kapsamdaki borçlar (TL)<input id="l-dig" inputmode="decimal" placeholder="0,00"></label>
+<label>KDV taksit sayısı (en çok 36)<input id="l-nk" inputmode="numeric" placeholder="36"></label>
+<label>Diğer borç taksit sayısı<input id="l-nd" inputmode="numeric" placeholder="azami"></label>
+<label>Tecil faizi (yıllık %)<input id="l-fz" inputmode="decimal" value="18"></label>
+</div>
+<p class="hm-not">ÖTV, banka ve sigorta muameleleri vergisi ve 2026 yılı geçici vergisi kapsam dışıdır. Taksit sayısı boş bırakılırsa azami süre kullanılır; daha az taksit seçilebilir.</p>
+<div class="hm-dugmeler"><button type="button" class="hm-btn" id="l-ornek">Örnek veriyle doldur</button></div></div>
+<h2>Sonuç</h2>
+<div class="hm-izgara" aria-live="polite">
+<div class="hm-kutu vurgu"><small>Likidite oranı</small><b id="r-oran">–</b><span id="r-formul"></span></div>
+<div class="hm-kutu"><small>Azami taksit (diğer borçlar)</small><b id="r-taksit">–</b><span id="r-aralik"></span></div>
+<div class="hm-kutu"><small>Toplam tecil faizi</small><b id="r-faiz">–</b><span id="r-faiz-alt"></span></div>
+<div class="hm-kutu"><small>İlk taksit (Şubat 2027)</small><b id="r-ilk">–</b><span id="r-ilk-alt"></span></div>
+</div>
+<h2>Ay ay ödeme planı</h2>
+<div class="hm-tablo-kap"><table class="hm-tablo" style="min-width:640px"><caption class="sr">Ödeme planı</caption><thead><tr><th>Ay</th><th class="sag">KDV anapara</th><th class="sag">KDV faiz</th><th class="sag">Diğer anapara</th><th class="sag">Diğer faiz</th><th class="sag">Toplam</th></tr></thead><tbody id="l-plan"></tbody><tfoot id="l-top"></tfoot></table></div>
+<p class="hm-not">Her taksitin faizi, tecil tarihinden o taksitin ödeme ayına kadar geçen süre için hesaplanır; plan bu esasla ve tecilin Ocak 2027'de yapıldığı varsayımıyla hazırlanmıştır. Kesin tutarları vergi dairesinin düzenleyeceği tecil planı gösterir.</p>
+<div class="hm-dugmeler"><button type="button" class="hm-btn ana" id="l-pdf">PDF olarak kaydet</button></div>
+<h2>Nasıl hesaplanır?</h2>
+<div class="hm-formul"><b>Likidite oranı, bilanço esası</b> <code>= (dönen varlıklar − stoklar) ÷ kısa vadeli yabancı kaynaklar</code><br><b>Likidite oranı, işletme hesabı esası</b> <code>= (kasa + banka + kısa vadeli alacaklar) ÷ kısa vadeli borçlar</code><br><b>Taksit süresi</b> <code>oran ≥ 0,50 → 48 ay · 0,30 &lt; oran &lt; 0,50 → 60 ay · oran ≤ 0,30 → 72 ay</code>; defter tutmayanlar 60 ay; KDV en çok 36 ay<br><b>k'ıncı taksitin faizi</b> <code>= (borç ÷ taksit sayısı) × %18 × k ÷ 12</code><br><b>Toplam faiz</b> <code>= borç × %18 × (taksit sayısı + 1) ÷ 24</code></div>
+<div class="hm-uyari">Araç ön hesaplama içindir. Hangi tarihli kayıtların esas alınacağını ve oranın tespitini vergi dairesi yapar; başvurudan önce son dönem mizanınız üzerinden kontrol edin. 10 milyon TL'yi aşan borçlarda teminat istenir. Bir takvim yılında en fazla iki taksit, izleyen taksit süresinde ödenirse tecil bozulmaz. Ödeme emrine karşı dava açma süresi tecil başvurusuyla durmaz.</div>
+<ul class="hm-kaynak"><li>Tahsilat Genel Tebliği (Seri: B Sıra No: 21), RG 03.12.2026, 33449: %18 tecil faizi, likidite oranına göre 48 / 60 / 72 taksit, KDV 36 taksit, son başvuru 5 Şubat 2027</li><li>Tahsilat İç Genelgesi (Seri No: 2014/1): bilanço ve işletme hesabı esasında likidite oranı formülleri; vergi dairesine olan borcun kısa vadeli borçlara dahil edilmesi</li><li>6183 sayılı Amme Alacaklarının Tahsil Usulü Hakkında Kanun md. 48</li><li>Ayrıntılı açıklama: <a href="/yazilar/vergi-borclarina-72-ay-taksit-yuzde-18-tecil-faizi/">Vergi Borçlarına 72 Aya Kadar Taksit, Tecil Faizi %18</a></li></ul>
+<p class="hm-not">Parametreler 03.12.2026 tarihli tebliğe göredir.</p>
+<!--PDFALT-->
+</section>
+<script>
+(function(){var S=HM.sayi,F=HM.f,el=function(i){return document.getElementById(i)};
+ var AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+ function ayAd(k){var m=1+(k-1),y=2027+Math.floor(m/12);return AY[m%12]+' '+y}
+ function v(i){var x=S(el(i).value);return isFinite(x)?x:0}
+ function goster(id,on){el(id).hidden=!on;el(id).style.display=on?'':'none'}
+ function tur(){var t=el('l-tur').value;goster('l-b',t==='b');goster('l-i',t==='i');goster('l-vb-et',t!=='d');goster('l-vb-not',t!=='d')}
+ function hes(){var t=el('l-tur').value,vb=v('l-vb'),pay,payda,txt,o=NaN,az,ar;
+  if(t==='b'){pay=v('l-dv')-v('l-st');payda=v('l-kvyk')+vb;txt='('+F(v('l-dv'))+' − '+F(v('l-st'))+') ÷ '+F(payda)}
+  else if(t==='i'){pay=v('l-ka')+v('l-ba')+v('l-al');payda=v('l-kb')+vb;txt='('+F(v('l-ka'))+' + '+F(v('l-ba'))+' + '+F(v('l-al'))+') ÷ '+F(payda)}
+  if(t==='d'){az=60;ar='defter tutmayan / diğer borçlu';el('r-oran').textContent='–';el('r-formul').textContent='likidite oranı aranmaz'}
+  else{if(payda>0){o=pay/payda;if(o>=0.5){az=48;ar='oran 0,50 ve üzeri'}else if(o>0.3){az=60;ar='oran 0,30 ile 0,50 arası'}else{az=72;ar='oran 0,30 ve altı'}}
+   el('r-oran').textContent=isFinite(o)?F(o,4):'–';el('r-formul').textContent=isFinite(o)?txt:(pay>0?'Kısa vadeli borç sıfır; oran hesaplanamaz':'Tutarları girin')}
+  el('r-taksit').textContent=az?az+' ay':'–';el('r-aralik').textContent=az?ar+' · KDV en çok 36 ay':'';
+  var K=v('l-kdv'),D=v('l-dig'),r=v('l-fz')/100,nk=Math.min(36,Math.round(v('l-nk'))||36),nd=Math.round(v('l-nd'))||az||0;if(az&&nd>az)nd=az;
+  if(!(K>0||D>0)||(D>0&&!nd)){['r-faiz','r-ilk'].forEach(function(i){el(i).textContent='–'});el('r-faiz-alt').textContent='';el('r-ilk-alt').textContent='';el('l-plan').innerHTML='<tr><td colspan="6" style="color:#666C72">'+(D>0&&!nd?'Diğer borçlar için önce likidite oranını hesaplayın veya taksit sayısını girin.':'Taksitlendirilecek borç girildiğinde ödeme planı listelenir.')+'</td></tr>';el('l-top').innerHTML='';return}
+  var N=Math.max(K>0?nk:0,D>0?nd:0),rows=[],tk=0,tkf=0,td=0,tdf=0;
+  for(var k=1;k<=N;k++){var ka=K>0&&k<=nk?K/nk:0,kf=ka*r*k/12,da=D>0&&k<=nd?D/nd:0,df=da*r*k/12;tk+=ka;tkf+=kf;td+=da;tdf+=df;
+   rows.push('<tr><td>'+k+'. taksit · '+ayAd(k)+'</td><td class="sag">'+F(ka)+'</td><td class="sag">'+F(kf)+'</td><td class="sag">'+F(da)+'</td><td class="sag">'+F(df)+'</td><td class="sag"><b>'+F(ka+kf+da+df)+'</b></td></tr>')}
+  el('l-plan').innerHTML=rows.join('');
+  el('l-top').innerHTML='<tr><th scope="row">Toplam</th><td class="sag">'+F(tk)+'</td><td class="sag">'+F(tkf)+'</td><td class="sag">'+F(td)+'</td><td class="sag">'+F(tdf)+'</td><td class="sag"><b>'+F(tk+tkf+td+tdf)+'</b></td></tr>';
+  el('r-faiz').textContent=F(tkf+tdf)+' TL';el('r-faiz-alt').textContent='KDV '+F(tkf)+' · diğer '+F(tdf)+' · toplam ödeme '+F(tk+tkf+td+tdf)+' TL';
+  var i1=(K>0?K/nk*(1+r/12):0)+(D>0?D/nd*(1+r/12):0);el('r-ilk').textContent=F(i1)+' TL';el('r-ilk-alt').textContent=(K>0?'KDV '+nk+' ay':'')+(K>0&&D>0?' · ':'')+(D>0?'diğer '+nd+' ay':'')+'; taksit tutarı azalarak ilerler'}
+ ['l-dv','l-st','l-kvyk','l-ka','l-ba','l-al','l-kb','l-vb','l-kdv','l-dig','l-nk','l-nd','l-fz'].forEach(function(i){el(i).addEventListener('input',hes)});
+ el('l-tur').addEventListener('change',function(){tur();hes()});
+ el('l-ornek').addEventListener('click',function(){el('l-tur').value='b';tur();el('l-dv').value='4.200.000,00';el('l-st').value='2.600.000,00';el('l-kvyk').value='3.900.000,00';el('l-vb').value='450.000,00';el('l-kdv').value='300.000,00';el('l-dig').value='700.000,00';el('l-nk').value='';el('l-nd').value='';hes()});
+ el('l-pdf').addEventListener('click',function(){HM.pdf('Vergi borcu taksitlendirme')});
+ tur();hes();})();
+</script>

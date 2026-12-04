@@ -1,0 +1,75 @@
+<!--META {"yol":"/hesaplama-merkezi/huzur-hakki/","baslik":"Huzur hakkı hesaplama 2026: brütten nete, netten brüte · SNS İş Dünyası Hesaplama Merkezi","aciklama":"Yönetim kurulu üyelerine ve müdürlere ödenen huzur hakkında 2026 ücret tarifesiyle kümülatif gelir vergisi, asgari ücret istisnası, damga vergisi ve SGK; ay ay brüt–net tablosu."} -->
+<section class="hm">
+<p class="hm-yol"><a href="/hesaplama-merkezi/">Hesaplama Merkezi</a> › <a href="/hesaplama-merkezi/#k-sirket">Şirket yönetimi</a> › Huzur hakkı</p>
+<!--PDFBASLIK-->
+<p class="hm-ust">Hesaplama Merkezi · Şirket yönetimi</p>
+<h1>Huzur hakkı hesaplama</h1>
+<p class="hm-giris">Yönetim kurulu üyelerine ve şirket müdürlerine ödenen huzur hakkı vergi kanunları bakımından ücrettir: 2026 ücret tarifesiyle kümülatif gelir vergisi ve binde 7,59 damga vergisi kesilir, şartları varsa asgari ücret istisnası uygulanır. Brütten nete ya da netten brüte, ay ay hesaplayın.</p>
+<div class="hm-kart"><div class="hm-ayar">
+<label>Hesap yönü<select id="h-yon"><option value="b">Brütten nete</option><option value="n">Netten brüte</option></select></label>
+<label id="h-tut-et">Aylık brüt huzur hakkı (TL)<input id="h-tut" inputmode="decimal" placeholder="100.000"></label>
+<label>İlk ödeme ayı<select id="h-ay"></select></label>
+<label>Ödeme sayısı (ay)<input id="h-n" inputmode="numeric" placeholder="yıl sonuna kadar"></label>
+</div>
+<div class="hm-ayar">
+<label>Asgari ücret istisnası<select id="h-ist"><option value="1">Uygulanır (başka işverenden ücret yok ya da en yüksek ücret bu)</option><option value="0">Uygulanmaz (istisna başka işverende kullanılıyor)</option></select></label>
+<label>SGK primi<select id="h-sgk"><option value="0">Kesilmez: hizmet akdi yok (ör. ortak yönetim kurulu üyesi, 4/b)</option><option value="1">Kesilir: hizmet akdiyle çalışan (4/a, %15 işçi payı)</option></select></label>
+</div>
+<details class="hm-acilir"><summary>Yıl içinde daha önce ödeme yapıldıysa</summary>
+<div class="hm-ayar">
+<label>Aynı işverenden bu yıl daha önce oluşan kümülatif gelir vergisi matrahı (TL)<input id="h-onc" inputmode="decimal" placeholder="0"></label>
+</div>
+</details>
+<p class="hm-not" id="h-not"></p>
+<div class="hm-dugmeler"><button type="button" class="hm-btn" id="h-ornek">Örnek veriyle doldur</button></div></div>
+<h2>Sonuç</h2>
+<div class="hm-izgara" aria-live="polite">
+<div class="hm-kutu vurgu"><small id="r-ilk-bas">İlk ay net</small><b id="r-ilk">–</b><span id="r-ilk-alt"></span></div>
+<div class="hm-kutu"><small>Yıllık toplam net</small><b id="r-net">–</b><span id="r-net-alt"></span></div>
+<div class="hm-kutu"><small>Toplam gelir vergisi</small><b id="r-gv">–</b><span id="r-gv-alt"></span></div>
+<div class="hm-kutu"><small>Toplam damga vergisi ve SGK</small><b id="r-dv">–</b><span id="r-dv-alt"></span></div>
+</div>
+<h2>Ay ay hesap</h2>
+<div class="hm-tablo-kap"><table class="hm-tablo" style="min-width:860px"><caption class="sr">Aylara göre huzur hakkı brüt–net hesabı</caption><thead><tr><th>Ay</th><th class="sag">Brüt</th><th class="sag">SGK</th><th class="sag">GV matrahı</th><th class="sag">Kümülatif matrah</th><th class="sag">Hesaplanan GV</th><th class="sag">Asgari ücret istisnası</th><th class="sag">Kesilen GV</th><th class="sag">Damga vergisi</th><th class="sag">Net</th></tr></thead><tbody id="h-tab"></tbody><tfoot id="h-top"></tfoot></table></div>
+<p class="hm-not">Kümülatif matrah yükseldikçe vergi dilimi değişir; aynı brüt tutarın neti yıl içinde azalabilir. Netten brüte hesapta her ayın brütü, o ayın kümülatif matrahına göre ayrı bulunur.</p>
+<div class="hm-dugmeler"><button type="button" class="hm-btn ana" id="h-pdf">PDF olarak kaydet</button></div>
+<h2>Nasıl hesaplanır?</h2>
+<div class="hm-formul"><b>GV matrahı</b> <code>= brüt − SGK işçi payı</code> (hizmet akdi yoksa SGK kesilmez)<br><b>Hesaplanan GV</b> <code>= tarife(önceki kümülatif + bu ay matrah) − tarife(önceki kümülatif)</code><br><b>Asgari ücret istisnası</b> <code>= tarife(28.075,50 × ay sırası) − tarife(28.075,50 × (ay sırası − 1))</code>, hesaplanan vergiyi aşamaz (28.075,50 = 33.030 − %15 SGK)<br><b>Damga vergisi</b> <code>= (brüt − 33.030) × binde 7,59</code>; istisna uygulanmıyorsa brütün tamamı üzerinden<br><b>2026 ücret tarifesi</b> <code>190.000'e kadar %15 · 400.000'e kadar %20 · 1.500.000'e kadar %27 · 5.300.000'e kadar %35 · fazlası %40</code></div>
+<div class="hm-uyari">Huzur hakkı ödenebilmesi için anonim şirkette genel kurul kararı, limited şirkette esas sözleşme veya genel kurul kararı gerekir; tutar ve ödeme şekli kararda belirlenir. Huzur hakkının SGK primine tabi olup olmadığı kişinin sigortalılık durumuna ve hizmet akdi bulunup bulunmadığına göre değişir; somut durumunuzu ayrıca değerlendirin. Kesilen gelir ve damga vergisi muhtasar ve prim hizmet beyannamesiyle beyan edilir. Araç bilgilendirme amaçlıdır.</div>
+<ul class="hm-kaynak"><li>193 sayılı Gelir Vergisi Kanunu md. 61 (huzur hakları ücret sayılır), md. 94/1 (tevkifat), md. 103–104 (tarife)</li><li>GVK md. 23/18 ve 488 sayılı Damga Vergisi Kanunu: 7349 sayılı Kanunla getirilen asgari ücret istisnası; birden fazla işverenden ücret alınıyorsa istisna yalnızca en yüksek ücrete uygulanır</li><li>488 sayılı DVK (1) sayılı tablo IV-1: maaş, ücret ve huzur hakkı ödemelerinde binde 7,59</li><li>GİB özelgeleri: yönetim kurulu üyelerine ödenen huzur haklarında asgari ücret istisnasının uygulanması</li><li>6102 sayılı Türk Ticaret Kanunu md. 394: yönetim kurulu üyelerine huzur hakkı genel kurul kararıyla ödenir</li><li>2026 parametreleri: brüt asgari ücret 33.030 TL, SGK prime esas kazanç üst sınırı 297.270 TL</li></ul>
+<p class="hm-not">Parametreler 2026 takvim yılı içindir.</p>
+<!--PDFALT-->
+</section>
+<script>
+(function(){var S=HM.sayi,F=HM.f,el=function(i){return document.getElementById(i)};
+ var AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+ var ASG=33030,TAVAN=297270,SGK=0.15,DV=0.00759,AM=ASG*(1-SGK),D=[[190000,0.15],[400000,0.20],[1500000,0.27],[5300000,0.35],[Infinity,0.40]];
+ el('h-ay').innerHTML=AY.map(function(a,i){return '<option value="'+(i+1)+'">'+a+'</option>'}).join('');
+ function v(i){var x=S(el(i).value);return isFinite(x)?x:0}
+ function tarife(m){var t=0,alt=0;for(var i=0;i<D.length;i++){var ust=D[i][0],o=D[i][1];if(m>ust){t+=(ust-alt)*o;alt=ust}else{t+=(m-alt)*o;break}}return t}
+ function ayHes(B,kum,a,ist,sgk){var s=sgk?Math.min(B,TAVAN)*SGK:0,m=B-s,gv=tarife(kum+m)-tarife(kum),ia=ist?Math.min(gv,tarife(AM*a)-tarife(AM*(a-1))):0,dv=(ist?Math.max(0,B-ASG):B)*DV;
+  return {B:B,s:s,m:m,kum:kum+m,gv:gv,ia:ia,kg:gv-ia,dv:dv,net:B-s-(gv-ia)-dv}}
+ function brutBul(N,kum,a,ist,sgk){var lo=N,hi=N*2.2+1000;for(var k=0;k<80;k++){var md=(lo+hi)/2;if(ayHes(md,kum,a,ist,sgk).net<N)lo=md;else hi=md}return (lo+hi)/2}
+ function hes(){var yon=el('h-yon').value,x=v('h-tut'),a0=+el('h-ay').value,mx=13-a0,n=Math.round(v('h-n'))||mx,ist=el('h-ist').value==='1',sgk=el('h-sgk').value==='1',kum=v('h-onc');
+  if(n>mx)n=mx;if(n<1)n=1;
+  el('h-tut-et').firstChild.textContent=yon==='b'?'Aylık brüt huzur hakkı (TL)':'Aylık net huzur hakkı (TL)';
+  el('r-ilk-bas').textContent=yon==='b'?'İlk ay net':'İlk ay brüt';
+  el('h-not').textContent=(ist?'Asgari ücret istisnası uygulanıyor: aylık gelir vergisi istisnası ay sırasına göre değişir, damga vergisi 33.030 TL\'yi aşan kısım üzerinden hesaplanır. ':'Asgari ücret istisnası uygulanmıyor: gelir ve damga vergisi brütün tamamı üzerinden. ')+(sgk?'SGK işçi payı %15 (%14 + %1 işsizlik), aylık 297.270 TL tavanla.':'SGK primi kesilmiyor.');
+  if(!(x>0)){['r-ilk','r-net','r-gv','r-dv'].forEach(function(i){el(i).textContent='–'});['r-ilk-alt','r-net-alt','r-gv-alt','r-dv-alt'].forEach(function(i){el(i).textContent=''});el('h-tab').innerHTML='<tr><td colspan="10" style="color:#666C72">Tutar girildiğinde ay ay hesap listelenir.</td></tr>';el('h-top').innerHTML='';return}
+  var rows=[],T={B:0,s:0,gv:0,ia:0,kg:0,dv:0,net:0},ilk=null,son=null,dz=null;
+  for(var a=a0;a<a0+n;a++){var B=yon==='b'?x:brutBul(x,kum,a,ist,sgk),r=ayHes(B,kum,a,ist,sgk);kum=r.kum;if(!ilk)ilk=r;son=r;
+   for(var k in T)T[k]+=r[k];
+   rows.push('<tr><td>'+AY[a-1]+'</td><td class="sag">'+F(r.B)+'</td><td class="sag">'+F(r.s)+'</td><td class="sag">'+F(r.m)+'</td><td class="sag">'+F(r.kum)+'</td><td class="sag">'+F(r.gv)+'</td><td class="sag">'+F(r.ia)+'</td><td class="sag">'+F(r.kg)+'</td><td class="sag">'+F(r.dv)+'</td><td class="sag"><b>'+F(r.net)+'</b></td></tr>')}
+  el('h-tab').innerHTML=rows.join('');
+  el('h-top').innerHTML='<tr><th scope="row">Toplam</th><td class="sag">'+F(T.B)+'</td><td class="sag">'+F(T.s)+'</td><td class="sag">'+F(T.B-T.s)+'</td><td></td><td class="sag">'+F(T.gv)+'</td><td class="sag">'+F(T.ia)+'</td><td class="sag">'+F(T.kg)+'</td><td class="sag">'+F(T.dv)+'</td><td class="sag"><b>'+F(T.net)+'</b></td></tr>';
+  el('r-ilk').textContent=F(yon==='b'?ilk.net:ilk.B)+' TL';
+  el('r-ilk-alt').textContent=(yon==='b'?'brüt '+F(ilk.B):'net '+F(ilk.net))+' · son ay '+(yon==='b'?'net '+F(son.net):'brüt '+F(son.B))+' TL';
+  el('r-net').textContent=F(T.net)+' TL';el('r-net-alt').textContent=n+' ödeme · toplam brüt '+F(T.B)+' TL';
+  el('r-gv').textContent=F(T.kg)+' TL';el('r-gv-alt').textContent='hesaplanan '+F(T.gv)+' − istisna '+F(T.ia)+' TL';
+  el('r-dv').textContent=F(T.dv+T.s)+' TL';el('r-dv-alt').textContent='damga vergisi '+F(T.dv)+(sgk?' · SGK işçi payı '+F(T.s):'')+' · toplam kesinti oranı %'+F((T.B-T.net)/T.B*100,1)}
+ ['h-tut','h-n','h-onc'].forEach(function(i){el(i).addEventListener('input',hes)});
+ ['h-yon','h-ay','h-ist','h-sgk'].forEach(function(i){el(i).addEventListener('change',hes)});
+ el('h-ornek').addEventListener('click',function(){el('h-yon').value='b';el('h-tut').value='100.000,00';el('h-ay').value='1';el('h-n').value='';el('h-ist').value='1';el('h-sgk').value='0';el('h-onc').value='';hes()});
+ el('h-pdf').addEventListener('click',function(){HM.pdf('Huzur hakkı hesaplama')});
+ hes();})();
+</script>
