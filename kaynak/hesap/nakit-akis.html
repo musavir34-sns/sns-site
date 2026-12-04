@@ -1,0 +1,149 @@
+<!--META {"yol":"/hesaplama-merkezi/nakit-akis-projeksiyonu/","baslik":"12 aylık nakit akış projeksiyonu: tahsilat, ödeme, KDV ve kredi · SNS İş Dünyası Hesaplama Merkezi","aciklama":"Satış, tahsilat vadeleri, alış ödemeleri, personel ve sabit giderler, KDV ödemesi, kredi taksitleri ve tek seferlik kalemlerle 12 aylık nakit akışınızı tahmin edin; en düşük nakit ayı ve ek finansman ihtiyacı, grafik ve Excel'e aktarım."} -->
+<section class="hm">
+<p class="hm-yol"><a href="/hesaplama-merkezi/">Hesaplama Merkezi</a> › <a href="/hesaplama-merkezi/#k-finans">Finans ve yatırım</a> › Nakit akış projeksiyonu</p>
+<!--PDFBASLIK-->
+<p class="hm-ust">Hesaplama Merkezi · Finans</p>
+<h1>12 aylık nakit akış projeksiyonu</h1>
+<p class="hm-giris">Kârlı görünen bir işletme de tahsilat ve ödeme zamanlaması yüzünden nakit sıkıntısına düşebilir. Satışlarınızı, tahsilat ve ödeme vadelerinizi, sabit giderlerinizi, KDV ve kredi ödemelerinizi girin; önümüzdeki 12 ayın nakit durumunu, en sıkışık ayı ve gerekebilecek ek finansmanı görün.</p>
+<div class="hm-kart">
+<h2 style="margin-top:0">Başlangıç</h2>
+<div class="hm-ayar">
+<label>İlk ay<select id="n-ay"></select></label>
+<label>Yıl<select id="n-yil"><option>2026</option><option selected>2027</option><option>2028</option></select></label>
+<label>Başlangıç nakdi: kasa ve banka (TL)<input id="n-n0" inputmode="decimal" placeholder="0,00"></label>
+<label>Önceki aydan ödenecek KDV (TL)<input id="n-kdv0" inputmode="decimal" placeholder="0,00"></label>
+</div>
+<h2>Satış ve tahsilat</h2>
+<div class="hm-ayar">
+<label>İlk ay satış, KDV hariç (TL)<input id="n-s" inputmode="decimal" placeholder="1.000.000"></label>
+<label>Aylık satış artışı (%)<input id="n-sg" inputmode="decimal" value="2"></label>
+<label>Satışlarda KDV oranı (%)<input id="n-sk" inputmode="decimal" value="20"></label>
+<label>Peşin tahsilat (%)<input id="n-t0" inputmode="decimal" value="30"></label>
+<label>30 gün vadeli (%)<input id="n-t1" inputmode="decimal" value="50"></label>
+<label>60 gün vadeli (%)<input id="n-t2" inputmode="decimal" value="20"></label>
+<label>90 gün vadeli (%)<input id="n-t3" inputmode="decimal" value="0"></label>
+<label>Mevcut müşteri alacakları, KDV dahil (TL)<input id="n-a" inputmode="decimal" placeholder="0,00"></label>
+<label>Mevcut alacakların tahsil süresi (ay)<input id="n-an" inputmode="numeric" value="2"></label>
+</div>
+<p class="hm-not" id="n-tnot"></p>
+<h2>Alış ve giderler</h2>
+<div class="hm-ayar">
+<label>Mal ve malzeme alışı, satışın %'si<input id="n-m" inputmode="decimal" value="55"></label>
+<label>Alışlarda KDV oranı (%)<input id="n-mk" inputmode="decimal" value="20"></label>
+<label>Alışların ödeme vadesi<select id="n-mv"><option value="0">Peşin</option><option value="1" selected>30 gün</option><option value="2">60 gün</option><option value="3">90 gün</option></select></label>
+<label>Mevcut tedarikçi borçları, KDV dahil (TL)<input id="n-b" inputmode="decimal" placeholder="0,00"></label>
+<label>Mevcut borçların ödeme süresi (ay)<input id="n-bn" inputmode="numeric" value="2"></label>
+<label>Aylık personel maliyeti: ücret, SGK, vergiler (TL)<input id="n-p" inputmode="decimal" placeholder="0,00"></label>
+<label>Ücret artışı ayı<select id="n-pa"><option value="">Yok</option></select></label>
+<label>Ücret artışı (%)<input id="n-pz" inputmode="decimal" placeholder="0"></label>
+<label>Aylık kira, brüt (TL)<input id="n-k" inputmode="decimal" placeholder="0,00"></label>
+<label>Diğer aylık giderler, KDV hariç (TL)<input id="n-g" inputmode="decimal" placeholder="0,00"></label>
+<label>Diğer giderlerin KDV oranı (%)<input id="n-gk" inputmode="decimal" value="20"></label>
+</div>
+<h2>Kredi ve tek seferlik kalemler</h2>
+<div class="hm-ayar">
+<label>Mevcut kredilerin aylık taksiti (TL)<input id="n-kt" inputmode="decimal" placeholder="0,00"></label>
+<label>Kalan taksit sayısı<input id="n-kn" inputmode="numeric" placeholder="12"></label>
+</div>
+<div class="nk-tek" id="n-tek"></div>
+<p class="hm-not">Geçici vergi ve kurumlar vergisi, kâr payı, yatırım, yeni kredi kullanımı, sermaye artırımı, demirbaş satışı gibi kalemleri buraya ekleyin.</p>
+<div class="hm-dugmeler"><button type="button" class="hm-btn" id="n-ornek">Örnek veriyle doldur</button></div></div>
+<h2>Sonuç</h2>
+<div class="hm-izgara" aria-live="polite">
+<div class="hm-kutu"><small>12. ay sonu nakit</small><b id="r-son">–</b><span id="r-son-alt"></span></div>
+<div class="hm-kutu"><small>En düşük nakit</small><b id="r-min">–</b><span id="r-min-alt"></span></div>
+<div class="hm-kutu vurgu"><small>Ek finansman ihtiyacı</small><b id="r-fin">–</b><span id="r-fin-alt"></span></div>
+<div class="hm-kutu"><small>12 aylık net nakit akışı</small><b id="r-net">–</b><span id="r-net-alt"></span></div>
+</div>
+<h2>Dönem sonu nakit</h2>
+<div class="nk-graf" id="n-graf"></div>
+<h2>Aylık nakit akış tablosu</h2>
+<div class="hm-tablo-kap"><table class="hm-tablo nk-tab" style="min-width:1180px"><caption class="sr">12 aylık nakit akış tablosu</caption><thead id="n-th"></thead><tbody id="n-tb"></tbody></table></div>
+<div class="hm-dugmeler"><button type="button" class="hm-btn ana" id="n-pdf">PDF olarak kaydet</button><button type="button" class="hm-btn" id="n-csv">Excel'e aktar (CSV)</button></div>
+<h2>Varsayımlar</h2>
+<div class="hm-formul"><b>Tahsilat</b> her ayın satışı KDV dahil tutar üzerinden, seçilen oranlarla aynı ay, 1, 2 ve 3 ay sonra tahsil edilir; mevcut alacaklar girilen süreye eşit dağıtılır<br><b>Alışlar</b> <code>satış × alış oranı</code>, KDV dahil olarak seçilen vadede ödenir<br><b>KDV</b> <code>ay içinde hesaplanan KDV − indirilecek KDV</code> izleyen ayın 28'inde ödenir; eksi çıkarsa sonraki aylara devreder<br><b>Personel</b> maaş, SGK primi ve muhtasar vergileri dahil toplam maliyet aynı ay içinde nakit çıkışı sayılır<br><b>Ek finansman ihtiyacı</b> <code>= en düşük dönem sonu nakit eksiyse mutlak değeri</code></div>
+<div class="hm-uyari">Projeksiyon, girdiğiniz varsayımların sonucudur. Satış ve tahsilat tahminlerini temkinli tutun; tahsil edilemeyen alacak, kur değişimi, mevsimsellik ve beklenmeyen giderler için nakit tamponu bırakın. Gerçekleşen rakamları her ay girerek tahmini güncelleyin. Bu araç gelir tablosu üretmez; nakit esasına göre çalışır.</div>
+<!--PDFALT-->
+</section>
+<style>
+.nk-tek{display:grid;gap:8px;margin:10px 0 4px}
+.nk-tek .nk-s{display:grid;grid-template-columns:120px 1fr 120px 150px;gap:8px}
+.nk-tek select,.nk-tek input{min-height:44px;border:1px solid #D5D9D2;border-radius:10px;padding:8px 10px;font:400 15px Manrope,sans-serif;background:#FFFFFF;color:#2B2F33;box-sizing:border-box;width:100%}
+.nk-tek .nk-bas{font:600 13px Manrope,sans-serif;color:#666C72}
+@media (max-width:640px){.nk-tek .nk-s{grid-template-columns:1fr 1fr}.nk-tek .nk-s .nk-ac{grid-column:1/-1;order:-1}}
+.nk-tab th:first-child,.nk-tab td:first-child{position:sticky;left:0;background:#FFFFFF;z-index:1;min-width:190px}
+.nk-tab tr.nk-ara td{font-weight:700;border-top:1px solid #C9CDC6}
+.nk-tab tr.nk-son td{font-weight:700;background:#F1F3EF}.nk-tab tr.nk-son td:first-child{background:#F1F3EF}
+.nk-tab td.eksi{color:#B3261E}
+.nk-graf{position:relative;background:#FFFFFF;padding:14px 12px 8px;margin:8px 0 12px}
+.nk-graf svg{display:block;width:100%;height:auto}
+.nk-ipucu{position:absolute;pointer-events:none;background:#2B2F33;color:#FFFFFF;font:500 12.5px/1.5 Manrope,sans-serif;padding:8px 10px;border-radius:6px;white-space:nowrap;transform:translate(-50%,-100%);display:none;z-index:2}
+.nk-graf g.nk-x{outline:none}.nk-graf g.nk-x:focus .nk-hit,.nk-graf g.nk-x:hover .nk-hit{fill:#F1F3EF}
+@media print{.nk-ipucu{display:none!important}.nk-tab th:first-child,.nk-tab td:first-child{position:static}}
+</style>
+<script>
+(function(){var S=HM.sayi,F=HM.f,el=function(i){return document.getElementById(i)};
+ var AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'],AK=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
+ el('n-ay').innerHTML=AY.map(function(a,i){return '<option value="'+i+'">'+a+'</option>'}).join('');
+ var TEK=5;el('n-tek').innerHTML='<div class="nk-s nk-bas" aria-hidden="true"><span>Ay</span><span class="nk-ac">Açıklama</span><span>Yön</span><span>Tutar (TL)</span></div>'+Array.apply(null,{length:TEK}).map(function(_,i){return '<div class="nk-s"><select id="n-x'+i+'a" aria-label="'+(i+1)+'. kalem ayı"></select><input id="n-x'+i+'d" class="nk-ac" aria-label="'+(i+1)+'. kalem açıklaması" placeholder="ör. geçici vergi"><select id="n-x'+i+'y" aria-label="'+(i+1)+'. kalem yönü"><option value="-1">Çıkış</option><option value="1">Giriş</option></select><input id="n-x'+i+'t" inputmode="decimal" aria-label="'+(i+1)+'. kalem tutarı" placeholder="0,00"></div>'}).join('');
+ function v(i){var x=S(el(i).value);return isFinite(x)?x:0}
+ function aylar(){var a=+el('n-ay').value,y=+el('n-yil').value,r=[];for(var m=0;m<12;m++){var k=a+m;r.push({ad:AK[k%12]+' '+String(y+Math.floor(k/12)).slice(2),uzun:AY[k%12]+' '+(y+Math.floor(k/12))})}return r}
+ function secenekleri(){var M=aylar(),o=M.map(function(x,i){return '<option value="'+i+'">'+x.uzun+'</option>'}).join('');
+  for(var i=0;i<TEK;i++){var s=el('n-x'+i+'a'),c=s.value;s.innerHTML=o;s.value=c||'0'}
+  var p=el('n-pa'),pc=p.value;p.innerHTML='<option value="">Yok</option>'+M.map(function(x,i){return i?'<option value="'+i+'">'+x.uzun+'</option>':''}).join('');p.value=pc}
+ var son=null;
+ function hes(){var M=aylar(),n0=v('n-n0'),s0=v('n-s'),sg=v('n-sg')/100,sk=v('n-sk')/100,tp=[v('n-t0'),v('n-t1'),v('n-t2'),v('n-t3')],tt=tp.reduce(function(a,x){return a+x},0),
+  A=v('n-a'),an=Math.max(1,Math.round(v('n-an'))||1),mo=v('n-m')/100,mk=v('n-mk')/100,mv=+el('n-mv').value,B=v('n-b'),bn=Math.max(1,Math.round(v('n-bn'))||1),
+  P=v('n-p'),pa=el('n-pa').value===''?99:+el('n-pa').value,pz=v('n-pz')/100,K=v('n-k'),G=v('n-g'),gk=v('n-gk')/100,KT=v('n-kt'),kn=Math.round(v('n-kn'))||(KT?12:0),kdv0=v('n-kdv0');
+  el('n-tnot').textContent=Math.abs(tt-100)>0.01?'Tahsilat oranlarının toplamı %'+F(tt,1)+'; %100 olmalı. Kalan kısım 12 ay içinde tahsil edilmemiş sayılır.':'Tahsilat oranları toplamı %100.';
+  var R={};['bas','tah','alc','gir','tg','alis','brc','per','kira','gid','kdv','kre','cik','tc','net','son'].forEach(function(k){R[k]=[]});
+  var sat=[],dev=0,kdvBorc=kdv0,nakit=n0;
+  for(var m=0;m<12;m++)sat[m]=s0*Math.pow(1+sg,m);
+  for(m=0;m<12;m++){var tah=0;for(var l=0;l<4;l++)if(m-l>=0)tah+=sat[m-l]*(1+sk)*tp[l]/100;
+   var alc=m<an?A/an:0,alis=m-mv>=0?sat[m-mv]*mo*(1+mk):0,brc=m<bn?B/bn:0,per=P*(m>=pa?1+pz:1),gid=G*(1+gk),kre=m<kn?KT:0,gir=0,cik=0;
+   for(var i=0;i<TEK;i++){var t=v('n-x'+i+'t');if(t&&+el('n-x'+i+'a').value===m){if(el('n-x'+i+'y').value==='1')gir+=t;else cik+=t}}
+   var kdvOd=kdvBorc,hesK=sat[m]*sk,indK=sat[m]*mo*mk+G*gk,fark=hesK-indK-dev;if(fark>0){kdvBorc=fark;dev=0}else{kdvBorc=0;dev=-fark}
+   var tg=tah+alc+gir,tc=alis+brc+per+K+gid+kdvOd+kre+cik,net=tg-tc;
+   R.bas.push(nakit);R.tah.push(tah);R.alc.push(alc);R.gir.push(gir);R.tg.push(tg);R.alis.push(alis);R.brc.push(brc);R.per.push(per);R.kira.push(K);R.gid.push(gid);R.kdv.push(kdvOd);R.kre.push(kre);R.cik.push(cik);R.tc.push(tc);R.net.push(net);nakit+=net;R.son.push(nakit)}
+  var bos=!(s0>0||n0||P||K||G||A||B);
+  if(bos){['r-son','r-min','r-fin','r-net'].forEach(function(i){el(i).textContent='–';el(i+'-alt').textContent=''});el('n-th').innerHTML='';el('n-tb').innerHTML='<tr><td style="color:#666C72">Satış ve gider bilgileri girildiğinde tablo oluşur.</td></tr>';el('n-graf').innerHTML='';son=null;return}
+  var minV=Math.min.apply(null,R.son),minI=R.son.indexOf(minV),netT=R.net.reduce(function(a,x){return a+x},0),ortC=R.tc.reduce(function(a,x){return a+x},0)/12;
+  el('r-son').textContent=F(R.son[11],0)+' TL';el('r-son-alt').textContent=M[11].uzun+' sonu · ortalama aylık çıkışın '+(ortC>0?F(R.son[11]/ortC,1):'–')+' katı';
+  el('r-min').textContent=F(minV,0)+' TL';el('r-min-alt').textContent=M[minI].uzun+' sonu';
+  el('r-fin').textContent=minV<0?F(-minV,0)+' TL':'Gerekmiyor';
+  el('r-fin-alt').textContent=minV<0?'ilk eksiye düşüş: '+M[R.son.findIndex(function(x){return x<0})].uzun:'nakit 12 ay boyunca artıda kalıyor';
+  el('r-net').textContent=F(netT,0)+' TL';el('r-net-alt').textContent='toplam giriş '+F(R.tg.reduce(function(a,x){return a+x},0),0)+' · çıkış '+F(R.tc.reduce(function(a,x){return a+x},0),0);
+  var SAT=[['Dönem başı nakit','bas','nk-ara'],['Satış tahsilatı','tah'],['Mevcut alacak tahsilatı','alc'],['Diğer girişler','gir'],['Toplam giriş','tg','nk-ara'],['Alış ödemeleri','alis'],['Mevcut borç ödemeleri','brc'],['Personel','per'],['Kira','kira'],['Diğer giderler (KDV dahil)','gid'],['KDV ödemesi','kdv'],['Kredi taksitleri','kre'],['Diğer çıkışlar','cik'],['Toplam çıkış','tc','nk-ara'],['Net nakit akışı','net','nk-ara'],['Dönem sonu nakit','son','nk-son']];
+  el('n-th').innerHTML='<tr><th>Kalem</th>'+M.map(function(x){return '<th class="sag">'+x.ad+'</th>'}).join('')+'<th class="sag">Toplam</th></tr>';
+  el('n-tb').innerHTML=SAT.map(function(s){var d=R[s[1]],top=s[1]==='bas'?'':s[1]==='son'?F(d[11],0):F(d.reduce(function(a,x){return a+x},0),0);
+   return '<tr'+(s[2]?' class="'+s[2]+'"':'')+'><td>'+s[0]+'</td>'+d.map(function(x){return '<td class="sag'+(x<-0.5?' eksi':'')+'">'+(Math.abs(x)<0.5?'–':F(x,0))+'</td>'}).join('')+'<td class="sag">'+top+'</td></tr>'}).join('');
+  son={M:M,R:R,SAT:SAT};grafik(son)}
+ function kisa(x){var a=Math.abs(x),s=x<0?'−':'';if(a>=1e6)return s+F(a/1e6,1)+' Mn';if(a>=1e3)return s+F(a/1e3,0)+' bin';return s+F(a,0)}
+ function grafik(o){var G=el('n-graf'),M=o.M,d=o.R.son,W=Math.max(300,(G.clientWidth||640)-24),dar=W<520,H=dar?240:280,ml=dar?44:56,mr=10,mt=14,mb=dar?42:30,pw=W-ml-mr,ph=H-mt-mb;
+  var lo=Math.min(0,Math.min.apply(null,d)),hi=Math.max(0,Math.max.apply(null,d));if(hi===lo)hi=lo+1;var r=(hi-lo)/4,us=Math.pow(10,Math.floor(Math.log10(r))),st=[1,2,2.5,5,10].map(function(k){return k*us}).find(function(k){return k>=r});
+  var y0=Math.floor(lo/st)*st,y1=Math.ceil(hi/st)*st,y=function(z){return mt+ph-(z-y0)/(y1-y0)*ph},bw=pw/12,bar=Math.max(6,bw*0.6);
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Aylara göre dönem sonu nakit: '+M.map(function(x,i){return x.uzun+' '+F(d[i],0)+' TL'}).join('; ')+'">';
+  for(var t=y0;t<=y1+1e-6;t+=st){var yy=y(t);s+='<line x1="'+ml+'" x2="'+(W-mr)+'" y1="'+yy+'" y2="'+yy+'" stroke="'+(Math.abs(t)<1e-9?'#8A9096':'#ECEEE9')+'"/><text x="'+(ml-6)+'" y="'+(yy+4)+'" text-anchor="end" font-family="Manrope,sans-serif" font-size="11" fill="#666C72">'+kisa(t)+'</text>'}
+  d.forEach(function(v,k){var x=ml+bw*k+(bw-bar)/2,ya=y(Math.max(v,0)),yb=y(Math.min(v,0)),h=Math.max(1,yb-ya),neg=v<0;
+   s+='<g class="nk-x" tabindex="0" data-k="'+k+'" aria-label="'+M[k].uzun+': '+F(v,0)+' TL"><rect class="nk-hit" x="'+(ml+bw*k)+'" y="'+mt+'" width="'+bw+'" height="'+ph+'" fill="transparent"/>'+
+    '<path d="'+(neg?'M'+x+','+ya+'h'+bar+'v'+(h-4)+'q0,4 -4,4h'+(-(bar-8))+'q-4,0 -4,-4z':'M'+x+','+(ya+h)+'v'+(-(h-4))+'q0,-4 4,-4h'+(bar-8)+'q4,0 4,4v'+(h-4)+'z')+'" fill="'+(neg?'#C0504D':'#1FA86D')+'"/>'+
+    ((!dar||k%2===0)?'<text x="'+(ml+bw*k+bw/2)+'" y="'+(H-(dar?24:10))+'" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11" fill="#2B2F33">'+M[k].ad+'</text>':'')+'</g>'});
+  s+='</svg>';G.innerHTML=s+'<div class="nk-ipucu" role="status"></div>';
+  var ip=G.querySelector('.nk-ipucu'),svg=G.querySelector('svg');
+  function gos(g){var k=+g.getAttribute('data-k'),gb=G.getBoundingClientRect(),sb=svg.getBoundingClientRect(),o2=sb.width/W;
+   ip.innerHTML='<b>'+M[k].uzun+'</b><br>Dönem sonu: '+F(d[k],0)+' TL<br>Net akış: '+F(o.R.net[k],0)+' TL';ip.style.display='block';
+   var x=sb.left-gb.left+(ml+bw*k+bw/2)*o2;x=Math.max(ip.offsetWidth/2,Math.min(gb.width-ip.offsetWidth/2,x));ip.style.left=x+'px';ip.style.top=(sb.top-gb.top+mt*o2+ip.offsetHeight)+'px'}
+  function giz(){ip.style.display='none'}
+  G.querySelectorAll('g.nk-x').forEach(function(g){g.addEventListener('mouseenter',function(){gos(g)});g.addEventListener('mouseleave',giz);g.addEventListener('focus',function(){gos(g)});g.addEventListener('blur',giz);g.addEventListener('touchstart',function(){gos(g)},{passive:true})})}
+ function csv(){if(!son)return;var q=function(x){return '"'+String(x).replace(/"/g,'""')+'"'},sat=[['Kalem'].concat(son.M.map(function(x){return x.uzun}))].concat(son.SAT.map(function(s){return [s[0]].concat(son.R[s[1]].map(function(x){return x.toFixed(2).replace('.',',')}))}));
+  var b=new Blob(['﻿'+sat.map(function(r){return r.map(q).join(';')}).join('\r\n')],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='nakit-akis-projeksiyonu.csv';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
+ document.querySelector('.hm-kart').addEventListener('input',hes);
+ ['n-ay','n-yil'].forEach(function(i){el(i).addEventListener('change',function(){secenekleri();hes()})});
+ document.querySelector('.hm-kart').addEventListener('change',hes);
+ el('n-ornek').addEventListener('click',function(){var D={'n-n0':'1.500.000','n-kdv0':'180.000','n-s':'2.000.000','n-sg':'2','n-sk':'20','n-t0':'30','n-t1':'50','n-t2':'20','n-t3':'0','n-a':'2.400.000','n-an':'2','n-m':'55','n-mk':'20','n-b':'1.500.000','n-bn':'2','n-p':'450.000','n-pz':'15','n-k':'80.000','n-g':'120.000','n-gk':'20','n-kt':'150.000','n-kn':'8'};for(var k in D)el(k).value=D[k];
+  el('n-mv').value='1';el('n-pa').value='6';el('n-x0a').value='4';el('n-x0d').value='Geçici vergi (1. dönem)';el('n-x0y').value='-1';el('n-x0t').value='220.000';el('n-x1a').value='3';el('n-x1d').value='Kurumlar vergisi';el('n-x1y').value='-1';el('n-x1t').value='600.000';el('n-x2a').value='5';el('n-x2d').value='Yeni makine';el('n-x2y').value='-1';el('n-x2t').value='1.800.000';hes()});
+ el('n-pdf').addEventListener('click',function(){HM.pdf('Nakit akış projeksiyonu')});
+ el('n-csv').addEventListener('click',csv);
+ var zt;window.addEventListener('resize',function(){clearTimeout(zt);zt=setTimeout(function(){if(son)grafik(son)},150)});
+ el('n-ay').value='0';secenekleri();hes();})();
+</script>

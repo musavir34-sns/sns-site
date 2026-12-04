@@ -1,0 +1,93 @@
+<!--META {"yol":"/hesaplama-merkezi/finansal-oran-analizi/","baslik":"Finansal oran analizi: bilanço ve gelir tablosu analizi · SNS İş Dünyası Hesaplama Merkezi","aciklama":"Bilanço ve gelir tablosu tutarlarınızla likidite, finansal yapı, faaliyet ve kârlılık oranlarını iki dönem karşılaştırmalı hesaplayın; nakit dönüşüm süresi, DuPont analizi ve TTK 376 sermaye kaybı kontrolü."} -->
+<section class="hm">
+<p class="hm-yol"><a href="/hesaplama-merkezi/">Hesaplama Merkezi</a> › <a href="/hesaplama-merkezi/#k-finans">Finans ve yatırım</a> › Finansal oran analizi</p>
+<!--PDFBASLIK-->
+<p class="hm-ust">Hesaplama Merkezi · Finans</p>
+<h1>Finansal oran analizi</h1>
+<p class="hm-giris">Bilanço ve gelir tablonuzdaki tutarları Tekdüzen Hesap Planı gruplarıyla girin; likidite, finansal yapı, faaliyet ve kârlılık oranları iki dönem karşılaştırmalı hesaplansın. Nakit dönüşüm süresi, özkaynak kârlılığının DuPont ayrıştırması ve TTK 376. madde sermaye kaybı kontrolü de yapılır.</p>
+<div class="hm-kart">
+<div class="hm-tablo-kap"><table class="hm-tablo fo-gir" style="min-width:0"><caption class="sr">Bilanço ve gelir tablosu girişleri</caption><thead><tr><th>Kalem (TL)</th><th class="sag">Cari dönem</th><th class="sag">Önceki dönem</th></tr></thead><tbody id="f-gir"></tbody></table></div>
+<p class="hm-not" id="f-den"></p>
+<div class="hm-dugmeler"><button type="button" class="hm-btn" id="f-ornek">Örnek veriyle doldur</button><button type="button" class="hm-btn" id="f-sil">Temizle</button></div></div>
+<h2>Özet</h2>
+<div class="hm-izgara" aria-live="polite">
+<div class="hm-kutu"><small>Cari oran</small><b id="r-co">–</b><span id="r-co-alt"></span></div>
+<div class="hm-kutu"><small>Yabancı kaynak / aktif</small><b id="r-kal">–</b><span id="r-kal-alt"></span></div>
+<div class="hm-kutu"><small>FAVÖK marjı</small><b id="r-fav">–</b><span id="r-fav-alt"></span></div>
+<div class="hm-kutu vurgu"><small>Özkaynak kârlılığı</small><b id="r-roe">–</b><span id="r-roe-alt"></span></div>
+</div>
+<div id="f-ozet"></div>
+<div id="f-sonuc"></div>
+<div class="hm-dugmeler"><button type="button" class="hm-btn ana" id="f-pdf">PDF olarak kaydet</button></div>
+<h2>Nasıl yorumlanır?</h2>
+<div class="hm-formul"><b>Ortalama tutarlar</b> önceki dönem girildiyse devir hızlarında dönem başı ve dönem sonu ortalaması, girilmediyse dönem sonu tutarı kullanılır<br><b>Gün hesapları</b> <code>365 ÷ devir hızı</code>; <code>nakit dönüşüm süresi = alacak tahsil süresi + stokta kalma süresi − borç ödeme süresi</code><br><b>FAVÖK</b> <code>= brüt kâr − faaliyet giderleri + amortisman</code>; <b>net borç</b> <code>= finansal borçlar − hazır değerler − menkul kıymetler</code><br><b>DuPont</b> <code>özkaynak kârlılığı = net kâr marjı × aktif devir hızı × (aktif ÷ özkaynak)</code><br><b>Değerlendirme eşikleri</b> genel kabul görmüş yaklaşık değerlerdir; sektör, iş modeli ve dönemin koşullarına göre değişir</div>
+<div class="hm-uyari">Oranlar girdiğiniz tutarlarla hesaplanır; dönem sonu bilanço tek bir günün fotoğrafıdır. 2023'ten itibaren enflasyon düzeltmesi yapılmış ve yapılmamış tablolar birbiriyle karşılaştırılmamalı; iki dönem de aynı esasla hazırlanmış olmalıdır. Kredi başvurusu, ortaklık ya da yatırım kararlarında oranlar sektör ortalamalarıyla birlikte değerlendirilmelidir. TTK 376 kontrolü yaklaşıktır; Ticaret Bakanlığı tebliğindeki hesaplama esasları ayrıca uygulanmalıdır.</div>
+<ul class="hm-kaynak"><li>Muhasebe Sistemi Uygulama Genel Tebliğleri (Tekdüzen Hesap Planı; bilanço ve gelir tablosu)</li><li>6102 sayılı Türk Ticaret Kanunu md. 376 (sermaye kaybı, borca batıklık) ve Ticaret Bakanlığı'nın 376. madde uygulamasına ilişkin tebliği</li><li>TCMB Sektör Bilançoları: sektör ortalamalarıyla karşılaştırma için</li></ul>
+<!--PDFALT-->
+</section>
+<style>
+.fo-gir td{padding-top:6px;padding-bottom:6px}
+.fo-gir input{width:100%;min-width:110px;box-sizing:border-box;min-height:40px;border:1px solid #D5D9D2;border-radius:8px;padding:6px 10px;font:400 15px Manrope,sans-serif;text-align:right;background:#FFFFFF;color:#2B2F33}
+.fo-gir tr.fo-bas td{font:700 13px Manrope,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#157A4F;padding-top:16px}
+.fo-gir tr.fo-top td{font-weight:700;background:#F1F3EF}
+.fo-gir td:first-child{min-width:150px}
+@media (max-width:560px){.fo-gir input{min-width:0;font-size:14px;padding:6px 6px}.fo-gir td:first-child{min-width:0;font-size:13.5px;width:38%}.fo-gir td,.fo-gir th{padding-left:4px;padding-right:4px}}
+.fo-dur{display:inline-flex;align-items:center;gap:6px;font:600 13px Manrope,sans-serif;white-space:nowrap}
+.fo-dur i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;color:#FFFFFF;font-size:11px}
+.fo-iyi{color:#157A4F}.fo-iyi i{background:#157A4F}.fo-orta{color:#8A5A00}.fo-orta i{background:#C98A1B}.fo-zayif{color:#B3261E}.fo-zayif i{background:#B3261E}.fo-bilgi{color:#666C72}.fo-bilgi i{background:#A9AFA6}
+.fo-ok{color:#666C72;font-size:12.5px}
+.fo-ozet{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0 6px}
+.fo-ozet>div{background:#FFFFFF;border-radius:12px;padding:14px 16px}.fo-ozet h3{margin:0 0 8px;font:700 15px Manrope,sans-serif}.fo-ozet ul{margin:0;padding-left:18px}.fo-ozet li{margin:4px 0}
+@media (max-width:700px){.fo-ozet{grid-template-columns:1fr}}
+.fo-376{background:#FFFFFF;border-left:4px solid #C98A1B;border-radius:8px;padding:12px 16px;margin:12px 0}
+</style>
+<script>
+(function(){var S=HM.sayi,F=HM.f,el=function(i){return document.getElementById(i)};
+ var K=[['b','Dönen varlıklar'],['hz','Hazır değerler (10)'],['mk','Menkul kıymetler (11)'],['ta','Ticari alacaklar (12)'],['da','Diğer alacaklar (13)'],['st','Stoklar (15)'],['dd','Diğer dönen varlıklar (17–19)'],['=DVT','Dönen varlıklar toplamı'],['dv','Duran varlıklar toplamı (2)'],['=AT','Aktif toplamı'],
+  ['b','Kaynaklar'],['kmb','Kısa vadeli mali borçlar (30)'],['ktb','Ticari borçlar (32)'],['kdb','Diğer kısa vadeli yabancı kaynaklar (33–39)'],['umb','Uzun vadeli mali borçlar (40)'],['udb','Diğer uzun vadeli yabancı kaynaklar (42–49)'],['oz','Özkaynaklar (5)'],['sr','Ödenmiş sermaye (50)'],['ky','Kanuni yedek akçeler (540)'],['=PT','Pasif toplamı'],
+  ['b','Gelir tablosu'],['ns','Net satışlar (60 − 61)'],['smm','Satışların maliyeti (62)'],['fg','Faaliyet giderleri (63)'],['dfg','Diğer faaliyet gelirleri − giderleri (64 − 65)'],['fin','Finansman giderleri (66)'],['od','Olağan dışı gelirler − giderler (67 − 68)'],['vk','Vergi karşılığı (691)'],['am','Dönem amortismanı (giderler içinde)'],['=NK','Dönem net kârı']];
+ el('f-gir').innerHTML=K.map(function(k){if(k[0]==='b')return '<tr class="fo-bas"><td colspan="3">'+k[1]+'</td></tr>';if(k[0][0]==='=')return '<tr class="fo-top"><td>'+k[1]+'</td><td class="sag" id="f-c'+k[0].slice(1)+'">–</td><td class="sag" id="f-o'+k[0].slice(1)+'">–</td></tr>';
+  return '<tr><td><label for="f-c-'+k[0]+'">'+k[1]+'</label></td><td><input id="f-c-'+k[0]+'" inputmode="decimal" aria-label="'+k[1]+', cari dönem"></td><td><input id="f-o-'+k[0]+'" inputmode="decimal" aria-label="'+k[1]+', önceki dönem"></td></tr>'}).join('');
+ function oku(p){var d={},var_=false;K.forEach(function(k){if(k[0]==='b'||k[0][0]==='=')return;var e=el('f-'+p+'-'+k[0]),x=S(e.value);d[k[0]]=isFinite(x)?x:0;if(e.value.trim()!=='')var_=true});d.var=var_;
+  d.DVT=d.hz+d.mk+d.ta+d.da+d.st+d.dd;d.AT=d.DVT+d.dv;d.KVYK=d.kmb+d.ktb+d.kdb;d.UVYK=d.umb+d.udb;d.YK=d.KVYK+d.UVYK;d.PT=d.YK+d.oz;
+  d.BK=d.ns-d.smm;d.FK=d.BK-d.fg;d.FAVOK=d.FK+d.am;d.VOK=d.FK+d.dfg-d.fin+d.od;d.NK=d.VOK-d.vk;d.EBIT=d.VOK+d.fin;d.NB=d.kmb+d.umb-d.hz-d.mk;return d}
+ function bol(a,b){return b?a/b:NaN}
+ function ort(c,o,k){return o.var?(c[k]+o[k])/2:c[k]}
+ function oranlar(c,o){var r={};
+  r.co=bol(c.DVT,c.KVYK);r.at=bol(c.DVT-c.st,c.KVYK);r.no=bol(c.hz+c.mk,c.KVYK);r.ns=c.DVT-c.KVYK;
+  r.kl=bol(c.YK,c.AT);r.bo=c.oz>0?bol(c.YK,c.oz):NaN;r.oa=bol(c.oz,c.AT);r.kvp=bol(c.KVYK,c.YK);r.fk=c.fin?bol(c.EBIT,c.fin):NaN;r.nbf=c.FAVOK>0?bol(c.NB,c.FAVOK):NaN;
+  var ta=ort(c,o,'ta'),st=ort(c,o,'st'),tb=ort(c,o,'ktb'),at=ort(c,o,'AT'),oz=ort(c,o,'oz');
+  r.adh=bol(c.ns,ta);r.ats=r.adh?365/r.adh:NaN;r.sdh=bol(c.smm,st);r.sts=r.sdh?365/r.sdh:NaN;r.bds=c.smm?tb/c.smm*365:NaN;r.nds=r.ats+r.sts-r.bds;r.akd=bol(c.ns,at);
+  r.bm=bol(c.BK,c.ns);r.fm=bol(c.FAVOK,c.ns);r.om=bol(c.FK,c.ns);r.nm=bol(c.NK,c.ns);r.roa=bol(c.NK,at);r.roe=oz>0?bol(c.NK,oz):NaN;r.kat=oz>0?at/oz:NaN;return r}
+ var T=[['Likidite',[['co','Cari oran','dönen varlıklar ÷ kısa vadeli yabancı kaynaklar','x',function(v){return v>=1.5?2:v>=1?1:0},'1,5 ve üzeri'],['at','Asit-test oranı','(dönen varlıklar − stoklar) ÷ KVYK','x',function(v){return v>=1?2:v>=0.7?1:0},'1 ve üzeri'],['no','Nakit oranı','(hazır değerler + menkul kıymetler) ÷ KVYK','x',function(v){return v>=0.2?2:v>=0.1?1:0},'0,20 ve üzeri'],['ns','Net işletme sermayesi','dönen varlıklar − KVYK','tl',function(v){return v>0?2:0},'pozitif']]],
+  ['Finansal yapı',[['kl','Kaldıraç oranı','yabancı kaynaklar ÷ aktif toplamı','%',function(v){return v<=0.5?2:v<=0.7?1:0},'%50 ve altı'],['bo','Borç / özkaynak','yabancı kaynaklar ÷ özkaynaklar','x',function(v){return v<=1?2:v<=2?1:0},'1 ve altı'],['oa','Özkaynak / aktif','özkaynaklar ÷ aktif toplamı','%',function(v){return v>=0.4?2:v>=0.3?1:0},'%40 ve üzeri'],['kvp','Kısa vadeli borç payı','KVYK ÷ yabancı kaynaklar','%',null,''],['fk','Faiz karşılama','(vergi öncesi kâr + finansman gideri) ÷ finansman gideri','x',function(v){return v>=3?2:v>=1.5?1:0},'3 ve üzeri'],['nbf','Net borç / FAVÖK','(mali borçlar − hazır değerler − menkul kıymetler) ÷ FAVÖK','x',function(v){return v<=2?2:v<=3.5?1:0},'2 ve altı']]],
+  ['Faaliyet',[['adh','Alacak devir hızı','net satışlar ÷ ortalama ticari alacaklar','x',null,''],['ats','Alacak tahsil süresi','365 ÷ alacak devir hızı','g',null,''],['sdh','Stok devir hızı','satışların maliyeti ÷ ortalama stok','x',null,''],['sts','Stokta kalma süresi','365 ÷ stok devir hızı','g',null,''],['bds','Borç ödeme süresi','ortalama ticari borçlar ÷ satışların maliyeti × 365','g',null,''],['nds','Nakit dönüşüm süresi','tahsil süresi + stok süresi − borç ödeme süresi','g',function(v){return v<=60?2:v<=120?1:0},'60 gün ve altı'],['akd','Aktif devir hızı','net satışlar ÷ ortalama aktif','x',null,'']]],
+  ['Kârlılık',[['bm','Brüt kâr marjı','brüt kâr ÷ net satışlar','%',function(v){return v>0?3:0},''],['fm','FAVÖK marjı','FAVÖK ÷ net satışlar','%',function(v){return v>0?3:0},''],['om','Faaliyet kâr marjı','faaliyet kârı ÷ net satışlar','%',function(v){return v>0?3:0},''],['nm','Net kâr marjı','net kâr ÷ net satışlar','%',function(v){return v>0?3:0},''],['roa','Aktif kârlılığı','net kâr ÷ ortalama aktif','%',function(v){return v>0?3:0},''],['roe','Özkaynak kârlılığı','net kâr ÷ ortalama özkaynak','%',function(v){return v>0?3:0},'']]]];
+ function yaz(v,b){if(!isFinite(v))return '–';return b==='%'?'%'+F(v*100,1):b==='g'?F(v,0)+' gün':b==='tl'?F(v,0)+' TL':F(v,2)}
+ function dur(s){if(s==null||s===3)return '';var c=['zayif','orta','iyi'][s],t=['Zayıf','Dikkat','İyi'][s],ik=['✗','!','✓'][s];return '<span class="fo-dur fo-'+c+'"><i aria-hidden="true">'+ik+'</i>'+t+'</span>'}
+ function hes(){var c=oku('c'),o=oku('o');
+  ['DVT','AT','PT','NK'].forEach(function(k){el('f-c'+k).textContent=c.var?F(c[k],0):'–';el('f-o'+k).textContent=o.var?F(o[k],0):'–'});
+  var fk=c.AT-c.PT;el('f-den').textContent=!c.var?'Tutarları bilanço ve gelir tablosundan girin; önceki dönem isteğe bağlıdır.':Math.abs(fk)>1?'Aktif ve pasif toplamı arasında '+F(fk,0)+' TL fark var; tutarları kontrol edin (özkaynakları dönem kârı dahil girin).':'Aktif ve pasif toplamı eşit.';
+  if(!c.var||!c.AT){['r-co','r-kal','r-fav','r-roe'].forEach(function(i){el(i).textContent='–';el(i+'-alt').textContent=''});el('f-sonuc').innerHTML='';el('f-ozet').innerHTML='';return}
+  var oc=oranlar(c,{var:false}),R=oranlar(c,o),P=o.var?oranlar(o,{var:false}):null,iyi=[],kot=[];
+  var h='';T.forEach(function(g){h+='<h2>'+g[0]+' oranları</h2><div class="hm-tablo-kap"><table class="hm-tablo" style="min-width:640px"><caption class="sr">'+g[0]+' oranları</caption><thead><tr><th>Oran</th><th class="sag">Cari</th>'+(P?'<th class="sag">Önceki</th>':'')+'<th>Değerlendirme</th></tr></thead><tbody>';
+   g[1].forEach(function(x){var v=R[x[0]],s=x[4]&&isFinite(v)?x[4](v):null;if(s===2)iyi.push(x[1]+' '+yaz(v,x[3]));if(s===0)kot.push(x[1]+' '+yaz(v,x[3]));
+    h+='<tr><td><b>'+x[1]+'</b><br><span class="fo-ok">'+x[2]+'</span></td><td class="sag"><b>'+yaz(v,x[3])+'</b></td>'+(P?'<td class="sag">'+yaz(P[x[0]],x[3])+'</td>':'')+'<td>'+(s!=null&&s!==3?dur(s)+(x[5]?'<br><span class="fo-ok">ölçü: '+x[5]+'</span>':''):(s===3?(v>0?'<span class="fo-ok">kârlı</span>':''):'<span class="fo-ok">sektöre göre değişir</span>'))+'</td></tr>'});
+   h+='</tbody></table></div>'});
+  if(c.oz>0&&c.ns&&c.AT){h+='<h2>DuPont analizi</h2><div class="hm-formul"><b>Özkaynak kârlılığı</b> <code>'+yaz(R.nm,'%')+' net kâr marjı × '+F(R.akd,2)+' aktif devir hızı × '+F(R.kat,2)+' finansal kaldıraç = '+yaz(R.roe,'%')+'</code></div>'}
+  if(c.sr>0){var e=c.sr+c.ky,d=c.oz<0?3:c.oz<e/3?2:c.oz<e/2?1:0,m=['Özkaynaklar, sermaye ve kanuni yedek akçeler toplamının yarısının üzerinde; TTK 376 kapsamında sermaye kaybı görünmüyor.','Sermaye ve kanuni yedek akçeler toplamının yarısı zararla kaybolmuş görünüyor (TTK 376/1): yönetim organı genel kurulu derhal toplantıya çağırıp uygun gördüğü iyileştirici önlemleri sunmalıdır.','Sermaye ve kanuni yedek akçeler toplamının üçte ikisi zararla kaybolmuş görünüyor (TTK 376/2): genel kurul sermayenin üçte biriyle yetinme ya da sermayenin tamamlanması kararı almazsa şirket sona erer.','Özkaynaklar eksiye düşmüş; borca batıklık şüphesi var (TTK 376/3): aktiflerin rayiç değerleriyle ara bilanço çıkarılmalı, borca batıklık varsa mahkemeye bildirim gerekir.'];
+   h+='<h2>TTK 376 sermaye kaybı kontrolü</h2><div class="fo-376"><b>'+(d?'Dikkat: ':'')+'</b>'+m[d]+'<br><span class="fo-ok">Özkaynak '+F(c.oz,0)+' TL · sermaye + kanuni yedek akçe '+F(e,0)+' TL · oran %'+F(c.oz/e*100,1)+'</span></div>'}
+  el('f-sonuc').innerHTML=h;
+  el('f-ozet').innerHTML='<div class="fo-ozet"><div><h3>Güçlü yönler</h3>'+(iyi.length?'<ul>'+iyi.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>':'<p class="fo-ok">Ölçüt aralığında öne çıkan oran yok.</p>')+'</div><div><h3>Dikkat edilecekler</h3>'+(kot.length?'<ul>'+kot.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>':'<p class="fo-ok">Zayıf bölgede oran yok.</p>')+'</div></div>';
+  el('r-co').textContent=yaz(R.co,'x');el('r-co-alt').textContent=P?'önceki dönem '+yaz(P.co,'x'):'dönen varlık ÷ KVYK';
+  el('r-kal').textContent=yaz(R.kl,'%');el('r-kal-alt').textContent=P?'önceki dönem '+yaz(P.kl,'%'):'borçla finanse edilen kısım';
+  el('r-fav').textContent=yaz(R.fm,'%');el('r-fav-alt').textContent='FAVÖK '+F(c.FAVOK,0)+' TL'+(P?' · önceki '+yaz(P.fm,'%'):'');
+  el('r-roe').textContent=yaz(R.roe,'%');el('r-roe-alt').textContent='net kâr '+F(c.NK,0)+' TL'+(o.var?' · ortalama özkaynağa göre':'')}
+ document.querySelector('.hm-kart').addEventListener('input',hes);
+ el('f-ornek').addEventListener('click',function(){var C={hz:4200000,mk:0,ta:9800000,da:600000,st:7400000,dd:1300000,dv:14500000,kmb:6200000,ktb:7100000,kdb:2300000,umb:5400000,udb:800000,oz:16000000,sr:5000000,ky:400000,ns:52000000,smm:39500000,fg:6800000,dfg:-300000,fin:2400000,od:0,vk:750000,am:1900000},
+  O={hz:3100000,mk:0,ta:8200000,da:500000,st:6100000,dd:1100000,dv:12800000,kmb:5100000,ktb:4550000,kdb:1900000,umb:5800000,udb:700000,oz:13750000,sr:5000000,ky:300000,ns:43000000,smm:33000000,fg:5900000,dfg:-200000,fin:2100000,od:0,vk:450000,am:1600000};
+  for(var k in C){el('f-c-'+k).value=F(C[k],0);el('f-o-'+k).value=F(O[k],0)}hes()});
+ el('f-sil').addEventListener('click',function(){document.querySelectorAll('.fo-gir input').forEach(function(i){i.value=''});hes()});
+ el('f-pdf').addEventListener('click',function(){HM.pdf('Finansal oran analizi')});
+ hes();})();
+</script>
