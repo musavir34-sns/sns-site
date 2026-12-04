@@ -783,8 +783,10 @@ EN_TERIM = ["Commercial Invoice", "Proforma Invoice", "Packing List", "packing l
 _EN_RE = re.compile(r"\b(" + "|".join(re.escape(x) for x in sorted(EN_TERIM, key=len, reverse=True)) + r")\b")
 _ATLA = ("script", "style", "title", "option", "textarea", "head", "svg")
 # Metricool: sosyal medya + site ziyaret raporu (çerezsiz, IP saklamaz, cihaza veri yazmaz)
-METRICOOL = """<script>(function(){var s=document.createElement("script");s.src="https://tracker.metricool.com/resources/be.js";s.async=true;s.onload=function(){try{beTracker.t({hash:"de2276775d9301ec198b5cbb857b9904"})}catch(e){}};document.head.appendChild(s)})();</script>\n"""
-CF_ANALIZ = """<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5aa168602cf0464588b7ead2a05a12a6"}'></script>\n"""
+METRICOOL = """<script>(function(){try{if(localStorage.getItem("sns-sayma")==="1")return}catch(e){}var s=document.createElement("script");s.src="https://tracker.metricool.com/resources/be.js";s.async=true;s.onload=function(){try{beTracker.t({hash:"de2276775d9301ec198b5cbb857b9904"})}catch(e){}};document.head.appendChild(s)})();</script>\n"""
+# "Beni sayma": büro cihazlarında adrese ?sayma=1 eklenip bir kez açılınca o tarayıcının ziyaretleri istatistiğe girmez (?sayma=0 geri alır)
+CF_ANALIZ = """<script>(function(){var k="sns-sayma",m=/[?&]sayma=([01])/.exec(location.search);try{if(m){m[1]==="1"?localStorage.setItem(k,"1"):localStorage.removeItem(k)}if(localStorage.getItem(k)==="1")return}catch(e){}
+var s=document.createElement("script");s.defer=true;s.src="https://static.cloudflareinsights.com/beacon.min.js";s.setAttribute("data-cf-beacon",'{"token": "5aa168602cf0464588b7ead2a05a12a6"}');document.body.appendChild(s)})();</script>\n"""
 def ingilizce_isaretle(html):
     parca = re.split(r"(<[^>]+>)", html); ic = []; out = []
     for p in parca:
