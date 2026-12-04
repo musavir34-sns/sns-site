@@ -1,0 +1,104 @@
+<!--META {"yol":"/hesaplama-merkezi/deger-artis-kazanci/","baslik":"Gayrimenkul değer artış kazancı vergisi 2026: Yİ-ÜFE endeksleme ve 150.000 TL istisna · SNS İş Dünyası Hesaplama Merkezi","aciklama":"Beş yıl dolmadan satılan konut, işyeri ve arsada değer artış kazancını hesaplayın: Yİ-ÜFE endeksleri otomatik, %10 şartı, alış ve satış giderleri, 2026 istisnası 150.000 TL ve gelir vergisi tarifesi."} -->
+<section class="hm">
+<p class="hm-yol"><a href="/hesaplama-merkezi/">Hesaplama Merkezi</a> › <a href="/hesaplama-merkezi/#k-gayrimenkul">Gayrimenkul ve araç</a> › Değer artış kazancı</p>
+<!--PDFBASLIK-->
+<p class="hm-ust">Hesaplama Merkezi · Gayrimenkul ve araç</p>
+<h1>Gayrimenkul değer artış kazancı</h1>
+<p class="hm-giris">Satın aldığınız konut, işyeri veya arsayı beş yıl dolmadan sattıysanız kazanç gelir vergisine tabidir. Alış ve satış tarihlerini girin; Yİ-ÜFE endeksleri otomatik gelir, artış %10'u aşıyorsa maliyet endekslenir, 2026 için 150.000 TL istisna düşülür ve vergi hesaplanır.</p>
+<div class="hm-kart"><div class="hm-ayar">
+<label>Edinme şekli<select id="g-sek"><option value="s">Satın alma (bedelli)</option><option value="m">Miras veya bağış (bedelsiz)</option></select></label>
+<label>Alış tarihi (tapu)<input id="g-at" type="date" min="2019-01-01" max="2027-12-31"></label>
+<label>Satış tarihi (tapu)<input id="g-st" type="date" min="2019-01-01" max="2027-12-31"></label>
+</div>
+<div class="hm-ayar">
+<label>Alış bedeli (TL)<input id="g-ab" inputmode="decimal" placeholder="0,00"></label>
+<label>Alışta ödediğiniz tapu harcı ve giderler (TL)<input id="g-ag" inputmode="decimal" placeholder="0,00"></label>
+<label>Satış bedeli (TL)<input id="g-sb" inputmode="decimal" placeholder="0,00"></label>
+<label>Satışta üstlendiğiniz tapu harcı, komisyon vb. (TL)<input id="g-sg" inputmode="decimal" placeholder="0,00"></label>
+</div>
+<details class="hm-acilir"><summary>Endeks ve diğer gelirler</summary>
+<div class="hm-ayar">
+<label>Alıştan önceki ayın Yİ-ÜFE endeksi<input id="g-e1" inputmode="decimal" placeholder="otomatik"></label>
+<label>Satıştan önceki ayın Yİ-ÜFE endeksi<input id="g-e2" inputmode="decimal" placeholder="otomatik"></label>
+<label>Beyannameye girecek diğer gelirler, matrah (TL)<input id="g-dig" inputmode="decimal" placeholder="0"></label>
+<label>Aynı yıl başka değer artışı kazancında kullanılan istisna (TL)<input id="g-ki" inputmode="decimal" placeholder="0"></label>
+</div>
+<p class="hm-not">Endeksler tarihlerden otomatik doldurulur (TÜİK Yİ-ÜFE, 2003=100); henüz açıklanmamış bir ay için elle girebilirsiniz. Hisseli taşınmazda bedelleri kendi payınıza göre girin.</p>
+</details>
+<div class="hm-dugmeler"><button type="button" class="hm-btn" id="g-ornek">Örnek veriyle doldur</button></div></div>
+<h2>Sonuç</h2>
+<div class="hm-izgara" aria-live="polite">
+<div class="hm-kutu"><small>Vergilendirme durumu</small><b id="r-dur">–</b><span id="r-dur-alt"></span></div>
+<div class="hm-kutu"><small>Endekslenmiş maliyet</small><b id="r-mal">–</b><span id="r-mal-alt"></span></div>
+<div class="hm-kutu"><small>Değer artış kazancı</small><b id="r-kaz">–</b><span id="r-kaz-alt"></span></div>
+<div class="hm-kutu vurgu"><small>Gelir vergisi</small><b id="r-ver">–</b><span id="r-ver-alt"></span></div>
+</div>
+<div id="g-bar"></div>
+<h2>Hesap tablosu</h2>
+<div class="hm-tablo-kap"><table class="hm-tablo" style="min-width:0"><caption class="sr">Değer artış kazancı hesap tablosu</caption><tbody id="g-tab"></tbody></table></div>
+<div class="hm-dugmeler"><button type="button" class="hm-btn ana" id="g-pdf">PDF olarak kaydet</button></div>
+<h2>Nasıl hesaplanır?</h2>
+<div class="hm-formul"><b>Beş yıl şartı</b> alış tarihinden itibaren beş yıl dolmadan yapılan satış vergilendirilir; miras ve bağışla edinilenlerde değer artışı kazancı doğmaz<br><b>Endeksleme</b> <code>artış = satıştan önceki ayın Yİ-ÜFE'si ÷ alıştan önceki ayın Yİ-ÜFE'si − 1</code>; artış %10 veya üzerindeyse <code>endekslenmiş maliyet = (alış bedeli + alış giderleri) × endeks oranı</code><br><b>Kazanç</b> <code>= satış bedeli − endekslenmiş maliyet − satışta üstlenilen giderler</code><br><b>Matrah</b> <code>= kazanç − istisna</code> (2026 satışlarında 150.000 TL; 2025'te 120.000 TL; 2027'de 191.745 TL)<br><b>Vergi</b> <code>= tarife(matrah + diğer gelirler) − tarife(diğer gelirler)</code>; 2026 tarifesi <code>190.000'e kadar %15 · 400.000'e kadar %20 · 1.000.000'a kadar %27 · 5.300.000'e kadar %35 · fazlası %40</code></div>
+<div class="hm-uyari">Satış bedeli olarak tapuda beyan edilen gerçek bedel esas alınır; emlak vergisi değerinden düşük ya da gerçeği yansıtmayan bedel beyanı harç farkı ve bir kat vergi ziyaı cezasına yol açar. Gayrimenkul alım satımını devamlı yapanların kazancı ticari kazançtır; beş yıl kuralı ve istisna uygulanmaz. Kat karşılığı edinimlerde alış tarihi ve bedelinin tespiti özel kurallara tabidir. Kazanç, satışın yapıldığı yılı izleyen Mart ayında beyan edilir; vergi Mart ve Temmuz'da iki taksitte ödenir. Araç bilgilendirme amaçlıdır.</div>
+<ul class="hm-kaynak"><li>193 sayılı Gelir Vergisi Kanunu mükerrer md. 80/6 (iktisap tarihinden itibaren beş yıl içinde elden çıkarılan gayrimenkuller; bedelsiz edinilenler hariç), mükerrer md. 81 (safi kazanç ve Yİ-ÜFE ile endeksleme), md. 103 (tarife)</li><li>213 sayılı Vergi Usul Kanunu md. 262: maliyet bedeli alış bedeli ile alışa bağlı giderlerin toplamıdır</li><li>Değer artışı kazancı istisnası: 2025 için 120.000 TL, 2026 için 150.000 TL; 2027 için yeniden değerleme oranı %27,83 ile 191.745 TL</li><li>Yİ-ÜFE (2003=100): TÜİK; endeks tablosu Kasım 2026 dahil</li></ul>
+<p class="hm-not" id="g-guncel"></p>
+<!--PDFALT-->
+</section>
+<style>
+.gb{margin:6px 0 18px}.gb-cubuk{display:flex;gap:2px;height:22px;border-radius:4px;overflow:hidden;background:#FFFFFF}
+.gb-cubuk span{display:block;min-width:2px}.gb-lej{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font:500 13px/1.4 Manrope,sans-serif;color:#2B2F33}
+.gb-lej i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.gb-bas{font:600 14px Manrope,sans-serif;color:#2B2F33;margin:0 0 8px}
+</style>
+<script>
+(function(){var S=HM.sayi,F=HM.f,el=function(i){return document.getElementById(i)};
+ var U={2019:[424.86,425.26,431.98,444.85,456.74,457.16,452.63,449.96,450.55,451.31,450.97,454.08],
+  2020:[462.42,464.64,468.69,474.69,482.02,485.37,490.33,501.85,515.13,533.44,555.18,568.27],
+  2021:[583.38,590.52,614.93,641.63,666.79,693.54,710.61,730.28,741.58,780.45,858.43,1022.25],
+  2022:[1129.03,1210.60,1321.90,1423.27,1548.01,1652.75,1738.21,1780.05,1865.09,2011.13,2026.08,2021.19],
+  2023:[2105.17,2138.04,2147.44,2164.94,2179.02,2320.72,2511.75,2659.60,2749.98,2803.29,2882.04,2915.02],
+  2024:[3035.59,3149.03,3252.79,3369.98,3435.96,3483.25,3550.88,3610.51,3659.84,3707.10,3731.43,3746.52],
+  2025:[3861.33,3943.01,4017.30,4128.19,4230.69,4334.94,4409.73,4518.89,4632.89,4708.20,4747.63,4783.04],
+  2026:[4910.53,5029.76,5145.36,5308.46,5454.58,5552.52,5637.14,5781.74,5901.26,5998.51,6076.82]};
+ var IST={2025:120000,2026:150000,2027:191745},
+  TR={2025:[[158000,0.15],[330000,0.20],[800000,0.27],[4300000,0.35],[Infinity,0.40]],2026:[[190000,0.15],[400000,0.20],[1000000,0.27],[5300000,0.35],[Infinity,0.40]]};
+ var AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+ el('g-guncel').textContent='Yİ-ÜFE tablosu Kasım 2026 endeksine (6.076,82) kadar günceldir.';
+ function v(i){var x=S(el(i).value);return isFinite(x)?x:0}
+ function tarih(i){var s=el(i).value;if(!/^\d{4}-\d{2}-\d{2}$/.test(s))return null;var p=s.split('-');return {y:+p[0],m:+p[1],d:+p[2],t:new Date(+p[0],+p[1]-1,+p[2])}}
+ function onceki(t){var y=t.m===1?t.y-1:t.y,m=t.m===1?12:t.m-1;var a=U[y];return {y:y,m:m,e:a&&a[m-1]?a[m-1]:null}}
+ function tarife(x,D){var t=0,alt=0;if(!(x>0))return 0;for(var i=0;i<D.length;i++){var ust=D[i][0],o=D[i][1];if(x>ust){t+=(ust-alt)*o;alt=ust}else{t+=(x-alt)*o;break}}return t}
+ var elle={e1:false,e2:false};
+ el('g-e1').addEventListener('input',function(){elle.e1=el('g-e1').value.trim()!=='';hes()});
+ el('g-e2').addEventListener('input',function(){elle.e2=el('g-e2').value.trim()!=='';hes()});
+ function endeksDoldur(){var a=tarih('g-at'),s=tarih('g-st');
+  if(a&&!elle.e1){var o=onceki(a);el('g-e1').value=o.e?F(o.e,2):''}
+  if(s&&!elle.e2){var o2=onceki(s);el('g-e2').value=o2.e?F(o2.e,2):''}}
+ function bos(m,alt){['r-dur','r-mal','r-kaz','r-ver'].forEach(function(i){el(i).textContent='–';el(i+'-alt').textContent=''});if(m){el('r-dur').textContent=m;el('r-dur-alt').textContent=alt||''}el('g-tab').innerHTML='';el('g-bar').innerHTML=''}
+ function hes(){var a=tarih('g-at'),s=tarih('g-st'),ab=v('g-ab'),ag=v('g-ag'),sb=v('g-sb'),sg=v('g-sg');
+  if(el('g-sek').value==='m'){bos('Vergi yok','miras ve bağışla edinilen gayrimenkulün satışında değer artışı kazancı doğmaz');return}
+  if(!a||!s||!(sb>0)){bos();return}
+  if(s.t<a.t){bos('Tarihleri kontrol edin','satış tarihi alış tarihinden önce');return}
+  var bes=new Date(a.y+5,a.m-1,a.d);
+  if(s.t>=bes){bos('Vergi yok','alıştan itibaren beş yıl dolmuş ('+(a.d<10?'0':'')+a.d+'.'+(a.m<10?'0':'')+a.m+'.'+(a.y+5)+') · beyan gerekmez');return}
+  var oa=onceki(a),os=onceki(s),e1=v('g-e1'),e2=v('g-e2'),mal0=ab+ag,oran=e1>0&&e2>0?e2/e1:NaN,art=oran-1,end=isFinite(art)&&art>=0.10,mal=end?mal0*oran:mal0;
+  var kaz=sb-mal-sg,yil=s.y,istT=IST[yil]||0,kul=Math.min(v('g-ki'),istT),ist=Math.max(0,Math.min(Math.max(kaz,0),istT-kul)),mat=Math.max(0,kaz-ist),DG=v('g-dig'),D=TR[yil]||TR[2026],ver=tarife(mat+DG,D)-tarife(DG,D);
+  el('r-dur').textContent=kaz<=0?'Kazanç yok':mat>0?'Beyan gerekir':'İstisna içinde';
+  el('r-dur-alt').textContent='beş yıl dolmadan satıldı (süre '+(a.d<10?'0':'')+a.d+'.'+(a.m<10?'0':'')+a.m+'.'+(a.y+5)+' tarihinde doluyor)'+(mat>0?' · beyan Mart '+(yil+1):'');
+  el('r-mal').textContent=F(mal)+' TL';
+  el('r-mal-alt').textContent=isFinite(art)?('Yİ-ÜFE artışı %'+F(art*100,2)+(end?' · endekslendi':' · %10\'un altında, endekslenmez')):'endeks bulunamadı; elle girin';
+  el('r-kaz').textContent=F(Math.max(kaz,0))+' TL';el('r-kaz-alt').textContent=kaz<=0?'satış bedeli maliyeti aşmıyor':'istisna '+F(ist)+' · matrah '+F(mat);
+  el('r-ver').textContent=F(ver)+' TL';el('r-ver-alt').textContent=mat>0?(yil+' tarifesiyle'+(DG?' (diğer gelirlerle birlikte)':'')+' · vergi ÷ satış bedeli %'+F(ver/sb*100,2)+(TR[yil]?'':' · 2027 tarifesi açıklanmadığı için 2026 tarifesiyle')):'ödenecek vergi yok';
+  var R=[['Alış tarihi / satış tarihi',el('g-at').value.split('-').reverse().join('.')+' / '+el('g-st').value.split('-').reverse().join('.')],['Alış bedeli + alış giderleri',F(mal0)],
+   ['Alıştan önceki ay Yİ-ÜFE ('+AY[oa.m-1]+' '+oa.y+')',e1?F(e1,2):'–'],['Satıştan önceki ay Yİ-ÜFE ('+AY[os.m-1]+' '+os.y+')',e2?F(e2,2):'–'],['Endeks artışı',isFinite(art)?'%'+F(art*100,2)+(end?' (≥ %10, endekslenir)':' (< %10, endekslenmez)'):'–'],
+   ['Endekslenmiş maliyet',F(mal)],['Satış bedeli',F(sb)],['Satışta üstlenilen giderler',F(sg)],['Değer artış kazancı',F(kaz)],['İstisna ('+yil+')',F(ist)+(kul?' <small>(bu yıl kullanılan '+F(kul)+')</small>':'')],['<b>Vergi matrahı</b>','<b>'+F(mat)+'</b>'],['<b>Gelir vergisi</b>','<b>'+F(ver)+'</b>']];
+  el('g-tab').innerHTML=R.map(function(r){return '<tr><td>'+r[0]+'</td><td class="sag">'+r[1]+'</td></tr>'}).join('');
+  var P=[['Endekslenmiş maliyet',Math.min(mal,sb),'#7FC4A2'],['Satış giderleri',Math.max(0,Math.min(sg,sb-mal)),'#A9AFA6'],['İstisna',ist,'#3D6FB0'],['Vergiye tabi kazanç',mat,'#C98A1B']].filter(function(p){return p[1]>0.5});
+  el('g-bar').innerHTML='<div class="gb"><p class="gb-bas">Satış bedelinin dağılımı</p><div class="gb-cubuk" role="img" aria-label="'+P.map(function(p){return p[0]+' '+F(p[1],0)+' TL'}).join(', ')+'">'+P.map(function(p){return '<span style="flex:'+p[1]+';background:'+p[2]+'"></span>'}).join('')+'</div><div class="gb-lej">'+P.map(function(p){return '<span><i style="background:'+p[2]+'"></i>'+p[0]+': '+F(p[1],0)+' TL (%'+F(p[1]/sb*100,1)+')</span>'}).join('')+'</div></div>'}
+ ['g-ab','g-ag','g-sb','g-sg','g-dig','g-ki'].forEach(function(i){el(i).addEventListener('input',hes)});
+ ['g-at','g-st'].forEach(function(i){el(i).addEventListener('change',function(){elle[i==='g-at'?'e1':'e2']=false;endeksDoldur();hes()})});
+ el('g-sek').addEventListener('change',hes);
+ el('g-ornek').addEventListener('click',function(){el('g-sek').value='s';el('g-at').value='2024-03-10';el('g-st').value='2026-11-20';el('g-ab').value='3.000.000,00';el('g-ag').value='120.000,00';el('g-sb').value='7.500.000,00';el('g-sg').value='150.000,00';el('g-dig').value='';el('g-ki').value='';elle.e1=elle.e2=false;endeksDoldur();hes()});
+ el('g-pdf').addEventListener('click',function(){HM.pdf('Gayrimenkul değer artış kazancı')});
+ hes();})();
+</script>

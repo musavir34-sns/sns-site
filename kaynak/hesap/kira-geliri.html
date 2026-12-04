@@ -1,0 +1,73 @@
+<!--META {"yol":"/hesaplama-merkezi/kira-geliri-vergisi/","baslik":"Kira geliri vergisi 2026: götürü gider mi, gerçek gider mi? · SNS İş Dünyası Hesaplama Merkezi","aciklama":"Konut ve işyeri kira gelirinde 2026 için 58.000 TL konut istisnası, 400.000 TL beyan sınırı, %15 götürü gider ve gerçek gider yöntemiyle vergiyi karşılaştırın; stopaj mahsubu, ödenecek vergi ya da iade."} -->
+<section class="hm">
+<p class="hm-yol"><a href="/hesaplama-merkezi/">Hesaplama Merkezi</a> › <a href="/hesaplama-merkezi/#k-gayrimenkul">Gayrimenkul ve araç</a> › Kira geliri vergisi</p>
+<!--PDFBASLIK-->
+<p class="hm-ust">Hesaplama Merkezi · Gayrimenkul ve araç</p>
+<h1>Kira geliri vergisi: götürü mü, gerçek gider mi?</h1>
+<p class="hm-giris">2026 yılında elde ettiğiniz konut ve işyeri kira gelirini girin; beyan gerekip gerekmediğini, %15 götürü gider ve gerçek gider yöntemiyle ayrı ayrı vergiyi, işyeri stopajı mahsubundan sonra ödenecek ya da iade alınacak tutarı görün. Beyanname Mart 2027'de verilir.</p>
+<div class="hm-kart"><div class="hm-ayar">
+<label>Yıllık konut kira geliri (TL)<input id="k-kon" inputmode="decimal" placeholder="0,00"></label>
+<label>Yıllık işyeri kira geliri, brüt (stopajlı, TL)<input id="k-isy" inputmode="decimal" placeholder="0,00"></label>
+<label>Konut istisnası (58.000 TL)<select id="k-ist"><option value="1">Yararlanabiliyorum</option><option value="0">Yararlanamıyorum (ticari/mesleki kazanç beyanı var ya da gelirlerim toplamı 1.500.000 TL'yi aşıyor)</option></select></label>
+<label>Beyannameye girecek diğer gelirler, matrah (TL)<input id="k-dig" inputmode="decimal" placeholder="0"></label>
+</div>
+<p class="hm-not">Diğer gelirler alanı yalnızca vergi dilimini belirlemek içindir: beyana tabi ücret (birden fazla işverenden), serbest meslek kazancı gibi. Boş bırakılırsa yalnızca kira geliri vergilendirilir.</p>
+<details class="hm-acilir" open><summary>Gerçek giderler (yıllık)</summary>
+<div class="hm-ayar">
+<label>Konut için giderler (TL)<input id="k-gk" inputmode="decimal" placeholder="0,00"></label>
+<label>İşyeri için giderler (TL)<input id="k-gi" inputmode="decimal" placeholder="0,00"></label>
+<label>Son 5 yılda alınan ve konut olarak kiraya verilen taşınmazın alış bedeli (TL)<input id="k-ikt" inputmode="decimal" placeholder="0,00"></label>
+<label>Alış yılı<select id="k-yil"><option value="">–</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option value="2021">2021 veya önce (indirim yok)</option></select></label>
+</div>
+<p class="hm-not">Gerçek giderler: emlak vergisi, bakım ve onarım, sigorta, bina amortismanı (%2), kiraya verenin ödediği aidat, ısıtma, su ve asansör giderleri, kendi oturduğunuz konut için ödediğiniz kira; işyerinde borç faizi. 2025'ten itibaren kiraya verilen konutun kredi faizi gider yazılamaz. Alış bedeli girilirse, alış yılı dahil 5 yıl boyunca bedelin %5'i konut giderlerine eklenir (yalnızca bir konut için). Giderler belgelendirilmelidir.</p>
+</details>
+<div class="hm-dugmeler"><button type="button" class="hm-btn" id="k-ornek">Örnek veriyle doldur</button></div></div>
+<h2>Sonuç</h2>
+<div class="hm-izgara" aria-live="polite">
+<div class="hm-kutu"><small>Beyan durumu</small><b id="r-bey">–</b><span id="r-bey-alt"></span></div>
+<div class="hm-kutu"><small>Götürü gider (%15)</small><b id="r-got">–</b><span id="r-got-alt"></span></div>
+<div class="hm-kutu"><small>Gerçek gider</small><b id="r-ger">–</b><span id="r-ger-alt"></span></div>
+<div class="hm-kutu vurgu"><small>Avantajlı yöntem</small><b id="r-sec">–</b><span id="r-sec-alt"></span></div>
+</div>
+<h2>Kalem kalem karşılaştırma</h2>
+<div class="hm-tablo-kap"><table class="hm-tablo" style="min-width:0"><caption class="sr">Götürü gider ve gerçek gider yöntemiyle kira geliri vergisi</caption><thead><tr><th>Kalem</th><th class="sag">Götürü gider</th><th class="sag">Gerçek gider</th></tr></thead><tbody id="k-tab"></tbody></table></div>
+<p class="hm-not" id="k-esik"></p>
+<div class="hm-dugmeler"><button type="button" class="hm-btn ana" id="k-pdf">PDF olarak kaydet</button></div>
+<h2>Nasıl hesaplanır?</h2>
+<div class="hm-formul"><b>Konut istisnası</b> <code>58.000 TL</code>; konut kirası bu tutarı aşmıyorsa ve başka beyan nedeni yoksa beyan gerekmez<br><b>İşyeri beyan sınırı</b> <code>işyeri brüt kira + (konut kirası − istisna) &gt; 400.000 TL</code> ise işyeri kirası da beyan edilir; aşmıyorsa %20 stopaj nihai vergidir<br><b>Götürü gider</b> <code>= (beyan edilen hasılat − istisna) × %15</code><br><b>Gerçek gider</b> <code>indirilecek gider = toplam gider × (hasılat − istisna) ÷ hasılat</code>; istisnaya isabet eden gider indirilemez<br><b>Vergi</b> <code>= tarife(matrah + diğer gelirler) − tarife(diğer gelirler)</code>; 2026 tarifesi <code>190.000'e kadar %15 · 400.000'e kadar %20 · 1.000.000'a kadar %27 · 5.300.000'e kadar %35 · fazlası %40</code><br><b>Ödenecek</b> <code>= vergi − işyeri kirasından kesilen %20 stopaj</code>; eksi çıkarsa fark mahsup veya iade konusu olur</div>
+<div class="hm-uyari">Götürü gider yöntemini seçenler iki yıl geçmeden gerçek gider yöntemine dönemez; yöntem tüm taşınmazlar için birlikte seçilir. Hakkını kiraya verenler götürü gider yöntemini kullanamaz. Konut istisnası, beyannamenin süresinde verilmemesi veya eksik beyan halinde kaybedilir. Tevkifatsız işyeri kirası (kiracı stopaj yapmıyorsa) 22.000 TL'yi aşarsa beyan edilir; bu araçta ayrıca hesaplanmaz. Beyannamenin damga vergisi ayrıca ödenir. Hisseli taşınmazlarda her ortak kendi payını ayrı beyan eder ve istisnayı ayrı kullanır.</div>
+<ul class="hm-kaynak"><li>193 sayılı Gelir Vergisi Kanunu md. 70 (gayrimenkul sermaye iratları), md. 74 (gerçek giderler; 74/4: konut olarak kiraya verilen bir adet taşınmazın alış bedelinin %5'i, alış yılından itibaren 5 yıl, yalnızca o konutun hasılatından), md. 21 (konut kira istisnası ve yararlanamayanlar), md. 86 (beyan sınırları), md. 94/5-a (%20 stopaj), md. 103 (2026 tarifesi)</li><li>2026 tutarları: konut istisnası 58.000 TL; tevkifatlı gelirlerde beyan sınırı 400.000 TL; tevkifatsız gelirlerde 22.000 TL; istisnadan yararlanamama sınırı 1.500.000 TL (ücretlerde üçüncü dilim)</li><li>7566 sayılı Kanun: 1.1.2025'ten itibaren kiraya verilen konutun kredi faizi gider yazılamaz; konut istisnasını daraltan madde kanun metninden çıkarıldı</li><li>GİB, Kira Geliri Elde Eden Mükellefler İçin Vergi Rehberi</li></ul>
+<p class="hm-not">Parametreler 2026 yılı gelirleri (Mart 2027 beyanı) içindir.</p>
+<!--PDFALT-->
+</section>
+<script>
+(function(){var S=HM.sayi,F=HM.f,el=function(i){return document.getElementById(i)};
+ var IST=58000,BS=400000,BS0=22000,ST=0.20,D=[[190000,0.15],[400000,0.20],[1000000,0.27],[5300000,0.35],[Infinity,0.40]];
+ function v(i){var x=S(el(i).value);return isFinite(x)?x:0}
+ function tarife(m){var t=0,alt=0;if(!(m>0))return 0;for(var i=0;i<D.length;i++){var ust=D[i][0],o=D[i][1];if(m>ust){t+=(ust-alt)*o;alt=ust}else{t+=(m-alt)*o;break}}return t}
+ function hes(){var K=v('k-kon'),I=v('k-isy'),E=el('k-ist').value==='1',DG=v('k-dig'),gk=v('k-gk'),gi=v('k-gi'),ikt=v('k-ikt'),yil=+el('k-yil').value||0;
+  if(!(K>0||I>0)){['r-bey','r-got','r-ger','r-sec'].forEach(function(i){el(i).textContent='–';el(i+'-alt').textContent=''});el('k-tab').innerHTML='<tr><td colspan="3" style="color:#666C72">Kira geliri girildiğinde hesap listelenir.</td></tr>';el('k-esik').textContent='';return}
+  var ist=E?Math.min(K,IST):0,kKalan=K-ist,kBey=E?K>IST:K>BS0,iBey=I>0&&(I+(kBey?kKalan:0))>BS;
+  var H=(kBey?K:0)+(iBey?I:0),istB=kBey?ist:0,stopaj=I*ST,mahsup=iBey?stopaj:0;
+  var ek5=(ikt>0&&yil>=2022&&K>0)?Math.min(ikt*0.05,K):0,G=(kBey?gk+ek5:0)+(iBey?gi:0);
+  if(!(H>0)){el('r-bey').textContent='Beyan gerekmez';el('r-bey-alt').textContent=(K>0?(E?'konut kirası 58.000 TL istisnanın altında':'konut kirası 22.000 TL sınırının altında'):'')+(I>0?(K>0?' · ':'')+'işyeri stopajı ('+F(stopaj)+' TL) nihai vergi':'');
+   ['r-got','r-ger','r-sec'].forEach(function(i){el(i).textContent='–';el(i+'-alt').textContent=''});el('k-tab').innerHTML='<tr><td colspan="3">Beyana tabi kira geliri yok.</td></tr>';el('k-esik').textContent='';return}
+  var taban=H-istB,got=taban*0.15,mGot=taban-got,gInd=H>0?G*taban/H:0,mGer=Math.max(0,taban-gInd);
+  var vGot=tarife(mGot+DG)-tarife(DG),vGer=tarife(mGer+DG)-tarife(DG),oGot=vGot-mahsup,oGer=vGer-mahsup;
+  el('r-bey').textContent='Beyan gerekir';
+  el('r-bey-alt').textContent=(kBey?'konut '+F(K,0)+(istB?' (istisna '+F(istB,0)+')':''):'konut beyan dışı')+' · '+(I>0?(iBey?'işyeri beyana dahil, stopaj mahsup':'işyeri beyan dışı, stopaj nihai'):'işyeri yok');
+  function o(x){return x>=0?F(x)+' TL ödenecek':F(-x)+' TL iade / mahsup'}
+  el('r-got').textContent=F(vGot)+' TL';el('r-got-alt').textContent='matrah '+F(mGot)+' · '+o(oGot);
+  el('r-ger').textContent=F(vGer)+' TL';el('r-ger-alt').textContent='matrah '+F(mGer)+' · '+o(oGer);
+  var fark=vGer-vGot;el('r-sec').textContent=Math.abs(fark)<0.5?'Eşit':(fark<0?'Gerçek gider':'Götürü gider');
+  el('r-sec-alt').textContent=Math.abs(fark)<0.5?'iki yöntem aynı vergiyi veriyor':F(Math.abs(fark))+' TL daha az vergi';
+  var R=[['Beyan edilen kira hasılatı',F(H),F(H)],['Konut istisnası',F(istB),F(istB)],['İndirilecek gider',F(got),F(gInd)+(istB&&G?' <small>(toplam '+F(G)+')</small>':'')],['Vergi matrahı',F(mGot),F(mGer)],['Hesaplanan gelir vergisi',F(vGot),F(vGer)],['Mahsup edilecek stopaj',F(mahsup),F(mahsup)],['<b>Ödenecek / (iade)</b>','<b>'+(oGot>=0?F(oGot):'('+F(-oGot)+')')+'</b>','<b>'+(oGer>=0?F(oGer):'('+F(-oGer)+')')+'</b>'],['Efektif oran (vergi ÷ brüt kira)','%'+F(vGot/H*100,1),'%'+F(vGer/H*100,1)]];
+  if(ek5)R.splice(3,0,['Konut alış bedelinin %5\'i (gerçek gidere dahil)','–',F(ek5)]);
+  el('k-tab').innerHTML=R.map(function(r){return '<tr><td>'+r[0]+'</td><td class="sag">'+r[1]+'</td><td class="sag">'+r[2]+'</td></tr>'}).join('');
+  el('k-esik').textContent='Başa baş noktası: belgeli gerçek giderleriniz beyan edilen hasılatın %15\'ini, yani '+F(H*0.15)+' TL\'yi aşarsa gerçek gider yöntemi avantajlı olur.'}
+ ['k-kon','k-isy','k-dig','k-gk','k-gi','k-ikt'].forEach(function(i){el(i).addEventListener('input',hes)});
+ ['k-ist','k-yil'].forEach(function(i){el(i).addEventListener('change',hes)});
+ el('k-ornek').addEventListener('click',function(){el('k-kon').value='300.000,00';el('k-isy').value='480.000,00';el('k-ist').value='1';el('k-dig').value='';el('k-gk').value='25.000,00';el('k-gi').value='40.000,00';el('k-ikt').value='4.000.000,00';el('k-yil').value='2023';hes()});
+ el('k-pdf').addEventListener('click',function(){HM.pdf('Kira geliri vergisi')});
+ hes();})();
+</script>
