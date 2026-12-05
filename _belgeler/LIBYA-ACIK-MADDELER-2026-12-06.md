@@ -119,3 +119,21 @@ Kaynak: Ticaret Bakanlığı "Libya Pazar Bilgileri 2026" (Trablus Ticaret Müş
 | — | §3 750.000 USD, §5 PTS rehberi | Yayımlanmaz |
 
 Yayın kuralı (R01): Güncelleme notu ve tarih eklenir. Libya kuralları için "alıcının bankası ve kendi bankanızla teyit edin" uyarısı korunur. Yayın, sosyal medya duyurusuyla birlikte Serdar Bey onayına bağlıdır.
+
+## 8. SNS-D002-R02 (ChatGPT, 06.12.2026) ve Claude'un kaynak kontrolü
+
+| Konu | ChatGPT R02 | Claude kontrolü | Sonuç |
+|---|---|---|---|
+| 555/2026 | Dört maddelik metin okundu. Tarih 02.11.2026, süre 31.03.2027. Hariç mallar: buğday, yem, soya, mısır, şeker, yemeklik yağ, dondurulmuş et, ilaç. İstisnai izin Ekonomi ve Ticaret Bakanı veya Sağlık Bakanı tarafından verilir. 449'u kaldırmıyor; ödeme kanalı varsayımı kullanılmamalı | LANA ve lawsociety tam metinleri bu ortamdan açılamadı. Tarih, süre ve hariç mallar Libya Herald, Al-Wasat ve Tunisie Numérique ile tutarlı | ✅ Taslakta "yetkili mercilerin istisnai izni" ifadesi kullanıldı. Ödeme kanalı varsayımı çıkarıldı (R02 düzeltmesi kabul) |
+| 449/2026 | Uygulama 30.09.2026. md. 4–5: bireysel faaliyet istisnası 100.000 USD. md. 6: geçiş hükmü | **Trablus Ticaret Müşavirliği (08.10.2026) duyurusu Chrome ile okundu:** uygulama tarihi, yıllık toplam 100.000 USD istisna (bölme ve çoklu ruhsat yasağı, ruhsat, kayıt ve belge şartları) ve geçiş hükmü birebir doğrulandı. ChatGPT'nin laws.ly bağlantısı (document-33720) "sayfa bulunamadı" veriyor. Madde numaraları Claude tarafından doğrulanamadı | ✅ Taslağa işlendi. Madde numarası yazılmadı |
+| 465/2026 · 750.000 USD | Müşavirlik 29.10.2026 | **Müşavirlik duyurusu okundu.** md. 3: 1 milyon USD veya havale/akreditif kapsamında sunulan tutarın 750.000 USD'yi aşması (alternatif koşul). md. 4: 31.03.2027'den itibaren 100.000 USD. Portal e-trade.ltnet.gov.ly. Kayıtsız tedarikçinin işlem ve belgeleri kabul edilmeyecek. Karar 13.09.2026'da yürürlüğe girdi | ✅ Önceki "yayımlanmaz" önerim geri alındı. Taslağa işlendi |
+| TCMB md. 8/4–8/5 | Nisan 2026 resmî PDF s. 6 incelendi; ç yerine d bendi; NBF diğer yükümlülükleri kaldırmaz; 30.07.2026 konsolide metin ayrıca kontrol edilmeli | TCMB PDF bu ortamdan indirilemedi (vekil sunucu 403) | ⏳ R02 sıralamasına uygun olarak bu revizyona alınmadı |
+| CoI / CoC | CBL 96/2015 doğrulandı (teknikengel). "Ödeme hiç yapılmaz" kesinliği kullanılmamalı. BV'nin 31.08.2026 duyurusu (01.09.2026'dan itibaren varışta CoI sona erdi) araştırılmalı | teknikengel ve BV sayfaları bu ortamdan açılamadı | ✅ ifade yumuşatıldı, CoC için ürün bazında teyit uyarısı eklendi. ⏳ BV duyurusu yazıya girmedi |
+
+**Taslak:** `taslak/libya-r02` dalı (commit 0400fe1). Canlı sitede değişiklik yok. PDF önizleme Serdar Bey'e iletildi. Mevcut URL korunuyor.
+
+**Sonraki adımlar (R02 §7, onaydan sonra):**
+1. Serdar Bey onayı ile `main`'e birleştirme ve yayın; sosyal medya duyurusu ayrıca onaylanır.
+2. İngilizce ve Arapça sürümler.
+3. `/uluslararasi-ticaret/libya/` ülke rehberi taslağı.
+4. PTS kayıt kontrol kutusu: yalnız doğrulanmış üç ölçüt (1 milyon, 750.000 ve 100.000 USD) ve tarihleri. Sonuç "kayıt gerekebilir / teyit edin" biçiminde olacak; kesin hüküm verilmeyecek.
