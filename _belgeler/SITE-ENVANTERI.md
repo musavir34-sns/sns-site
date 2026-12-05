@@ -159,7 +159,7 @@
 | `/hesaplama-merkezi/hizmet-ihracati-kazanc-indirimi/` | tr | Hizmet ihracatı kazanç indirimi hesaplama 2026: %100 indirim, asgari kurumlar vergisi etki | 146 | ar en fa | WebApplication, BreadcrumbList |
 | `/hesaplama-merkezi/huzur-hakki/` | tr | Huzur hakkı hesaplama 2026: brütten nete, netten brüte · SNS İş Dünyası Hesaplama Merkezi | 177 | ar en fa | WebApplication, BreadcrumbList |
 | `/hesaplama-merkezi/ihracat-belgeleri/` | tr | Commercial Invoice, Proforma Invoice ve Packing List hazırlama · SNS İş Dünyası Hesaplama  | 212 | ar en fa | WebApplication, BreadcrumbList |
-| `/hesaplama-merkezi/incoterms/` | tr | Incoterms 2020 rehberi: masraf ve risk kimde? · SNS İş Dünyası Hesaplama Merkezi | 171 | ar en fa | WebApplication, BreadcrumbList |
+| `/hesaplama-merkezi/incoterms/` | tr | Incoterms 2020 rehberi: masraf ve risk kimde? · SNS İş Dünyası Hesaplama Merkezi | 171 | ar en fa | FAQPage, WebApplication, BreadcrumbList |
 | `/hesaplama-merkezi/isletme-sermayesi-ihtiyaci/` | tr | İşletme sermayesi ihtiyacı ve nakit dönüşüm süresi hesaplama · SNS İş Dünyası Hesaplama Me | 158 | ar en fa | WebApplication, BreadcrumbList |
 | `/hesaplama-merkezi/issizlik-maasi/` | tr | İşsizlik maaşı hesaplama 2026: hak kazanma şartları ve tahmini ödeme · SNS İş Dünyası Hesa | 223 | ar en fa | WebApplication, BreadcrumbList |
 | `/hesaplama-merkezi/ithalat-maliyeti/` | tr | İthalat maliyeti hesaplama · SNS İş Dünyası Hesaplama Merkezi | 169 | ar en fa | WebApplication, BreadcrumbList |

@@ -567,6 +567,11 @@ Bu araç belge hazırlamaya yardımcı olur; belgelerdeki bilgilerin doğruluğu
 
 ### Nasıl hesaplanır
 
+**CFR** `= FOB + navlun = 50.000,00 + 2.400,00 = 52.400,00`
+**CIF** `= CFR ÷ (1 − 1,1 × prim oranı) = 52.400,00 ÷ 0,9967 = 52.573,49`; prim, CIF bedelinin %110'u üzerinden alındığı için CIF kendi primini de içerir
+**Sigorta primi** `= CIF × %110 × %0,30 = 173,49`
+Kendi tutarlarınızla hesaplamak için FOB · CFR · CIF kıymet aracını kullanın.
+
 **Kural seçme yardımcısı** taşıma şekli ve beş soruya verdiğiniz cevaplarla (ana navlunu kim öder, risk nerede geçer, sigortayı kim yaptırır, ithalat vergileri ve boşaltma kimde, teslim yeri neresi) Incoterms® 2020 kurallarından birine ulaşır.
 **Her taşıma şekli** `EXW · FCA · CPT · CIP · DAP · DPU · DDP`
 **Yalnız deniz ve iç su yolu** `FAS · FOB · CFR · CIF`
@@ -576,6 +581,9 @@ Bu araç belge hazırlamaya yardımcı olur; belgelerdeki bilgilerin doğruluğu
 
 - ICC, Incoterms® 2020 — ICC Rules for the Use of Domestic and International Trade Terms (ICC Yayın No. 723E); Incoterms® ICC'nin tescilli markasıdır
 - 4458 sayılı Gümrük Kanunu md. 27: ithalatta gümrük kıymetine ithal yerine kadar taşıma ve sigorta giderlerinin eklenmesi
+- Incoterms® 2020 CIF ve CIP kuralları A5: asgari %110 teminat; CIF'te Institute Cargo Clauses (C), CIP'te (A); FOB, CFR ve CIF açıklayıcı notları (konteyner yüklerinde FCA, CPT, CIP)
+- ICC Tek Tip Uygulamalar (UCP 600) md. 20 ve 28: konşimento ve sigorta belgesinin ibrazı
+- Tek Düzen Hesap Planı (1 Sıra No.lu Muhasebe Sistemi Uygulama Genel Tebliği): 760 Pazarlama, Satış ve Dağıtım Giderleri
 
 
 ---
