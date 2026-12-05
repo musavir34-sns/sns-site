@@ -38,3 +38,13 @@ ChatGPT (veya başka kaynak) önerileri burada kayda geçer. Değerlendirmeyi Cl
 - **Bu çalışmada Claude'un kendi tespitleri**: (1) `kaynak/` ve `araclar/` klasörleri canlı sitede erişilebilir durumdaydı → `_config.yml` ile yayından çıkarıldı; (2) 60'tan fazla sayfada meta açıklama 165 karakteri aşıyor; (3) KVKK sayfasında H1 yok; (4) çerez politikası "cihaza bilgi kaydetmez" diyor, oysa site işlevsel amaçla tarayıcı belleği (localStorage) kullanıyor (taslak kaydetme, uygulama bandı, `?sayma=1`) → metin hukuki açıdan gözden geçirilmeli.
 - **Sonraki adım**: ChatGPT, HESAPLAMA-TESTLERI.md'deki her sonucu bağımsız hesaplayıp yalnızca farkları, kaynak bağlantısıyla bildirecek.
 - Karar (Serdar Saraç): bekleniyor
+
+### Ö-20261205-02 · Bağımsız mevzuat denetimi: mevduat stopajı (ChatGPT, 05.12.2026)
+- Kaynak: ChatGPT · 05.12.2026 (GİB konsolide 2006/10731 metni, 10680 duyurusu, geçici 67 rehberi)
+- Öneri: Kaynaklara 2006/10731 BKK, 10041, 10680 ve 7332 sayılı kararları ekle; geçici 67/4 atfını belirt; açılış/vade yenileme tarihini dikkate al; geçici 67'nin 31.12.2030'a uzatıldığını yaz ama oranların sabit kalacağını söyleme; döviz için 7332'yi ekle
+- Mevcut durum: `/hesaplama-merkezi/mevduat-net-getiri/` "oranlar 31.12.2026'ya kadar geçerli, sonraki kararla uzatıldı" diyordu
+- Claude doğrulaması: 10041 (RG 09.07.2025) 2006/10731'in 1. maddesindeki oranları doğrudan değiştirmiştir; 10680 (RG 11.12.2025) geçici 67'nin süresini 31.12.2030'a uzatmıştır. 11444 sayılı Karar (RG 20.06.2026) yalnızca BKK geçici 4. maddesini (devlet tahvili, hazine bonosu, kira sertifikası %0) 31.12.2026'ya uzatır; bazı ikincil kaynaklar bunu TL mevduata da bağlamış, TÜRMOB sirküleri ve karar metni bunu desteklemiyor. Sitedeki "31.12.2026" ifadesi bu karışıklıktan kaynaklanan hataydı. Enflasyona bağlı değişken faizli >1 yıl %0 oranı da doğrulandı. Not: Denetim, oran tarihçesindeki 10154 ve 10706 kararlarını anmıyor; bunlar mevduat oranlarını değil geçici madde sürelerini ilgilendirdiği için araca eklenmedi.
+- Claude görüşü: Uygula (7 notun tamamı)
+- Karar (Serdar Saraç): denetimi uygulamak üzere iletti · 05.12.2026
+- Uygulama: mevduat aracı kaynakları ve uyarı metni yenilendi, "TL, enflasyona bağlı değişken faizli" hesap türü eklendi (1 yıldan uzun vadede %0); HESAPLAMA-KAYNAKLARI otomatik güncellendi
+

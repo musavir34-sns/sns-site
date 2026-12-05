@@ -154,7 +154,7 @@ Sabit ve değişken gider ayrımını doğru yapmak sonucu en çok etkileyen ad�
 
 - Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/binek-arac-gider-kisitlamasi/`
 - Kaynak dosya: `kaynak/hesap/binek-arac.html`
-- Son değişiklik (Git): kayıt yok
+- Son değişiklik (Git): 2026-12-05
 
 ### Nasıl hesaplanır
 
@@ -395,7 +395,7 @@ Puan, girdiğiniz tek dönemlik tutarlarla hesaplanan genel bir göstergedir; kr
 
 - Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/finansman-gider-kisitlamasi/`
 - Kaynak dosya: `kaynak/hesap/finansman-gider.html`
-- Son değişiklik (Git): kayıt yok
+- Son değişiklik (Git): 2026-12-05
 
 ### Nasıl hesaplanır
 
@@ -422,7 +422,7 @@ Finansman giderine faiz, komisyon, vade farkı, kâr payı, kur farkı ve benzer
 
 - Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/gecikme-zammi-faizi/`
 - Kaynak dosya: `kaynak/hesap/gecikme-zammi.html`
-- Son değişiklik (Git): kayıt yok
+- Son değişiklik (Git): 2026-12-05
 
 ### Nasıl hesaplanır
 
@@ -476,7 +476,7 @@ Asgari kurumlar vergisinde hangi istisna ve indirimlerin düşülebileceği KVK 
 
 - Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/hizmet-ihracati-kazanc-indirimi/`
 - Kaynak dosya: `kaynak/hesap/hizmet-ihracati.html`
-- Son değişiklik (Git): kayıt yok
+- Son değişiklik (Git): 2026-12-05
 
 ### Nasıl hesaplanır
 
@@ -958,7 +958,7 @@ Değerleme, bilanço esasına göre defter tutanlar için dönem sonlarında zor
 
 - Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/kurumlar-vergisi/`
 - Kaynak dosya: `kaynak/hesap/kurumlar-vergisi.html`
-- Son değişiklik (Git): kayıt yok
+- Son değişiklik (Git): 2026-12-05
 
 ### Nasıl hesaplanır
 
@@ -1026,12 +1026,15 @@ Leasing sözleşmelerinde KDV, kiralanan malın tabi olduğu oranda uygulanır; 
 
 ### Uyarılar ve sınırlar
 
-Stopaj oranları Cumhurbaşkanı kararıyla belirlenir ve süreli uygulanır; mevcut oranlar 31.12.2026'ya kadar geçerlidir, sonrası için yeni kararı kontrol edin. Vade gününe göre hangi oranın uygulandığı konusunda bankanın uygulaması esastır. Döviz mevduatında oran döviz cinsine ve vadeye göre farklılaşabilir; alanı elle değiştirebilirsiniz. Tam mükellef kurumların mevduat faizinde kesilen stopaj kurumlar vergisinden mahsup edilir; gerçek kişilerde stopajla vergilendirilmiş mevduat faizi beyan edilmez. Yenileme tablosunda oranın sabit kaldığı varsayılır. Araç bilgilendirme amaçlıdır.
+Stopaj oranlarını Cumhurbaşkanı belirler ve her an değiştirebilir; geçici 67. maddenin uygulama süresi 31.12.2030'a kadar uzatılmıştır, ancak bu oranların o tarihe kadar sabit kalacağı anlamına gelmez. Oran, hesabın açıldığı veya vadesinin yenilendiği tarihte yürürlükte olan karara göre belirlenir; 09.07.2025'ten önce açılıp vadesi dolmamış hesaplarda eski oranlar vade sonuna kadar uygulanır. Vade gününe göre hangi oranın uygulandığı konusunda bankanın uygulaması esastır. Döviz mevduatında oran döviz cinsine ve vadeye göre farklılaşabilir; alanı elle değiştirebilirsiniz. Tam mükellef kurumların mevduat faizinde kesilen stopaj kurumlar vergisinden mahsup edilir; gerçek kişilerde stopajla vergilendirilmiş mevduat faizi beyan edilmez. Yenileme tablosunda oranın sabit kaldığı varsayılır. Araç bilgilendirme amaçlıdır.
 
 ### Kaynaklar
 
-- 193 sayılı Gelir Vergisi Kanunu geçici md. 67: mevduat faizlerinde tevkifat ve oranların Cumhurbaşkanınca belirlenmesi
-- Cumhurbaşkanı Kararı (RG 09.07.2025): TL mevduatta vadesiz ve 6 aya kadar %17,5, 1 yıla kadar %15, 1 yıldan uzun %10; oranların uygulama süresi sonraki kararla 31.12.2026'ya kadar uzatıldı
+- 193 sayılı Gelir Vergisi Kanunu geçici md. 67, özellikle 4. fıkra: mevduat faizlerinde tevkifat; oranların Cumhurbaşkanınca belirlenmesi
+- 22.07.2006 tarihli ve 2006/10731 sayılı Bakanlar Kurulu Kararı (RG 23.07.2006, 26237): tevkifat oranları, enflasyona bağlı değişken faizli 1 yıldan uzun vadeli hesaplarda %0
+- 08.07.2025 tarihli ve 10041 sayılı Cumhurbaşkanı Kararı (RG 09.07.2025, 32951): TL mevduatta vadesiz ve 6 aya kadar %17,5, 1 yıla kadar %15, 1 yıldan uzun %10
+- 27.06.2023 tarihli ve 7332 sayılı Cumhurbaşkanı Kararı (RG 28.06.2023, 32235): döviz tevdiat hesaplarında %25
+- 10.12.2025 tarihli ve 10680 sayılı Cumhurbaşkanı Kararı (RG 11.12.2025, 33104): geçici 67. maddenin uygulama süresi 31.12.2030'a kadar uzatıldı
 - GVK md. 75/2-7 (menkul sermaye iradı), md. 86/1-c (stopajlı gelirlerde beyan); 5520 sayılı KVK md. 34 (kesinti yoluyla ödenen vergilerin mahsubu)
 
 
@@ -1069,7 +1072,7 @@ Projeksiyon, girdiğiniz varsayımların sonucudur. Satış ve tahsilat tahminle
 
 - Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/ortulu-sermaye/`
 - Kaynak dosya: `kaynak/hesap/ortulu-sermaye.html`
-- Son değişiklik (Git): kayıt yok
+- Son değişiklik (Git): 2026-12-05
 
 ### Nasıl hesaplanır
 
@@ -1270,7 +1273,7 @@ Karşılaştırma yalnızca vergi yüküne bakar. Bağ-Kur primi her iki yapıda
 
 - Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/serbest-meslek-makbuzu/`
 - Kaynak dosya: `kaynak/hesap/serbest-meslek.html`
-- Son değişiklik (Git): kayıt yok
+- Son değişiklik (Git): 2026-12-05
 
 ### Nasıl hesaplanır
 
@@ -1350,7 +1353,7 @@ Sonuç bir ön tahmindir, değerleme raporu değildir. Baz çarpanlar ABD'de hal
 
 - Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/tapu-harci/`
 - Kaynak dosya: `kaynak/hesap/tapu-harci.html`
-- Son değişiklik (Git): kayıt yok
+- Son değişiklik (Git): 2026-12-05
 
 ### Nasıl hesaplanır
 
