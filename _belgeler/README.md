@@ -27,6 +27,7 @@ Bu klasör sitenin **geliştirme belgeleridir**. Adı alt çizgiyle başladığ�
 | [ONERI-DEGERLENDIRME.md](ONERI-DEGERLENDIRME.md) | ChatGPT önerileri için kayıt şablonu ve karar defteri |
 | [ITHALAT-MALIYETI-DENETIM.md](ITHALAT-MALIYETI-DENETIM.md) | İthalat maliyeti aracının denetim dosyası: formüller, kod, kaynaklar, testler, eksiklikler (SNS-D003, SNS-D007) |
 | [ITHALAT-2.0-DENETIM-PAKETI.md](ITHALAT-2.0-DENETIM-PAKETI.md) | İthalat Maliyeti 2.0 planı ve bağımsız denetim paketi: kaynak kod, formüller, 12 eksiklik, mevzuat, mimari, modlar, dağıtım, KKDF/maktu/önlemler, üç sonuç görünümü, raporlar, açık konular |
+| [ITHALAT-2.0-REVIZYON-PLANI.md](ITHALAT-2.0-REVIZYON-PLANI.md) | ChatGPT R01 bulgularına yanıt: her bulgu kabul/itiraz/açık araştırma, test kanıtları, kur ve bedel modeli, hesap sırası, dört sonuç, regresyon ve yeni davranış testleri, uygulama sırası |
 | [LIBYA-YAZI-REVIZYON-ONERISI.md](LIBYA-YAZI-REVIZYON-ONERISI.md) | Libya yazısı için SNS-D002 karşılaştırması ve revizyon önerisi (yayımlanmadı) |
 | [LIBYA-ACIK-MADDELER-2026-12-06.md](LIBYA-ACIK-MADDELER-2026-12-06.md) | SNS-D002 açık maddeleri için kaynak araştırması; Karar 555/2026 bulgusu ve yazı için taslak değişiklikler (yayımlanmadı) |
 | [LIBYA-R03-DEGISIKLIK-TABLOSU.md](LIBYA-R03-DEGISIKLIK-TABLOSU.md) | Libya yazısı SNS-D002-R03 değişiklik tablosu (taslak dal, yayımlanmadı) |
