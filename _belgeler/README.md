@@ -28,5 +28,6 @@ Bu klasör sitenin **geliştirme belgeleridir**. Adı alt çizgiyle başladığ�
 | [ITHALAT-MALIYETI-DENETIM.md](ITHALAT-MALIYETI-DENETIM.md) | İthalat maliyeti aracının denetim dosyası: formüller, kod, kaynaklar, testler, eksiklikler (SNS-D003, SNS-D007) |
 | [LIBYA-YAZI-REVIZYON-ONERISI.md](LIBYA-YAZI-REVIZYON-ONERISI.md) | Libya yazısı için SNS-D002 karşılaştırması ve revizyon önerisi (yayımlanmadı) |
 | [LIBYA-ACIK-MADDELER-2026-12-06.md](LIBYA-ACIK-MADDELER-2026-12-06.md) | SNS-D002 açık maddeleri için kaynak araştırması; Karar 555/2026 bulgusu ve yazı için taslak değişiklikler (yayımlanmadı) |
+| [LIBYA-R03-DEGISIKLIK-TABLOSU.md](LIBYA-R03-DEGISIKLIK-TABLOSU.md) | Libya yazısı SNS-D002-R03 değişiklik tablosu (taslak dal, yayımlanmadı) |
 | [GELISTIRME-PLANI-2026-12.md](GELISTIRME-PLANI-2026-12.md) | Search Console ilk analizi sonrası geliştirme planı (taslak, ortak inceleme) |
 | [CHATGPT-PROJE-OZETI.md](CHATGPT-PROJE-OZETI.md) | ChatGPT'ye verilecek proje özeti (öneriler mevcut sisteme uygun olsun diye) |
