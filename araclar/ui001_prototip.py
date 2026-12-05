@@ -14,7 +14,9 @@ from pathlib import Path
 ONCEKI, HARITA, CIKTI = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
 CIKTI.mkdir(parents=True, exist_ok=True)
 KUR = json.load(open("kurlar.json", encoding="utf-8"))
-ESKI = json.load(open(ONCEKI, encoding="utf-8"))
+ESKI = KUR.get("onceki") or (json.load(open(ONCEKI, encoding="utf-8")) if ONCEKI.name != "-" and ONCEKI.exists() else {})
+if not (ESKI.get("tarih") and ESKI.get("tarih") != KUR.get("tarih")):
+    ESKI = {}
 DUY = json.load(open("duyurular.json", encoding="utf-8"))
 SVG_HARITA = (HARITA / "harita.svg").read_text(encoding="utf-8")
 SVG_KURE = (HARITA / "kure.svg").read_text(encoding="utf-8")
@@ -27,14 +29,19 @@ def tr_sayi(x, d=4):
 
 # ---------- veri: kur bandı ----------
 def kur_ogeleri(dil):
-    kodlar = ["USD", "EUR", "GBP", "CHF", "QAR", "AED", "SAR", "CNY"]
+    """(kod, değer, değişim% ya da None, ondalık). Önceki bülten veya o kur yoksa değişim None (gösterilmez)."""
+    def oran(v, o):
+        try:
+            o = float(o); return (v - o) / o * 100 if o > 0 else None
+        except (TypeError, ValueError):
+            return None
     out = []
-    for k in kodlar:
-        v, o = float(KUR["kurlar"][k]), float(ESKI["kurlar"][k])
-        out.append((k, v, (v - o) / o * 100, 4))
+    for k in ["USD", "EUR", "GBP", "CHF", "QAR", "AED", "SAR", "CNY"]:
+        if k in KUR["kurlar"]:
+            v = float(KUR["kurlar"][k]); out.append((k, v, oran(v, ESKI.get("kurlar", {}).get(k)), 4))
     for k in ["EUR/USD", "GBP/USD", "EUR/GBP", "USD/QAR"]:
-        v, o = float(KUR["parite"][k]), float(ESKI["parite"][k])
-        out.append((k, v, (v - o) / o * 100, 4))
+        if k in KUR["parite"]:
+            v = float(KUR["parite"][k]); out.append((k, v, oran(v, ESKI.get("parite", {}).get(k)), 4))
     return out
 
 
@@ -53,6 +60,8 @@ METIN = {
 def kur_bandi(dil, hareketli=True):
     m = METIN[dil]
     def oge(k, v, deg, d):
+        if deg is None:
+            return f'<li>{k}<b>{tr_sayi(v, d)}</b></li>'
         if abs(deg) < 0.005:
             sinif, ok, ad = "s", "●", m["sabit"]
         elif deg > 0:
@@ -70,7 +79,7 @@ def kur_bandi(dil, hareketli=True):
     return (f'<div class="fb{" fb-hareket" if hareketli else " fb-sabit"}" role="region" aria-label="{e(m["bolge"])}"><div class="fb-ic">'
             f'<span class="fb-et">{e(m["etiket"])} <time>· {tarih}</time></span>'
             f'<div class="fb-pen" tabindex="0"><div class="fb-akis"><ul class="fb-seri">{seri}</ul>{ikinci}</div></div>{dugme}'
-            f'<span class="fb-not">{e(m["kiyas"])}: {ESKI["tarih"]}</span></div></div>')
+            + (f'<span class="fb-not">{e(m["kiyas"])}: {ESKI["tarih"]}</span>' if ESKI else "") + '</div></div>')
 
 
 # ---------- veri: gündem ----------
@@ -174,7 +183,31 @@ def hero_a3():
             '<g fill="#3DDC97"><circle cx="560" cy="196" r="3.5"/></g></svg>' % (izg, "".join(yol), paket))
 
 
-HERO = {"a1": hero_a1(), "a2": SVG_KURE, "a3": hero_a3()}
+def hero_a1p():
+    """A1 Plus: aynı S geometrisi; şeritler daha canlı, orta şerit ana vurgu çizgisi (hafif hale ile),
+    ana çizgi üzerinden tek ışık geçişi; zeminde bir kez soldan sağa kayan çok hafif koyu yeşil ışık. Sürekli animasyon yok."""
+    s, ox, oy = 5.0, 150, 22
+    S = [(88, 15), (13, 15), (13, 48), (83, 48), (83, 81), (8, 81)]
+    P = [((x - 8) * s + ox, (y - 10) * s + oy) for x, y in S]
+    yan = []
+    for k, (o, renk, op, gen) in enumerate(((-18, "#1FA86D", ".75", 1.4), (-9, "#3DDC97", ".9", 1.5), (9, "#3DDC97", ".9", 1.5), (18, "#1FA86D", ".75", 1.4))):
+        d = "M" + " L".join("%.1f %.1f" % xy for xy in _ofset(P, o))
+        yan.append('<path class="a1-s" style="--g:%.2fs" d="%s" stroke="%s" stroke-opacity="%s" stroke-width="%s" pathLength="1"/>' % (0.1 + 0.12 * k, d, renk, op, gen))
+    d0 = "M" + " L".join("%.1f %.1f" % xy for xy in P)
+    cubuk = "".join('<rect x="%.0f" y="%.0f" width="%.0f" height="%.0f"/>' % ((x - 8) * s + ox, (y - 10) * s + oy, w * s, h * s)
+                    for x, y, w, h in ((8, 10, 80, 10), (8, 10, 10, 38), (8, 43, 80, 10), (78, 48, 10, 38), (8, 76, 80, 10)))
+    return ('<svg class="hg hg-maske hg-a1p" viewBox="0 0 640 420" aria-hidden="true" focusable="false">'
+            '<defs><radialGradient id="a1pI" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#1FA86D" stop-opacity=".30"/><stop offset=".6" stop-color="#1FA86D" stop-opacity=".08"/><stop offset="1" stop-color="#1FA86D" stop-opacity="0"/></radialGradient>'
+            '<linearGradient id="a1pL" x1="0" x2="1"><stop offset="0" stop-color="#3DDC97" stop-opacity="0"/><stop offset=".5" stop-color="#FFFFFF"/><stop offset="1" stop-color="#3DDC97" stop-opacity="0"/></linearGradient></defs>'
+            '<ellipse class="a1p-isik" cx="330" cy="210" rx="300" ry="220" fill="url(#a1pI)"/>'
+            '<g fill="none" stroke="#3DDC97" stroke-opacity=".09">%s</g>'
+            '<g fill="none" stroke-linejoin="round">%s</g>'
+            '<path class="a1p-hale" d="%s" fill="none" stroke="#3DDC97" stroke-opacity=".18" stroke-width="9" stroke-linejoin="round" pathLength="1"/>'
+            '<path class="a1p-ana" d="%s" fill="none" stroke="#3DDC97" stroke-width="2.6" stroke-linejoin="round" pathLength="1"/>'
+            '<path class="a1-isik" d="%s" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" pathLength="1"/></svg>' % (cubuk, "".join(yan), d0, d0, d0))
+
+
+HERO = {"a1": hero_a1(), "a1p": hero_a1p(), "a2": SVG_KURE, "a3": hero_a3()}
 
 HERO_B = """<svg class="hgb" viewBox="0 0 560 420" aria-hidden="true" focusable="false"><g fill="none" stroke="#1FA86D">
 <path d="M20 360H540" stroke-opacity=".25"/><path d="M20 300H540M20 240H540M20 180H540M20 120H540" stroke-opacity=".08"/>
@@ -219,7 +252,7 @@ CSS_ORTAK = r"""
 .fb-seri li{white-space:nowrap;font-variant-numeric:tabular-nums;direction:ltr}
 .fb-seri b{color:#FFFFFF;font-weight:600;margin-inline-start:7px}
 .fb-d{font-size:12px;margin-inline-start:7px;font-weight:600}.fb-d.y{color:#3DDC97}.fb-d.a{color:#FF8A80}.fb-d.s{color:#8F969B}
-.fb-not{flex:none;color:#7E858A;font-size:12px;white-space:nowrap}
+.fb-not{flex:none;color:#959CA1;font-size:12px;white-space:nowrap}
 .fb-dur,.sg-b{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;padding:0;border-radius:50%;cursor:pointer;transition:background .2s,border-color .2s}
 .fb-dur{border:1px solid #3B4246;background:transparent;color:#C9CDD0}.fb-dur:hover{border-color:#3DDC97;color:#3DDC97}
 .fb-dur svg,.sg-b svg{width:12px;height:12px;fill:currentColor}
@@ -329,6 +362,33 @@ CSS_A = r"""
 @keyframes ciz{to{stroke-dashoffset:0}}
 @media (max-width:900px){.hg{width:110%;opacity:.3;inset-inline-end:-25%;top:auto;bottom:-30px;transform:none}.hg-kure{width:80%;inset-inline-end:-20%;opacity:.4}[dir=rtl] .hg{transform:scaleX(-1)}}
 @media (prefers-reduced-motion:reduce){.a1-s,.a3-y,.ky{stroke-dashoffset:0}.a1-isik,.a3-p{display:none}}
+
+/* A1 Plus */
+.a1p-ana,.a1p-hale{stroke-dasharray:1;stroke-dashoffset:1;animation:ciz 2.4s .35s cubic-bezier(.4,0,.2,1) forwards}
+.a1p-isik{opacity:0;transform:translateX(-260px);animation:zemin 3.6s .2s ease-out forwards}
+@keyframes zemin{0%{opacity:0;transform:translateX(-260px)}35%{opacity:1}100%{opacity:.55;transform:translateX(40px)}}
+.hg-a1p .a1-isik{animation-delay:2.5s}
+@media (prefers-reduced-motion:reduce){.a1p-ana,.a1p-hale{stroke-dashoffset:0}.a1p-isik{opacity:.55;transform:translateX(40px)}}
+/* giriş alanı: iki bağlantı */
+#ust .ui-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+#ust a.ui-ikinci{border:1.5px solid #3DDC97;color:#E6E9E7!important;border-radius:999px;padding:16px 26px;text-decoration:none!important;font-weight:600;font-size:16px;letter-spacing:.03em;transition:background-color .2s,transform .2s}
+#ust a.ui-ikinci:hover{background:rgba(61,220,151,.12);transform:translateY(-2px)}
+/* mobil: daha sıkı giriş alanı (metinler aynen korunur) */
+@media (max-width:600px){
+#ust > div > div{padding:36px 0 40px!important}
+#ust p[style*="border-left"]{font-size:11.5px!important;letter-spacing:.18em!important}
+#ust h1{margin-top:16px!important;font-size:clamp(32px,9vw,38px)!important;line-height:1.08!important}
+#ust p[style*="font-size: 19px"]{margin-top:16px!important;font-size:16px!important;line-height:1.6!important}
+#ust .ui-cta{margin-top:22px!important;gap:10px!important}
+#ust .ui-cta a{box-sizing:border-box;flex:1 1 calc(50% - 5px);min-width:0;text-align:center;padding:14px 6px!important;font-size:14.5px!important;letter-spacing:0!important}
+#ust .ui-cta span{flex:1 1 100%;font-size:14px!important}}
+/* gündem: mobilde iki satır başlık + görünür denetimler; yükseklik en uzun başlığa göre (kayma yok) */
+.sg-pen{display:grid;height:auto;min-height:22px}.sg-pen li{position:static;grid-area:1/1}
+@media (max-width:700px){
+.sg-ic{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"et . dg" "pen pen pen";padding:8px 12px 10px;row-gap:8px}
+.sg-et{grid-area:et;justify-self:start}.sg-dg{grid-area:dg}.sg-dg .sg-b[data-y]{display:inline-grid}
+.sg-pen{grid-area:pen}.sg-pen a{white-space:normal;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;line-height:1.35;font-size:14.5px}
+.sg-b{width:36px;height:36px}}
 /* logo açılışı: şekil aynı, yalnız çizim sırası */
 .lg-ilk .fb + header > a svg rect,.lg-ilk .dl-logo svg rect{transform-box:fill-box;animation:lgY .45s cubic-bezier(.2,.7,.2,1) both}
 .lg-ilk .fb + header > a svg rect:nth-child(2),.lg-ilk .fb + header > a svg rect:nth-child(4),.lg-ilk .dl-logo svg rect:nth-child(2),.lg-ilk .dl-logo svg rect:nth-child(4){animation-name:lgD}
@@ -441,8 +501,16 @@ yaz("mevcut.html", etiket(tr, "Mevcut"))
 yaz("mevcut-ar.html", etiket(ar, "Mevcut AR"))
 
 # A1/A2/A3 · fintek akış, üç giriş görseli
-def a_yap(anah, ad):
-    a = kurdis_degistir(tr, kur_bandi("tr"))
+def cta_ekle(t, cta):
+    eski = '<div style="margin-top: 40px; display: flex; flex-wrap: wrap; gap: 18px; align-items: center">\n<a href="/iletisim/"'
+    assert eski in t
+    return t.replace(eski, '<div class="ui-cta" style="margin-top: 40px; display: flex; flex-wrap: wrap; gap: 18px; align-items: center">\n'
+                     + ('<a class="ui-ikinci" href="/hesaplama-merkezi/">Hesaplama Merkezi</a>\n' if cta else '') + '<a href="/iletisim/"', 1)
+
+
+def a_yap(anah, ad, cta=False):
+    a = cta_ekle(tr, cta)
+    a = kurdis_degistir(a, kur_bandi("tr"))
     a = header_sonrasi(a, gundem_bandi("tr"))
     a = ust_ek(a, HERO[anah])
     a = ulus_harita(a, harita_blogu("tr"))
@@ -452,6 +520,7 @@ def a_yap(anah, ad):
 
 for anah, ad in (("a1", "A1 · Logo geometrisi"), ("a2", "A2 · Küresel ticaret ağı"), ("a3", "A3 · Veri akışı")):
     yaz(anah + ".html", a_yap(anah, ad))
+yaz("a1p.html", a_yap("a1p", "A1 Plus", cta=True))
 a = a_yap("a1", "A1 · Logo geometrisi")
 
 # B · sakin kurumsal
