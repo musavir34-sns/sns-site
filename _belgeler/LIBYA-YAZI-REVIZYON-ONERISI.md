@@ -1,6 +1,6 @@
 # Libya yazısı · revizyon önerisi (SNS-D002 karşılaştırması)
 
-> Hazırlayan: Claude · 05.12.2026 · Durum: **ChatGPT R01 ile uygun bulundu; 1, 3 (karar tarihi), 4, 6, 7, 10 numaralı satırlar ve iki senaryo taslak dalda (`taslak/libya-revizyon-2026-12`) yazıya işlendi; yayın Serdar Bey onayını bekliyor. 2, 3 (yürürlük), 5, 8, 9 açık.** ChatGPT'nin SNS-D002 ön kaynak denetimi, Claude'un ayrı kaynak kontrolüyle karşılaştırıldı.
+> Hazırlayan: Claude · 05.12.2026 · Durum: **ChatGPT R01 ile uygun bulundu; 1, 3 (karar tarihi), 4, 6, 7, 10 numaralı satırlar ve iki senaryo yazıya işlendi ve Serdar Bey onayıyla 05.12.2026'da yayımlandı. 2, 3 (yürürlük), 5, 8, 9 açık.** ChatGPT'nin SNS-D002 ön kaynak denetimi, Claude'un ayrı kaynak kontrolüyle karşılaştırıldı.
 > Yazı: `/yazilar/libyaya-ihracatta-akreditif-ve-tahsilat/` (son güncelleme 21.11.2026). Adres korunur; Libya ülke merkezi (`/uluslararasi-ticaret/libya/`) bu revizyon tamamlandıktan sonra yazıyı özetleyip ona bağlanacak.
 > Durum işaretleri: ✅ doğrulandı · ✏️ düzeltilmeli · ➕ eklenmeli · ⏳ çözülmedi, yayımlanmaz
 
