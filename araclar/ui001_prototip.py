@@ -4,8 +4,9 @@ Derlenmiş sayfaları (index.html, ar/index.html) okur, üst alanı ve seçili b
 karşılaştırılabilir prototip sayfaları üretir. Hesaplama motorlarına ve kaynak dosyalara dokunmaz.
 
 Kullanım (depo kökünde, site derlenmişken):
-  python3 araclar/ui001_prototip.py <onceki_kurlar.json> <harita.svg> <cikti_klasoru>
-Üretilenler: mevcut.html, a.html, b.html, c.html, a-ar.html, mevcut-ar.html
+  python3 araclar/ui001_prototip.py <onceki_kurlar.json> <svg_klasoru> <cikti_klasoru>
+  (svg_klasoru: araclar/ui001_harita.py çıktısı; harita.svg ve kure.svg)
+Üretilenler: mevcut.html, a1.html, a2.html, a3.html, b.html, c.html, a-ar.html, mevcut-ar.html
 """
 import html, json, re, sys
 from pathlib import Path
@@ -15,7 +16,8 @@ CIKTI.mkdir(parents=True, exist_ok=True)
 KUR = json.load(open("kurlar.json", encoding="utf-8"))
 ESKI = json.load(open(ONCEKI, encoding="utf-8"))
 DUY = json.load(open("duyurular.json", encoding="utf-8"))
-SVG_HARITA = HARITA.read_text(encoding="utf-8")
+SVG_HARITA = (HARITA / "harita.svg").read_text(encoding="utf-8")
+SVG_KURE = (HARITA / "kure.svg").read_text(encoding="utf-8")
 e = html.escape
 
 
@@ -118,30 +120,61 @@ def gundem_bandi(dil, hareketli=True):
 
 
 # ---------- görseller ----------
-HERO_A = """<svg class="hg" viewBox="0 0 640 420" aria-hidden="true" focusable="false">
-<defs><linearGradient id="hgA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3DDC97" stop-opacity=".32"/><stop offset="1" stop-color="#3DDC97" stop-opacity="0"/></linearGradient>
-<pattern id="hgK" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0v40" fill="none" stroke="#3DDC97" stroke-opacity=".09"/></pattern>
-<radialGradient id="hgR" cx=".7" cy=".35" r=".6"><stop offset="0" stop-color="#1FA86D" stop-opacity=".28"/><stop offset="1" stop-color="#1FA86D" stop-opacity="0"/></radialGradient></defs>
-<rect width="640" height="420" fill="url(#hgR)"/><rect width="640" height="420" fill="url(#hgK)"/>
-<g class="hg-mum" fill="#3DDC97">%s</g>
-<path class="hg-alan" d="M0 330 L60 312 L120 318 L180 286 L240 292 L300 250 L360 262 L420 214 L480 226 L540 170 L600 150 L640 132 V420 H0Z" fill="url(#hgA)"/>
-<path class="hg-cizgi" d="M0 330 L60 312 L120 318 L180 286 L240 292 L300 250 L360 262 L420 214 L480 226 L540 170 L600 150 L640 132" fill="none" stroke="#3DDC97" stroke-width="2.2" pathLength="1"/>
-<g class="hg-nokta" fill="#121517" stroke="#3DDC97" stroke-width="2"><circle cx="300" cy="250" r="5"/><circle cx="420" cy="214" r="5"/><circle cx="540" cy="170" r="5"/><circle cx="640" cy="132" r="6" fill="#3DDC97"/></g>
-<g stroke="#E6E9E7" stroke-opacity=".14"><path d="M40 382H600"/><path d="M40 382v-6M160 382v-6M280 382v-6M400 382v-6M520 382v-6"/></g>
-</svg>"""
+def _ofset(nokta, o):
+    """Dik açılı çoklu çizginin sabit uzaklıkta paraleli (köşelerde gönye)."""
+    import math
+    n = len(nokta); out = []
+    for i in range(n):
+        def nrm(a, b):
+            dx, dy = b[0] - a[0], b[1] - a[1]; L = math.hypot(dx, dy); return (-dy / L, dx / L)
+        if i == 0: nx, ny = nrm(nokta[0], nokta[1])
+        elif i == n - 1: nx, ny = nrm(nokta[-2], nokta[-1])
+        else:
+            a, b = nrm(nokta[i - 1], nokta[i]), nrm(nokta[i], nokta[i + 1]); nx, ny = a[0] + b[0], a[1] + b[1]
+        out.append((nokta[i][0] + nx * o, nokta[i][1] + ny * o))
+    return out
 
 
-def mumlar():
+def hero_a1():
+    """A1: logodaki S geometrisinin (beş çubuk) merkez çizgisi; paralel ince şeritler sırayla çizilir."""
+    s, ox, oy = 5.0, 150, 22
+    S = [(88, 15), (13, 15), (13, 48), (83, 48), (83, 81), (8, 81)]
+    P = [((x - 8) * s + ox, (y - 10) * s + oy) for x, y in S]
+    renk = ["#1FA86D", "#3DDC97", "#E6E9E7", "#3DDC97", "#1FA86D"]
+    serit = []
+    for k, o in enumerate((-16, -8, 0, 8, 16)):
+        q = _ofset(P, o)
+        d = "M" + " L".join("%.1f %.1f" % xy for xy in q)
+        serit.append('<path class="a1-s" style="--g:%.2fs" d="%s" stroke="%s" stroke-opacity="%s" pathLength="1"/>' % (0.12 * k, d, renk[k], (".55", ".85", ".5", ".85", ".55")[k]))
+    d0 = "M" + " L".join("%.1f %.1f" % xy for xy in P)
+    cubuk = "".join('<rect x="%.0f" y="%.0f" width="%.0f" height="%.0f"/>' % ((x - 8) * s + ox, (y - 10) * s + oy, w * s, h * s)
+                    for x, y, w, h in ((8, 10, 80, 10), (8, 10, 10, 38), (8, 43, 80, 10), (78, 48, 10, 38), (8, 76, 80, 10)))
+    return ('<svg class="hg hg-maske" viewBox="0 0 640 420" aria-hidden="true" focusable="false">'
+            '<g class="a1-cubuk" fill="none" stroke="#3DDC97" stroke-opacity=".10">%s</g>'
+            '<g fill="none" stroke-width="1.6" stroke-linejoin="round">%s</g>'
+            '<path class="a1-isik" d="%s" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" pathLength="1"/></svg>' % (cubuk, "".join(serit), d0))
+
+
+def hero_a3():
+    """A3: soldan dağınık gelen ince yeşil akışlar sağda düzenli bir demete toplanır (veriden rapora)."""
     import random
-    r = random.Random(7); out = []; y = 300
-    for i in range(16):
-        x = 22 + i * 38; y += r.uniform(-26, 18); y = max(120, min(330, y))
-        h = r.uniform(18, 54); g = r.uniform(30, 80)
-        out.append(f'<rect x="{x}" y="{y - g / 2:.0f}" width="1.5" height="{g:.0f}" opacity=".22"/><rect x="{x - 5}" y="{y - h / 2:.0f}" width="11" height="{h:.0f}" rx="1.5" opacity="{0.1 + 0.12 * (i % 3):.2f}"/>')
-    return "".join(out)
+    r = random.Random(11); yol = []
+    for i in range(13):
+        y0 = 30 + i * 28 + r.uniform(-10, 10); y1 = 196 + (i - 6) * 7
+        c1 = y0 + r.uniform(-60, 60); c2 = y1 + r.uniform(-30, 30)
+        d = "M-20 %.0f C 160 %.0f, 300 %.0f, 470 %.0f S 600 %.0f 660 %.0f" % (y0, c1, c2, y1, y1, y1)
+        op = 0.25 + 0.55 * (1 - abs(i - 6) / 6)
+        yol.append('<path class="a3-y" style="--g:%.2fs" d="%s" stroke-opacity="%.2f" pathLength="1"/>' % (0.06 * i, d, op))
+    paket = "".join('<path class="a3-p" style="--g:%.2fs" d="%s" pathLength="1"/>' % (1.1 + 0.25 * k, re.search(r' d="([^"]+)"', yol[i]).group(1))
+                    for k, i in enumerate((2, 5, 6, 8, 11)))
+    izg = "".join('<path d="M%d 0V420"/>' % x for x in range(470, 660, 38))
+    return ('<svg class="hg hg-maske" viewBox="0 0 640 420" aria-hidden="true" focusable="false">'
+            '<g stroke="#3DDC97" stroke-opacity=".07">%s</g><g fill="none" stroke="#3DDC97" stroke-width="1.3">%s</g>'
+            '<g fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round">%s</g>'
+            '<g fill="#3DDC97"><circle cx="560" cy="196" r="3.5"/></g></svg>' % (izg, "".join(yol), paket))
 
 
-HERO_A = HERO_A % mumlar()
+HERO = {"a1": hero_a1(), "a2": SVG_KURE, "a3": hero_a3()}
 
 HERO_B = """<svg class="hgb" viewBox="0 0 560 420" aria-hidden="true" focusable="false"><g fill="none" stroke="#1FA86D">
 <path d="M20 360H540" stroke-opacity=".25"/><path d="M20 300H540M20 240H540M20 180H540M20 120H540" stroke-opacity=".08"/>
@@ -151,16 +184,24 @@ HERO_B = """<svg class="hgb" viewBox="0 0 560 420" aria-hidden="true" focusable=
 <g fill="#2B2F33" opacity=".9"><rect x="60" y="372" width="64" height="4" rx="2"/><rect x="190" y="372" width="64" height="4" rx="2" opacity=".4"/><rect x="320" y="372" width="64" height="4" rx="2" opacity=".25"/></g></svg>"""
 
 
+PAZAR_AD = {"tr": ["Libya", "Mısır", "Lübnan", "Irak", "İran", "Suudi Arabistan", "Katar", "BAE", "İngiltere"],
+            "ar": ["ليبيا", "مصر", "لبنان", "العراق", "إيران", "السعودية", "قطر", "الإمارات", "المملكة المتحدة"]}
+
+
 def harita_blogu(dil, hareketli=True):
+    from importlib import util
+    sp = util.spec_from_file_location("hrt", str(Path(__file__).with_name("ui001_harita.py"))); h = util.module_from_spec(sp); sp.loader.exec_module(h)
+    adlar = []
+    for (kod, *_), ad in zip(h.PAZAR, PAZAR_AD[dil]):
+        url = h.REHBER.get(kod)
+        adlar.append(f'<li><a href="{url}">{e(ad)}</a></li>' if url and Path("." + url + "index.html").exists() else f"<li>{e(ad)}</li>")
     if dil == "ar":
-        bas, a1, a2, not_ = "منطقة الخدمة", "ليبيا · قطر · العراق: التصدير ومعاملات التجارة الخارجية", "إيران · مصر · لبنان: شركاء الشركات ذات رأس المال الأجنبي", "تُنفّذ المعاملات في الجانب التركي من المكتب في إسطنبول."
+        bas, alt, not_ = "الأسواق المستهدفة", "تركيا في المركز", "تعرض الخريطة الأسواق التي تركّز عليها خدمات المكتب في التجارة الخارجية، ولا تشير إلى مكاتب أو فروع. تُنفَّذ المعاملات من المكتب في إسطنبول."
     else:
-        bas = "Hizmet bölgesi"
-        a1 = '<a href="/yazilar/libyaya-ihracatta-akreditif-ve-tahsilat/">Libya</a> · Katar · Irak: ihracat ve dış ticaret işlemleri'
-        a2 = "İran · Mısır · Lübnan: yabancı sermayeli şirket ortakları"
-        not_ = "Türkiye tarafındaki işlemler İstanbul'daki bürodan yürütülür; yerel işlemler ülkelerindeki iş ortaklarıyla koordine edilir."
+        bas, alt = "Hedef pazarlar", "Türkiye merkezli dış ticaret danışmanlığı"
+        not_ = "Harita, büronun dış ticaret danışmanlığında odaklandığı pazarları gösterir; ofis, şube veya temsilcilik anlamı taşımaz. İşlemler İstanbul'daki bürodan yürütülür. Ülke rehberi hazırlanan pazarlar bağlantılıdır."
     return (f'<figure class="hb{" hb-hareket" if hareketli else ""}"><div class="hb-sv">{SVG_HARITA}</div>'
-            f'<figcaption><b>{bas}</b><ul><li class="l-ana">{a1}</li><li class="l-iki">{a2}</li></ul><small>{e(not_)}</small></figcaption></figure>')
+            f'<figcaption><b>{bas}</b><span class="hb-alt">{alt}</span><ul class="hb-l">{"".join(adlar)}</ul><small>{e(not_)}</small></figcaption></figure>')
 
 
 # ---------- CSS ----------
@@ -168,7 +209,7 @@ CSS_ORTAK = r"""
 .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
 /* finans bandı */
 .fb{background:#1C2023;color:#BFC5C8;font:500 13.5px/1 Manrope,system-ui,sans-serif;border-bottom:1px solid #2C3236}
-.fb-ic{max-width:1248px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:16px;height:40px}
+.fb-ic{max-width:1248px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:16px;height:36px}
 .fb-et{color:#3DDC97;font-weight:600;white-space:nowrap;flex:none;letter-spacing:.02em}.fb-et time{color:#8F969B;font-weight:500}
 .fb-pen{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);border-radius:4px}
 .fb-pen:focus-visible{outline:2px solid #3DDC97;outline-offset:4px}
@@ -192,7 +233,7 @@ CSS_ORTAK = r"""
 @media (max-width:600px){.fb-ic{padding:0 12px;gap:10px;height:38px}.fb-et{font-size:12px}.fb-et time{display:none}}
 /* gündem bandı */
 .sg{background:#FFFFFF;border-top:1px solid #E1E4DE;border-bottom:1px solid #E1E4DE;font:500 14px/1.3 Manrope,system-ui,sans-serif}
-.sg-ic{max-width:1248px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:14px;min-height:44px}
+.sg-ic{max-width:1248px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:14px;min-height:40px}
 .sg-et{flex:none;background:#2B2F33;color:#3DDC97!important;font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:6px 10px;border-radius:4px}
 [dir=rtl] .sg-et{text-transform:none;letter-spacing:0}
 .sg-pen{flex:1;min-width:0;position:relative;height:22px;margin:0;padding:0;list-style:none}
@@ -210,8 +251,12 @@ CSS_ORTAK = r"""
 .sg-liste{flex:1;min-width:0;display:flex;gap:28px;margin:0;padding:0;list-style:none;overflow:hidden}.sg-liste li{min-width:0;flex:1 1 0}
 @media (max-width:700px){.sg-ic{padding:0 12px;gap:8px}.sg-dg .sg-b[data-y]{display:none}.sg-tum{display:none}.sg-liste li:not(:first-child){display:none}}
 /* üst alan: dikey boşluk */
-.fb + header{padding-top:16px!important;padding-bottom:16px!important;row-gap:12px!important}
-.fb + header nav[aria-label="Ana menü"]{gap:10px 26px!important}
+.fb + header{padding-top:10px!important;padding-bottom:10px!important;row-gap:4px!important}
+.fb + header .rh-bant{padding:5px 12px!important;font-size:13px}
+.fb + header > a > svg{width:36px;height:36px}
+.fb + header nav[aria-label="Ana menü"] > a[href="/iletisim/"]{padding:9px 18px!important}
+.fb + header .mm-vurgu .mm-btn{padding:7px 12px!important}
+.fb + header nav[aria-label="Ana menü"]{gap:8px 26px!important}
 #ust > div{border-top:0!important}
 @media (max-width:900px){.fb + header:not(.dl-ust){display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:10px 12px!important;align-items:center}
 .fb + header > a{grid-column:1;grid-row:1}.fb + header .menu-btn{grid-column:2;grid-row:1;padding:10px 12px;min-height:44px}
@@ -228,22 +273,26 @@ CSS_ORTAK = r"""
 #canli > div > section:hover,#yazilar > div:nth-of-type(2) > *:hover,#ulus-bolum div[style*="background: #FFFFFF"]:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(20,24,27,.08);border-color:#BFE8D3!important}
 #hizmetler > div:nth-of-type(2) > div:hover{box-shadow:inset 0 3px 0 #1FA86D}
 /* harita */
-.hb{margin:40px 0 0;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:center;background:#171B1E;border-radius:16px;padding:22px;color:#C9CDD0}
+.hb{margin:40px 0 0;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px;align-items:center;background:#171B1E;border-radius:16px;padding:22px;color:#C9CDD0}
 .hb-sv{min-width:0}.harita{display:block;width:100%;height:auto}
-.hd{fill:none;stroke-linecap:round;stroke-width:5.4}.hd-kara{stroke:#30373B;stroke-width:4.4}.hd-ikinci{stroke:#6FAF94;stroke-opacity:.75}.hd-ana{stroke:#1FA86D}.hd-merkez{stroke:#3DDC97}
-.hy{fill:none;stroke:#3DDC97;stroke-width:1.6;stroke-linecap:round}.hy-ikinci{stroke:#8FD1B5;stroke-dasharray:.012 .012;stroke-opacity:.8}
-.hs circle{fill:#3DDC97}.hs-ikinci circle{fill:#8FD1B5}.hs-merkez circle{fill:#FFFFFF}
+.hd{fill:none;stroke-linecap:round;stroke-width:5}.hd-kara{stroke:#30373B;stroke-width:4.2}.hd-pazar{stroke:#1FA86D}.hd-merkez{stroke:#3DDC97}
+.hy{fill:none;stroke:#3DDC97;stroke-width:1.3;stroke-linecap:round;stroke-opacity:.75}
+.hs circle{fill:#3DDC97}.hs-merkez circle{fill:#FFFFFF}
 .hs .hs-n{fill:none;stroke:#3DDC97;stroke-opacity:.5;stroke-width:1.5}
 .hs text{font:600 13px Manrope,system-ui,sans-serif;fill:#E6E9E7;paint-order:stroke;stroke:#171B1E;stroke-width:4px}
-.hb figcaption b{display:block;color:#3DDC97;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
-.hb ul{margin:0 0 14px;padding:0;list-style:none;display:grid;gap:10px;font-size:15px;line-height:1.5;color:#E6E9E7}
-.hb li{padding-inline-start:18px;position:relative}.hb li::before{content:"";position:absolute;inset-inline-start:0;top:.5em;width:9px;height:9px;border-radius:50%;background:#1FA86D}.hb li.l-iki::before{background:#6FAF94;opacity:.75}
-.hb li a{color:#3DDC97}.hb small{color:#8F969B;font-size:13px;line-height:1.5}
-.hb-hareket .hy{stroke-dashoffset:1;stroke-dasharray:1 1;transition:stroke-dashoffset 1.6s ease}.hb-hareket .hy-ikinci{stroke-dasharray:1 1}
-.hb-hareket.gor .hy{stroke-dashoffset:0}.hb-hareket.gor .hy-ikinci{transition-delay:.5s}
-.hb-hareket.gor .hs-merkez .hs-n{animation:nabiz 2.4s ease-out 3}
+.hs-merkez text{font-weight:700;fill:#FFFFFF}
+a.hs-a text{fill:#3DDC97;text-decoration:underline}a.hs-a:focus-visible{outline:none}a.hs-a:focus-visible text{stroke:#3DDC97;stroke-width:1px;fill:#FFFFFF}
+.hb figcaption b{display:block;color:#3DDC97;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.hb-alt{display:block;color:#E6E9E7;font:400 20px/1.3 Fraunces,serif;margin:6px 0 14px}
+.hb-l{margin:0 0 14px;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.hb-l li{font-size:14px;color:#E6E9E7;border:1px solid #2F363A;border-radius:999px;padding:5px 11px}
+.hb-l a{color:#3DDC97}.hb small{display:block;color:#8F969B;font-size:13px;line-height:1.55}
+.hb-hareket .hy{stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s ease}
+.hb-hareket .hy:nth-child(3n+2){transition-delay:.25s}.hb-hareket .hy:nth-child(3n){transition-delay:.5s}
+.hb-hareket.gor .hy{stroke-dashoffset:0}
+.hb-hareket.gor .hs-merkez .hs-n{animation:nabiz 2.4s ease-out 2}
 @keyframes nabiz{from{r:6;stroke-opacity:.7}to{r:22;stroke-opacity:0}}
-@media (max-width:800px){.hb{grid-template-columns:1fr;padding:14px}.hb-sv{overflow:hidden;border-radius:10px;direction:ltr}.harita{width:175%;max-width:none;margin-left:-49%}.hs text{font-size:18px}}
+@media (max-width:800px){.hb{grid-template-columns:1fr;padding:14px}.hs text{display:none}.hs-merkez text{display:inline;font-size:26px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}
 .fb-hareket .fb-pen{overflow-x:auto}.fb-seri[aria-hidden]{display:none}.fb-dur,.sg-d{display:none}.hb-hareket .hy{stroke-dashoffset:0}}
 """
@@ -251,7 +300,7 @@ CSS_ORTAK = r"""
 CSS_A = r"""
 /* A: koyu fintek kahraman alanı */
 #ust{max-width:none!important;padding:0 max(24px,calc((100% - 1200px)/2))!important;background:#121517!important;position:relative;overflow:hidden}
-#ust > div > div{position:relative;z-index:1;padding:64px 0 60px!important}
+#ust > div > div{position:relative;z-index:1;padding:56px 0 56px!important}
 #ust p,#ust h1{color:#E6E9E7!important}#ust p[style*="font-size: 19px"],#ust p[style*="font-size:19px"]{color:#AEB5B9!important}
 #ust p[style*="border-left"]{border-color:#3DDC97!important;color:#3DDC97!important}
 #ust a{color:#3DDC97!important;text-decoration-color:#3DDC97!important}
@@ -259,14 +308,27 @@ CSS_A = r"""
 #ust span,#ust div[style*="color"]{color:#AEB5B9!important}
 #ust h1{max-width:760px;font-size:clamp(40px,5vw,72px)!important}
 #ust p[style*="font-size: 19px"]{max-width:560px!important}
-.hg{-webkit-mask-image:radial-gradient(ellipse 70% 70% at 60% 50%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 70% 70% at 60% 50%,#000 55%,transparent 100%);position:absolute;inset-inline-end:max(0px,calc((100% - 1320px)/2));top:50%;transform:translateY(-50%);width:min(640px,52%);height:auto;z-index:0}
+.hg{position:absolute;inset-inline-end:max(0px,calc((100% - 1320px)/2));top:50%;transform:translateY(-50%);width:min(600px,48%);height:auto;z-index:0}
+.hg-maske{-webkit-mask-image:radial-gradient(ellipse 72% 72% at 55% 50%,#000 50%,transparent 100%);mask-image:radial-gradient(ellipse 72% 72% at 55% 50%,#000 50%,transparent 100%)}
 [dir=rtl] .hg{transform:translateY(-50%) scaleX(-1)}
-.hg-cizgi{stroke-dasharray:1;stroke-dashoffset:1;animation:ciz 1.8s .2s ease-out forwards}
-.hg-alan{opacity:0;animation:belir 1.2s 1s ease-out forwards}.hg-nokta circle{opacity:0;animation:belir .5s ease-out forwards}
-.hg-nokta circle:nth-child(1){animation-delay:.9s}.hg-nokta circle:nth-child(2){animation-delay:1.2s}.hg-nokta circle:nth-child(3){animation-delay:1.5s}.hg-nokta circle:nth-child(4){animation-delay:1.8s}
-@keyframes ciz{to{stroke-dashoffset:0}}@keyframes belir{to{opacity:1}}
-@media (max-width:900px){.hg{width:120%;opacity:.35;inset-inline-end:-30%;top:auto;bottom:-20px;transform:none}[dir=rtl] .hg{transform:scaleX(-1)}}
-@media (prefers-reduced-motion:reduce){.hg-cizgi{stroke-dashoffset:0}.hg-alan,.hg-nokta circle{opacity:1}}
+/* A1: logo geometrisi; çizim 2,4 sn, ışık 1 kez; toplam < 5 sn */
+.a1-s{stroke-dasharray:1;stroke-dashoffset:1;animation:ciz 2.2s var(--g) cubic-bezier(.4,0,.2,1) forwards}
+.a1-isik{stroke-dasharray:.05 1;stroke-dashoffset:.05;opacity:0;animation:isik 2.2s 2.3s ease-in-out 1 forwards}
+@keyframes isik{0%{opacity:0;stroke-dashoffset:.05}10%{opacity:.9}90%{opacity:.9}100%{opacity:0;stroke-dashoffset:-1}}
+/* A2: küre; yaylar bir kez çizilir */
+.hg-kure{width:min(520px,42%)}
+.k-ce{fill:#151A1D;stroke:#2A3237;stroke-width:1}.k-ag{fill:none;stroke:#3DDC97;stroke-opacity:.09;stroke-width:.8}
+.k-d{fill:none;stroke-linecap:round;stroke-width:3.4}.k-kara{stroke:#3A4247}.k-pazar{stroke:#1FA86D}.k-merkez{stroke:#3DDC97}
+.ky{fill:none;stroke:#3DDC97;stroke-width:1.2;stroke-opacity:.8;stroke-dasharray:1;stroke-dashoffset:1;animation:ciz 1.6s ease-out forwards}
+.ky:nth-child(2){animation-delay:.2s}.ky:nth-child(3){animation-delay:.4s}.ky:nth-child(4){animation-delay:.6s}.ky:nth-child(5){animation-delay:.8s}.ky:nth-child(6){animation-delay:1s}.ky:nth-child(7){animation-delay:1.2s}.ky:nth-child(8){animation-delay:1.4s}.ky:nth-child(9){animation-delay:1.6s}
+.k-ist{fill:#FFFFFF}
+/* A3: veri akışı; çizim 1,6 sn, paketler 2 tur; toplam < 5 sn */
+.a3-y{stroke-dasharray:1;stroke-dashoffset:1;animation:ciz 1.6s var(--g) ease-out forwards}
+.a3-p{stroke-dasharray:.035 1;stroke-dashoffset:.035;opacity:0;animation:akis 1.5s var(--g) linear 2}
+@keyframes akis{0%{opacity:0;stroke-dashoffset:.035}8%{opacity:1}92%{opacity:1}100%{opacity:0;stroke-dashoffset:-1}}
+@keyframes ciz{to{stroke-dashoffset:0}}
+@media (max-width:900px){.hg{width:110%;opacity:.3;inset-inline-end:-25%;top:auto;bottom:-30px;transform:none}.hg-kure{width:80%;inset-inline-end:-20%;opacity:.4}[dir=rtl] .hg{transform:scaleX(-1)}}
+@media (prefers-reduced-motion:reduce){.a1-s,.a3-y,.ky{stroke-dashoffset:0}.a1-isik,.a3-p{display:none}}
 /* logo açılışı: şekil aynı, yalnız çizim sırası */
 .lg-ilk .fb + header > a svg rect,.lg-ilk .dl-logo svg rect{transform-box:fill-box;animation:lgY .45s cubic-bezier(.2,.7,.2,1) both}
 .lg-ilk .fb + header > a svg rect:nth-child(2),.lg-ilk .fb + header > a svg rect:nth-child(4),.lg-ilk .dl-logo svg rect:nth-child(2),.lg-ilk .dl-logo svg rect:nth-child(4){animation-name:lgD}
@@ -318,7 +380,7 @@ JS = r"""<script>
   sg.addEventListener('mouseenter',function(){clearInterval(t)});sg.addEventListener('mouseleave',kur);
   sg.addEventListener('focusin',function(){clearInterval(t)});sg.addEventListener('focusout',kur);kur();}
  var hb=document.querySelector('.hb-hareket');if(hb&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(x){if(x[0].isIntersecting){hb.classList.add('gor');io.disconnect()}},{threshold:.35});io.observe(hb)}else if(hb)hb.classList.add('gor');
- if(document.documentElement.lang==='ar')document.querySelectorAll('.hs text').forEach(function(t){t.textContent=t.dataset.ar});
+ var dl=document.documentElement.lang;if(dl==='ar'||dl==='en')document.querySelectorAll('.hs text').forEach(function(t){t.textContent=t.dataset[dl]});
  var td=document.querySelector('.tema-d');if(td){var k=null;try{k=localStorage.getItem('sns-tema')}catch(e){}
   if(k)document.documentElement.dataset.tema=k;
   td.addEventListener('click',function(){var y=document.documentElement.dataset.tema==='koyu'?'acik':'koyu';document.documentElement.dataset.tema=y;td.setAttribute('aria-pressed',y==='koyu');try{localStorage.setItem('sns-tema',y)}catch(e){}})}
@@ -378,13 +440,19 @@ ar = veri_kopru(open("ar/index.html", encoding="utf-8").read())
 yaz("mevcut.html", etiket(tr, "Mevcut"))
 yaz("mevcut-ar.html", etiket(ar, "Mevcut AR"))
 
-# A · fintek akış (önerilen)
-a = kurdis_degistir(tr, kur_bandi("tr"))
-a = header_sonrasi(a, gundem_bandi("tr"))
-a = ust_ek(a, HERO_A)
-a = ulus_harita(a, harita_blogu("tr"))
-a = a.replace("</head>", "<style id=\"ui001\">" + CSS_ORTAK + CSS_A + "</style>" + LOGO_JS + "</head>", 1).replace("</body>", JS + "</body>", 1)
-yaz("a.html", etiket(a, "A · Fintek akış"))
+# A1/A2/A3 · fintek akış, üç giriş görseli
+def a_yap(anah, ad):
+    a = kurdis_degistir(tr, kur_bandi("tr"))
+    a = header_sonrasi(a, gundem_bandi("tr"))
+    a = ust_ek(a, HERO[anah])
+    a = ulus_harita(a, harita_blogu("tr"))
+    a = a.replace("</head>", "<style id=\"ui001\">" + CSS_ORTAK + CSS_A + "</style>" + LOGO_JS + "</head>", 1).replace("</body>", JS + "</body>", 1)
+    return etiket(a, ad)
+
+
+for anah, ad in (("a1", "A1 · Logo geometrisi"), ("a2", "A2 · Küresel ticaret ağı"), ("a3", "A3 · Veri akışı")):
+    yaz(anah + ".html", a_yap(anah, ad))
+a = a_yap("a1", "A1 · Logo geometrisi")
 
 # B · sakin kurumsal
 b = kurdis_degistir(tr, kur_bandi("tr", hareketli=False))
@@ -397,7 +465,7 @@ yaz("b.html", etiket(b, "B · Sakin kurumsal"))
 # C · A + karanlık mod
 c = a.replace("<style id=\"ui001\">", TEMA_JS + "<style id=\"ui001\">", 1).replace("</style>" + LOGO_JS, CSS_C + "</style>" + LOGO_JS, 1)
 c = c.replace('<a href="/iletisim/" style="border: 1px solid #1FA86D', TEMA_BTN + '<a href="/iletisim/" style="border: 1px solid #1FA86D', 1)
-c = c.replace("[Prototip A · Fintek akış]", "[Prototip C · Karanlık mod]")
+c = c.replace("[Prototip A1 · Logo geometrisi]", "[Prototip C · Karanlık mod (sonraki aşama)]")
 yaz("c.html", c)
 
 # A · Arapça (RTL)
