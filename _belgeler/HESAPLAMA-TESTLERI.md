@@ -11,6 +11,7 @@
 | `amortisman` | Amortisman hesaplama | çalıştı |
 | `arac-al-kirala` | Şirkete araç almak mı, kiralamak mı? | çalıştı |
 | `basa-bas-noktasi` | Başa baş noktası (break-even) | çalıştı |
+| `bugunku-gelecekteki-deger` | Bugünkü ve gelecekteki değer | çalıştı |
 | `cek-senet-iskonto` | Çek ve senet iskontosu, yıl sonu reeskont | çalıştı |
 | `cifte-vergilendirme-anlasmalari` | Çifte vergilendirme anlaşmaları: ülke bazlı rehber | örnek veri yok |
 | `deger-artis-kazanci` | Gayrimenkul değer artış kazancı | çalıştı |
@@ -22,6 +23,7 @@
 | `huzur-hakki` | Huzur hakkı hesaplama | çalıştı |
 | `ihracat-belgeleri` | Commercial Invoice, Proforma ve Packing List | çalıştı |
 | `incoterms` | Incoterms® 2020 rehberi | örnek veri yok |
+| `isletme-sermayesi-ihtiyaci` | İşletme sermayesi ihtiyacı | çalıştı |
 | `issizlik-maasi` | İşsizlik maaşı | çalıştı |
 | `ithalat-maliyeti` | İthalat maliyet tahmini | çalıştı |
 | `kar-dagitimi` | Kâr dağıtımı ve temettü vergisi | çalıştı |
@@ -30,11 +32,15 @@
 | `kira-geliri-vergisi` | Kira geliri vergisi: götürü mü, gerçek gider mi? | çalıştı |
 | `kira-stopaj` | Kira stopajı ve brüt–net kira | çalıştı |
 | `konteyner` | CBM ve konteyner doluluğu | çalıştı |
+| `kredi-erken-kapama` | Kredi erken kapama | çalıştı |
 | `kredi-hesaplama` | Kredi hesaplama | çalıştı |
 | `kur-donusumu` | Kur dönüşümü | örnek veri yok |
+| `kur-farki-hesaplama` | Kur farkı hesaplama | çalıştı |
 | `leasing-kredi-karsilastirma` | Leasing mi kredi mi? | çalıştı |
+| `mevduat-net-getiri` | Mevduat net getirisi | çalıştı |
 | `nakit-akis-projeksiyonu` | 12 aylık nakit akış projeksiyonu | çalıştı |
 | `packing-list` | Packing list ve taşıma ağırlığı | çalıştı |
+| `reel-faiz` | Reel faiz | çalıştı |
 | `sahis-limited-karsilastirma` | Şahıs şirketi mi, limited şirket mi? | çalıştı |
 | `sirket-degerleme` | Şirket değerleme | çalıştı |
 | `sirketim-ne-kadar-eder` | Şirketim ne kadar eder? | çalıştı |
@@ -43,6 +49,7 @@
 | `turkiyede-is-kurma-maliyeti` | Cost of setting up a company in Türkiye | çalıştı |
 | `uluslararasi-proje-karliligi` | Uluslararası proje kârlılığı | çalıştı |
 | `vergi-borcu-taksitlendirme` | Vergi borcu taksitlendirme | çalıştı |
+| `yatirim-geri-donus-suresi` | Yatırım geri dönüş süresi, NBD ve İVO | çalıştı |
 | `yeniden-degerleme` | Yeniden değerleme (VUK mük. 298/Ç) | çalıştı |
 | `yillik-izin` | Yıllık izin hakkı | çalıştı |
 | `yurt-disi-odeme-stopaj` | Yurt dışı ödemelerde stopaj ve gross-up | çalıştı |
@@ -192,6 +199,40 @@
 | 1.125 | 1.406.250 | 787.500 | 385.000 | 233.750 | 175.313 |
 | 1.350 | 1.687.500 | 945.000 | 385.000 | 357.500 | 268.125 |
 | 1.800 | 2.250.000 | 1.260.000 | 385.000 | 605.000 | 453.750 |
+
+---
+
+## Bugünkü ve gelecekteki değer
+
+`/hesaplama-merkezi/bugunku-gelecekteki-deger/`
+
+### Girdiler
+
+| Alan | Değer |
+| --- | --- |
+| Hesap | Düzenli ödemelerin gelecekteki değeri (birikim) |
+| Her dönemki ödeme (TL) | 50.000 |
+| Yıllık faiz / getiri oranı (%) | 35 |
+| Süre (yıl) | 3 |
+| Bileşik dönem / ödeme sıklığı | Aylık |
+| Ödeme zamanı | Dönem sonunda |
+
+### Sonuçlar
+
+| Sonuç | Değer | Açıklama |
+| --- | --- | --- |
+| Birikimin gelecekteki değeri | 3.111.508,76 TL | 36 ödeme × 50.000 TL |
+| Efektif yıllık oran | %41,20 | nominal yıllık %35,00 |
+| Toplam faiz / iskonto | 1.311.508,76 TL | kazanılan faiz |
+| Dönem sayısı ve dönem oranı | 36 dönem | dönem oranı %2,917 |
+
+**Yıllara göre değer**
+
+| Yıl sonu | Değer (TL) | Yatırılan toplam | Birikmiş faiz |
+| --- | --- | --- | --- |
+| 1 | 706.251 | 600.000 | 106.251 |
+| 2 | 1.703.464 | 1.200.000 | 503.464 |
+| 3 | 3.111.509 | 1.800.000 | 1.311.509 |
 
 ---
 
@@ -681,6 +722,43 @@
 
 ---
 
+## İşletme sermayesi ihtiyacı
+
+`/hesaplama-merkezi/isletme-sermayesi-ihtiyaci/`
+
+### Girdiler
+
+| Alan | Değer |
+| --- | --- |
+| Yıllık net satış, KDV hariç (TL) | 60.000.000 |
+| Yıllık satılan malın maliyeti (TL) | 42.000.000 |
+| Ortalama alacak tahsil süresi (gün) | 75 |
+| Ortalama stokta kalma süresi (gün) | 60 |
+| Ortalama borç ödeme süresi (gün) | 45 |
+| Alacak ve borçlara eklenecek KDV (%) | 20 |
+| Gelecek yıl satış artışı (%) | 30 |
+| Finansman maliyeti, yıllık (%) | 40 |
+
+### Sonuçlar
+
+| Sonuç | Değer | Açıklama |
+| --- | --- | --- |
+| Net işletme sermayesi ihtiyacı | 15.484.932 TL | satışın %25,8'i · 3,1 aylık satış kadar |
+| Nakit dönüşüm süresi | 90 gün | nakit ortalama bu kadar gün işin içinde bağlı |
+| Büyümenin ek nakit ihtiyacı | 4.645.479 TL | satış %30 artarsa, süreler aynı kalırsa |
+| Yıllık finansman maliyeti | 6.193.973 TL | %40,0 faizle, ihtiyaç krediyle karşılanırsa |
+
+**İşletme sermayesi kalemleri ve 10 günlük iyileşmenin etkisi**
+
+| Kalem | Gün | Bağlanan tutar (TL) | 10 gün iyileşme etkisi (TL) |
+| --- | --- | --- | --- |
+| Ticari alacaklar (KDV dahil) | 75 | 14.794.521 | 1.972.603 nakit serbest kalır · yıllık 789.041 TL faiz |
+| Stoklar | 60 | 6.904.110 | 1.150.685 nakit serbest kalır · yıllık 460.274 TL faiz |
+| Ticari borçlar (KDV dahil) | 45 | -6.213.699 | 1.380.822 nakit serbest kalır · yıllık 552.329 TL faiz |
+| Net işletme sermayesi | 90 | 15.484.932 |  |
+
+---
+
 ## İşsizlik maaşı
 
 `/hesaplama-merkezi/issizlik-maasi/`
@@ -1015,6 +1093,47 @@
 
 ---
 
+## Kredi erken kapama
+
+`/hesaplama-merkezi/kredi-erken-kapama/`
+
+### Girdiler
+
+| Alan | Değer |
+| --- | --- |
+| Kullanılan kredi tutarı (TL) | 3.000.000 |
+| Aylık faiz oranı (%) | 3 |
+| Vade (ay) | 36 |
+| Ödenmiş taksit sayısı | 12 |
+| BSMV + KKDF (faiz üzerinden %) | 5 |
+| Erken ödeme ücreti | Ticari, sabit faizli TL (01.07.2024 sonrası): TCMB azami formülü |
+| Paranın alternatif getirisi, aylık net (%) | 2,5 |
+
+### Sonuçlar
+
+| Sonuç | Değer | Açıklama |
+| --- | --- | --- |
+| Kapama için ödenecek | 2.455.320,04 TL | kalan anapara 2.341.516,61 + ücret |
+| Faiz tasarrufu | 916.778,72 TL | 24 kalan taksit (3.372.098,76 TL) yerine |
+| Erken ödeme ücreti (BSMV dahil) | 113.803,44 TL | azami oran %4,63 · ağırlıklı kalan vade 12,5 ay |
+| Kapatmak mı, devam mı? | Kapat | kapatmak, aylık %2,50 getiriye göre 104.172 TL daha kârlı |
+
+**Erken kapama özeti**
+
+| Kalem | Tutar (TL) |
+| --- | --- |
+| Aylık taksit (BSMV ve KKDF dahil) | 140.504,12 |
+| Ödenmiş taksit sayısı | 12 |
+| Kalan taksit sayısı | 24 |
+| Kalan taksitler toplamı | 3.372.098,76 |
+| Kalan anapara (kapama tutarı) | 2.341.516,61 |
+| Erken ödeme ücreti | 108.384,22 |
+| Ücretin BSMV'si (%5) | 5.419,21 |
+| Toplam ödenecek | 2.455.320,04 |
+| Faiz tasarrufu | 916.778,72 |
+
+---
+
 ## Kredi hesaplama
 
 `/hesaplama-merkezi/kredi-hesaplama/`
@@ -1083,6 +1202,36 @@
 
 ---
 
+## Kur farkı hesaplama
+
+`/hesaplama-merkezi/kur-farki-hesaplama/`
+
+### Girdiler
+
+| Alan | Değer |
+| --- | --- |
+| Değerleme tarihi | 2026-12-05 |
+
+### Sonuçlar
+
+| Sonuç | Değer | Açıklama |
+| --- | --- | --- |
+| Net kur farkı | -72.543,75 TL | net kur farkı gideri |
+| Kur farkı geliri (646) | 314.634,00 TL | … / 646 Kambiyo Kârları |
+| Kur farkı gideri (656) | 387.177,75 TL | 656 Kambiyo Zararları / … |
+| Kurumlar vergisi etkisi | 18.135,94 TL | %25 vergi tasarrufu |
+
+**Dövizli bakiyeler**
+
+| # | Tür | Döviz | Döviz tutarı | Kayıtlı TL karşılığı | Değerleme kuru | Değerlenmiş TL | Kur farkı |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | Alacak / banka / kasaBorç / kredi Alacak / banka / kasa | USDEURGBPCHFQARAEDSARCNYJPYRUB USD | 120.000 | 5.914.097,76 |  | 6.097.008,00 | +182.910,24 |
+| 2 | Alacak / banka / kasaBorç / kredi Alacak / banka / kasa | USDEURGBPCHFQARAEDSARCNYJPYRUB EUR | 80.000 | 4.259.068,24 |  | 4.390.792,00 | +131.723,76 |
+| 3 | Alacak / banka / kasaBorç / kredi Borç / kredi | USDEURGBPCHFQARAEDSARCNYJPYRUB USD | 200.000 | 9.856.829,60 |  | 10.161.680,00 | -304.850,40 |
+| 4 | Alacak / banka / kasaBorç / kredi Borç / kredi | USDEURGBPCHFQARAEDSARCNYJPYRUB EUR | 50.000 | 2.661.917,65 |  | 2.744.245,00 | -82.327,35 |
+
+---
+
 ## Leasing mi kredi mi?
 
 `/hesaplama-merkezi/leasing-kredi-karsilastirma/`
@@ -1129,6 +1278,49 @@
 | Faiz ve masrafın vergi avantajı | -761.587 | -778.056 |
 | Vergi sonrası toplam maliyet (faiz + masraf − avantaj) | 2.285.760 | 2.334.167 |
 | Bugünkü değer: net nakit çıkışı | 4.586.191 | 4.617.428 |
+
+---
+
+## Mevduat net getirisi
+
+`/hesaplama-merkezi/mevduat-net-getiri/`
+
+### Girdiler
+
+| Alan | Değer |
+| --- | --- |
+| Anapara | 1.000.000 |
+| Hesap türü | TL vadeli mevduat |
+| Yıllık brüt faiz oranı (%) | 42 |
+| Vade (gün) | 32 |
+| Stopaj oranı (%) | 17,5 |
+| Beklenen yıllık enflasyon (%) | 30 |
+
+### Sonuçlar
+
+| Sonuç | Değer | Açıklama |
+| --- | --- | --- |
+| Vade sonunda net faiz | 30.378,08 | brüt 36.821,92 · stopaj 6.443,84 |
+| Vade sonu toplam | 1.030.378,08 | 32 gün sonra |
+| Yıllık net bileşik getiri | %40,68 | net basit yıllık %34,65 |
+| Reel net getiri | %8,22 | enflasyonun üzerinde |
+
+**Vade yenilemesiyle bir yıllık birikim**
+
+| Dönem | Dönem başı | Brüt faiz | Stopaj | Dönem sonu |
+| --- | --- | --- | --- | --- |
+| 1. vade | 1.000.000,00 | 36.821,92 | 6.443,84 | 1.030.378,08 |
+| 2. vade | 1.030.378,08 | 37.940,50 | 6.639,59 | 1.061.678,99 |
+| 3. vade | 1.061.678,99 | 39.093,06 | 6.841,28 | 1.093.930,76 |
+| 4. vade | 1.093.930,76 | 40.280,63 | 7.049,11 | 1.127.162,28 |
+| 5. vade | 1.127.162,28 | 41.504,28 | 7.263,25 | 1.161.403,31 |
+| 6. vade | 1.161.403,31 | 42.765,10 | 7.483,89 | 1.196.684,52 |
+| 7. vade | 1.196.684,52 | 44.064,22 | 7.711,24 | 1.233.037,50 |
+| 8. vade | 1.233.037,50 | 45.402,81 | 7.945,49 | 1.270.494,81 |
+| 9. vade | 1.270.494,81 | 46.782,06 | 8.186,86 | 1.309.090,01 |
+| 10. vade | 1.309.090,01 | 48.203,20 | 8.435,56 | 1.348.857,65 |
+| 11. vade | 1.348.857,65 | 49.667,53 | 8.691,82 | 1.389.833,36 |
+| Toplam (352 gün) |  |  |  | 1.389.833,36 |
 
 ---
 
@@ -1230,6 +1422,32 @@
 | 2 | Koli B · aksesuar | 6 | 50 | 30 | 30 | 8,2 | 7,6 | 49,20 | 0,270 | × |
 | 3 | Koli C · numune | 2 | 40 | 30 | 20 | 3,1 | 2,7 | 6,20 | 0,048 | × |
 |  | Toplam | 20 |  |  |  |  | 216,60 net | 229,40 | 1,470 |  |
+
+---
+
+## Reel faiz
+
+`/hesaplama-merkezi/reel-faiz/`
+
+### Girdiler
+
+| Alan | Değer |
+| --- | --- |
+| Bakış açısı | Yatırım / mevduat getirisi |
+| Yıllık nominal faiz (%) | 42 |
+| Yıllık enflasyon (%) | 30 |
+| Stopaj / vergi oranı (%) | 17,5 |
+| Tutar (TL) | 1.000.000 |
+| Süre (yıl) | 1 |
+
+### Sonuçlar
+
+| Sonuç | Değer | Açıklama |
+| --- | --- | --- |
+| Reel faiz (vergi öncesi) | %9,23 | enflasyonun üzerinde getiri |
+| Reel faiz (vergi sonrası) | %3,58 | net nominal %34,65 (%17,5 stopaj) |
+| Yaklaşık hesap (nominal − enflasyon) | %12,00 | Fisher ile fark 2,77 puan |
+| Dönem sonu alım gücü | 1.035.769 TL | 1 yıl sonra, bugünkü fiyatlarla · nominal 1.346.500 TL |
 
 ---
 
@@ -1638,6 +1856,46 @@
 | 11. taksit · Aralık 2027 | 8.333,33 | 1.375,00 | 11.666,67 | 1.925,00 | 23.300,00 |
 | 12. taksit · Ocak 2028 | 8.333,33 | 1.500,00 | 11.666,67 | 2.100,00 | 23.600,00 |
 | 13. taksit · Şubat 2028 | 8.333,33 | 1.625,00 | 11.666,67 | 2.275,00 | 23.900,00 |
+
+---
+
+## Yatırım geri dönüş süresi, NBD ve İVO
+
+`/hesaplama-merkezi/yatirim-geri-donus-suresi/`
+
+### Girdiler
+
+| Alan | Değer |
+| --- | --- |
+| Yatırım tutarı, KDV hariç (TL) | 10.000.000 |
+| Yıllık nakit katkı, vergi öncesi (TL) | 3.500.000 |
+| Katkının yıllık artışı (%) | 10 |
+| Ekonomik ömür (yıl) | 6 |
+| Ömür sonu hurda / satış değeri (TL) | 1.000.000 |
+| İskonto oranı, yıllık (%) | 30 |
+| Amortisman süresi (yıl, VUK) | 5 |
+| Kurumlar vergisi oranı (%) | 25 |
+
+### Sonuçlar
+
+| Sonuç | Değer | Açıklama |
+| --- | --- | --- |
+| Net bugünkü değer (NBD) | -319.040 TL | beklenen getirinin altında · iskonto %30,0 |
+| İç verim oranı (İVO) | %28,61 | iskonto oranının altında |
+| Geri dönüş süresi | 2,9 yıl | iskontolu: ömür içinde dönmüyor |
+| Kârlılık endeksi | 0,97 | 1'in altı |
+
+**Yıllık nakit akış tablosu**
+
+| Yıl | Nakit katkı | Amortisman | Vergi | Vergi sonrası nakit | Bugünkü değer | Kümülatif (iskontolu) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0 | -10.000.000 |  |  | -10.000.000 | -10.000.000 | -10.000.000 |
+| 1 | 3.500.000 | 2.000.000 | 375.000 | 3.125.000 | 2.403.846 | -7.596.154 |
+| 2 | 3.850.000 | 2.000.000 | 462.500 | 3.387.500 | 2.004.438 | -5.591.716 |
+| 3 | 4.235.000 | 2.000.000 | 558.750 | 3.676.250 | 1.673.305 | -3.918.411 |
+| 4 | 4.658.500 | 2.000.000 | 664.625 | 3.993.875 | 1.398.367 | -2.520.045 |
+| 5 | 5.124.350 | 2.000.000 | 781.088 | 4.343.263 | 1.169.767 | -1.350.278 |
+| 6 | 5.636.785 | 0 | 1.409.196 | 4.977.589 | 1.031.238 | -319.040 |
 
 ---
 

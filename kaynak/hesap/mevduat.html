@@ -1,0 +1,53 @@
+<!--META {"yol":"/hesaplama-merkezi/mevduat-net-getiri/","baslik":"Mevduat faizi net getiri hesaplama: stopaj, bileşik getiri ve reel getiri (2026) · SNS İş Dünyası Hesaplama Merkezi","aciklama":"TL ve döviz vadeli mevduatta brüt faiz, vadeye göre 2026 stopaj oranı, net faiz, vade sonu tutar, yenilemeli bileşik getiri ve enflasyona göre reel net getiri."} -->
+<section class="hm">
+<p class="hm-yol"><a href="/hesaplama-merkezi/">Hesaplama Merkezi</a> › <a href="/hesaplama-merkezi/#k-finans">Finans ve yatırım</a> › Mevduat net getirisi</p>
+<!--PDFBASLIK-->
+<p class="hm-ust">Hesaplama Merkezi · Finans</p>
+<h1>Mevduat net getirisi</h1>
+<p class="hm-giris">Vadeli mevduatta bankanın söylediği brüt faizden stopaj kesildikten sonra elinize ne geçeceğini, vadeyi yeniledikçe yıllık bileşik net getiriyi ve enflasyona göre reel getiriyi görün. Stopaj oranı vadeye göre otomatik seçilir.</p>
+<div class="hm-kart"><div class="hm-ayar">
+<label>Anapara<input id="m-a" inputmode="decimal" placeholder="1.000.000"></label>
+<label>Hesap türü<select id="m-t"><option value="tl">TL vadeli mevduat</option><option value="dv">Döviz tevdiat hesabı</option></select></label>
+<label>Yıllık brüt faiz oranı (%)<input id="m-i" inputmode="decimal" placeholder="bankanın oranı"></label>
+<label>Vade (gün)<input id="m-g" inputmode="numeric" value="32"></label>
+<label>Stopaj oranı (%)<input id="m-s" inputmode="decimal" placeholder="otomatik"></label>
+<label>Beklenen yıllık enflasyon (%)<input id="m-e" inputmode="decimal" placeholder="isteğe bağlı"></label>
+</div>
+<p class="hm-not" id="m-snot"></p>
+<div class="hm-dugmeler"><button type="button" class="hm-btn" id="m-ornek">Örnek veriyle doldur</button></div></div>
+<h2>Sonuç</h2>
+<div class="hm-izgara" aria-live="polite">
+<div class="hm-kutu vurgu"><small>Vade sonunda net faiz</small><b id="r-net">–</b><span id="r-net-alt"></span></div>
+<div class="hm-kutu"><small>Vade sonu toplam</small><b id="r-top">–</b><span id="r-top-alt"></span></div>
+<div class="hm-kutu"><small>Yıllık net bileşik getiri</small><b id="r-yil">–</b><span id="r-yil-alt"></span></div>
+<div class="hm-kutu"><small>Reel net getiri</small><b id="r-reel">–</b><span id="r-reel-alt"></span></div>
+</div>
+<h2>Vade yenilendikçe (bir yıl)</h2>
+<div class="hm-tablo-kap"><table class="hm-tablo" style="min-width:0"><caption class="sr">Vade yenilemesiyle bir yıllık birikim</caption><thead><tr><th>Dönem</th><th class="sag">Dönem başı</th><th class="sag">Brüt faiz</th><th class="sag">Stopaj</th><th class="sag">Dönem sonu</th></tr></thead><tbody id="m-tab"></tbody></table></div>
+<div class="hm-dugmeler"><button type="button" class="hm-btn ana" id="m-pdf">PDF olarak kaydet</button></div>
+<h2>Nasıl hesaplanır?</h2>
+<div class="hm-formul"><b>Brüt faiz</b> <code>= anapara × yıllık oran × gün ÷ 365</code> (bankalar mevduatta basit faiz ve 365 gün esası kullanır)<br><b>Stopaj</b> <code>= brüt faiz × stopaj oranı</code>; <b>net faiz</b> <code>= brüt faiz − stopaj</code><br><b>TL mevduat stopajı (2026)</b> vadesiz ve 6 aya kadar <code>%17,5</code> · 1 yıla kadar <code>%15</code> · 1 yıldan uzun <code>%10</code>; araç 183 güne kadar %17,5, 366 güne kadar %15 uygular<br><b>Yıllık net bileşik getiri</b> <code>= (1 + net faiz ÷ anapara)<sup>365 ÷ gün</sup> − 1</code> (vade her seferinde aynı oranla yenilenirse)<br><b>Reel net getiri</b> <code>= (1 + yıllık net getiri) ÷ (1 + enflasyon) − 1</code></div>
+<div class="hm-uyari">Stopaj oranları Cumhurbaşkanı kararıyla belirlenir ve süreli uygulanır; mevcut oranlar 31.12.2026'ya kadar geçerlidir, sonrası için yeni kararı kontrol edin. Vade gününe göre hangi oranın uygulandığı konusunda bankanın uygulaması esastır. Döviz mevduatında oran döviz cinsine ve vadeye göre farklılaşabilir; alanı elle değiştirebilirsiniz. Tam mükellef kurumların mevduat faizinde kesilen stopaj kurumlar vergisinden mahsup edilir; gerçek kişilerde stopajla vergilendirilmiş mevduat faizi beyan edilmez. Yenileme tablosunda oranın sabit kaldığı varsayılır. Araç bilgilendirme amaçlıdır.</div>
+<ul class="hm-kaynak"><li>193 sayılı Gelir Vergisi Kanunu geçici md. 67: mevduat faizlerinde tevkifat ve oranların Cumhurbaşkanınca belirlenmesi</li><li>Cumhurbaşkanı Kararı (RG 09.07.2025): TL mevduatta vadesiz ve 6 aya kadar %17,5, 1 yıla kadar %15, 1 yıldan uzun %10; oranların uygulama süresi sonraki kararla 31.12.2026'ya kadar uzatıldı</li><li>GVK md. 75/2-7 (menkul sermaye iradı), md. 86/1-c (stopajlı gelirlerde beyan); 5520 sayılı KVK md. 34 (kesinti yoluyla ödenen vergilerin mahsubu)</li></ul>
+<!--PDFALT-->
+</section>
+<script>
+(function(){var S=HM.sayi,F=HM.f,el=function(i){return document.getElementById(i)},elle=false;
+ function v(i,d){var x=S(el(i).value);return isFinite(x)?x:(d==null?NaN:d)}
+ function oto(t,g){return t==='dv'?25:(g<=183?17.5:(g<=366?15:10))}
+ function hes(){var a=v('m-a'),t=el('m-t').value,i=v('m-i')/100,g=Math.round(v('m-g',32)),e=v('m-e')/100;
+  var so=oto(t,g);if(!elle)el('m-s').value=F(so,1).replace(/,0$/,'');var s=v('m-s',so)/100;
+  el('m-snot').textContent=(t==='tl'?(g<=183?'6 aya kadar vade: stopaj %17,5':(g<=366?'1 yıla kadar vade: stopaj %15':'1 yıldan uzun vade: stopaj %10')):'Döviz mevduatı: stopaj %25 varsayıldı; bankanızın uygulamasına göre değiştirebilirsiniz.')+(elle?' · Stopaj oranını elle girdiniz.':'');
+  if(!(a>0&&i>0&&g>0)){['r-net','r-top','r-yil','r-reel'].forEach(function(x){el(x).textContent='–'});['r-net-alt','r-top-alt','r-yil-alt','r-reel-alt'].forEach(function(x){el(x).textContent=''});el('m-tab').innerHTML='<tr><td colspan="5" style="color:#666C72">Anapara, faiz ve vade girildiğinde liste oluşur.</td></tr>';return}
+  var br=a*i*g/365,st=br*s,net=br-st,y=Math.pow(1+net/a,365/g)-1;
+  el('r-net').textContent=F(net);el('r-net-alt').textContent='brüt '+F(br)+' · stopaj '+F(st);
+  el('r-top').textContent=F(a+net);el('r-top-alt').textContent=g+' gün sonra';
+  el('r-yil').textContent='%'+F(y*100,2);el('r-yil-alt').textContent='net basit yıllık %'+F(i*(1-s)*100,2);
+  if(isFinite(e)){var r=(1+y)/(1+e)-1;el('r-reel').textContent='%'+F(r*100,2);el('r-reel-alt').textContent=r>=0?'enflasyonun üzerinde':'enflasyonun altında: alım gücü azalır'}else{el('r-reel').textContent='–';el('r-reel-alt').textContent='enflasyon girilmedi'}
+  var n=Math.max(1,Math.floor(365/g)),b=a,h='';for(var k=1;k<=Math.min(n,24);k++){var bf=b*i*g/365,sk=bf*s;h+='<tr><td>'+k+'. vade</td><td class="sag">'+F(b)+'</td><td class="sag">'+F(bf)+'</td><td class="sag">'+F(sk)+'</td><td class="sag">'+F(b+bf-sk)+'</td></tr>';b+=bf-sk}
+  el('m-tab').innerHTML=h+'<tr style="font-weight:700"><td>Toplam ('+Math.min(n,24)*g+' gün)</td><td></td><td></td><td></td><td class="sag">'+F(b)+'</td></tr>'}
+ el('m-s').addEventListener('input',function(){elle=el('m-s').value.trim()!=='';hes()});
+ ['m-a','m-i','m-g','m-e'].forEach(function(x){el(x).addEventListener('input',hes)});el('m-t').addEventListener('change',hes);
+ el('m-ornek').addEventListener('click',function(){elle=false;el('m-a').value='1.000.000';el('m-t').value='tl';el('m-i').value='42';el('m-g').value='32';el('m-e').value='30';hes()});
+ el('m-pdf').addEventListener('click',function(){HM.pdf('Mevduat net getirisi')});hes();})();
+</script>

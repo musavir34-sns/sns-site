@@ -1,0 +1,53 @@
+<!--META {"yol":"/hesaplama-merkezi/kredi-erken-kapama/","baslik":"Kredi erken kapama hesaplama: kalan anapara, erken ödeme ücreti ve faiz tasarrufu · SNS İş Dünyası Hesaplama Merkezi","aciklama":"Eşit taksitli kredide belirli bir taksitten sonra kapama tutarı, ticari kredilerde azami erken ödeme ücreti, BSMV, kalan taksitlere göre faiz tasarrufu ve paranın alternatif getirisiyle karşılaştırma."} -->
+<section class="hm">
+<p class="hm-yol"><a href="/hesaplama-merkezi/">Hesaplama Merkezi</a> › <a href="/hesaplama-merkezi/#k-finans">Finans ve yatırım</a> › Kredi erken kapama</p>
+<!--PDFBASLIK-->
+<p class="hm-ust">Hesaplama Merkezi · Finans</p>
+<h1>Kredi erken kapama</h1>
+<p class="hm-giris">Eşit taksitli bir krediyi vadesinden önce kapatırsanız bankaya ne kadar ödersiniz, ne kadar faizden kurtulursunuz? Kalan anaparayı, erken ödeme ücretini ve tasarrufu hesaplayın; elinizdeki parayı başka yerde değerlendirmekle karşılaştırın.</p>
+<div class="hm-kart"><div class="hm-ayar">
+<label>Kullanılan kredi tutarı (TL)<input id="e-k" inputmode="decimal" placeholder="3.000.000"></label>
+<label>Aylık faiz oranı (%)<input id="e-i" inputmode="decimal" placeholder="3"></label>
+<label>Vade (ay)<input id="e-n" inputmode="numeric" value="36"></label>
+<label>Ödenmiş taksit sayısı<input id="e-p" inputmode="numeric" placeholder="12"></label>
+<label>BSMV + KKDF (faiz üzerinden %)<input id="e-v" inputmode="decimal" value="5"></label>
+<label>Erken ödeme ücreti<select id="e-u"><option value="tcmb">Ticari, sabit faizli TL (01.07.2024 sonrası): TCMB azami formülü</option><option value="oran">Oran gireceğim</option><option value="yok">Ücret yok</option></select></label>
+<label id="e-uo-et">Erken ödeme ücreti oranı (%)<input id="e-uo" inputmode="decimal" placeholder="kapama tutarının %'si"></label>
+<label>Paranın alternatif getirisi, aylık net (%)<input id="e-a" inputmode="decimal" placeholder="isteğe bağlı"></label>
+</div>
+<div class="hm-dugmeler"><button type="button" class="hm-btn" id="e-ornek">Örnek veriyle doldur</button></div></div>
+<h2>Sonuç</h2>
+<div class="hm-izgara" aria-live="polite">
+<div class="hm-kutu vurgu"><small>Kapama için ödenecek</small><b id="o1">–</b><span id="o1a"></span></div>
+<div class="hm-kutu"><small>Faiz tasarrufu</small><b id="o2">–</b><span id="o2a"></span></div>
+<div class="hm-kutu"><small>Erken ödeme ücreti (BSMV dahil)</small><b id="o3">–</b><span id="o3a"></span></div>
+<div class="hm-kutu"><small>Kapatmak mı, devam mı?</small><b id="o4">–</b><span id="o4a"></span></div>
+</div>
+<div class="hm-tablo-kap"><table class="hm-tablo" style="min-width:0"><caption class="sr">Erken kapama özeti</caption><thead><tr><th>Kalem</th><th class="sag">Tutar (TL)</th></tr></thead><tbody id="e-tab"></tbody></table></div>
+<div class="hm-dugmeler"><button type="button" class="hm-btn ana" id="e-pdf">PDF olarak kaydet</button></div>
+<h2>Nasıl hesaplanır?</h2>
+<div class="hm-formul"><b>Vergili aylık oran</b> <code>i<sub>v</sub> = aylık faiz × (1 + BSMV + KKDF)</code>; <b>taksit</b> <code>= kredi × i<sub>v</sub> ÷ (1 − (1 + i<sub>v</sub>)<sup>−vade</sup>)</code><br><b>Kalan anapara</b> (p taksit ödendikten sonra) <code>= taksit × (1 − (1 + i<sub>v</sub>)<sup>−(vade − p)</sup>) ÷ i<sub>v</sub></code>; erken ödemede kalan faiz ve maliyet unsurları indirilir<br><b>TCMB azami erken ödeme ücreti (01.07.2024'ten itibaren kullandırılan sabit faizli TL ticari kredi)</b> <code>oran = yıllık bileşik faiz × %5 + kalan ağırlıklı ortalama vade (ay) × %0,20</code>; <code>yıllık bileşik faiz = (1 + aylık faiz)<sup>12</sup> − 1</code>; ağırlıklı vade <code>= Σ(taksit × kalan gün) ÷ Σ taksit ÷ 30</code><br><b>Ücret</b> <code>= kalan anapara × oran</code>, üzerine %5 BSMV<br><b>Faiz tasarrufu</b> <code>= kalan taksitlerin toplamı − (kalan anapara + ücret)</code><br><b>Karşılaştırma</b> kapama tutarı alternatif getiriyle değerlendirilseydi kalan vadede ulaşacağı tutar ile kalan taksitlerin aynı orana göre gelecekteki değeri</div>
+<div class="hm-uyari">TCMB formülü sabit faizli Türk lirası ticari krediler için bankanın alabileceği <b>azami</b> ücrettir; bankanız daha düşük ücret uygulayabilir, değişken faizli ve dövizli kredilerde farklı sınırlar vardır. Bireysel (tüketici ve konut) krediler 6502 sayılı Tüketicinin Korunması Hakkında Kanun'a tabidir; bankanın kapama bilgisini esas alın. Taksitlerin tam ay aralıklarla ödendiği varsayılır; gün esaslı hesapta küçük farklar oluşur. Araç bilgilendirme amaçlıdır.</div>
+<ul class="hm-kaynak"><li>TCMB, Bankalarca Ticari Müşterilerden Alınabilecek Ücretlere İlişkin Usul ve Esaslar Hakkında Tebliğ (Sayı: 2020/4) md. 11 ve değişiklikleri (RG 28.06.2024 değişikliği): erken ödemede faiz ve maliyet indirimi; 01.07.2024'ten itibaren kullandırılan sabit faizli TL kredilerde azami ücret = yıllık bileşik faiz × %5 + kalan ağırlıklı ortalama vade (ay) × %0,20 (bankaların yayımladığı tebliğ uygulama örnekleri)</li><li>6802 sayılı Gider Vergileri Kanunu md. 28–33: BSMV (erken ödeme ücreti ve faiz üzerinden %5)</li><li>6502 sayılı Tüketicinin Korunması Hakkında Kanun: tüketici ve konut kredilerinde erken ödeme</li></ul>
+<!--PDFALT-->
+</section>
+<script>
+(function(){var S=HM.sayi,F=HM.f,el=function(i){return document.getElementById(i)};
+ function v(i,d){var x=S(el(i).value);return isFinite(x)?x:(d==null?NaN:d)}
+ function goster(id,on){var e=el(id);e.hidden=!on;e.style.display=on?'':'none'}
+ function hes(){var K=v('e-k'),i=v('e-i')/100,n=Math.round(v('e-n',36)),p=Math.round(v('e-p',0)),vg=v('e-v',5)/100,u=el('e-u').value,uo=v('e-uo',0)/100,a=v('e-a')/100;
+  goster('e-uo-et',u==='oran');
+  if(!(K>0&&i>=0&&n>0&&p>=0&&p<n)){['o1','o2','o3','o4'].forEach(function(x){el(x).textContent='–'});['o1a','o2a','o3a','o4a'].forEach(function(x){el(x).textContent=''});el('e-tab').innerHTML='<tr><td colspan="2" style="color:#666C72">Kredi, faiz, vade ve ödenmiş taksit sayısı girildiğinde özet oluşur.</td></tr>';return}
+  var iv=i*(1+vg),T=iv?K*iv/(1-Math.pow(1+iv,-n)):K/n,k=n-p,kal=iv?T*(1-Math.pow(1+iv,-k))/iv:T*k,kalT=T*k,oran=0,agv=0;
+  if(u==='tcmb'){var yb=Math.pow(1+i,12)-1,sg=0,ss=0;for(var j=1;j<=k;j++){sg+=T*j*30;ss+=T}agv=sg/ss/30;oran=yb*0.05+agv*0.002}else if(u==='oran')oran=uo;
+  var ucr=kal*oran,ub=ucr*1.05,top=kal+ub,tas=kalT-top;
+  el('o1').textContent=F(top)+' TL';el('o1a').textContent='kalan anapara '+F(kal)+' + ücret';
+  el('o2').textContent=F(tas)+' TL';el('o2a').textContent=k+' kalan taksit ('+F(kalT)+' TL) yerine';
+  el('o3').textContent=F(ub)+' TL';el('o3a').textContent=u==='tcmb'?'azami oran %'+F(oran*100,2)+' · ağırlıklı kalan vade '+F(agv,1)+' ay':(u==='oran'?'oran %'+F(oran*100,2):'ücret alınmıyor');
+  if(isFinite(a)){var gdK=top*Math.pow(1+a,k),gdT=a?T*(Math.pow(1+a,k)-1)/a:kalT,f=gdK-gdT;el('o4').textContent=f>0?'Devam':'Kapat';el('o4a').textContent=f>0?'parayı aylık %'+F(a*100,2)+' getiriyle değerlendirmek '+F(f,0)+' TL daha kârlı':'kapatmak, aylık %'+F(a*100,2)+' getiriye göre '+F(-f,0)+' TL daha kârlı'}else{el('o4').textContent=tas>0?'Kapat':'–';el('o4a').textContent='alternatif getiri girilmedi; yalnız faiz tasarrufuna göre'}
+  var sat=[['Aylık taksit (BSMV ve KKDF dahil)',T],['Ödenmiş taksit sayısı',p,1],['Kalan taksit sayısı',k,1],['Kalan taksitler toplamı',kalT],['Kalan anapara (kapama tutarı)',kal],['Erken ödeme ücreti',ucr],['Ücretin BSMV\'si (%5)',ucr*0.05],['Toplam ödenecek',top],['Faiz tasarrufu',tas]];
+  el('e-tab').innerHTML=sat.map(function(r){return '<tr><td>'+r[0]+'</td><td class="sag">'+(r[2]?F(r[1],0):F(r[1]))+'</td></tr>'}).join('')}
+ document.querySelector('.hm-kart').addEventListener('input',hes);document.querySelector('.hm-kart').addEventListener('change',hes);
+ el('e-ornek').addEventListener('click',function(){var o={'e-k':'3.000.000','e-i':'3','e-n':'36','e-p':'12','e-v':'5','e-a':'2,5'};for(var x in o)el(x).value=o[x];el('e-u').value='tcmb';hes()});
+ el('e-pdf').addEventListener('click',function(){HM.pdf('Kredi erken kapama')});hes();})();
+</script>

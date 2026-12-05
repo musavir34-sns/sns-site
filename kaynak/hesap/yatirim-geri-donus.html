@@ -1,0 +1,57 @@
+<!--META {"yol":"/hesaplama-merkezi/yatirim-geri-donus-suresi/","baslik":"Yatırım geri dönüş süresi, net bugünkü değer (NBD) ve iç verim oranı (İVO) · SNS İş Dünyası Hesaplama Merkezi","aciklama":"Makine, tesis veya proje yatırımında basit ve iskontolu geri dönüş süresi, net bugünkü değer, iç verim oranı ve kârlılık endeksi; amortisman ve kurumlar vergisi etkisiyle yıllık nakit akış tablosu."} -->
+<section class="hm">
+<p class="hm-yol"><a href="/hesaplama-merkezi/">Hesaplama Merkezi</a> › <a href="/hesaplama-merkezi/#k-finans">Finans ve yatırım</a> › Yatırım geri dönüş süresi</p>
+<!--PDFBASLIK-->
+<p class="hm-ust">Hesaplama Merkezi · Finans</p>
+<h1>Yatırım geri dönüş süresi, NBD ve İVO</h1>
+<p class="hm-giris">Bir makine, tesis ya da projeye yapacağınız yatırımın kendini kaç yılda geri ödediğini ve paranın zaman değerini hesaba katınca kazandırıp kazandırmadığını görün. Yatırımın yılda sağlayacağı ek nakit katkısını girin; amortismanın vergi avantajı otomatik hesaplanır.</p>
+<div class="hm-kart"><div class="hm-ayar">
+<label>Yatırım tutarı, KDV hariç (TL)<input id="y-i" inputmode="decimal" placeholder="10.000.000"></label>
+<label>Yıllık nakit katkı, vergi öncesi (TL)<input id="y-c" inputmode="decimal" placeholder="ek gelir − ek nakit gider"></label>
+<label>Katkının yıllık artışı (%)<input id="y-g" inputmode="decimal" value="0"></label>
+<label>Ekonomik ömür (yıl)<input id="y-n" inputmode="numeric" value="5"></label>
+<label>Ömür sonu hurda / satış değeri (TL)<input id="y-h" inputmode="decimal" placeholder="isteğe bağlı"></label>
+<label>İskonto oranı, yıllık (%)<input id="y-r" inputmode="decimal" placeholder="sermaye maliyeti / beklenen getiri"></label>
+<label>Amortisman süresi (yıl, VUK)<input id="y-a" inputmode="numeric" value="5"></label>
+<label>Kurumlar vergisi oranı (%)<input id="y-kv" inputmode="decimal" value="25"></label>
+</div>
+<div class="hm-dugmeler"><button type="button" class="hm-btn" id="y-ornek">Örnek veriyle doldur</button></div></div>
+<h2>Sonuç</h2>
+<div class="hm-izgara" aria-live="polite">
+<div class="hm-kutu vurgu"><small>Net bugünkü değer (NBD)</small><b id="o-nbd">–</b><span id="o-nbd-a"></span></div>
+<div class="hm-kutu"><small>İç verim oranı (İVO)</small><b id="o-ivo">–</b><span id="o-ivo-a"></span></div>
+<div class="hm-kutu"><small>Geri dönüş süresi</small><b id="o-gd">–</b><span id="o-gd-a"></span></div>
+<div class="hm-kutu"><small>Kârlılık endeksi</small><b id="o-ke">–</b><span id="o-ke-a"></span></div>
+</div>
+<div class="hm-tablo-kap"><table class="hm-tablo" style="min-width:0"><caption class="sr">Yıllık nakit akış tablosu</caption><thead><tr><th>Yıl</th><th class="sag">Nakit katkı</th><th class="sag">Amortisman</th><th class="sag">Vergi</th><th class="sag">Vergi sonrası nakit</th><th class="sag">Bugünkü değer</th><th class="sag">Kümülatif (iskontolu)</th></tr></thead><tbody id="y-tab"></tbody></table></div>
+<div class="hm-dugmeler"><button type="button" class="hm-btn ana" id="y-pdf">PDF olarak kaydet</button></div>
+<h2>Nasıl hesaplanır?</h2>
+<div class="hm-formul"><b>Amortisman</b> <code>= yatırım ÷ amortisman süresi</code> (normal yöntem, VUK md. 315)<br><b>Vergi</b> <code>= (nakit katkı − amortisman) × kurumlar vergisi oranı</code>; eksi çıkarsa şirketin diğer kârlarından vergi tasarrufu sayılır<br><b>Vergi sonrası nakit</b> <code>= nakit katkı − vergi</code>; son yıla hurda değerinin vergi sonrası tutarı eklenir<br><b>NBD</b> <code>= − yatırım + Σ nakit<sub>t</sub> ÷ (1 + r)<sup>t</sup></code>; sıfırdan büyükse yatırım beklenen getirinin üzerinde kazandırır<br><b>İVO</b> NBD'yi sıfır yapan iskonto oranı (sayısal çözümle)<br><b>Geri dönüş süresi</b> kümülatif nakdin yatırımı karşıladığı yıl, ara yıl doğrusal; <b>iskontolu</b> sürede bugünkü değerler kullanılır<br><b>Kârlılık endeksi</b> <code>= nakit akışlarının bugünkü değeri ÷ yatırım</code></div>
+<div class="hm-uyari">Nakit katkıya yalnız bu yatırımın yarattığı ek gelir ve ek giderleri yazın; finansman (faiz) giderini katkıdan düşmeyin, onun yerine iskonto oranını sermaye maliyetine göre seçin. İşletme sermayesi ihtiyacı, yatırım teşvikleri (yatırım indirimi, KDV istisnası, vergi indirimi), enflasyon düzeltmesi ve yeniden değerleme bu hesapta yoktur. Amortisman süresi için GİB amortisman oranları listesine bakın. Araç bilgilendirme amaçlıdır.</div>
+<ul class="hm-kaynak"><li>Net bugünkü değer, iç verim oranı, geri dönüş süresi: yatırım değerlemesinde genel kabul görmüş yöntemler</li><li>213 sayılı Vergi Usul Kanunu md. 313–315: amortisman, normal amortisman ve oranların Hazine ve Maliye Bakanlığınca belirlenmesi (VUK Genel Tebliğleri amortisman listeleri)</li><li>5520 sayılı Kurumlar Vergisi Kanunu md. 32: kurumlar vergisi oranı %25</li></ul>
+<!--PDFALT-->
+</section>
+<script>
+(function(){var S=HM.sayi,F=HM.f,el=function(i){return document.getElementById(i)};
+ function v(i,d){var x=S(el(i).value);return isFinite(x)?x:(d==null?NaN:d)}
+ function bd(cf,r){return cf.reduce(function(a,x,t){return a+x/Math.pow(1+r,t)},0)}
+ function ivo(cf){var lo=-0.99,hi=10,f=function(r){return bd(cf,r)};if(f(lo)*f(hi)>0)return NaN;for(var k=0;k<200;k++){var m=(lo+hi)/2;if(f(lo)*f(m)<=0)hi=m;else lo=m}return (lo+hi)/2}
+ function gds(cf){var c=0;for(var t=0;t<cf.length;t++){var o=c;c+=cf[t];if(t>0&&c>=0&&o<0)return t-1+(-o)/cf[t]}return NaN}
+ function hes(){var I=v('y-i'),C=v('y-c'),g=v('y-g',0)/100,n=Math.round(v('y-n',5)),h=v('y-h',0),r=v('y-r')/100,A=Math.max(1,Math.round(v('y-a',5))),kv=v('y-kv',25)/100;
+  if(!(I>0&&isFinite(C)&&n>0)){['o-nbd','o-ivo','o-gd','o-ke'].forEach(function(x){el(x).textContent='–'});['o-nbd-a','o-ivo-a','o-gd-a','o-ke-a'].forEach(function(x){el(x).textContent=''});el('y-tab').innerHTML='<tr><td colspan="7" style="color:#666C72">Yatırım, yıllık katkı ve ömür girildiğinde tablo oluşur.</td></tr>';return}
+  if(!isFinite(r))r=0;
+  var cf=[-I],dcf=[-I],rows='',kum=-I,kalanAm=I;
+  for(var t=1;t<=n;t++){var c=C*Math.pow(1+g,t-1),am=t<=A?I/A:0;kalanAm-=am;var vg=(c-am)*kv,ns=c-vg;
+   if(t===n&&(h>0||kalanAm>0)){var hv=h-(h-Math.max(kalanAm,0))*kv;ns+=hv}
+   cf.push(ns);var b=ns/Math.pow(1+r,t);dcf.push(b);kum+=b;
+   rows+='<tr><td>'+t+'</td><td class="sag">'+F(c,0)+'</td><td class="sag">'+F(am,0)+'</td><td class="sag">'+F(vg,0)+'</td><td class="sag">'+F(ns,0)+'</td><td class="sag">'+F(b,0)+'</td><td class="sag">'+F(kum,0)+'</td></tr>'}
+  var nbd=bd(cf,r),irr=ivo(cf),p1=gds(cf),p2=gds(dcf),pv=nbd+I;
+  el('o-nbd').textContent=F(nbd,0)+' TL';el('o-nbd-a').textContent=(nbd>=0?'kabul edilebilir':'beklenen getirinin altında')+' · iskonto %'+F(r*100,1);
+  el('o-ivo').textContent=isFinite(irr)?'%'+F(irr*100,2):'–';el('o-ivo-a').textContent=isFinite(irr)?(irr>=r?'iskonto oranının üzerinde':'iskonto oranının altında'):'hesaplanamadı';
+  el('o-gd').textContent=isFinite(p1)?F(p1,1)+' yıl':'ömür içinde dönmüyor';el('o-gd-a').textContent='iskontolu: '+(isFinite(p2)?F(p2,1)+' yıl':'ömür içinde dönmüyor');
+  el('o-ke').textContent=F(pv/I,2);el('o-ke-a').textContent=pv/I>=1?'1\'in üzeri: yatırım değer yaratıyor':'1\'in altı';
+  el('y-tab').innerHTML='<tr><td>0</td><td class="sag">'+F(-I,0)+'</td><td></td><td></td><td class="sag">'+F(-I,0)+'</td><td class="sag">'+F(-I,0)+'</td><td class="sag">'+F(-I,0)+'</td></tr>'+rows}
+ document.querySelector('.hm-kart').addEventListener('input',hes);
+ el('y-ornek').addEventListener('click',function(){var o={'y-i':'10.000.000','y-c':'3.500.000','y-g':'10','y-n':'6','y-h':'1.000.000','y-r':'30','y-a':'5','y-kv':'25'};for(var x in o)el(x).value=o[x];hes()});
+ el('y-pdf').addEventListener('click',function(){HM.pdf('Yatırım geri dönüş süresi')});hes();})();
+</script>

@@ -1,0 +1,49 @@
+<!--META {"yol":"/hesaplama-merkezi/isletme-sermayesi-ihtiyaci/","baslik":"İşletme sermayesi ihtiyacı ve nakit dönüşüm süresi hesaplama · SNS İş Dünyası Hesaplama Merkezi","aciklama":"Alacak tahsil, stok ve borç ödeme sürelerinden nakit dönüşüm süresi, bağlanan işletme sermayesi, büyümenin getireceği ek nakit ihtiyacı ve finansman maliyeti."} -->
+<section class="hm">
+<p class="hm-yol"><a href="/hesaplama-merkezi/">Hesaplama Merkezi</a> › <a href="/hesaplama-merkezi/#k-finans">Finans ve yatırım</a> › İşletme sermayesi ihtiyacı</p>
+<!--PDFBASLIK-->
+<p class="hm-ust">Hesaplama Merkezi · Finans</p>
+<h1>İşletme sermayesi ihtiyacı</h1>
+<p class="hm-giris">Satışlarınız büyürken neden nakit sıkışıyor? Alacak tahsil süresi, stokta bekleme süresi ve tedarikçilere ödeme süresinden nakdinizin ne kadar süre işin içinde bağlı kaldığını, bunun kaç TL'lik işletme sermayesi gerektirdiğini ve büyümenin ek nakit ihtiyacını görün.</p>
+<div class="hm-kart"><div class="hm-ayar">
+<label>Yıllık net satış, KDV hariç (TL)<input id="i-s" inputmode="decimal" placeholder="60.000.000"></label>
+<label>Yıllık satılan malın maliyeti (TL)<input id="i-m" inputmode="decimal" placeholder="42.000.000"></label>
+<label>Ortalama alacak tahsil süresi (gün)<input id="i-a" inputmode="numeric" placeholder="75"></label>
+<label>Ortalama stokta kalma süresi (gün)<input id="i-k" inputmode="numeric" placeholder="60"></label>
+<label>Ortalama borç ödeme süresi (gün)<input id="i-b" inputmode="numeric" placeholder="45"></label>
+<label>Alacak ve borçlara eklenecek KDV (%)<input id="i-kdv" inputmode="decimal" value="20"></label>
+<label>Gelecek yıl satış artışı (%)<input id="i-g" inputmode="decimal" placeholder="isteğe bağlı"></label>
+<label>Finansman maliyeti, yıllık (%)<input id="i-f" inputmode="decimal" placeholder="kredi faizi"></label>
+</div>
+<div class="hm-dugmeler"><button type="button" class="hm-btn" id="i-ornek">Örnek veriyle doldur</button></div></div>
+<h2>Sonuç</h2>
+<div class="hm-izgara" aria-live="polite">
+<div class="hm-kutu vurgu"><small>Net işletme sermayesi ihtiyacı</small><b id="r-n">–</b><span id="r-n-alt"></span></div>
+<div class="hm-kutu"><small>Nakit dönüşüm süresi</small><b id="r-c">–</b><span id="r-c-alt"></span></div>
+<div class="hm-kutu"><small>Büyümenin ek nakit ihtiyacı</small><b id="r-g">–</b><span id="r-g-alt"></span></div>
+<div class="hm-kutu"><small>Yıllık finansman maliyeti</small><b id="r-f">–</b><span id="r-f-alt"></span></div>
+</div>
+<div class="hm-tablo-kap"><table class="hm-tablo" style="min-width:0"><caption class="sr">İşletme sermayesi kalemleri ve 10 günlük iyileşmenin etkisi</caption><thead><tr><th>Kalem</th><th class="sag">Gün</th><th class="sag">Bağlanan tutar (TL)</th><th class="sag">10 gün iyileşme etkisi (TL)</th></tr></thead><tbody id="i-tab"></tbody></table></div>
+<div class="hm-dugmeler"><button type="button" class="hm-btn ana" id="i-pdf">PDF olarak kaydet</button></div>
+<h2>Nasıl hesaplanır?</h2>
+<div class="hm-formul"><b>Ticari alacaklar</b> <code>= yıllık satış × (1 + KDV) ÷ 365 × alacak tahsil süresi</code><br><b>Stoklar</b> <code>= yıllık satılan malın maliyeti ÷ 365 × stok süresi</code><br><b>Ticari borçlar</b> <code>= yıllık satılan malın maliyeti × (1 + KDV) ÷ 365 × borç ödeme süresi</code><br><b>Net işletme sermayesi ihtiyacı</b> <code>= alacaklar + stoklar − ticari borçlar</code><br><b>Nakit dönüşüm süresi</b> <code>= stok süresi + alacak tahsil süresi − borç ödeme süresi</code><br><b>Büyümenin ek nakit ihtiyacı</b> <code>= ihtiyaç × satış artışı</code> (süreler değişmezse ihtiyaç satışla aynı oranda büyür)<br><b>Süreleri kendiniz hesaplamak için</b> <code>alacak süresi = ortalama ticari alacak ÷ (KDV dahil satış ÷ 365)</code>; <code>stok süresi = ortalama stok ÷ (SMM ÷ 365)</code>; <code>borç süresi = ortalama ticari borç ÷ (KDV dahil alış ÷ 365)</code></div>
+<div class="hm-uyari">Borç ödeme süresinde alış tutarı yerine satılan malın maliyeti kullanılmıştır; stok seviyesi yıl içinde çok değişiyorsa sapma olabilir. Hizmet işletmelerinde stok süresini sıfır girin; personel ve kira gibi peşin ödenen giderler ayrıca nakit ihtiyacı yaratır. Ortalama tutarları yıl başı ve yıl sonu bilançolarının ortalamasından veya aylık bakiyelerden alın. Araç bilgilendirme amaçlıdır.</div>
+<ul class="hm-kaynak"><li>Nakit dönüşüm süresi ve işletme sermayesi ihtiyacı: finansal yönetimde genel kabul görmüş tanım ve formüller; yasal düzenlemeye dayanmaz</li><li>Tekdüzen Hesap Planı: 120 Alıcılar, 121 Alacak Senetleri, 15 Stoklar, 320 Satıcılar, 321 Borç Senetleri hesap grupları</li><li>3065 sayılı KDV Kanunu md. 28: genel oran %20 (alacak ve borçların KDV dahil tutarı için)</li></ul>
+<!--PDFALT-->
+</section>
+<script>
+(function(){var S=HM.sayi,F=HM.f,el=function(i){return document.getElementById(i)};
+ function v(i,d){var x=S(el(i).value);return isFinite(x)?x:(d==null?NaN:d)}
+ function hes(){var s=v('i-s'),m=v('i-m'),a=v('i-a',0),k=v('i-k',0),b=v('i-b',0),kdv=v('i-kdv',20)/100,g=v('i-g')/100,f=v('i-f')/100,TL=function(x){return isFinite(x)?F(x,0)+' TL':'–'};
+  if(!(s>0&&m>=0)){['r-n','r-c','r-g','r-f'].forEach(function(x){el(x).textContent='–'});['r-n-alt','r-c-alt','r-g-alt','r-f-alt'].forEach(function(x){el(x).textContent=''});el('i-tab').innerHTML='<tr><td colspan="4" style="color:#666C72">Satış ve maliyet girildiğinde kalemler listelenir.</td></tr>';return}
+  var gs=s*(1+kdv)/365,gm=m/365,gb=m*(1+kdv)/365,A=gs*a,K=gm*k,B=gb*b,N=A+K-B,C=k+a-b;
+  el('r-n').textContent=TL(N);el('r-n-alt').textContent='satışın %'+F(N/s*100,1)+"'i · "+F(N/(s/12),1)+' aylık satış kadar';
+  el('r-c').textContent=F(C,0)+' gün';el('r-c-alt').textContent=C>0?'nakit ortalama bu kadar gün işin içinde bağlı':'tedarikçiler işi finanse ediyor';
+  if(g){el('r-g').textContent=TL(N*g);el('r-g-alt').textContent='satış %'+F(g*100,0)+' artarsa, süreler aynı kalırsa'}else{el('r-g').textContent='–';el('r-g-alt').textContent='satış artışı girilmedi'}
+  if(f>0){el('r-f').textContent=TL(Math.max(N,0)*f);el('r-f-alt').textContent='%'+F(f*100,1)+' faizle, ihtiyaç krediyle karşılanırsa'}else{el('r-f').textContent='–';el('r-f-alt').textContent='finansman maliyeti girilmedi'}
+  var sat=[['Ticari alacaklar (KDV dahil)',a,A,gs*10,'alacak süresi 10 gün kısalırsa'],['Stoklar',k,K,gm*10,'stok süresi 10 gün kısalırsa'],['Ticari borçlar (KDV dahil)',b,-B,gb*10,'borç süresi 10 gün uzarsa'],['Net işletme sermayesi',C,N,null]];
+  el('i-tab').innerHTML=sat.map(function(r){var t=r[3]==null;return '<tr'+(t?' style="font-weight:700"':'')+'><td>'+r[0]+'</td><td class="sag">'+F(r[1],0)+'</td><td class="sag">'+F(r[2],0)+'</td><td class="sag">'+(t?'':F(r[3],0)+' nakit serbest kalır'+(f>0?' · yıllık '+F(r[3]*f,0)+' TL faiz':''))+'</td></tr>'}).join('')}
+ document.querySelector('.hm-kart').addEventListener('input',hes);
+ el('i-ornek').addEventListener('click',function(){var o={'i-s':'60.000.000','i-m':'42.000.000','i-a':'75','i-k':'60','i-b':'45','i-kdv':'20','i-g':'30','i-f':'40'};for(var x in o)el(x).value=o[x];hes()});
+ el('i-pdf').addEventListener('click',function(){HM.pdf('İşletme sermayesi ihtiyacı')});hes();})();
+</script>

@@ -7,6 +7,7 @@ Kayıt biçimi: `## YYYY-AA-GG` başlığı altında her değişiklik bir satır
 
 ## 2026-12-05
 
+- Yeni araçlar (Paket 2): İşletme sermayesi ihtiyacı, Mevduat net getirisi (2026 stopajı, GVK geç. 67), Reel faiz, Yatırım geri dönüş süresi / NBD / İVO, Bugünkü ve gelecekteki değer, Kur farkı (VUK 280, KDVK 24/c), Kredi erken kapama (TCMB 2020/4 Tebliğ md. 11); Finans kategorisi 19 araç
 - Yeni araçlar (Paket 1): Leasing mi kredi mi? (VUK mük. 290, 6361 md. 37), Faktoring maliyeti (6802 BSMV, KDVK 17/4-e), Çek ve senet iskontosu / yıl sonu reeskont (VUK 281/285, 238 s. GT), Başa baş noktası; Finans kategorisi 12 araç
 - Değer artış kazancı aracı: 2027 istisnası kesin değil, tahmini 190.000 TL olarak işaretlendi (GVK md. 123/2 yuvarlaması; GİB tebliği bekleniyor)
 - `_config.yml`: `kaynak/`, `araclar/`, `README.md` canlı sitede yayından çıkarıldı

@@ -3,7 +3,7 @@
 > Bu dosya `araclar/belge_hesap.py` tarafından araç sayfalarından **otomatik** üretilir; elle düzenlemeyin.
 > Bir formül veya kaynak değişecekse ilgili `kaynak/hesap/*.html` dosyası düzeltilir, sonra `python3 araclar/sayfala.py` çalıştırılır.
 
-Toplam araç: 39
+Toplam araç: 46
 
 ## İçindekiler
 
@@ -13,6 +13,7 @@ Toplam araç: 39
 - [Çek ve senet iskontosu ile yıl sonu reeskont hesaplama (VUK 281)](#çek-ve-senet-iskontosu-ile-yıl-sonu-reeskont-hesaplama-vuk-281) · `/hesaplama-merkezi/cek-senet-iskonto/`
 - [Çifte vergilendirmeyi önleme anlaşmaları: ülke bazlı stopaj oranları rehberi](#çifte-vergilendirmeyi-önleme-anlaşmaları-ülke-bazlı-stopaj-oranları-rehberi) · `/hesaplama-merkezi/cifte-vergilendirme-anlasmalari/`
 - [Gayrimenkul değer artış kazancı vergisi 2026: Yİ-ÜFE endeksleme ve 150.000 TL istisna](#gayrimenkul-değer-artış-kazancı-vergisi-2026-yi-üfe-endeksleme-ve-150000-tl-istisna) · `/hesaplama-merkezi/deger-artis-kazanci/`
+- [Kredi erken kapama hesaplama: kalan anapara, erken ödeme ücreti ve faiz tasarrufu](#kredi-erken-kapama-hesaplama-kalan-anapara-erken-ödeme-ücreti-ve-faiz-tasarrufu) · `/hesaplama-merkezi/kredi-erken-kapama/`
 - [Faktoring maliyeti hesaplama: net ele geçen tutar ve yıllık maliyet](#faktoring-maliyeti-hesaplama-net-ele-geçen-tutar-ve-yıllık-maliyet) · `/hesaplama-merkezi/faktoring-maliyeti/`
 - [Finansal oran analizi: bilanço ve gelir tablosu analizi](#finansal-oran-analizi-bilanço-ve-gelir-tablosu-analizi) · `/hesaplama-merkezi/finansal-oran-analizi/`
 - [Şirket finansal sağlık testi: likidite, borçluluk, kârlılık ve risk puanı](#şirket-finansal-sağlık-testi-likidite-borçluluk-krlılık-ve-risk-puanı) · `/hesaplama-merkezi/finansal-saglik-testi/`
@@ -21,6 +22,7 @@ Toplam araç: 39
 - [Commercial Invoice, Proforma Invoice ve Packing List hazırlama](#commercial-invoice-proforma-invoice-ve-packing-list-hazırlama) · `/hesaplama-merkezi/ihracat-belgeleri/`
 - [Incoterms 2020 rehberi: masraf ve risk kimde?](#incoterms-2020-rehberi-masraf-ve-risk-kimde) · `/hesaplama-merkezi/incoterms/`
 - [Türkiye'de iş kurmanın maliyeti: yabancı yatırımcılar için kuruluş, personel, ofis ve vergi](#türkiyede-iş-kurmanın-maliyeti-yabancı-yatırımcılar-için-kuruluş-personel-ofis-ve-vergi) · `/hesaplama-merkezi/turkiyede-is-kurma-maliyeti/`
+- [İşletme sermayesi ihtiyacı ve nakit dönüşüm süresi hesaplama](#işletme-sermayesi-ihtiyacı-ve-nakit-dönüşüm-süresi-hesaplama) · `/hesaplama-merkezi/isletme-sermayesi-ihtiyaci/`
 - [İşsizlik maaşı hesaplama 2026: hak kazanma şartları ve tahmini ödeme](#işsizlik-maaşı-hesaplama-2026-hak-kazanma-şartları-ve-tahmini-ödeme) · `/hesaplama-merkezi/issizlik-maasi/`
 - [İthalat maliyeti hesaplama](#ithalat-maliyeti-hesaplama) · `/hesaplama-merkezi/ithalat-maliyeti/`
 - [Kâr dağıtımı ve temettü vergisi: ortağın eline geçecek net tutar](#kr-dağıtımı-ve-temettü-vergisi-ortağın-eline-geçecek-net-tutar) · `/hesaplama-merkezi/kar-dagitimi/`
@@ -31,21 +33,26 @@ Toplam araç: 39
 - [FOB, CFR ve CIF kıymet hesaplama](#fob-cfr-ve-cif-kıymet-hesaplama) · `/hesaplama-merkezi/fob-cif/`
 - [CBM ve konteyner doluluğu hesaplama](#cbm-ve-konteyner-doluluğu-hesaplama) · `/hesaplama-merkezi/konteyner/`
 - [Kredi hesaplama: taksit, faiz, KKDF, BSMV ve ödeme planı](#kredi-hesaplama-taksit-faiz-kkdf-bsmv-ve-ödeme-planı) · `/hesaplama-merkezi/kredi-hesaplama/`
+- [Kur farkı hesaplama: dövizli alacak, borç ve banka hesaplarının dönem sonu değerlemesi (VUK 280)](#kur-farkı-hesaplama-dövizli-alacak-borç-ve-banka-hesaplarının-dönem-sonu-değerlemesi-vuk-280) · `/hesaplama-merkezi/kur-farki-hesaplama/`
 - [TCMB kuru ile döviz çevirme](#tcmb-kuru-ile-döviz-çevirme) · `/hesaplama-merkezi/kur-donusumu/`
 - [Leasing mi kredi mi? Finansal kiralama ile banka kredisi karşılaştırması](#leasing-mi-kredi-mi-finansal-kiralama-ile-banka-kredisi-karşılaştırması) · `/hesaplama-merkezi/leasing-kredi-karsilastirma/`
+- [Mevduat faizi net getiri hesaplama: stopaj, bileşik getiri ve reel getiri (2026)](#mevduat-faizi-net-getiri-hesaplama-stopaj-bileşik-getiri-ve-reel-getiri-2026) · `/hesaplama-merkezi/mevduat-net-getiri/`
 - [12 aylık nakit akış projeksiyonu: tahsilat, ödeme, KDV ve kredi](#12-aylık-nakit-akış-projeksiyonu-tahsilat-ödeme-kdv-ve-kredi) · `/hesaplama-merkezi/nakit-akis-projeksiyonu/`
 - [Packing list ve taşıma ağırlığı hesaplama](#packing-list-ve-taşıma-ağırlığı-hesaplama) · `/hesaplama-merkezi/packing-list/`
 - [Şirketimden nasıl para çekmeliyim? Ücret, huzur hakkı ve kâr payı karşılaştırması](#şirketimden-nasıl-para-çekmeliyim-ücret-huzur-hakkı-ve-kr-payı-karşılaştırması) · `/hesaplama-merkezi/sirketten-para-cekme/`
 - [Uluslararası proje kârlılığı: yerel vergiler, proje giderleri ve Türkiye'de kurumlar vergisi](#uluslararası-proje-krlılığı-yerel-vergiler-proje-giderleri-ve-türkiyede-kurumlar-vergisi) · `/hesaplama-merkezi/uluslararasi-proje-karliligi/`
 - [Yurt dışı proje teklif maliyeti hesaplama](#yurt-dışı-proje-teklif-maliyeti-hesaplama) · `/hesaplama-merkezi/yurt-disi-proje-teklifi/`
+- [Reel faiz hesaplama: enflasyondan arındırılmış getiri ve maliyet](#reel-faiz-hesaplama-enflasyondan-arındırılmış-getiri-ve-maliyet) · `/hesaplama-merkezi/reel-faiz/`
 - [Şahıs şirketi mi, limited şirket mi? 2026 vergi yükü karşılaştırma](#şahıs-şirketi-mi-limited-şirket-mi-2026-vergi-yükü-karşılaştırma) · `/hesaplama-merkezi/sahis-limited-karsilastirma/`
 - [Şirket değerleme: net aktif değer, FAVÖK (EBITDA) çarpanı ve indirgenmiş nakit akışı](#şirket-değerleme-net-aktif-değer-favök-ebitda-çarpanı-ve-indirgenmiş-nakit-akışı) · `/hesaplama-merkezi/sirket-degerleme/`
 - [Şirketim ne kadar eder? Ciro, EBITDA ve sektör çarpanlarıyla değer aralığı](#şirketim-ne-kadar-eder-ciro-ebitda-ve-sektör-çarpanlarıyla-değer-aralığı) · `/hesaplama-merkezi/sirketim-ne-kadar-eder/`
 - [Taşıma şekli karşılaştırma: ekspres, hava, kara, deniz](#taşıma-şekli-karşılaştırma-ekspres-hava-kara-deniz) · `/hesaplama-merkezi/tasima-karsilastirma/`
 - [Vergi borcu taksitlendirme (72 ay, %18) ve likidite oranı](#vergi-borcu-taksitlendirme-72-ay-18-ve-likidite-oranı) · `/hesaplama-merkezi/vergi-borcu-taksitlendirme/`
+- [Yatırım geri dönüş süresi, net bugünkü değer (NBD) ve iç verim oranı (İVO)](#yatırım-geri-dönüş-süresi-net-bugünkü-değer-nbd-ve-iç-verim-oranı-ivo) · `/hesaplama-merkezi/yatirim-geri-donus-suresi/`
 - [Yeniden değerleme hesaplama (VUK mük. 298/Ç)](#yeniden-değerleme-hesaplama-vuk-mük-298ç) · `/hesaplama-merkezi/yeniden-degerleme/`
 - [Yıllık izin hakkı hesaplama: kıdem ve yaşa göre izin günü](#yıllık-izin-hakkı-hesaplama-kıdem-ve-yaşa-göre-izin-günü) · `/hesaplama-merkezi/yillik-izin/`
 - [Yurt dışı ödemelerde stopaj, gross-up ve sorumlu sıfatıyla KDV](#yurt-dışı-ödemelerde-stopaj-gross-up-ve-sorumlu-sıfatıyla-kdv) · `/hesaplama-merkezi/yurt-disi-odeme-stopaj/`
+- [Bugünkü ve gelecekteki değer hesaplama: paranın zaman değeri](#bugünkü-ve-gelecekteki-değer-hesaplama-paranın-zaman-değeri) · `/hesaplama-merkezi/bugunku-gelecekteki-deger/`
 
 ---
 
@@ -110,7 +117,7 @@ Hesap yıllık dönemlerle yapılır; alımın yıl başında yapıldığı, ver
 
 - Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/basa-bas-noktasi/`
 - Kaynak dosya: `kaynak/hesap/basa-bas.html`
-- Son değişiklik (Git): kayıt yok
+- Son değişiklik (Git): 2026-12-05
 
 ### Nasıl hesaplanır
 
@@ -139,7 +146,7 @@ Sabit ve değişken gider ayrımını doğru yapmak sonucu en çok etkileyen ad�
 
 - Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/cek-senet-iskonto/`
 - Kaynak dosya: `kaynak/hesap/cek-senet-iskonto.html`
-- Son değişiklik (Git): kayıt yok
+- Son değişiklik (Git): 2026-12-05
 
 ### Nasıl hesaplanır
 
@@ -233,11 +240,39 @@ Satış bedeli olarak tapuda beyan edilen gerçek bedel esas alınır; emlak ver
 
 ---
 
+## Kredi erken kapama hesaplama: kalan anapara, erken ödeme ücreti ve faiz tasarrufu
+
+- Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/kredi-erken-kapama/`
+- Kaynak dosya: `kaynak/hesap/erken-kapama.html`
+- Son değişiklik (Git): kayıt yok
+
+### Nasıl hesaplanır
+
+**Vergili aylık oran** `iv = aylık faiz × (1 + BSMV + KKDF)`; **taksit** `= kredi × iv ÷ (1 − (1 + iv)−vade)`
+**Kalan anapara** (p taksit ödendikten sonra) `= taksit × (1 − (1 + iv)−(vade − p)) ÷ iv`; erken ödemede kalan faiz ve maliyet unsurları indirilir
+**TCMB azami erken ödeme ücreti (01.07.2024'ten itibaren kullandırılan sabit faizli TL ticari kredi)** `oran = yıllık bileşik faiz × %5 + kalan ağırlıklı ortalama vade (ay) × %0,20`; `yıllık bileşik faiz = (1 + aylık faiz)12 − 1`; ağırlıklı vade `= Σ(taksit × kalan gün) ÷ Σ taksit ÷ 30`
+**Ücret** `= kalan anapara × oran`, üzerine %5 BSMV
+**Faiz tasarrufu** `= kalan taksitlerin toplamı − (kalan anapara + ücret)`
+**Karşılaştırma** kapama tutarı alternatif getiriyle değerlendirilseydi kalan vadede ulaşacağı tutar ile kalan taksitlerin aynı orana göre gelecekteki değeri
+
+### Uyarılar ve sınırlar
+
+TCMB formülü sabit faizli Türk lirası ticari krediler için bankanın alabileceği **azami** ücrettir; bankanız daha düşük ücret uygulayabilir, değişken faizli ve dövizli kredilerde farklı sınırlar vardır. Bireysel (tüketici ve konut) krediler 6502 sayılı Tüketicinin Korunması Hakkında Kanun'a tabidir; bankanın kapama bilgisini esas alın. Taksitlerin tam ay aralıklarla ödendiği varsayılır; gün esaslı hesapta küçük farklar oluşur. Araç bilgilendirme amaçlıdır.
+
+### Kaynaklar
+
+- TCMB, Bankalarca Ticari Müşterilerden Alınabilecek Ücretlere İlişkin Usul ve Esaslar Hakkında Tebliğ (Sayı: 2020/4) md. 11 ve değişiklikleri (RG 28.06.2024 değişikliği): erken ödemede faiz ve maliyet indirimi; 01.07.2024'ten itibaren kullandırılan sabit faizli TL kredilerde azami ücret = yıllık bileşik faiz × %5 + kalan ağırlıklı ortalama vade (ay) × %0,20 (bankaların yayımladığı tebliğ uygulama örnekleri)
+- 6802 sayılı Gider Vergileri Kanunu md. 28–33: BSMV (erken ödeme ücreti ve faiz üzerinden %5)
+- 6502 sayılı Tüketicinin Korunması Hakkında Kanun: tüketici ve konut kredilerinde erken ödeme
+
+
+---
+
 ## Faktoring maliyeti hesaplama: net ele geçen tutar ve yıllık maliyet
 
 - Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/faktoring-maliyeti/`
 - Kaynak dosya: `kaynak/hesap/faktoring.html`
-- Son değişiklik (Git): kayıt yok
+- Son değişiklik (Git): 2026-12-05
 
 ### Nasıl hesaplanır
 
@@ -450,6 +485,35 @@ Bu araç belge hazırlamaya yardımcı olur; belgelerdeki bilgilerin doğruluğu
 ### Kaynaklar
 
 
+
+
+---
+
+## İşletme sermayesi ihtiyacı ve nakit dönüşüm süresi hesaplama
+
+- Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/isletme-sermayesi-ihtiyaci/`
+- Kaynak dosya: `kaynak/hesap/isletme-sermayesi.html`
+- Son değişiklik (Git): kayıt yok
+
+### Nasıl hesaplanır
+
+**Ticari alacaklar** `= yıllık satış × (1 + KDV) ÷ 365 × alacak tahsil süresi`
+**Stoklar** `= yıllık satılan malın maliyeti ÷ 365 × stok süresi`
+**Ticari borçlar** `= yıllık satılan malın maliyeti × (1 + KDV) ÷ 365 × borç ödeme süresi`
+**Net işletme sermayesi ihtiyacı** `= alacaklar + stoklar − ticari borçlar`
+**Nakit dönüşüm süresi** `= stok süresi + alacak tahsil süresi − borç ödeme süresi`
+**Büyümenin ek nakit ihtiyacı** `= ihtiyaç × satış artışı` (süreler değişmezse ihtiyaç satışla aynı oranda büyür)
+**Süreleri kendiniz hesaplamak için** `alacak süresi = ortalama ticari alacak ÷ (KDV dahil satış ÷ 365)`; `stok süresi = ortalama stok ÷ (SMM ÷ 365)`; `borç süresi = ortalama ticari borç ÷ (KDV dahil alış ÷ 365)`
+
+### Uyarılar ve sınırlar
+
+Borç ödeme süresinde alış tutarı yerine satılan malın maliyeti kullanılmıştır; stok seviyesi yıl içinde çok değişiyorsa sapma olabilir. Hizmet işletmelerinde stok süresini sıfır girin; personel ve kira gibi peşin ödenen giderler ayrıca nakit ihtiyacı yaratır. Ortalama tutarları yıl başı ve yıl sonu bilançolarının ortalamasından veya aylık bakiyelerden alın. Araç bilgilendirme amaçlıdır.
+
+### Kaynaklar
+
+- Nakit dönüşüm süresi ve işletme sermayesi ihtiyacı: finansal yönetimde genel kabul görmüş tanım ve formüller; yasal düzenlemeye dayanmaz
+- Tekdüzen Hesap Planı: 120 Alıcılar, 121 Alacak Senetleri, 15 Stoklar, 320 Satıcılar, 321 Borç Senetleri hesap grupları
+- 3065 sayılı KDV Kanunu md. 28: genel oran %20 (alacak ve borçların KDV dahil tutarı için)
 
 
 ---
@@ -721,6 +785,35 @@ Araç bilgilendirme amaçlıdır; sonuçlar yaklaşıktır. Bankanın sözleşme
 
 ---
 
+## Kur farkı hesaplama: dövizli alacak, borç ve banka hesaplarının dönem sonu değerlemesi (VUK 280)
+
+- Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/kur-farki-hesaplama/`
+- Kaynak dosya: `kaynak/hesap/kur-farki.html`
+- Son değişiklik (Git): kayıt yok
+
+### Nasıl hesaplanır
+
+**Değerlenmiş TL** `= döviz tutarı × değerleme günündeki TCMB döviz alış kuru`
+**Varlıklarda** (alacak, banka, kasa) `kur farkı = değerlenmiş TL − kayıtlı TL`: artı ise gelir, eksi ise gider
+**Borçlarda** `kur farkı = kayıtlı TL − değerlenmiş TL`: kur yükseldiyse gider, düştüyse gelir
+**Kayıt** gelirde `ilgili hesap / 646 Kambiyo Kârları`; giderde `656 Kambiyo Zararları / ilgili hesap` (borçta ters yön)
+**Vergi etkisi** `= net kur farkı × %25` (kur farkı dönem kazancına girer)
+
+### Uyarılar ve sınırlar
+
+Değerleme, bilanço esasına göre defter tutanlar için dönem sonlarında zorunludur; geçici vergi dönemlerinde de yapılır. Dövizli borçlarda da TCMB döviz alış kuru kullanılır. Bu değerleme kur farkı KDV doğurmaz. Buna karşılık satış bedeli dövizle belirlenmiş bir mal veya hizmetin bedeli sonradan tahsil edildiğinde oluşan kur farkı, satış bedelinde artış sayılır ve satıcının kur farkı faturası düzenlemesi gerekir (KDVK md. 24/c); ihracat bedellerinde ise kur farkı KDV doğurmaz. Yatırımla ilgili dövizli kredilerin kur farkları, yatırım tamamlanana kadar maliyete eklenebilir (VUK md. 280 ve 283). Araç bilgilendirme amaçlıdır.
+
+### Kaynaklar
+
+- 213 sayılı Vergi Usul Kanunu md. 280: yabancı paraların borsa rayici ile değerlemesi; borsa rayici yoksa Hazine ve Maliye Bakanlığınca belirlenen kur (uygulamada TCMB döviz alış kuru)
+- VUK md. 281 ve 285: alacak ve borçların değerlemesi
+- 3065 sayılı KDV Kanunu md. 24/c: vade farkı, fiyat farkı, kur farkı gibi bedel artışlarının KDV matrahına dahil olması
+- 5520 sayılı Kurumlar Vergisi Kanunu md. 32: oran %25
+- Tekdüzen Hesap Planı: 646 Kambiyo Kârları, 656 Kambiyo Zararları
+
+
+---
+
 ## TCMB kuru ile döviz çevirme
 
 - Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/kur-donusumu/`
@@ -745,7 +838,7 @@ Araç bilgilendirme amaçlıdır; sonuçlar yaklaşıktır. Bankanın sözleşme
 
 - Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/leasing-kredi-karsilastirma/`
 - Kaynak dosya: `kaynak/hesap/leasing-kredi.html`
-- Son değişiklik (Git): kayıt yok
+- Son değişiklik (Git): 2026-12-05
 
 ### Nasıl hesaplanır
 
@@ -765,6 +858,33 @@ Leasing sözleşmelerinde KDV, kiralanan malın tabi olduğu oranda uygulanır; 
 - 3065 sayılı KDV Kanunu md. 28 ve 2007/13033 sayılı Karar: 31.01.2007'den sonraki finansal kiralama sözleşmelerinde kiralanan malın tabi olduğu KDV oranı; genel oran %20 (7346 s. CBK)
 - 6802 sayılı Gider Vergileri Kanunu md. 28–33 (BSMV) ve KKDF kararları: TL ticari kredilerde BSMV %5, KKDF %0
 - 5520 sayılı KVK md. 8 ve 32: finansman giderlerinin indirimi, kurumlar vergisi oranı %25; KVK md. 11/1-i finansman gideri kısıtlaması
+
+
+---
+
+## Mevduat faizi net getiri hesaplama: stopaj, bileşik getiri ve reel getiri (2026)
+
+- Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/mevduat-net-getiri/`
+- Kaynak dosya: `kaynak/hesap/mevduat.html`
+- Son değişiklik (Git): kayıt yok
+
+### Nasıl hesaplanır
+
+**Brüt faiz** `= anapara × yıllık oran × gün ÷ 365` (bankalar mevduatta basit faiz ve 365 gün esası kullanır)
+**Stopaj** `= brüt faiz × stopaj oranı`; **net faiz** `= brüt faiz − stopaj`
+**TL mevduat stopajı (2026)** vadesiz ve 6 aya kadar `%17,5` · 1 yıla kadar `%15` · 1 yıldan uzun `%10`; araç 183 güne kadar %17,5, 366 güne kadar %15 uygular
+**Yıllık net bileşik getiri** `= (1 + net faiz ÷ anapara)365 ÷ gün − 1` (vade her seferinde aynı oranla yenilenirse)
+**Reel net getiri** `= (1 + yıllık net getiri) ÷ (1 + enflasyon) − 1`
+
+### Uyarılar ve sınırlar
+
+Stopaj oranları Cumhurbaşkanı kararıyla belirlenir ve süreli uygulanır; mevcut oranlar 31.12.2026'ya kadar geçerlidir, sonrası için yeni kararı kontrol edin. Vade gününe göre hangi oranın uygulandığı konusunda bankanın uygulaması esastır. Döviz mevduatında oran döviz cinsine ve vadeye göre farklılaşabilir; alanı elle değiştirebilirsiniz. Tam mükellef kurumların mevduat faizinde kesilen stopaj kurumlar vergisinden mahsup edilir; gerçek kişilerde stopajla vergilendirilmiş mevduat faizi beyan edilmez. Yenileme tablosunda oranın sabit kaldığı varsayılır. Araç bilgilendirme amaçlıdır.
+
+### Kaynaklar
+
+- 193 sayılı Gelir Vergisi Kanunu geçici md. 67: mevduat faizlerinde tevkifat ve oranların Cumhurbaşkanınca belirlenmesi
+- Cumhurbaşkanı Kararı (RG 09.07.2025): TL mevduatta vadesiz ve 6 aya kadar %17,5, 1 yıla kadar %15, 1 yıldan uzun %10; oranların uygulama süresi sonraki kararla 31.12.2026'ya kadar uzatıldı
+- GVK md. 75/2-7 (menkul sermaye iradı), md. 86/1-c (stopajlı gelirlerde beyan); 5520 sayılı KVK md. 34 (kesinti yoluyla ödenen vergilerin mahsubu)
 
 
 ---
@@ -913,6 +1033,33 @@ Teminat masrafı, karşı ülke vergisi ve finansman maliyeti teklif tutarına b
 
 ---
 
+## Reel faiz hesaplama: enflasyondan arındırılmış getiri ve maliyet
+
+- Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/reel-faiz/`
+- Kaynak dosya: `kaynak/hesap/reel-faiz.html`
+- Son değişiklik (Git): kayıt yok
+
+### Nasıl hesaplanır
+
+**Fisher denklemi** `reel faiz = (1 + nominal faiz) ÷ (1 + enflasyon) − 1`
+**Vergi sonrası (yatırım)** `net nominal = nominal × (1 − stopaj)`; `reel = (1 + net nominal) ÷ (1 + enflasyon) − 1`
+**Vergi sonrası (kredi)** faiz gider yazıldığında `net maliyet = nominal × (1 − kurumlar vergisi oranı)`; reel maliyet aynı denklemle
+**Yaklaşık hesap** `nominal − enflasyon`: düşük oranlarda yakın sonuç verir, yüksek enflasyonda yanıltır
+**Dönem sonu alım gücü** `= tutar × (1 + reel)süre`, bugünkü fiyatlarla
+
+### Uyarılar ve sınırlar
+
+Geçmişe dönük hesapta gerçekleşen enflasyonu (TÜİK TÜFE; işletme girdileri için Yİ-ÜFE), ileriye dönük hesapta beklenen enflasyonu kullanın. Mevduat stopaj oranları vadeye göre değişir (bkz. mevduat net getirisi aracı). Kredide vergi avantajı, faizin gider yazılabildiği ve şirketin vergi ödediği durumda geçerlidir. Araç bilgilendirme amaçlıdır.
+
+### Kaynaklar
+
+- Fisher denklemi: nominal faiz, reel faiz ve enflasyon ilişkisi (iktisat ve finans literatüründe genel kabul görmüş tanım)
+- TÜİK: Tüketici Fiyat Endeksi (TÜFE) ve Yurt İçi Üretici Fiyat Endeksi (Yİ-ÜFE) aylık bültenleri
+- 193 sayılı GVK geçici md. 67 (mevduat stopajı); 5520 sayılı KVK md. 32 (kurumlar vergisi oranı %25)
+
+
+---
+
 ## Şahıs şirketi mi, limited şirket mi? 2026 vergi yükü karşılaştırma
 
 - Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/sahis-limited-karsilastirma/`
@@ -1056,6 +1203,35 @@ Araç ön hesaplama içindir. Hangi tarihli kayıtların esas alınacağını ve
 
 ---
 
+## Yatırım geri dönüş süresi, net bugünkü değer (NBD) ve iç verim oranı (İVO)
+
+- Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/yatirim-geri-donus-suresi/`
+- Kaynak dosya: `kaynak/hesap/yatirim-geri-donus.html`
+- Son değişiklik (Git): kayıt yok
+
+### Nasıl hesaplanır
+
+**Amortisman** `= yatırım ÷ amortisman süresi` (normal yöntem, VUK md. 315)
+**Vergi** `= (nakit katkı − amortisman) × kurumlar vergisi oranı`; eksi çıkarsa şirketin diğer kârlarından vergi tasarrufu sayılır
+**Vergi sonrası nakit** `= nakit katkı − vergi`; son yıla hurda değerinin vergi sonrası tutarı eklenir
+**NBD** `= − yatırım + Σ nakitt ÷ (1 + r)t`; sıfırdan büyükse yatırım beklenen getirinin üzerinde kazandırır
+**İVO** NBD'yi sıfır yapan iskonto oranı (sayısal çözümle)
+**Geri dönüş süresi** kümülatif nakdin yatırımı karşıladığı yıl, ara yıl doğrusal; **iskontolu** sürede bugünkü değerler kullanılır
+**Kârlılık endeksi** `= nakit akışlarının bugünkü değeri ÷ yatırım`
+
+### Uyarılar ve sınırlar
+
+Nakit katkıya yalnız bu yatırımın yarattığı ek gelir ve ek giderleri yazın; finansman (faiz) giderini katkıdan düşmeyin, onun yerine iskonto oranını sermaye maliyetine göre seçin. İşletme sermayesi ihtiyacı, yatırım teşvikleri (yatırım indirimi, KDV istisnası, vergi indirimi), enflasyon düzeltmesi ve yeniden değerleme bu hesapta yoktur. Amortisman süresi için GİB amortisman oranları listesine bakın. Araç bilgilendirme amaçlıdır.
+
+### Kaynaklar
+
+- Net bugünkü değer, iç verim oranı, geri dönüş süresi: yatırım değerlemesinde genel kabul görmüş yöntemler
+- 213 sayılı Vergi Usul Kanunu md. 313–315: amortisman, normal amortisman ve oranların Hazine ve Maliye Bakanlığınca belirlenmesi (VUK Genel Tebliğleri amortisman listeleri)
+- 5520 sayılı Kurumlar Vergisi Kanunu md. 32: kurumlar vergisi oranı %25
+
+
+---
+
 ## Yeniden değerleme hesaplama (VUK mük. 298/Ç)
 
 - Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/yeniden-degerleme/`
@@ -1132,4 +1308,29 @@ Hafta tatili, ulusal bayram ve genel tatil günleri izin süresinden sayılmaz; 
 - 3065 sayılı KDV Kanunu md. 9: yurt dışından alınan hizmetlerde sorumlu sıfatıyla KDV; md. 21: matrah
 - Çifte vergilendirmeyi önleme anlaşmaları: anlaşma oranı, mukimlik belgesi ibrazı şartıyla uygulanır (KVK md. 30/9)
 - VUK md. 280: yabancı paraların değerlemesinde TCMB döviz alış kuru
+
+
+---
+
+## Bugünkü ve gelecekteki değer hesaplama: paranın zaman değeri
+
+- Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/bugunku-gelecekteki-deger/`
+- Kaynak dosya: `kaynak/hesap/zaman-degeri.html`
+- Son değişiklik (Git): kayıt yok
+
+### Nasıl hesaplanır
+
+**Dönem oranı** `i = yıllık nominal oran ÷ m`, **dönem sayısı** `N = yıl × m` (m: yıldaki dönem sayısı)
+**Gelecekteki değer** `GD = BD × (1 + i)N` · **Bugünkü değer** `BD = GD ÷ (1 + i)N`
+**Düzenli ödemelerin GD'si** `= ödeme × ((1 + i)N − 1) ÷ i` · **BD'si** `= ödeme × (1 − (1 + i)−N) ÷ i`; dönem başı ödemede sonuç `(1 + i)` ile çarpılır
+**Hedef için ödeme** `= hedef × i ÷ ((1 + i)N − 1)`
+**Efektif yıllık oran** `= (1 + i)m − 1`
+
+### Uyarılar ve sınırlar
+
+Oranın sabit kaldığı, vergi ve masraf olmadığı varsayılır. Mevduatta stopaj, kredide BSMV/KKDF ayrıca dikkate alınmalıdır (bkz. mevduat ve kredi araçları). Enflasyonun etkisi için reel faiz aracını kullanın. Araç bilgilendirme amaçlıdır.
+
+### Kaynaklar
+
+- Paranın zaman değeri: bileşik faiz, bugünkü değer ve anüite formülleri (finans matematiğinde genel kabul görmüş tanımlar); yasal düzenlemeye dayanmaz
 

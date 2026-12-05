@@ -1,0 +1,46 @@
+<!--META {"yol":"/hesaplama-merkezi/reel-faiz/","baslik":"Reel faiz hesaplama: enflasyondan arındırılmış getiri ve maliyet · SNS İş Dünyası Hesaplama Merkezi","aciklama":"Nominal faiz ve enflasyondan Fisher denklemiyle reel faiz; stopaj veya vergi sonrası reel getiri, kredide reel maliyet ve paranın alım gücü değişimi."} -->
+<section class="hm">
+<p class="hm-yol"><a href="/hesaplama-merkezi/">Hesaplama Merkezi</a> › <a href="/hesaplama-merkezi/#k-finans">Finans ve yatırım</a> › Reel faiz</p>
+<!--PDFBASLIK-->
+<p class="hm-ust">Hesaplama Merkezi · Finans</p>
+<h1>Reel faiz</h1>
+<p class="hm-giris">Bir yatırımın ya da kredinin enflasyondan arındırılmış gerçek getirisini veya maliyetini bulun. Nominal faizi ve enflasyonu girin; mevduat için stopajı, kredi için vergi avantajını hesaba katabilirsiniz.</p>
+<div class="hm-kart"><div class="hm-ayar">
+<label>Bakış açısı<select id="r-t"><option value="y">Yatırım / mevduat getirisi</option><option value="k">Kredi / borç maliyeti</option></select></label>
+<label>Yıllık nominal faiz (%)<input id="r-n" inputmode="decimal" placeholder="42"></label>
+<label>Yıllık enflasyon (%)<input id="r-e" inputmode="decimal" placeholder="TÜFE veya Yİ-ÜFE"></label>
+<label id="r-v-et">Stopaj / vergi oranı (%)<input id="r-v" inputmode="decimal" placeholder="isteğe bağlı"></label>
+<label>Tutar (TL)<input id="r-a" inputmode="decimal" placeholder="isteğe bağlı"></label>
+<label>Süre (yıl)<input id="r-y" inputmode="decimal" value="1"></label>
+</div>
+<div class="hm-dugmeler"><button type="button" class="hm-btn" id="r-ornek">Örnek veriyle doldur</button></div></div>
+<h2>Sonuç</h2>
+<div class="hm-izgara" aria-live="polite">
+<div class="hm-kutu vurgu"><small id="k1">Reel faiz (vergi öncesi)</small><b id="o1">–</b><span id="o1a"></span></div>
+<div class="hm-kutu"><small id="k2">Reel faiz (vergi sonrası)</small><b id="o2">–</b><span id="o2a"></span></div>
+<div class="hm-kutu"><small>Yaklaşık hesap (nominal − enflasyon)</small><b id="o3">–</b><span id="o3a"></span></div>
+<div class="hm-kutu"><small id="k4">Dönem sonu alım gücü</small><b id="o4">–</b><span id="o4a"></span></div>
+</div>
+<div class="hm-dugmeler"><button type="button" class="hm-btn ana" id="r-pdf">PDF olarak kaydet</button></div>
+<h2>Nasıl hesaplanır?</h2>
+<div class="hm-formul"><b>Fisher denklemi</b> <code>reel faiz = (1 + nominal faiz) ÷ (1 + enflasyon) − 1</code><br><b>Vergi sonrası (yatırım)</b> <code>net nominal = nominal × (1 − stopaj)</code>; <code>reel = (1 + net nominal) ÷ (1 + enflasyon) − 1</code><br><b>Vergi sonrası (kredi)</b> faiz gider yazıldığında <code>net maliyet = nominal × (1 − kurumlar vergisi oranı)</code>; reel maliyet aynı denklemle<br><b>Yaklaşık hesap</b> <code>nominal − enflasyon</code>: düşük oranlarda yakın sonuç verir, yüksek enflasyonda yanıltır<br><b>Dönem sonu alım gücü</b> <code>= tutar × (1 + reel)<sup>süre</sup></code>, bugünkü fiyatlarla</div>
+<div class="hm-uyari">Geçmişe dönük hesapta gerçekleşen enflasyonu (TÜİK TÜFE; işletme girdileri için Yİ-ÜFE), ileriye dönük hesapta beklenen enflasyonu kullanın. Mevduat stopaj oranları vadeye göre değişir (bkz. mevduat net getirisi aracı). Kredide vergi avantajı, faizin gider yazılabildiği ve şirketin vergi ödediği durumda geçerlidir. Araç bilgilendirme amaçlıdır.</div>
+<ul class="hm-kaynak"><li>Fisher denklemi: nominal faiz, reel faiz ve enflasyon ilişkisi (iktisat ve finans literatüründe genel kabul görmüş tanım)</li><li>TÜİK: Tüketici Fiyat Endeksi (TÜFE) ve Yurt İçi Üretici Fiyat Endeksi (Yİ-ÜFE) aylık bültenleri</li><li>193 sayılı GVK geçici md. 67 (mevduat stopajı); 5520 sayılı KVK md. 32 (kurumlar vergisi oranı %25)</li></ul>
+<!--PDFALT-->
+</section>
+<script>
+(function(){var S=HM.sayi,F=HM.f,el=function(i){return document.getElementById(i)};
+ function v(i,d){var x=S(el(i).value);return isFinite(x)?x:(d==null?NaN:d)}
+ function hes(){var t=el('r-t').value,n=v('r-n')/100,e=v('r-e')/100,vg=v('r-v',0)/100,a=v('r-a'),y=v('r-y',1),kr=t==='k';
+  el('r-v-et').firstChild.textContent=kr?'Kurumlar vergisi oranı (%) — faiz gider yazılıyorsa':'Stopaj / vergi oranı (%)';
+  el('k1').textContent=kr?'Reel kredi maliyeti (vergi öncesi)':'Reel faiz (vergi öncesi)';el('k2').textContent=kr?'Reel kredi maliyeti (vergi sonrası)':'Reel faiz (vergi sonrası)';el('k4').textContent=kr?'Borcun dönem sonu reel yükü':'Dönem sonu alım gücü';
+  if(!(isFinite(n)&&isFinite(e))){['o1','o2','o3','o4'].forEach(function(x){el(x).textContent='–'});['o1a','o2a','o3a','o4a'].forEach(function(x){el(x).textContent=''});return}
+  var r=(1+n)/(1+e)-1,nn=n*(1-vg),rn=(1+nn)/(1+e)-1;
+  el('o1').textContent='%'+F(r*100,2);el('o1a').textContent=r>=0?(kr?'borç enflasyondan hızlı büyüyor':'enflasyonun üzerinde getiri'):(kr?'enflasyon borcu eritiyor':'alım gücü kaybı');
+  el('o2').textContent='%'+F(rn*100,2);el('o2a').textContent='net nominal %'+F(nn*100,2)+(vg?' (%'+F(vg*100,1)+(kr?' vergi avantajı)':' stopaj)'):'');
+  el('o3').textContent='%'+F((n-e)*100,2);el('o3a').textContent='Fisher ile fark '+F(((n-e)-r)*100,2)+' puan';
+  if(a>0){var son=a*Math.pow(1+rn,y);el('o4').textContent=F(son,0)+' TL';el('o4a').textContent=y+' yıl sonra, bugünkü fiyatlarla · nominal '+F(a*Math.pow(1+nn,y),0)+' TL'}else{el('o4').textContent='–';el('o4a').textContent='tutar girilmedi'}}
+ document.querySelector('.hm-kart').addEventListener('input',hes);el('r-t').addEventListener('change',hes);
+ el('r-ornek').addEventListener('click',function(){el('r-t').value='y';el('r-n').value='42';el('r-e').value='30';el('r-v').value='17,5';el('r-a').value='1.000.000';el('r-y').value='1';hes()});
+ el('r-pdf').addEventListener('click',function(){HM.pdf('Reel faiz')});hes();})();
+</script>

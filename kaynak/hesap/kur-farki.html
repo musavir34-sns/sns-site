@@ -1,0 +1,52 @@
+<!--META {"yol":"/hesaplama-merkezi/kur-farki-hesaplama/","baslik":"Kur farkı hesaplama: dövizli alacak, borç ve banka hesaplarının dönem sonu değerlemesi (VUK 280) · SNS İş Dünyası Hesaplama Merkezi","aciklama":"Dövizli alacak, borç, kasa ve banka bakiyelerini TCMB döviz alış kuruyla değerleyerek kur farkı gelir ve giderini hesaplayın; 646 ve 656 hesap kayıtları, satış bedelinde kur farkı faturası notlarıyla."} -->
+<section class="hm">
+<p class="hm-yol"><a href="/hesaplama-merkezi/">Hesaplama Merkezi</a> › <a href="/hesaplama-merkezi/#k-finans">Finans ve yatırım</a> › Kur farkı</p>
+<!--PDFBASLIK-->
+<p class="hm-ust">Hesaplama Merkezi · Finans</p>
+<h1>Kur farkı hesaplama</h1>
+<p class="hm-giris">Dövizli alacak, borç, banka ve kasa bakiyelerinizi dönem sonu (ay sonu, geçici vergi dönemi, yıl sonu) kuruyla değerleyin. Kayıtlı TL karşılığı ile değerleme kuru arasındaki fark kur farkı geliri veya gideri olarak hesaplanır. Değerleme kuru olarak TCMB döviz alış kuru otomatik gelir; isterseniz değiştirebilirsiniz.</p>
+<div class="hm-kart"><div class="hm-ayar">
+<label>Değerleme tarihi<input id="k-dt" type="date"></label>
+</div>
+<div class="hm-tablo-kap"><table class="hm-tablo" style="min-width:0"><caption class="sr">Dövizli bakiyeler</caption><thead><tr><th>#</th><th>Tür</th><th>Döviz</th><th class="sag">Döviz tutarı</th><th class="sag">Kayıtlı TL karşılığı</th><th class="sag">Değerleme kuru</th><th class="sag">Değerlenmiş TL</th><th class="sag">Kur farkı</th></tr></thead><tbody id="k-sat"></tbody></table></div>
+<p class="hm-not" id="k-kur"></p>
+<div class="hm-dugmeler"><button type="button" class="hm-btn" id="k-ekle">Satır ekle</button><button type="button" class="hm-btn" id="k-ornek">Örnek veriyle doldur</button></div></div>
+<h2>Sonuç</h2>
+<div class="hm-izgara" aria-live="polite">
+<div class="hm-kutu vurgu"><small>Net kur farkı</small><b id="o1">–</b><span id="o1a"></span></div>
+<div class="hm-kutu"><small>Kur farkı geliri (646)</small><b id="o2">–</b><span id="o2a"></span></div>
+<div class="hm-kutu"><small>Kur farkı gideri (656)</small><b id="o3">–</b><span id="o3a"></span></div>
+<div class="hm-kutu"><small>Kurumlar vergisi etkisi</small><b id="o4">–</b><span id="o4a"></span></div>
+</div>
+<div class="hm-dugmeler"><button type="button" class="hm-btn ana" id="k-pdf">PDF olarak kaydet</button></div>
+<h2>Nasıl hesaplanır?</h2>
+<div class="hm-formul"><b>Değerlenmiş TL</b> <code>= döviz tutarı × değerleme günündeki TCMB döviz alış kuru</code><br><b>Varlıklarda</b> (alacak, banka, kasa) <code>kur farkı = değerlenmiş TL − kayıtlı TL</code>: artı ise gelir, eksi ise gider<br><b>Borçlarda</b> <code>kur farkı = kayıtlı TL − değerlenmiş TL</code>: kur yükseldiyse gider, düştüyse gelir<br><b>Kayıt</b> gelirde <code>ilgili hesap / 646 Kambiyo Kârları</code>; giderde <code>656 Kambiyo Zararları / ilgili hesap</code> (borçta ters yön)<br><b>Vergi etkisi</b> <code>= net kur farkı × %25</code> (kur farkı dönem kazancına girer)</div>
+<div class="hm-uyari">Değerleme, bilanço esasına göre defter tutanlar için dönem sonlarında zorunludur; geçici vergi dönemlerinde de yapılır. Dövizli borçlarda da TCMB döviz alış kuru kullanılır. Bu değerleme kur farkı KDV doğurmaz. Buna karşılık satış bedeli dövizle belirlenmiş bir mal veya hizmetin bedeli sonradan tahsil edildiğinde oluşan kur farkı, satış bedelinde artış sayılır ve satıcının kur farkı faturası düzenlemesi gerekir (KDVK md. 24/c); ihracat bedellerinde ise kur farkı KDV doğurmaz. Yatırımla ilgili dövizli kredilerin kur farkları, yatırım tamamlanana kadar maliyete eklenebilir (VUK md. 280 ve 283). Araç bilgilendirme amaçlıdır.</div>
+<ul class="hm-kaynak"><li>213 sayılı Vergi Usul Kanunu md. 280: yabancı paraların borsa rayici ile değerlemesi; borsa rayici yoksa Hazine ve Maliye Bakanlığınca belirlenen kur (uygulamada TCMB döviz alış kuru)</li><li>VUK md. 281 ve 285: alacak ve borçların değerlemesi</li><li>3065 sayılı KDV Kanunu md. 24/c: vade farkı, fiyat farkı, kur farkı gibi bedel artışlarının KDV matrahına dahil olması</li><li>5520 sayılı Kurumlar Vergisi Kanunu md. 32: oran %25</li><li>Tekdüzen Hesap Planı: 646 Kambiyo Kârları, 656 Kambiyo Zararları</li></ul>
+<!--PDFALT-->
+</section>
+<script>
+(function(){var S=HM.sayi,F=HM.f,el=function(i){return document.getElementById(i)},K=null;
+ var PB=['USD','EUR','GBP','CHF','QAR','AED','SAR','CNY','JPY','RUB'];
+ el('k-dt').value=new Date().toISOString().slice(0,10);
+ function satirEkle(){var tb=el('k-sat'),n=tb.rows.length+1,tr=document.createElement('tr');
+  tr.innerHTML='<td>'+n+'</td><td><select aria-label="'+n+'. satır türü"><option value="a">Alacak / banka / kasa</option><option value="b">Borç / kredi</option></select></td><td><select aria-label="'+n+'. satır döviz cinsi">'+PB.map(function(p){return '<option>'+p+'</option>'}).join('')+'</select></td><td class="sag"><input inputmode="decimal" aria-label="'+n+'. satır döviz tutarı" style="text-align:right;max-width:120px"></td><td class="sag"><input inputmode="decimal" aria-label="'+n+'. satır kayıtlı TL karşılığı" style="text-align:right;max-width:140px"></td><td class="sag"><input inputmode="decimal" aria-label="'+n+'. satır değerleme kuru" placeholder="TCMB" style="text-align:right;max-width:100px"></td><td class="sag deg">–</td><td class="sag fark">–</td>';tb.appendChild(tr)}
+ for(var k=0;k<4;k++)satirEkle();
+ function kur(c){var x=K&&K.kurlar&&K.kurlar[c];x=parseFloat(String(x||'').replace(',','.'));return x>0?x:NaN}
+ function hes(){var gel=0,gid=0,say=0;
+  [].forEach.call(el('k-sat').rows,function(tr){var x=tr.querySelectorAll('input,select'),tur=x[0].value,c=x[1].value,d=S(x[2].value),kt=S(x[3].value),ku=S(x[4].value),dk=isFinite(ku)?ku:kur(c);
+   if(!isFinite(ku)&&isFinite(dk))x[4].placeholder=F(dk,4);
+   var c1=tr.querySelector('.deg'),c2=tr.querySelector('.fark');
+   if(!(d>0&&kt>0&&dk>0)){c1.textContent='–';c2.textContent='–';return}
+   var dg=d*dk,f=tur==='a'?dg-kt:kt-dg;c1.textContent=F(dg);c2.textContent=(f>=0?'+':'')+F(f);c2.style.color=f>=0?'#157A4F':'#B3261E';if(f>=0)gel+=f;else gid-=f;say++});
+  if(!say){['o1','o2','o3','o4'].forEach(function(x){el(x).textContent='–'});['o1a','o2a','o3a','o4a'].forEach(function(x){el(x).textContent=''});return}
+  var net=gel-gid;el('o1').textContent=(net>=0?'+':'')+F(net)+' TL';el('o1a').textContent=net>=0?'net kur farkı geliri':'net kur farkı gideri';
+  el('o2').textContent=F(gel)+' TL';el('o2a').textContent='… / 646 Kambiyo Kârları';el('o3').textContent=F(gid)+' TL';el('o3a').textContent='656 Kambiyo Zararları / …';
+  el('o4').textContent=F(Math.abs(net)*0.25)+' TL';el('o4a').textContent=net>=0?'%25 ek kurumlar vergisi':'%25 vergi tasarrufu'}
+ el('k-ekle').addEventListener('click',function(){satirEkle();hes()});
+ document.querySelector('.hm-kart').addEventListener('input',hes);document.querySelector('.hm-kart').addEventListener('change',hes);
+ el('k-ornek').addEventListener('click',function(){var o=[['a','USD','120.000',''],['a','EUR','80.000',''],['b','USD','200.000',''],['b','EUR','50.000','']];
+  [].forEach.call(el('k-sat').rows,function(tr,i){var x=tr.querySelectorAll('input,select'),r=o[i];if(!r)return;x[0].value=r[0];x[1].value=r[1];x[2].value=r[2];var k=kur(r[1]);x[3].value=isFinite(k)?F(S(r[2])*k*0.97,2):'';x[4].value=''});hes()});
+ el('k-pdf').addEventListener('click',function(){HM.pdf('Kur farkı')});
+ HM.kurlar().then(function(k){K=k;el('k-kur').textContent=K&&K.tarih?'Değerleme kuru boş bırakılan satırlarda TCMB döviz alış kuru kullanılır ('+K.tarih+'). Geçmiş bir tarih için o günün kurunu elle girin.':'TCMB kurları alınamadı; değerleme kurunu elle girin.';hes()});hes();})();
+</script>

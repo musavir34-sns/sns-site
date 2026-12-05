@@ -1,0 +1,56 @@
+<!--META {"yol":"/hesaplama-merkezi/bugunku-gelecekteki-deger/","baslik":"Bugünkü ve gelecekteki değer hesaplama: paranın zaman değeri · SNS İş Dünyası Hesaplama Merkezi","aciklama":"Tek tutarın veya düzenli ödemelerin bugünkü ve gelecekteki değeri; yıllık nominal ve efektif faiz, bileşik dönem sayısı, gereken düzenli ödeme ve hedefe ulaşma süresi."} -->
+<section class="hm">
+<p class="hm-yol"><a href="/hesaplama-merkezi/">Hesaplama Merkezi</a> › <a href="/hesaplama-merkezi/#k-finans">Finans ve yatırım</a> › Bugünkü ve gelecekteki değer</p>
+<!--PDFBASLIK-->
+<p class="hm-ust">Hesaplama Merkezi · Finans</p>
+<h1>Bugünkü ve gelecekteki değer</h1>
+<p class="hm-giris">Bugünkü 1 milyon TL'nin üç yıl sonraki karşılığı ne olur, üç yıl sonra alınacak bir alacağın bugün değeri nedir, bir hedefe ulaşmak için her ay ne kadar ayırmak gerekir? Paranın zaman değerini tek tutar ve düzenli ödemeler için hesaplayın.</p>
+<div class="hm-kart"><div class="hm-ayar">
+<label>Hesap<select id="z-t"><option value="gd">Bugünkü tutarın gelecekteki değeri</option><option value="bd">Gelecekteki tutarın bugünkü değeri</option><option value="agd">Düzenli ödemelerin gelecekteki değeri (birikim)</option><option value="abd">Düzenli ödemelerin bugünkü değeri</option><option value="hdf">Hedefe ulaşmak için gereken düzenli ödeme</option></select></label>
+<label id="z-a-et">Tutar (TL)<input id="z-a" inputmode="decimal" placeholder="1.000.000"></label>
+<label>Yıllık faiz / getiri oranı (%)<input id="z-i" inputmode="decimal" placeholder="35"></label>
+<label>Süre (yıl)<input id="z-n" inputmode="decimal" value="3"></label>
+<label>Bileşik dönem / ödeme sıklığı<select id="z-m"><option value="12">Aylık</option><option value="4">Üç aylık</option><option value="2">Altı aylık</option><option value="1">Yıllık</option></select></label>
+<label>Ödeme zamanı<select id="z-z"><option value="0">Dönem sonunda</option><option value="1">Dönem başında</option></select></label>
+</div>
+<div class="hm-dugmeler"><button type="button" class="hm-btn" id="z-ornek">Örnek veriyle doldur</button></div></div>
+<h2>Sonuç</h2>
+<div class="hm-izgara" aria-live="polite">
+<div class="hm-kutu vurgu"><small id="z-k1">Sonuç</small><b id="o1">–</b><span id="o1a"></span></div>
+<div class="hm-kutu"><small>Efektif yıllık oran</small><b id="o2">–</b><span id="o2a"></span></div>
+<div class="hm-kutu"><small>Toplam faiz / iskonto</small><b id="o3">–</b><span id="o3a"></span></div>
+<div class="hm-kutu"><small>Dönem sayısı ve dönem oranı</small><b id="o4">–</b><span id="o4a"></span></div>
+</div>
+<div class="hm-tablo-kap"><table class="hm-tablo" style="min-width:0"><caption class="sr">Yıllara göre değer</caption><thead><tr><th>Yıl sonu</th><th class="sag">Değer (TL)</th><th class="sag">Yatırılan toplam</th><th class="sag">Birikmiş faiz</th></tr></thead><tbody id="z-tab"></tbody></table></div>
+<div class="hm-dugmeler"><button type="button" class="hm-btn ana" id="z-pdf">PDF olarak kaydet</button></div>
+<h2>Nasıl hesaplanır?</h2>
+<div class="hm-formul"><b>Dönem oranı</b> <code>i = yıllık nominal oran ÷ m</code>, <b>dönem sayısı</b> <code>N = yıl × m</code> (m: yıldaki dönem sayısı)<br><b>Gelecekteki değer</b> <code>GD = BD × (1 + i)<sup>N</sup></code> · <b>Bugünkü değer</b> <code>BD = GD ÷ (1 + i)<sup>N</sup></code><br><b>Düzenli ödemelerin GD'si</b> <code>= ödeme × ((1 + i)<sup>N</sup> − 1) ÷ i</code> · <b>BD'si</b> <code>= ödeme × (1 − (1 + i)<sup>−N</sup>) ÷ i</code>; dönem başı ödemede sonuç <code>(1 + i)</code> ile çarpılır<br><b>Hedef için ödeme</b> <code>= hedef × i ÷ ((1 + i)<sup>N</sup> − 1)</code><br><b>Efektif yıllık oran</b> <code>= (1 + i)<sup>m</sup> − 1</code></div>
+<div class="hm-uyari">Oranın sabit kaldığı, vergi ve masraf olmadığı varsayılır. Mevduatta stopaj, kredide BSMV/KKDF ayrıca dikkate alınmalıdır (bkz. mevduat ve kredi araçları). Enflasyonun etkisi için reel faiz aracını kullanın. Araç bilgilendirme amaçlıdır.</div>
+<ul class="hm-kaynak"><li>Paranın zaman değeri: bileşik faiz, bugünkü değer ve anüite formülleri (finans matematiğinde genel kabul görmüş tanımlar); yasal düzenlemeye dayanmaz</li></ul>
+<!--PDFALT-->
+</section>
+<script>
+(function(){var S=HM.sayi,F=HM.f,el=function(i){return document.getElementById(i)};
+ function v(i,d){var x=S(el(i).value);return isFinite(x)?x:(d==null?NaN:d)}
+ var ET={gd:['Bugünkü tutar (TL)','Gelecekteki değer'],bd:['Gelecekte alınacak tutar (TL)','Bugünkü değer'],agd:['Her dönemki ödeme (TL)','Birikimin gelecekteki değeri'],abd:['Her dönemki ödeme (TL)','Ödemelerin bugünkü değeri'],hdf:['Hedef tutar (TL)','Her dönem ayrılacak tutar']};
+ function hes(){var t=el('z-t').value,a=v('z-a'),y=v('z-i')/100,n=v('z-n',1),m=+el('z-m').value,bas=+el('z-z').value,i=y/m,N=Math.round(n*m),K=Math.pow(1+i,N),d=bas?(1+i):1;
+  el('z-a-et').firstChild.textContent=ET[t][0];el('z-k1').textContent=ET[t][1];
+  if(!(a>0&&isFinite(y)&&N>0)){['o1','o2','o3','o4'].forEach(function(x){el(x).textContent='–'});['o1a','o2a','o3a','o4a'].forEach(function(x){el(x).textContent=''});el('z-tab').innerHTML='';return}
+  var ann=function(k){return i?(Math.pow(1+i,k)-1)/i:k},r,ek,top;
+  if(t==='gd'){r=a*K;top=r-a;ek='bugünkü '+F(a,0)+' TL'}
+  else if(t==='bd'){r=a/K;top=a-r;ek=F(a,0)+' TL '+F(n,1)+' yıl sonra'}
+  else if(t==='agd'){r=a*ann(N)*d;top=r-a*N;ek=N+' ödeme × '+F(a,0)+' TL'}
+  else if(t==='abd'){r=a*(i?(1-Math.pow(1+i,-N))/i:N)*d;top=a*N-r;ek=N+' ödemenin bugünkü toplamı'}
+  else{r=a/(ann(N)*d);top=a-r*N;ek=F(a,0)+' TL hedefe '+N+' dönemde'}
+  el('o1').textContent=F(r)+' TL';el('o1a').textContent=ek;
+  el('o2').textContent='%'+F((Math.pow(1+i,m)-1)*100,2);el('o2a').textContent='nominal yıllık %'+F(y*100,2);
+  el('o3').textContent=F(top)+' TL';el('o3a').textContent=t==='bd'||t==='abd'?'iskonto (zaman maliyeti)':'kazanılan faiz';
+  el('o4').textContent=N+' dönem';el('o4a').textContent='dönem oranı %'+F(i*100,3);
+  var h='';for(var k=1;k<=Math.ceil(n);k++){var NN=Math.min(Math.round(k*m),N),val,yat;
+   if(t==='gd'){val=a*Math.pow(1+i,NN);yat=a}else if(t==='bd'){val=r*Math.pow(1+i,NN);yat=r}else if(t==='agd'){val=a*ann(NN)*d;yat=a*NN}else if(t==='hdf'){val=r*ann(NN)*d;yat=r*NN}else{continue}
+   h+='<tr><td>'+k+'</td><td class="sag">'+F(val,0)+'</td><td class="sag">'+F(yat,0)+'</td><td class="sag">'+F(val-yat,0)+'</td></tr>'}
+  el('z-tab').innerHTML=h||'<tr><td colspan="4" style="color:#666C72">Bu hesap türünde yıllık birikim tablosu yok.</td></tr>'}
+ document.querySelector('.hm-kart').addEventListener('input',hes);document.querySelector('.hm-kart').addEventListener('change',hes);
+ el('z-ornek').addEventListener('click',function(){el('z-t').value='agd';el('z-a').value='50.000';el('z-i').value='35';el('z-n').value='3';el('z-m').value='12';el('z-z').value='0';hes()});
+ el('z-pdf').addEventListener('click',function(){HM.pdf('Bugünkü ve gelecekteki değer')});hes();})();
+</script>
