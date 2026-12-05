@@ -191,3 +191,33 @@ Her senaryo JS motoru, Python ikizi ve (F-2) Excel'de aynı sonucu vermeli.
 8. Güvenlik: URL'den tutarların kaldırılması (N-21)
 
 Her adım ayrı dalda yapılır. Önce yerel test yapılır, sonra kullanıcı onayı alınır ve yayımlanır; değişiklik geçmişine işlenir.
+
+## 12. Ek: 06.12.2026 gece çalışması (Serdar Bey "kaldığımız yerden devam" talimatı)
+
+### 12.1 Açık araştırmalarda ilerleme (Claude ön araştırması; ChatGPT denetimine)
+
+| # | Konu | Bulgu | Kaynak (ikincil, resmî metinle teyit edilecek) | Yeni durum |
+|---|---|---|---|---|
+| 🔎-3 | Damga vergisinin KDV matrahına girişi | İthalat sırasında ödenen damga vergisi KDVK 21/b kapsamında ithalat KDV matrahına dahil. Gümrük idareleri de bunu kontrol ediyor; pişmanlık zammının dahil olup olmadığı ise tartışmalı | GİB özelgesi 11.11.2016, 39044742-010-203918 (menşe şahadetnamesi damga vergisi); DV İç Genelgesi 2013/1'e atıf (Ekonomi Gazetesi); KDV GUT "her türlü vergi, resim, harç ve paylar" | 🔎 → **✅ dahil** (parametre `kdvMatrahina: true`). Pişmanlık zammı kapsam dışı |
+| 🔎-2a | KKDF'nin KDV matrahına girişi | 7846 özelgesinde KKDF, damga ve gümrük vergisiyle birlikte "KDV matrahına dâhil" tutarlar arasında sayılıyor. KDV GUT'taki "destekleme ve fiyat istikrar fonu … katılma payları gibi ödemeler" ifadesiyle de tutarlı | GİB özelgesi (alomaliye, 16.02.2026); KDV GUT ithalatta matrah | **✅ dahil** (resmî özelge metni ChatGPT teyidine) |
+| 🔎-2b | KKDF matrahı (fatura bedeli mi, CIF mi) ve kur | Netleşmedi. KPMG/vergidegundem GS043 dövizli faturanın TL ödenmesi hâlinde kıymet, KDV matrahı ve KKDF tereddüdünü ele alıyor; tam metin okunmadı | KKDF 6 Sıra No.lu Tebliğ md. 2; 2017/20 Genelge (GS043 içinde) | 🔎 kalır; KKDF yalnız "kesinleşmemiş tahmin" olarak gösterilir (C-3) |
+| 🔎-2c | Peşin ödemede KKDF | Mal bedeli gümrük yükümlülüğünün başladığı tarihten önce transfer edilmiş ve bu, transfer bildirim formu veya banka yazısıyla tevsik edilmişse KKDF doğmuyor; tevsik edilemeyen tutar kesintiye tabi | GİB özelgeleri (Lexpera 70903105-165-01-02-E-97610); muhasebetr | Paketle uyumlu; N-15'e "tevsik" bayrağı eklenir |
+| 🔎-7 | 7846 kapsamı | RG 24.11.2023, 32379. Kapsam: gözetim uygulaması (gözetim kıymeti farkı) ile korunma önlemi ve haksız rekabet önlemleri nedeniyle ödenen tutarlar, bunlara bağlı vergi, resim, harç ve paylar ve bunlardan doğan KDV. 2.600.000 TL, 57 Seri No.lu KDV GUT ve KDV Sirküleri/71'deki bildirim veya Özel Amaçlı YMM Raporu sınırı (C-7 doğrulandı). "İthalat bedeli"nin toplam ithalat mı yoksa yalnız kapsamdaki ithalat mı olduğu tartışmalı | EY, Andersen, alomaliye (KDV Sirküleri/71, 27.07.2026) | Kapsam ✅; ilave gümrük vergisinin (İGV) tek başına kapsama girip girmediği 🔎 (yalnız korunma önlemi niteliğindeyse) |
+| 🔎-4 | GY md. 57 | Gümrük Yönetmeliği'nin kıymet kısmı md. 43–57; kur hükmünün yönetmelikteki yeri teyit edilemedi. Kanun hükmü (GK md. 30) yeterli | — | 🔎 kalır, düşük öncelik |
+
+### 12.2 Regresyon altyapısı (plan §11 adım 3'ün hazırlığı; canlı motora dokunulmadı)
+
+Dal: `taslak/ithalat-2.0-regresyon` (ana dala alınmadı). Canlı sayfa ve motor değişmedi.
+
+| Dosya | İşlev |
+|---|---|
+| `araclar/ithalat_vektorler.json` | Ortak test vektörleri: `regresyon` R-01…R-05 (korunacak davranış) ve `bilinen_hatali` H-15, H-16a–e (bugünkü davranış belgelenir, kilitlenmez; 2.0'da değişecek) |
+| `araclar/ithalat_ikiz.py` | Bugünkü motorun Python ikizi. Sayfadaki JS ile satır satır aynı formüller ve `HM.sayi` taklidi. Vektörleri bağımsız hesaplar |
+| `araclar/ithalat_regresyon.js` | Aynı vektörleri yerel sitedeki araca girer (R-01…R-07); `#cif` aktarımı ve kâr marjı bağlantısı dahil |
+
+**Sonuç (06.12.2026):**
+- Python ikizi: R-01…R-05 ve H-15/16 vektörlerinin tamamı tamam.
+- Playwright: R-01…R-07'nin tamamı tamam.
+- Gece boyunca site derlemesinde izlenen dosyalarda değişiklik olmadı.
+
+F-2 (JS = Python = Excel) için Excel ayağı, 2.0 motoru yazılırken eklenecek.
