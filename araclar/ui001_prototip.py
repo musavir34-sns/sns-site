@@ -337,6 +337,7 @@ def veri_kopru(t):
              % (json.dumps(KUR, ensure_ascii=False), json.dumps(DUY, ensure_ascii=False)))
     t = t.replace("fetch('/kurlar.json'", "__f('/kurlar.json'").replace("fetch('/duyurular.json'", "__f('/duyurular.json'")
     t = re.sub(r"navigator\.serviceWorker[^;]*;", "", t)
+    t = re.sub(r"<script>(?:(?!</script>).)*(?:tracker\.metricool|cloudflareinsights)(?:(?!</script>).)*</script>", "", t, flags=re.S)  # ölçüm betikleri prototipte yok
     return t.replace("<body>", "<body>" + kopru, 1)
 
 
