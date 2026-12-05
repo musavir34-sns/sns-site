@@ -1,0 +1,46 @@
+<!--META {"yol": "/hesaplama-merkezi/tapu-harci/", "baslik": "Tapu harcı hesaplama 2026: alıcı ve satıcı payı, emlak vergisi değeri, döner sermaye · SNS İş Dünyası Hesaplama Merkezi", "aciklama": "Tapu harcı 2026: emlak vergisi değerinden az olmamak üzere bedel üzerinden alıcı ve satıcıdan binde 20; toplam harç ve döner sermaye."} -->
+<section class="hm">
+<p class="hm-yol"><a href="/hesaplama-merkezi/">Hesaplama Merkezi</a> › <a href="/hesaplama-merkezi/#k-gayrimenkul">Gayrimenkul ve araç</a> › Tapu harcı</p>
+<!--PDFBASLIK-->
+<p class="hm-ust">Hesaplama Merkezi · Gayrimenkul ve araç</p>
+<h1>Tapu harcı hesaplama</h1>
+<p class="hm-giris">Satış yoluyla devirde tapu harcı alıcı ve satıcıdan ayrı ayrı alınır. Matrah, tapuda beyan edilen bedeldir ama emlak vergisi değerinden düşük olamaz. Bedeli ve emlak vergisi değerini girin; iki tarafın payını, toplam harcı ve tapu müdürlüğüne ödenecek tutarı görün.</p>
+<div class="hm-kart"><div class="hm-ayar">
+<label>Beyan edilecek satış bedeli (TL)<input id="t-b" inputmode="decimal" placeholder="0,00"></label>
+<label>Emlak vergisi değeri (TL)<input id="t-e" inputmode="decimal" placeholder="belediyeden öğrenin"></label>
+<label>Harç oranı, her taraf için (binde)<input id="t-o" inputmode="decimal" value="20"></label>
+<label>Harcı kim ödeyecek<select id="t-k"><option value="k">Kanuni dağılım: her taraf kendi payını</option><option value="a">Tamamını alıcı üstlenir</option><option value="s">Tamamını satıcı üstlenir</option></select></label>
+<label>Döner sermaye ücreti (TL)<input id="t-d" inputmode="decimal" placeholder="tapu müdürlüğüne göre"></label>
+<label>Taşınmaz adedi<input id="t-n" inputmode="numeric" value="1"></label>
+</div>
+<p class="hm-not" id="t-not"></p>
+<div class="hm-dugmeler"><button type="button" class="hm-btn" id="t-ornek">Örnek veriyle doldur</button></div></div>
+<h2>Sonuç</h2>
+<div class="hm-izgara" aria-live="polite">
+<div class="hm-kutu vurgu"><small>Toplam tapu harcı</small><b id="r-top">–</b><span id="r-top-alt"></span></div>
+<div class="hm-kutu"><small>Alıcının ödeyeceği</small><b id="r-a">–</b><span id="r-a-alt"></span></div>
+<div class="hm-kutu"><small>Satıcının ödeyeceği</small><b id="r-s">–</b><span id="r-s-alt"></span></div>
+<div class="hm-kutu"><small>Harca esas matrah</small><b id="r-m">–</b><span id="r-m-alt"></span></div>
+</div>
+<div class="hm-dugmeler"><button type="button" class="hm-btn ana" id="t-pdf">PDF olarak kaydet</button></div>
+<h2>Nasıl hesaplanır?</h2>
+<div class="hm-formul"><b>Matrah</b> <code>= en yüksek(beyan edilen satış bedeli, emlak vergisi değeri)</code><br><b>Alıcı harcı</b> <code>= matrah × binde 20</code>; <b>satıcı harcı</b> <code>= matrah × binde 20</code>; toplam yük <code>binde 40 (%4)</code><br><b>Tapu müdürlüğüne ödenecek</b> <code>= alıcı harcı + satıcı harcı + döner sermaye ücreti</code></div>
+<div class="hm-uyari">Bedelin gerçeğe aykırı düşük beyanı, eksik harcın vergi ziyaı cezası ve gecikme faiziyle birlikte hem alıcıdan hem satıcıdan alınmasına yol açar; gerçek bedelin beyanı satıcının değer artış kazancı hesabını da etkiler. 2026'da emlak vergisi değerleri belirgin biçimde arttığından alt sınır yükselmiştir; değeri taşınmazın bulunduğu belediyeden teyit edin. Döner sermaye ücreti il ve taşınmaz türüne göre değişir; tutarı tapu müdürlüğü randevusunda veya Web Tapu'da görürsünüz; araç bu ücreti, uygulamadaki yaygın teamüle göre alıcının payına ekler. Harcı taraflar sözleşmeyle farklı paylaşabilir ama idare karşısında her taraf kendi payından sorumludur. Şirketler, taşınmaz alımında ödedikleri tapu harcını maliyete ekleyebilir veya doğrudan gider yazabilir. Bağış, miras, ipotek ve kat irtifakı gibi işlemlerin harcı farklıdır. Araç bilgilendirme amaçlıdır.</div>
+<ul class="hm-kaynak"><li>492 sayılı Harçlar Kanunu md. 57 ve 63 (matrah: emlak vergisi değerinden az olmamak üzere beyan edilen devir bedeli) ve (4) sayılı tarife 20/a (satışta devir alan ve devreden için ayrı ayrı binde 20)</li><li>1319 sayılı Emlak Vergisi Kanunu md. 29 (emlak vergisi değeri)</li><li>213 sayılı Vergi Usul Kanunu md. 270 (gayrimenkul iktisabında ödenen harçların maliyete eklenmesi veya gider yazılması)</li></ul>
+<!--PDFALT-->
+</section>
+<script>
+(function(){var S=HM.sayi,F=HM.f,el=function(i){return document.getElementById(i)};
+ function hes(){var b=S(el('t-b').value),e=S(el('t-e').value),o=S(el('t-o').value)/1000,k=el('t-k').value,d=S(el('t-d').value),n=Math.max(1,Math.round(S(el('t-n').value)||1));
+  if(!isFinite(d))d=0;if(!isFinite(e))e=0;if(!(o>=0))o=0.02;
+  if(!(b>0||e>0)){['r-top','r-a','r-s','r-m'].forEach(function(x){el(x).textContent='–'});['r-top-alt','r-a-alt','r-s-alt','r-m-alt'].forEach(function(x){el(x).textContent=''});el('t-not').textContent='';return}
+  var m=Math.max(b||0,e),h=m*o,top=2*h,dt=d*n,ha=k==='a'?top:(k==='s'?0:h),hs=k==='s'?top:(k==='a'?0:h);
+  el('t-not').textContent=e>b&&b>0?'Beyan edilen bedel emlak vergisi değerinin altında: harç emlak vergisi değeri üzerinden hesaplanır.':(e>0&&b>0?'Beyan edilen bedel emlak vergisi değerinin üzerinde: harç beyan edilen bedel üzerinden hesaplanır.':'');
+  el('r-top').textContent=F(top);el('r-top-alt').textContent='matrahın %'+F(o*2*100,1)+'\'i · döner sermaye dahil '+F(top+dt);
+  el('r-a').textContent=F(ha+dt);el('r-a-alt').textContent='harç '+F(ha)+(dt>0?' + döner sermaye '+F(dt):'');
+  el('r-s').textContent=F(hs);el('r-s-alt').textContent=k==='k'?'kendi payı':(k==='s'?'alıcının payı dahil':'alıcı üstlendi');
+  el('r-m').textContent=F(m);el('r-m-alt').textContent=m===e&&e>(b||0)?'emlak vergisi değeri esas alındı':'beyan edilen bedel'}
+ document.querySelector('.hm-kart').addEventListener('input',hes);document.querySelector('.hm-kart').addEventListener('change',hes);
+ el('t-ornek').addEventListener('click',function(){el('t-b').value='5.000.000';el('t-e').value='3.200.000';el('t-o').value='20';el('t-k').value='k';el('t-d').value='';el('t-n').value='1';hes()});
+ el('t-pdf').addEventListener('click',function(){HM.pdf('Tapu harcı hesaplama')});hes();})();
+</script>

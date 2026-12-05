@@ -1,0 +1,69 @@
+<!--META {"yol": "/hesaplama-merkezi/binek-arac-gider-kisitlamasi/", "baslik": "Binek araç gider kısıtlaması hesaplama 2026: kira sınırı, ÖTV-KDV, amortisman ve %70 kuralı · SNS İş Dünyası Hesaplama Merkezi", "aciklama": "Binek araç gider kısıtlaması 2026: 46.000 TL kira, 1.200.000 TL ÖTV+KDV, amortisman sınırları, kıst amortisman ve %70 kuralıyla KKEG."} -->
+<section class="hm">
+<p class="hm-yol"><a href="/hesaplama-merkezi/">Hesaplama Merkezi</a> › <a href="/hesaplama-merkezi/#k-gayrimenkul">Gayrimenkul ve araç</a> › Binek araç gider kısıtlaması</p>
+<!--PDFBASLIK-->
+<p class="hm-ust">Hesaplama Merkezi · Gayrimenkul ve araç</p>
+<h1>Binek araç gider kısıtlaması</h1>
+<p class="hm-giris">Şirketin kullandığı binek otomobilin giderleri sınırsız indirilemez. Aracınız kiralıksa kirayı, satın alındıysa bedeli, vergileri ve edinme ayını girin; yıl yıl gider yazılabilecek tutarı, kanunen kabul edilmeyen gideri ve vergi etkisini görün. Alım ile kiralamayı karşılaştırmak için <a href="/hesaplama-merkezi/arac-al-kirala/">araç al mı, kirala mı aracını</a> kullanın.</p>
+<div class="hm-kart"><div class="hm-ayar">
+<label>Edinme şekli<select id="b-s"><option value="al">Satın alındı (2026'da)</option><option value="ki">Kiralandı</option></select></label>
+<label class="b-ki">Aylık kira, KDV hariç (TL)<input id="b-k" inputmode="decimal" placeholder="0,00"></label>
+<label class="b-ki">Yıl içinde kiralanan ay<input id="b-ka" inputmode="numeric" value="12"></label>
+<label class="b-al">Araç bedeli, ÖTV ve KDV hariç (TL)<input id="b-b" inputmode="decimal" placeholder="0,00"></label>
+<label class="b-al">ÖTV tutarı (TL)<input id="b-o" inputmode="decimal" placeholder="0,00"></label>
+<label class="b-al">KDV tutarı (TL)<input id="b-kdv" inputmode="decimal" placeholder="0,00"></label>
+<label class="b-al">ÖTV ve KDV<select id="b-m"><option value="g">İlk yıl gider yazılır</option><option value="m">Maliyete eklenir</option></select></label>
+<label class="b-al">Edinme ayı<select id="b-ay"><option value="1">Ocak</option><option value="2">Şubat</option><option value="3">Mart</option><option value="4">Nisan</option><option value="5">Mayıs</option><option value="6">Haziran</option><option value="7">Temmuz</option><option value="8">Ağustos</option><option value="9">Eylül</option><option value="10">Ekim</option><option value="11">Kasım</option><option value="12">Aralık</option></select></label>
+<label>Yıllık işletme giderleri: yakıt, bakım, sigorta, otopark vb., KDV hariç (TL)<input id="b-g" inputmode="decimal" placeholder="0,00"></label>
+<label>Binek araç motorlu taşıtlar vergisi (TL)<input id="b-mtv" inputmode="decimal" placeholder="0,00"></label>
+<label>Vergi oranı (%)<input id="b-v" inputmode="decimal" value="25"></label>
+</div>
+<p class="hm-not">2026 sınırları: aylık kira 46.000 TL, gider yazılabilecek ÖTV+KDV toplamı 1.200.000 TL, amortismana esas bedel ÖTV ve KDV gider yazılırsa 1.380.000 TL, maliyete eklenirse 2.600.000 TL. Sınırlar aracın edinildiği yılın tutarlarıdır.</p>
+<div class="hm-dugmeler"><button type="button" class="hm-btn" id="b-ornek">Örnek veriyle doldur</button></div></div>
+<h2>Sonuç (ilk yıl)</h2>
+<div class="hm-izgara" aria-live="polite">
+<div class="hm-kutu vurgu"><small>Kanunen kabul edilmeyen gider</small><b id="r-kk">–</b><span id="r-kk-alt"></span></div>
+<div class="hm-kutu"><small>Gider yazılabilen</small><b id="r-gy">–</b><span id="r-gy-alt"></span></div>
+<div class="hm-kutu"><small>Vergi etkisi</small><b id="r-v">–</b><span id="r-v-alt"></span></div>
+<div class="hm-kutu"><small>Kısıtlama oranı</small><b id="r-o">–</b><span id="r-o-alt"></span></div>
+</div>
+<h2>Kalem kalem</h2>
+<div class="hm-tablo-kap"><table class="hm-tablo" style="min-width:0"><caption class="sr">Binek araç giderleri ve kısıtlama</caption><thead><tr><th>Kalem</th><th class="sag">Toplam</th><th class="sag">Gider yazılan</th><th class="sag">KKEG</th></tr></thead><tbody id="b-tab"></tbody></table></div>
+<div class="b-al"><h2>Amortisman planı</h2>
+<div class="hm-tablo-kap"><table class="hm-tablo" style="min-width:0"><caption class="sr">Yıllara göre amortisman</caption><thead><tr><th>Yıl</th><th class="sag">Amortisman</th><th class="sag">Gider yazılan</th><th class="sag">KKEG</th></tr></thead><tbody id="b-am"></tbody></table></div></div>
+<div class="hm-dugmeler"><button type="button" class="hm-btn ana" id="b-pdf">PDF olarak kaydet</button></div>
+<h2>Nasıl hesaplanır?</h2>
+<div class="hm-formul"><b>Kira</b> <code>gider = en az(aylık kira, 46.000) × ay</code>; aşan kira ve ona ait KDV kanunen kabul edilmeyen giderdir; kiraya %70 kuralı uygulanmaz<br><b>ÖTV ve KDV, gider seçeneği</b> <code>ilk yıl gider = en az(ÖTV + KDV, 1.200.000)</code>, aşan kısım KKEG<br><b>Amortisman</b> faydalı ömür 5 yıl, yıllık %20; ilk yıl kıst: <code>yıllık × (13 − edinme ayı) ÷ 12</code>, kalan kısım 6. yılda<br><b>Gider yazılabilen amortisman</b> <code>= amortisman × en az(1, sınır ÷ amortismana esas bedel)</code>; sınır vergiler gider yazıldıysa 1.380.000, maliyete eklendiyse 2.600.000 TL<br><b>İşletme giderleri</b> <code>en fazla %70'i gider</code>; <b>binek araç MTV'si</b> tamamı KKEG</div>
+<div class="hm-uyari">Kısıtlamalar; faaliyeti binek otomobil kiralamak veya çeşitli şekillerde işletmek olanlar ile bu araçları kiraya verenlerde uygulanmaz. Binek otomobil alışında ödenen KDV, bu işletmeler dışında indirilemez; bu nedenle araç KDV'yi ÖTV ile birlikte gider veya maliyet unsuru sayar. Kredi faizinin aktifleştirme sonrası kısmı işletme gideri gibi %70 kuralına tabidir. Kısıtlanan giderlere ait KDV'nin indirimi konusunda özelgeleri takip edin. İkinci el alımda ÖTV ve KDV maliyete eklenmiş gibi 2.600.000 TL sınırı uygulanır. Araç bilgilendirme amaçlıdır.</div>
+<ul class="hm-kaynak"><li>193 sayılı Gelir Vergisi Kanunu md. 40/1, 40/5, 40/7 ve 68/4-5-7; 5520 sayılı Kurumlar Vergisi Kanunu md. 8 ve 11: binek otomobil kira, gider, ÖTV-KDV ve amortisman sınırları, %70 kuralı</li><li>332 Seri No.lu Gelir Vergisi Genel Tebliği (RG 31.12.2025): 2026 için aylık kira 46.000 TL, ÖTV+KDV 1.200.000 TL, amortisman 1.380.000 / 2.600.000 TL; 311 Seri No.lu GV Genel Tebliği (uygulama esasları)</li><li>213 sayılı Vergi Usul Kanunu md. 320 (binek otomobillerde kıst amortisman) ve 333 Sıra No.lu VUK Genel Tebliği (faydalı ömür 5 yıl); 3065 sayılı KDV Kanunu md. 30/b ve 30/d</li><li>Binek otomobil motorlu taşıtlar vergisinin gider yazılamaması: GVK md. 41 ve KVK md. 11 (6745 sayılı Kanunla)</li></ul>
+<!--PDFALT-->
+</section>
+<script>
+(function(){var S=HM.sayi,F=HM.f,el=function(i){return document.getElementById(i)};
+ var KIRA=46000,OKG=1200000,AL1=1380000,AL2=2600000,KS=0.70,KDV=0.20;
+ function v(i,d){var x=S(el(i).value);return isFinite(x)?x:d}
+ function satir(a,t,g,k,kal){return '<tr'+(kal?' style="font-weight:700"':'')+'><td>'+a+'</td><td class="sag">'+F(t)+'</td><td class="sag">'+F(g)+'</td><td class="sag">'+F(k)+'</td></tr>'}
+ function hes(){var s=el('b-s').value,g=Math.max(0,v('b-g',0)),mtv=Math.max(0,v('b-mtv',0)),vo=v('b-v',25)/100;
+  document.querySelectorAll('.b-ki').forEach(function(x){x.style.display=s==='ki'?'':'none'});document.querySelectorAll('.b-al').forEach(function(x){x.style.display=s==='al'?'':'none'});
+  var bos=function(){['r-kk','r-gy','r-v','r-o'].forEach(function(x){el(x).textContent='–'});['r-kk-alt','r-gy-alt','r-v-alt','r-o-alt'].forEach(function(x){el(x).textContent=''});el('b-tab').innerHTML='<tr><td colspan="4" style="color:#666C72">Tutarlar girildiğinde döküm oluşur.</td></tr>';el('b-am').innerHTML=''};
+  var h='',T=0,G=0,K=0;
+  if(s==='ki'){var k=v('b-k',NaN),ay=Math.min(12,Math.max(0,Math.round(v('b-ka',12))));if(!(k>0&&ay>0))return bos();
+   var kt=k*ay,kg=Math.min(k,KIRA)*ay,kk=kt-kg,kdvk=kk*KDV;h+=satir('Kira ('+ay+' ay)',kt,kg,kk)+satir('Sınırı aşan kiraya ait KDV',kdvk,0,kdvk);T+=kt+kdvk;G+=kg;K+=kk+kdvk;el('b-am').innerHTML=''}
+  else{var b=v('b-b',NaN),o=Math.max(0,v('b-o',0)),kd=Math.max(0,v('b-kdv',0)),m=el('b-m').value,ayi=+el('b-ay').value;if(!(b>0))return bos();
+   var vg=o+kd,esas=m==='g'?b:b+vg,sin=m==='g'?AL1:AL2,oran=Math.min(1,sin/esas),yil=esas*0.20,ilk=yil*(13-ayi)/12,am='';
+   if(m==='g'){var vgg=Math.min(vg,OKG);h+=satir('ÖTV + KDV (ilk yıl)',vg,vgg,vg-vgg);T+=vg;G+=vgg;K+=vg-vgg}
+   var kalan=esas,ys=[];for(var y=1;y<=6&&kalan>0.005;y++){var a=y===1?ilk:Math.min(yil,kalan);if(y===6)a=kalan;ys.push(a);kalan-=a}
+   ys.forEach(function(a,i){am+=satir((2026+i)+(i===0&&ayi>1?' (kıst)':''),a,a*oran,a*(1-oran))});
+   el('b-am').innerHTML=am+satir('Toplam',esas,esas*oran,esas*(1-oran),1);
+   h+=satir('Amortisman (ilk yıl'+(ayi>1?', kıst':'')+')',ys[0],ys[0]*oran,ys[0]*(1-oran));T+=ys[0];G+=ys[0]*oran;K+=ys[0]*(1-oran)}
+  if(g>0){h+=satir('İşletme giderleri',g,g*KS,g*(1-KS));T+=g;G+=g*KS;K+=g*(1-KS)}
+  if(mtv>0){h+=satir('Motorlu taşıtlar vergisi',mtv,0,mtv);T+=mtv;K+=mtv}
+  el('b-tab').innerHTML=h+satir('Toplam',T,G,K,1);
+  el('r-kk').textContent=F(K);el('r-kk-alt').textContent='matraha eklenecek tutar';
+  el('r-gy').textContent=F(G);el('r-gy-alt').textContent='toplam '+F(T)+' içinden';
+  el('r-v').textContent=F(K*vo);el('r-v-alt').textContent='KKEG nedeniyle %'+F(vo*100,0)+' oranla ek vergi';
+  el('r-o').textContent=T>0?'%'+F(K/T*100,1):'–';el('r-o-alt').textContent='giderlerin indirilemeyen payı'}
+ document.querySelector('.hm-kart').addEventListener('input',hes);document.querySelector('.hm-kart').addEventListener('change',hes);
+ el('b-ornek').addEventListener('click',function(){el('b-s').value='al';el('b-b').value='2.000.000';el('b-o').value='1.600.000';el('b-kdv').value='720.000';el('b-m').value='g';el('b-ay').value='1';el('b-g').value='300.000';el('b-mtv').value='';el('b-v').value='25';hes()});
+ el('b-pdf').addEventListener('click',function(){HM.pdf('Binek araç gider kısıtlaması')});hes();})();
+</script>

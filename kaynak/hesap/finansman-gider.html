@@ -1,0 +1,46 @@
+<!--META {"yol": "/hesaplama-merkezi/finansman-gider-kisitlamasi/", "baslik": "Finansman gider kısıtlaması hesaplama (KVK 11/1-i, %10 KKEG) · SNS İş Dünyası Hesaplama Merkezi", "aciklama": "Finansman gider kısıtlaması: öz kaynağı aşan borca isabet eden faiz ve kur farkının %10'u KKEG; vergi etkisi ve gereken öz kaynak."} -->
+<section class="hm">
+<p class="hm-yol"><a href="/hesaplama-merkezi/">Hesaplama Merkezi</a> › <a href="/hesaplama-merkezi/#k-vergi">Vergi ve muhasebe</a> › Finansman gider kısıtlaması</p>
+<!--PDFBASLIK-->
+<p class="hm-ust">Hesaplama Merkezi · Vergi ve muhasebe</p>
+<h1>Finansman gider kısıtlaması</h1>
+<p class="hm-giris">Borçları öz kaynaklarından fazla olan şirket, aşan borca isabet eden finansman giderlerinin %10'unu vergi matrahına geri ekler. Bilanço tutarlarını ve dönemin finansman giderlerini girin; kanunen kabul edilmeyen gideri, vergi etkisini ve kısıtlamadan çıkmak için gereken öz kaynak artışını görün.</p>
+<div class="hm-kart"><div class="hm-ayar">
+<label>Yabancı kaynaklar toplamı: kısa + uzun vadeli borçlar (TL)<input id="f-y" inputmode="decimal" placeholder="0,00"></label>
+<label>Öz kaynaklar (TL, ±)<input id="f-o" inputmode="decimal" placeholder="0,00"></label>
+<label>Dönemin finansman giderleri: faiz, kur farkı, komisyon vb. (TL)<input id="f-g" inputmode="decimal" placeholder="0,00"></label>
+<label>Bunlardan maliyete eklenen veya örtülü sermaye nedeniyle zaten KKEG yazılan (TL)<input id="f-h" inputmode="decimal" placeholder="0,00"></label>
+<label>Kısıtlama oranı (%)<input id="f-r" inputmode="decimal" value="10"></label>
+<label>Kurumlar vergisi oranı (%)<input id="f-k" inputmode="decimal" value="25"></label>
+</div>
+<p class="hm-not">Karşılaştırma, vergi ve diğer yasal yükümlülükler hesaplanmadan önceki VUK bilançosuna göre yapılır. Kredi kuruluşları, finansal kuruluşlar, finansal kiralama, faktoring ve finansman şirketleri kapsam dışıdır.</p>
+<div class="hm-dugmeler"><button type="button" class="hm-btn" id="f-ornek">Örnek veriyle doldur</button></div></div>
+<h2>Sonuç</h2>
+<div class="hm-izgara" aria-live="polite">
+<div class="hm-kutu vurgu"><small>Kanunen kabul edilmeyen gider</small><b id="r-kk">–</b><span id="r-kk-alt"></span></div>
+<div class="hm-kutu"><small>Vergi etkisi</small><b id="r-v">–</b><span id="r-v-alt"></span></div>
+<div class="hm-kutu"><small>Kısıtlamaya tabi gider</small><b id="r-t">–</b><span id="r-t-alt"></span></div>
+<div class="hm-kutu"><small>Kısıtlamadan çıkmak için</small><b id="r-c">–</b><span id="r-c-alt"></span></div>
+</div>
+<div class="hm-dugmeler"><button type="button" class="hm-btn ana" id="f-pdf">PDF olarak kaydet</button></div>
+<h2>Nasıl hesaplanır?</h2>
+<div class="hm-formul"><b>Aşan kısım</b> <code>= yabancı kaynaklar − öz kaynaklar</code>; öz kaynak sıfır veya negatifse yabancı kaynakların tamamı aşan kısımdır<br><b>Aşan kısım oranı</b> <code>= aşan kısım ÷ yabancı kaynaklar</code><br><b>Kısıtlamaya tabi gider</b> <code>= (finansman giderleri − maliyete eklenen ve örtülü sermaye kısmı) × aşan kısım oranı</code><br><b>Kanunen kabul edilmeyen gider</b> <code>= kısıtlamaya tabi gider × %10</code><br><b>Kısıtlamadan çıkmak için</b> öz kaynak en az yabancı kaynak kadar olmalı: gereken artış <code>= aşan kısım</code>; nakit sermaye artırımı borç kapatmada kullanılırsa <code>= aşan kısım ÷ 2</code></div>
+<div class="hm-uyari">Finansman giderine faiz, komisyon, vade farkı, kâr payı, kur farkı ve benzeri adlar altında yapılan tüm gider ve maliyet unsurları girer; yatırım maliyetine eklenen kısım kısıtlamaya tabi değildir. Finansman gelirleriyle netleştirme ve kur farklarının kapsamı tebliğdeki koşullara bağlıdır; idare ticari borçlara ve alınan avanslara ilişkin kur farklarını da kapsamda görmektedir. Kısıtlama geçici vergi dönemlerinde de uygulanır. Hesaplanan tutar beyannamede kanunen kabul edilmeyen gider olarak matraha eklenir ve ayrıca kâr dağıtımı sayılmaz. Araç bilgilendirme amaçlıdır.</div>
+<ul class="hm-kaynak"><li>5520 sayılı Kurumlar Vergisi Kanunu md. 11/1-i; 193 sayılı Gelir Vergisi Kanunu md. 41/1-9: yabancı kaynakları öz kaynaklarını aşan işletmelerde finansman gider kısıtlaması</li><li>3490 sayılı Cumhurbaşkanı Kararı: kısıtlama oranı %10 (1.1.2021'den itibaren)</li><li>1 Seri No.lu Kurumlar Vergisi Genel Tebliği bölüm 11.13 (18 Seri No.lu Tebliğle eklenen uygulama esasları); GİB özelgeleri: karşılaştırmada vergi öncesi bilanço esas alınır</li></ul>
+<!--PDFALT-->
+</section>
+<script>
+(function(){var S=HM.sayi,F=HM.f,el=function(i){return document.getElementById(i)};
+ function v(i,d){var x=S(el(i).value);return isFinite(x)?x:d}
+ function hes(){var y=v('f-y',NaN),o=v('f-o',NaN),g=v('f-g',NaN),h=Math.max(0,v('f-h',0)),r=v('f-r',10)/100,k=v('f-k',25)/100;
+  var bos=function(){['r-kk','r-v','r-t','r-c'].forEach(function(x){el(x).textContent='–'});['r-kk-alt','r-v-alt','r-t-alt','r-c-alt'].forEach(function(x){el(x).textContent=''})};
+  if(!(y>0&&isFinite(o)&&g>=0))return bos();
+  var as=o<=0?y:Math.max(0,y-o),or=as/y,gg=Math.max(0,g-h),t=gg*or,kk=t*r,ve=kk*k;
+  el('r-kk').textContent=F(kk);el('r-kk-alt').textContent=as>0?'matraha eklenecek tutar':'yabancı kaynak öz kaynağı aşmıyor: kısıtlama yok';
+  el('r-v').textContent=F(ve);el('r-v-alt').textContent='%'+F(k*100,0)+' vergi oranıyla ek vergi';
+  el('r-t').textContent=F(t);el('r-t-alt').textContent='aşan kısım oranı %'+F(or*100,2)+(o<=0?' (öz kaynak sıfır veya negatif)':'');
+  if(as>0){el('r-c').textContent=F(o<=0?y-o:as);el('r-c-alt').textContent=o<=0?'öz kaynak artışı gerekir':'öz kaynak artışı; nakit artırımla borç kapatılırsa '+F(as/2)}else{el('r-c').textContent='–';el('r-c-alt').textContent='kapsam dışı'}}
+ document.querySelector('.hm-kart').addEventListener('input',hes);
+ el('f-ornek').addEventListener('click',function(){el('f-y').value='20.000.000';el('f-o').value='8.000.000';el('f-g').value='4.000.000';el('f-h').value='';el('f-r').value='10';el('f-k').value='25';hes()});
+ el('f-pdf').addEventListener('click',function(){HM.pdf('Finansman gider kısıtlaması')});hes();})();
+</script>

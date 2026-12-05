@@ -30,7 +30,7 @@ Son güncelleme: 05.12.2026. Durum işaretleri: ✅ tamamlandı · 🔄 sürüyo
 Her araç: formül + mevzuat kaynağı + örnek veri + masaüstü/telefon testi + katalog; HESAPLAMA-TESTLERI.md yenilenir.
 - **Paket 1 · Finansman** ✅ (05.12.2026): Leasing mi kredi mi? · Faktoring maliyeti · Çek ve senet iskontosu / yıl sonu reeskont · Başa baş noktası
 - **Paket 2 · Finans** ✅ (05.12.2026): İşletme sermayesi ihtiyacı · Mevduat net getirisi (stopaj) · Reel faiz · Yatırım geri dönüş süresi (NBD, İVO) · Bugünkü ve gelecekteki değer · Kur farkı (dövizli borç/alacak, VUK 280) · Kredi erken kapama
-- **Paket 3 · Vergi** ⏳: Kurumlar vergisi (indirim ve istisnalarla) · Asgari kurumlar vergisi · Gecikme zammı, gecikme faizi ve pişmanlık zammı (tarih bazlı) · Serbest meslek makbuzu · Tapu harcı · Finansman gideri kısıtlaması · Örtülü sermaye · Hizmet ihracatı vergi avantajı · Binek araç gider kısıtlaması · Ecrimisil
+- **Paket 3 · Vergi** ✅ (05.12.2026): Kurumlar vergisi (indirimli oranlar, asgari kurumlar vergisi ve mahsup tek araçta; ayrı AKV aracı gerçek vergi yükü aracıyla mükerrer olacağından açılmadı) · Gecikme zammı, gecikme faizi ve pişmanlık zammı (tarih bazlı) · Serbest meslek makbuzu · Tapu harcı · Finansman gider kısıtlaması · Örtülü sermaye · Hizmet ihracatı kazanç indirimi · Binek araç gider kısıtlaması · Ecrimisil ertelendi (bkz. bölüm 5)
 - **Paket 4 · Personel** ⏳: İşveren toplam personel maliyeti (teşvikli) · 12 aylık net maaş tablosu · Fazla mesai · SGK teşvik karşılaştırması · Yemek ve yol yardımı · İşe iade tazminatı
 - **Paket 5 · Dış ticaret** ⏳: İhracat satış fiyatı ve kârlılık analizi · İhracat KDV iadesi tahmini · Akreditif maliyeti · İhracat finansmanı (reeskont kredisi / ticari kredi) · Demuraj ve detention
 - Listede olup sitede zaten bulunanlar: nakit akış, şirket değerleme, finansal oran, şahıs/limited, kâr dağıtımı, kira, değer artış, amortisman (azalan bakiyeler dahil), vergi borcu taksitlendirme, yıllık izin (kullanılmayan izin ücreti dahil), işsizlik maaşı, huzur hakkı, şirketten para çekme (huzur hakkı–temettü), ithalat maliyeti, yurt dışı ödeme stopajı ve gross-up, hava kargo desi (packing list), proje kârlılığı, ÇVÖA, finansal sağlık, şirketim ne kadar eder, araç al/kirala, iş kurma maliyeti, gerçek vergi yükü.
@@ -49,6 +49,7 @@ Her araç: formül + mevzuat kaynağı + örnek veri + masaüstü/telefon testi 
 - Her hafta: TÜRMOB/İSMMMO mevzuat taraması raporu (zamanlanmış görev).
 
 ## 5. Ertelenen veya önerilmeyen (gerekçeli)
+- ⏸ **Ecrimisil hesaplama**: tutar idarenin/mahkemenin emsal kira tespitine ve Hazine taşınmazlarında yönetmelik katsayılarına bağlı; kullanıcının girebileceği güvenilir bir formül yok, yanlış güven verme riski yüksek. Talep gelirse rehber yazı olarak ele alınacak.
 - ⏸ **Sitede yapay zekâ asistanı**: verdiği cevaplar mesleki sorumluluk doğurur; içerik kütüphanesi olgunlaşınca yeniden değerlendirilecek.
 - ✖ **Google Analytics 4**: çerez onayı ve KVKK yurt dışı aktarım açık rızası gerektirir; çerezsiz ölçüm bu ölçekte yeterli.
 - ✖ **Ülke kodlu Arapça hreflang (ar-LY, ar-QA, ar-IQ)**: ayrı içerik olmadıkça gereksiz; tek `ar` yeterli.

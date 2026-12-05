@@ -3,13 +3,14 @@
 > Bu dosya `araclar/belge_hesap.py` tarafından araç sayfalarından **otomatik** üretilir; elle düzenlemeyin.
 > Bir formül veya kaynak değişecekse ilgili `kaynak/hesap/*.html` dosyası düzeltilir, sonra `python3 araclar/sayfala.py` çalıştırılır.
 
-Toplam araç: 46
+Toplam araç: 54
 
 ## İçindekiler
 
 - [Amortisman hesaplama: normal ve azalan bakiyeler, binek otomobil sınırı](#amortisman-hesaplama-normal-ve-azalan-bakiyeler-binek-otomobil-sınırı) · `/hesaplama-merkezi/amortisman/`
 - [Şirkete araç almak mı, kiralamak mı? 2026 binek otomobil karşılaştırması](#şirkete-araç-almak-mı-kiralamak-mı-2026-binek-otomobil-karşılaştırması) · `/hesaplama-merkezi/arac-al-kirala/`
 - [Başa baş noktası (break-even) hesaplama](#başa-baş-noktası-break-even-hesaplama) · `/hesaplama-merkezi/basa-bas-noktasi/`
+- [Binek araç gider kısıtlaması hesaplama 2026: kira sınırı, ÖTV-KDV, amortisman ve %70 kuralı](#binek-araç-gider-kısıtlaması-hesaplama-2026-kira-sınırı-ötv-kdv-amortisman-ve-70-kuralı) · `/hesaplama-merkezi/binek-arac-gider-kisitlamasi/`
 - [Çek ve senet iskontosu ile yıl sonu reeskont hesaplama (VUK 281)](#çek-ve-senet-iskontosu-ile-yıl-sonu-reeskont-hesaplama-vuk-281) · `/hesaplama-merkezi/cek-senet-iskonto/`
 - [Çifte vergilendirmeyi önleme anlaşmaları: ülke bazlı stopaj oranları rehberi](#çifte-vergilendirmeyi-önleme-anlaşmaları-ülke-bazlı-stopaj-oranları-rehberi) · `/hesaplama-merkezi/cifte-vergilendirme-anlasmalari/`
 - [Gayrimenkul değer artış kazancı vergisi 2026: Yİ-ÜFE endeksleme ve 150.000 TL istisna](#gayrimenkul-değer-artış-kazancı-vergisi-2026-yi-üfe-endeksleme-ve-150000-tl-istisna) · `/hesaplama-merkezi/deger-artis-kazanci/`
@@ -17,7 +18,10 @@ Toplam araç: 46
 - [Faktoring maliyeti hesaplama: net ele geçen tutar ve yıllık maliyet](#faktoring-maliyeti-hesaplama-net-ele-geçen-tutar-ve-yıllık-maliyet) · `/hesaplama-merkezi/faktoring-maliyeti/`
 - [Finansal oran analizi: bilanço ve gelir tablosu analizi](#finansal-oran-analizi-bilanço-ve-gelir-tablosu-analizi) · `/hesaplama-merkezi/finansal-oran-analizi/`
 - [Şirket finansal sağlık testi: likidite, borçluluk, kârlılık ve risk puanı](#şirket-finansal-sağlık-testi-likidite-borçluluk-krlılık-ve-risk-puanı) · `/hesaplama-merkezi/finansal-saglik-testi/`
+- [Finansman gider kısıtlaması hesaplama (KVK 11/1-i, %10 KKEG)](#finansman-gider-kısıtlaması-hesaplama-kvk-111-i-10-kkeg) · `/hesaplama-merkezi/finansman-gider-kisitlamasi/`
+- [Gecikme zammı, gecikme faizi ve pişmanlık zammı hesaplama (oran değişiklikleriyle, 2026)](#gecikme-zammı-gecikme-faizi-ve-pişmanlık-zammı-hesaplama-oran-değişiklikleriyle-2026) · `/hesaplama-merkezi/gecikme-zammi-faizi/`
 - [Şirketimin gerçek vergi yükü: kurumlar vergisi, asgari vergi, KKEG ve diğer vergilerle efektif oran](#şirketimin-gerçek-vergi-yükü-kurumlar-vergisi-asgari-vergi-kkeg-ve-diğer-vergilerle-efektif-oran) · `/hesaplama-merkezi/gercek-vergi-yuku/`
+- [Hizmet ihracatı kazanç indirimi hesaplama 2026: %100 indirim, asgari kurumlar vergisi etkisi (KVK 10/1-ğ, GVK 89/1-13)](#hizmet-ihracatı-kazanç-indirimi-hesaplama-2026-100-indirim-asgari-kurumlar-vergisi-etkisi-kvk-101-ğ-gvk-891-13) · `/hesaplama-merkezi/hizmet-ihracati-kazanc-indirimi/`
 - [Huzur hakkı hesaplama 2026: brütten nete, netten brüte](#huzur-hakkı-hesaplama-2026-brütten-nete-netten-brüte) · `/hesaplama-merkezi/huzur-hakki/`
 - [Commercial Invoice, Proforma Invoice ve Packing List hazırlama](#commercial-invoice-proforma-invoice-ve-packing-list-hazırlama) · `/hesaplama-merkezi/ihracat-belgeleri/`
 - [Incoterms 2020 rehberi: masraf ve risk kimde?](#incoterms-2020-rehberi-masraf-ve-risk-kimde) · `/hesaplama-merkezi/incoterms/`
@@ -35,17 +39,21 @@ Toplam araç: 46
 - [Kredi hesaplama: taksit, faiz, KKDF, BSMV ve ödeme planı](#kredi-hesaplama-taksit-faiz-kkdf-bsmv-ve-ödeme-planı) · `/hesaplama-merkezi/kredi-hesaplama/`
 - [Kur farkı hesaplama: dövizli alacak, borç ve banka hesaplarının dönem sonu değerlemesi (VUK 280)](#kur-farkı-hesaplama-dövizli-alacak-borç-ve-banka-hesaplarının-dönem-sonu-değerlemesi-vuk-280) · `/hesaplama-merkezi/kur-farki-hesaplama/`
 - [TCMB kuru ile döviz çevirme](#tcmb-kuru-ile-döviz-çevirme) · `/hesaplama-merkezi/kur-donusumu/`
+- [Kurumlar vergisi hesaplama 2026: indirimli oranlar, asgari kurumlar vergisi ve mahsup](#kurumlar-vergisi-hesaplama-2026-indirimli-oranlar-asgari-kurumlar-vergisi-ve-mahsup) · `/hesaplama-merkezi/kurumlar-vergisi/`
 - [Leasing mi kredi mi? Finansal kiralama ile banka kredisi karşılaştırması](#leasing-mi-kredi-mi-finansal-kiralama-ile-banka-kredisi-karşılaştırması) · `/hesaplama-merkezi/leasing-kredi-karsilastirma/`
 - [Mevduat faizi net getiri hesaplama: stopaj, bileşik getiri ve reel getiri (2026)](#mevduat-faizi-net-getiri-hesaplama-stopaj-bileşik-getiri-ve-reel-getiri-2026) · `/hesaplama-merkezi/mevduat-net-getiri/`
 - [12 aylık nakit akış projeksiyonu: tahsilat, ödeme, KDV ve kredi](#12-aylık-nakit-akış-projeksiyonu-tahsilat-ödeme-kdv-ve-kredi) · `/hesaplama-merkezi/nakit-akis-projeksiyonu/`
+- [Örtülü sermaye hesaplama (KVK 12): ortaktan borç, öz sermayenin üç katı, KKEG ve kâr payı stopajı](#örtülü-sermaye-hesaplama-kvk-12-ortaktan-borç-öz-sermayenin-üç-katı-kkeg-ve-kr-payı-stopajı) · `/hesaplama-merkezi/ortulu-sermaye/`
 - [Packing list ve taşıma ağırlığı hesaplama](#packing-list-ve-taşıma-ağırlığı-hesaplama) · `/hesaplama-merkezi/packing-list/`
 - [Şirketimden nasıl para çekmeliyim? Ücret, huzur hakkı ve kâr payı karşılaştırması](#şirketimden-nasıl-para-çekmeliyim-ücret-huzur-hakkı-ve-kr-payı-karşılaştırması) · `/hesaplama-merkezi/sirketten-para-cekme/`
 - [Uluslararası proje kârlılığı: yerel vergiler, proje giderleri ve Türkiye'de kurumlar vergisi](#uluslararası-proje-krlılığı-yerel-vergiler-proje-giderleri-ve-türkiyede-kurumlar-vergisi) · `/hesaplama-merkezi/uluslararasi-proje-karliligi/`
 - [Yurt dışı proje teklif maliyeti hesaplama](#yurt-dışı-proje-teklif-maliyeti-hesaplama) · `/hesaplama-merkezi/yurt-disi-proje-teklifi/`
 - [Reel faiz hesaplama: enflasyondan arındırılmış getiri ve maliyet](#reel-faiz-hesaplama-enflasyondan-arındırılmış-getiri-ve-maliyet) · `/hesaplama-merkezi/reel-faiz/`
 - [Şahıs şirketi mi, limited şirket mi? 2026 vergi yükü karşılaştırma](#şahıs-şirketi-mi-limited-şirket-mi-2026-vergi-yükü-karşılaştırma) · `/hesaplama-merkezi/sahis-limited-karsilastirma/`
+- [Serbest meslek makbuzu hesaplama 2026: brütten nete, netten brüte, stopaj ve KDV tevkifatı](#serbest-meslek-makbuzu-hesaplama-2026-brütten-nete-netten-brüte-stopaj-ve-kdv-tevkifatı) · `/hesaplama-merkezi/serbest-meslek-makbuzu/`
 - [Şirket değerleme: net aktif değer, FAVÖK (EBITDA) çarpanı ve indirgenmiş nakit akışı](#şirket-değerleme-net-aktif-değer-favök-ebitda-çarpanı-ve-indirgenmiş-nakit-akışı) · `/hesaplama-merkezi/sirket-degerleme/`
 - [Şirketim ne kadar eder? Ciro, EBITDA ve sektör çarpanlarıyla değer aralığı](#şirketim-ne-kadar-eder-ciro-ebitda-ve-sektör-çarpanlarıyla-değer-aralığı) · `/hesaplama-merkezi/sirketim-ne-kadar-eder/`
+- [Tapu harcı hesaplama 2026: alıcı ve satıcı payı, emlak vergisi değeri, döner sermaye](#tapu-harcı-hesaplama-2026-alıcı-ve-satıcı-payı-emlak-vergisi-değeri-döner-sermaye) · `/hesaplama-merkezi/tapu-harci/`
 - [Taşıma şekli karşılaştırma: ekspres, hava, kara, deniz](#taşıma-şekli-karşılaştırma-ekspres-hava-kara-deniz) · `/hesaplama-merkezi/tasima-karsilastirma/`
 - [Vergi borcu taksitlendirme (72 ay, %18) ve likidite oranı](#vergi-borcu-taksitlendirme-72-ay-18-ve-likidite-oranı) · `/hesaplama-merkezi/vergi-borcu-taksitlendirme/`
 - [Yatırım geri dönüş süresi, net bugünkü değer (NBD) ve iç verim oranı (İVO)](#yatırım-geri-dönüş-süresi-net-bugünkü-değer-nbd-ve-iç-verim-oranı-ivo) · `/hesaplama-merkezi/yatirim-geri-donus-suresi/`
@@ -138,6 +146,34 @@ Sabit ve değişken gider ayrımını doğru yapmak sonucu en çok etkileyen ad�
 
 - Maliyet–hacim–kâr (başa baş) analizi: maliyet ve yönetim muhasebesinde genel kabul görmüş tanım ve formüller; yasal bir düzenlemeye dayanmaz
 - 5520 sayılı Kurumlar Vergisi Kanunu md. 32: kurumlar vergisi oranı %25 (vergi sonrası kâr sütunu için)
+
+
+---
+
+## Binek araç gider kısıtlaması hesaplama 2026: kira sınırı, ÖTV-KDV, amortisman ve %70 kuralı
+
+- Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/binek-arac-gider-kisitlamasi/`
+- Kaynak dosya: `kaynak/hesap/binek-arac.html`
+- Son değişiklik (Git): kayıt yok
+
+### Nasıl hesaplanır
+
+**Kira** `gider = en az(aylık kira, 46.000) × ay`; aşan kira ve ona ait KDV kanunen kabul edilmeyen giderdir; kiraya %70 kuralı uygulanmaz
+**ÖTV ve KDV, gider seçeneği** `ilk yıl gider = en az(ÖTV + KDV, 1.200.000)`, aşan kısım KKEG
+**Amortisman** faydalı ömür 5 yıl, yıllık %20; ilk yıl kıst: `yıllık × (13 − edinme ayı) ÷ 12`, kalan kısım 6. yılda
+**Gider yazılabilen amortisman** `= amortisman × en az(1, sınır ÷ amortismana esas bedel)`; sınır vergiler gider yazıldıysa 1.380.000, maliyete eklendiyse 2.600.000 TL
+**İşletme giderleri** `en fazla %70'i gider`; **binek araç MTV'si** tamamı KKEG
+
+### Uyarılar ve sınırlar
+
+Kısıtlamalar; faaliyeti binek otomobil kiralamak veya çeşitli şekillerde işletmek olanlar ile bu araçları kiraya verenlerde uygulanmaz. Binek otomobil alışında ödenen KDV, bu işletmeler dışında indirilemez; bu nedenle araç KDV'yi ÖTV ile birlikte gider veya maliyet unsuru sayar. Kredi faizinin aktifleştirme sonrası kısmı işletme gideri gibi %70 kuralına tabidir. Kısıtlanan giderlere ait KDV'nin indirimi konusunda özelgeleri takip edin. İkinci el alımda ÖTV ve KDV maliyete eklenmiş gibi 2.600.000 TL sınırı uygulanır. Araç bilgilendirme amaçlıdır.
+
+### Kaynaklar
+
+- 193 sayılı Gelir Vergisi Kanunu md. 40/1, 40/5, 40/7 ve 68/4-5-7; 5520 sayılı Kurumlar Vergisi Kanunu md. 8 ve 11: binek otomobil kira, gider, ÖTV-KDV ve amortisman sınırları, %70 kuralı
+- 332 Seri No.lu Gelir Vergisi Genel Tebliği (RG 31.12.2025): 2026 için aylık kira 46.000 TL, ÖTV+KDV 1.200.000 TL, amortisman 1.380.000 / 2.600.000 TL; 311 Seri No.lu GV Genel Tebliği (uygulama esasları)
+- 213 sayılı Vergi Usul Kanunu md. 320 (binek otomobillerde kıst amortisman) ve 333 Sıra No.lu VUK Genel Tebliği (faydalı ömür 5 yıl); 3065 sayılı KDV Kanunu md. 30/b ve 30/d
+- Binek otomobil motorlu taşıtlar vergisinin gider yazılamaması: GVK md. 41 ve KVK md. 11 (6745 sayılı Kanunla)
 
 
 ---
@@ -244,7 +280,7 @@ Satış bedeli olarak tapuda beyan edilen gerçek bedel esas alınır; emlak ver
 
 - Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/kredi-erken-kapama/`
 - Kaynak dosya: `kaynak/hesap/erken-kapama.html`
-- Son değişiklik (Git): kayıt yok
+- Son değişiklik (Git): 2026-12-05
 
 ### Nasıl hesaplanır
 
@@ -355,6 +391,61 @@ Puan, girdiğiniz tek dönemlik tutarlarla hesaplanan genel bir göstergedir; kr
 
 ---
 
+## Finansman gider kısıtlaması hesaplama (KVK 11/1-i, %10 KKEG)
+
+- Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/finansman-gider-kisitlamasi/`
+- Kaynak dosya: `kaynak/hesap/finansman-gider.html`
+- Son değişiklik (Git): kayıt yok
+
+### Nasıl hesaplanır
+
+**Aşan kısım** `= yabancı kaynaklar − öz kaynaklar`; öz kaynak sıfır veya negatifse yabancı kaynakların tamamı aşan kısımdır
+**Aşan kısım oranı** `= aşan kısım ÷ yabancı kaynaklar`
+**Kısıtlamaya tabi gider** `= (finansman giderleri − maliyete eklenen ve örtülü sermaye kısmı) × aşan kısım oranı`
+**Kanunen kabul edilmeyen gider** `= kısıtlamaya tabi gider × %10`
+**Kısıtlamadan çıkmak için** öz kaynak en az yabancı kaynak kadar olmalı: gereken artış `= aşan kısım`; nakit sermaye artırımı borç kapatmada kullanılırsa `= aşan kısım ÷ 2`
+
+### Uyarılar ve sınırlar
+
+Finansman giderine faiz, komisyon, vade farkı, kâr payı, kur farkı ve benzeri adlar altında yapılan tüm gider ve maliyet unsurları girer; yatırım maliyetine eklenen kısım kısıtlamaya tabi değildir. Finansman gelirleriyle netleştirme ve kur farklarının kapsamı tebliğdeki koşullara bağlıdır; idare ticari borçlara ve alınan avanslara ilişkin kur farklarını da kapsamda görmektedir. Kısıtlama geçici vergi dönemlerinde de uygulanır. Hesaplanan tutar beyannamede kanunen kabul edilmeyen gider olarak matraha eklenir ve ayrıca kâr dağıtımı sayılmaz. Araç bilgilendirme amaçlıdır.
+
+### Kaynaklar
+
+- 5520 sayılı Kurumlar Vergisi Kanunu md. 11/1-i; 193 sayılı Gelir Vergisi Kanunu md. 41/1-9: yabancı kaynakları öz kaynaklarını aşan işletmelerde finansman gider kısıtlaması
+- 3490 sayılı Cumhurbaşkanı Kararı: kısıtlama oranı %10 (1.1.2021'den itibaren)
+- 1 Seri No.lu Kurumlar Vergisi Genel Tebliği bölüm 11.13 (18 Seri No.lu Tebliğle eklenen uygulama esasları); GİB özelgeleri: karşılaştırmada vergi öncesi bilanço esas alınır
+
+
+---
+
+## Gecikme zammı, gecikme faizi ve pişmanlık zammı hesaplama (oran değişiklikleriyle, 2026)
+
+- Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/gecikme-zammi-faizi/`
+- Kaynak dosya: `kaynak/hesap/gecikme-zammi.html`
+- Son değişiklik (Git): kayıt yok
+
+### Nasıl hesaplanır
+
+**Tam aylar** vade tarihinden başlayarak her ay için `borç × o ayın aylık oranı`; vade ayın son günlerindeyse izleyen ayların son günü esas alınır
+**Oranın ay içinde değiştiği ay** `borç × (eski oran × eski günler + yeni oran × yeni günler) ÷ ayın gün sayısı`
+**Ay kesri, gecikme zammı** `borç × aylık oran ÷ 30 × gün`; yeni oran yürürlüğe girdiği gün dahil sonraki günlere uygulanır
+**Ay kesri, gecikme faizi** dikkate alınmaz; süre vadeden tarhiyatın tahakkuk tarihine (uzlaşmada tutanağın imzalandığı tarihe) kadar sayılır
+**Ay kesri, pişmanlık zammı** Kanun "her ay ve kesri için" der: idare kesri bir ay sayar, Danıştay 4. Dairesi gün hesabıyla hesaplanacağına karar vermiştir; seçiminize göre hesaplanır
+
+### Uyarılar ve sınırlar
+
+Gecikme zammı, 6183 sayılı Kanun kapsamındaki vergi ve benzeri amme alacakları içindir; SGK prim borçlarında 5510 sayılı Kanunun 89. maddesindeki ayrı gecikme cezası ve zammı uygulanır. Pişmanlıkla beyan edilen vergi ve zammın beyandan itibaren 15 gün içinde ödenmesi gerekir. Gecikme faizi uygulanan dönem için ayrıca gecikme zammı hesaplanmaz; tahakkuktan sonra ödeme vadesini geçen tutara gecikme zammı işler. Tecil faizi ayrı bir orandır. Hesap 2010 sonrası oranları kapsar; resmî tutar için vergi dairesi hesabı esastır. Araç bilgilendirme amaçlıdır.
+
+### Kaynaklar
+
+- 6183 sayılı Amme Alacaklarının Tahsil Usulü Hakkında Kanun md. 51: gecikme zammı, ay kesirlerinin günlük hesaplanması
+- 213 sayılı Vergi Usul Kanunu md. 112/3 (gecikme faizi, ay kesirleri dikkate alınmaz) ve md. 371 (pişmanlık ve ıslah, "her ay ve kesri için" pişmanlık zammı)
+- Gecikme zammı oranları: %1,4 (19.10.2010), %1,6 (30.12.2019), %2,5 (21.07.2022), %3,5 (14.11.2023), %4,5 (21.05.2024), %3,7 (13.11.2025), %3,2 (27.11.2026) Cumhurbaşkanı ve Bakanlar Kurulu kararları
+- Danıştay 4. Dairesi E.2013/5168: pişmanlık zammının ay kesirlerine isabet eden kısmının günlük hesaplanması
+
+
+---
+
 ## Şirketimin gerçek vergi yükü: kurumlar vergisi, asgari vergi, KKEG ve diğer vergilerle efektif oran
 
 - Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/gercek-vergi-yuku/`
@@ -377,6 +468,35 @@ Asgari kurumlar vergisinde hangi istisna ve indirimlerin düşülebileceği KVK 
 - 5520 sayılı Kurumlar Vergisi Kanunu md. 6 (safi kurum kazancı), 9 (zarar mahsubu), 11 (kanunen kabul edilmeyen giderler), 32 (%25), 32/C (yurt içi asgari kurumlar vergisi, %10)
 - Kurumlar Vergisi Genel Tebliği (Seri No: 23 ve 25) ve Danıştay kararı (25.11.2025, E.2024/5700, K.2025/4831): geçmiş yıl zararları
 - 193 sayılı Gelir Vergisi Kanunu md. 94/6-b (kâr payı stopajı %15)
+
+
+---
+
+## Hizmet ihracatı kazanç indirimi hesaplama 2026: %100 indirim, asgari kurumlar vergisi etkisi (KVK 10/1-ğ, GVK 89/1-13)
+
+- Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/hizmet-ihracati-kazanc-indirimi/`
+- Kaynak dosya: `kaynak/hesap/hizmet-ihracati.html`
+- Son değişiklik (Git): kayıt yok
+
+### Nasıl hesaplanır
+
+**İndirim** `= hizmet ihracatı kazancı × %100` (bedel Türkiye'ye getirilmişse)
+**Şirkette hesaplanan vergi** `= (toplam kazanç − indirim) × %25`
+**Asgari kurumlar vergisi** `= toplam kazanç × %10`; hizmet ihracatı indirimi bu matrahtan düşülemez
+**Ödenecek** `= en yüksek(hesaplanan vergi, asgari vergi)`
+**Efektif oran** `= (ödenecek − yalnız yurt içi kazanç olsaydı ödenecek) ÷ hizmet ihracatı kazancı`; %25 oranda yurt içi kazanç hizmet ihracatı kazancının üçte ikisinden azsa asgari vergi devreye girer (`eşik = hizmet kazancı × %10 ÷ (oran − %10)`)
+**Şahıs işletmesinde** `tasarruf = tarife(toplam kazanç) − tarife(toplam kazanç − indirim)`; gerçek kişilerde asgari vergi yoktur
+
+### Uyarılar ve sınırlar
+
+İndirim yalnızca Kanunda sayılan hizmetler için geçerlidir: mimarlık, mühendislik, tasarım, yazılım, tıbbi raporlama, muhasebe kaydı tutma, çağrı merkezi, ürün testi, sertifikasyon, veri saklama, veri işleme, veri analizi ile ilgili bakanlığın izin ve denetimindeki eğitim ve sağlık hizmetleri ve belirlenen mesleki eğitim hizmetleri. Genel danışmanlık, reklam yönetimi ve barındırma gibi hizmetler kapsam dışı kalabilir. Hizmetin Türkiye'de yerleşmiş olmayanlara verilmesi, münhasıran yurt dışında yararlanılması, faturanın yurt dışındaki müşteri adına düzenlenmesi, kazancın ayrı izlenmesi ve bedelin beyanname süresine kadar Türkiye'ye getirilmesi gerekir; şirketlerde faaliyetin ana sözleşmede yer alması aranır. Oran, 11257 sayılı Cumhurbaşkanı Kararıyla 1.1.2026'dan itibaren başlayan dönemler için %80'den %100'e çıkarılmıştır. KDV istisnası (KDVK md. 11/1-a) ayrı bir düzenlemedir. Şahıs işletmesi hesabı 2026 ücret dışı gelir tarifesini kullanır, diğer indirimleri ve geçici vergiyi dikkate almaz. Araç bilgilendirme amaçlıdır.
+
+### Kaynaklar
+
+- 5520 sayılı Kurumlar Vergisi Kanunu md. 10/1-ğ ve 193 sayılı Gelir Vergisi Kanunu md. 89/1-13: yurt dışına verilen hizmetlerde kazanç indirimi
+- 11257 sayılı Cumhurbaşkanı Kararı (RG 30.04.2026): indirim oranı 1.1.2026'dan itibaren %100
+- KVK md. 32/C: hizmet ihracatı indirimi yurt içi asgari kurumlar vergisi matrahından düşülemez
+- 1 Seri No.lu Kurumlar Vergisi Genel Tebliği bölüm 10.5; GVK md. 103 (2026 gelir vergisi tarifesi)
 
 
 ---
@@ -493,7 +613,7 @@ Bu araç belge hazırlamaya yardımcı olur; belgelerdeki bilgilerin doğruluğu
 
 - Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/isletme-sermayesi-ihtiyaci/`
 - Kaynak dosya: `kaynak/hesap/isletme-sermayesi.html`
-- Son değişiklik (Git): kayıt yok
+- Son değişiklik (Git): 2026-12-05
 
 ### Nasıl hesaplanır
 
@@ -789,7 +909,7 @@ Araç bilgilendirme amaçlıdır; sonuçlar yaklaşıktır. Bankanın sözleşme
 
 - Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/kur-farki-hesaplama/`
 - Kaynak dosya: `kaynak/hesap/kur-farki.html`
-- Son değişiklik (Git): kayıt yok
+- Son değişiklik (Git): 2026-12-05
 
 ### Nasıl hesaplanır
 
@@ -834,6 +954,34 @@ Değerleme, bilanço esasına göre defter tutanlar için dönem sonlarında zor
 
 ---
 
+## Kurumlar vergisi hesaplama 2026: indirimli oranlar, asgari kurumlar vergisi ve mahsup
+
+- Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/kurumlar-vergisi/`
+- Kaynak dosya: `kaynak/hesap/kurumlar-vergisi.html`
+- Son değişiklik (Git): kayıt yok
+
+### Nasıl hesaplanır
+
+**Kurum kazancı** `= ticari bilanço kârı + kanunen kabul edilmeyen giderler`
+**Matrah** `= kurum kazancı − istisnalar − geçmiş yıl zararları − diğer indirimler`; zarar ve indirimler kalan kazançla sınırlıdır, iştirak kazancı gibi istisnalar dönem zararı doğurabilir
+**Hesaplanan vergi** `= ihracat kısmı × (oran − 5) + üretim kısmı × (oran − 1) + kalan × oran`
+**Asgari kurumlar vergisi** `= (kurum kazancı − asgari vergide düşülebilen istisnalar − geçmiş yıl zararları) × %10`
+**Beyan edilen vergi** `= en yüksek(hesaplanan vergi, asgari vergi)`
+**Ödenecek / iade** `= beyan edilen vergi − geçici vergi − kesinti yoluyla ödenen vergiler`; eksi sonuç mahsup veya iade talebine konu olur
+
+### Uyarılar ve sınırlar
+
+Asgari vergi matrahından yalnızca Kanunun 32/C maddesinde sayılan istisnalar düşülebilir (iştirak kazançları, emisyon primi, teknoloji geliştirme ve serbest bölge, Ar-Ge ve tasarım, korumalı işyeri, transit ticaret, nitelikli hizmet merkezi, İstanbul Finans Merkezi finansal hizmet ihracı gibi); hizmet ihracatı indirimi (10/1-ğ), sponsorluk, bağış ve yatırım indirimi düşülemez. 7577 ve 7582 sayılı Kanunlarla listeye eklenen kalemler 1.7.2026'dan sonra verilecek beyannamelerde, 2026 kazançlarına uygulanır. Geçmiş yıl zararlarının asgari vergi matrahından düşülemeyeceğine ilişkin tebliğ hükmü Danıştay kararıyla iptal edilmiştir; karar kesinleşmemiş olabileceğinden iki seçenek de sunulmuştur. Yeni kurulan şirketler ilk üç hesap döneminde asgari vergi hesaplamaz. Üretim kazancına 1 puan indirim 2026'da sürer; 2027 ve sonraki dönemler için nitelikli üretim kazançlarına %12,5 oranı öngörülmüştür. Teşvik belgeli yatırımlarda indirimli kurumlar vergisi, yurt dışında ödenen vergilerin mahsubu ve bankacılık sektörü özel hükümleri bu hesabın dışındadır. Araç bilgilendirme amaçlıdır.
+
+### Kaynaklar
+
+- 5520 sayılı Kurumlar Vergisi Kanunu md. 6 (safi kurum kazancı), 9 (zarar mahsubu), 10 (diğer indirimler), 11 (kanunen kabul edilmeyen giderler), 32/1 (%25, finans kuruluşları %30), 32/7 (ihracat kazancına 5 puan), 32/8 (sanayi sicil belgeli üretim kazancına 1 puan), 32/C (yurt içi asgari kurumlar vergisi %10), 34 (mahsup)
+- Kurumlar Vergisi Genel Tebliği Seri No: 23, 25 ve 26 (7577 ve 7582 sayılı Kanunlarla asgari vergi listesine eklenen indirimler)
+- Danıştay kararı (25.11.2025, E.2024/5700, K.2025/4831): geçmiş yıl zararları
+
+
+---
+
 ## Leasing mi kredi mi? Finansal kiralama ile banka kredisi karşılaştırması
 
 - Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/leasing-kredi-karsilastirma/`
@@ -866,7 +1014,7 @@ Leasing sözleşmelerinde KDV, kiralanan malın tabi olduğu oranda uygulanır; 
 
 - Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/mevduat-net-getiri/`
 - Kaynak dosya: `kaynak/hesap/mevduat.html`
-- Son değişiklik (Git): kayıt yok
+- Son değişiklik (Git): 2026-12-05
 
 ### Nasıl hesaplanır
 
@@ -913,6 +1061,33 @@ Projeksiyon, girdiğiniz varsayımların sonucudur. Satış ve tahsilat tahminle
 - KDVK md. 29/2: indirilemeyen KDV'nin sonraki dönemlere devri
 - 193 sayılı Gelir Vergisi Kanunu md. 98: muhtasar ve prim hizmet beyannamesi izleyen ayın 26'sı; 5510 sayılı Kanun md. 88: sigorta primlerinin izleyen ayın sonuna kadar ödenmesi (araç personel maliyetini sadeleştirerek aynı ay nakit çıkışı sayar)
 - Tahsilat, alış ve gider varsayımları kullanıcının girdisidir; mevzuattan gelmez.
+
+
+---
+
+## Örtülü sermaye hesaplama (KVK 12): ortaktan borç, öz sermayenin üç katı, KKEG ve kâr payı stopajı
+
+- Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/ortulu-sermaye/`
+- Kaynak dosya: `kaynak/hesap/ortulu-sermaye.html`
+- Son değişiklik (Git): kayıt yok
+
+### Nasıl hesaplanır
+
+**Sınır** `= dönem başı öz sermaye × 3`
+**Dikkate alınan borç** `= diğer ilişkili borçlar + ilişkili banka borcu × %50`
+**Örtülü sermaye** `= dikkate alınan borç − sınır` (öz sermaye sıfır veya negatifse borcun tamamı)
+**Gider yazılamayacak tutar** `= faiz ve kur farkı × örtülü sermaye ÷ dikkate alınan borç`
+**Kâr payı stopajı** `= gider yazılamayan tutar × %15` (borç veren gerçek kişi veya dar mükellefse)
+
+### Uyarılar ve sınırlar
+
+Araç, örtülü sermayenin yıl boyunca aynı oranda sürdüğünü varsayan basit bir oranlama yapar; gerçekte faiz, borcun sınırı aştığı süreye ve tutara göre gün gün hesaplanır. Örtülü sermayeye isabet eden faiz hesap dönemi sonunda dağıtılmış kâr payı, dar mükelleflerde ana merkeze aktarılan tutar sayılır; çifte vergilendirmeyi önleme anlaşmaları stopaj oranını düşürebilir. Borç veren taraf, borç alanın vergileri kesinleşip ödendikten sonra düzeltme yapabilir. Örtülü sermaye nedeniyle gider yazılmayan faiz ayrıca finansman gider kısıtlamasına konu edilmez. Mal ve hizmet alımından doğan olağan ticari borçların değerlendirilmesi ve borsa hisseleri için özel kurallar bu hesabın dışındadır. Araç bilgilendirme amaçlıdır.
+
+### Kaynaklar
+
+- 5520 sayılı Kurumlar Vergisi Kanunu md. 12 (örtülü sermaye: üç kat sınırı, ilişkili kişi, banka borçlarının %50'si, dağıtılmış kâr payı ve düzeltme) ve md. 11/1-b (örtülü sermaye faiz ve kur farkları gider yazılamaz)
+- 193 sayılı Gelir Vergisi Kanunu md. 94/6-b-i ve KVK md. 30/3: kâr payı stopajı; 9286 sayılı Cumhurbaşkanı Kararı (%15)
+- 1 Seri No.lu Kurumlar Vergisi Genel Tebliği bölüm 12 (örtülü sermaye uygulama esasları)
 
 
 ---
@@ -1037,7 +1212,7 @@ Teminat masrafı, karşı ülke vergisi ve finansman maliyeti teklif tutarına b
 
 - Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/reel-faiz/`
 - Kaynak dosya: `kaynak/hesap/reel-faiz.html`
-- Son değişiklik (Git): kayıt yok
+- Son değişiklik (Git): 2026-12-05
 
 ### Nasıl hesaplanır
 
@@ -1091,6 +1266,33 @@ Karşılaştırma yalnızca vergi yüküne bakar. Bağ-Kur primi her iki yapıda
 
 ---
 
+## Serbest meslek makbuzu hesaplama 2026: brütten nete, netten brüte, stopaj ve KDV tevkifatı
+
+- Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/serbest-meslek-makbuzu/`
+- Kaynak dosya: `kaynak/hesap/serbest-meslek.html`
+- Son değişiklik (Git): kayıt yok
+
+### Nasıl hesaplanır
+
+**Stopaj** `= brüt × %20`; **net ücret** `= brüt − stopaj`
+**KDV** `= brüt × KDV oranı`; **tevkif edilen KDV** `= KDV × tevkifat oranı`
+**Tahsil edilecek** `= brüt − stopaj + KDV − tevkif edilen KDV`
+**Netten brüte** `brüt = net ÷ (1 − stopaj oranı)`
+**Tahsil edilecekten brüte** `brüt = tahsilat ÷ (1 − stopaj oranı + KDV oranı × (1 − tevkifat oranı))`
+
+### Uyarılar ve sınırlar
+
+Stopajı ve tevkif edilen KDV'yi hizmeti alan kesip muhtasar ve prim hizmet beyannamesi ile KDV 2 beyannamesinde beyan eder; serbest meslek erbabı kesilen stopajı yıllık gelir vergisinden ve geçici vergiden mahsup eder. Makbuz, hizmet bedelinin tahsil edildiği anda düzenlenir; e-SMM kapsamındaysanız elektronik düzenlenir. Avukatlık ücretinde baro pulu ve benzeri kalemler, yurt dışına verilen hizmetlerde KDV istisnası ve hizmet ihracatı indirimi bu hesabın dışındadır. Araç bilgilendirme amaçlıdır.
+
+### Kaynaklar
+
+- 193 sayılı Gelir Vergisi Kanunu md. 65 (serbest meslek kazancı), md. 94/2-b (serbest meslek ödemelerinde tevkifat, %20 oranı 2009/14592 sayılı Bakanlar Kurulu kararıyla), md. 236 (serbest meslek makbuzu)
+- 213 sayılı Vergi Usul Kanunu md. 236; 509 Sıra No.lu VUK Genel Tebliği (e-Serbest Meslek Makbuzu)
+- 3065 sayılı Katma Değer Vergisi Kanunu md. 1, 9 (tevkifat) ve 28 (genel oran %20); KDV Genel Uygulama Tebliği I/C-2.1.3 (kısmi tevkifat uygulaması)
+
+
+---
+
 ## Şirket değerleme: net aktif değer, FAVÖK (EBITDA) çarpanı ve indirgenmiş nakit akışı
 
 - Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/sirket-degerleme/`
@@ -1140,6 +1342,31 @@ Sonuç bir ön tahmindir, değerleme raporu değildir. Baz çarpanlar ABD'de hal
 
 - Aswath Damodaran, NYU Stern: Enterprise Value Multiples by Sector (US) ve Price and Value to Sales Ratios by Sector (US), Ocak 2026 verisi
 - Uluslararası Değerleme Standartları (UDS/IVS 105): pazar yaklaşımı
+
+
+---
+
+## Tapu harcı hesaplama 2026: alıcı ve satıcı payı, emlak vergisi değeri, döner sermaye
+
+- Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/tapu-harci/`
+- Kaynak dosya: `kaynak/hesap/tapu-harci.html`
+- Son değişiklik (Git): kayıt yok
+
+### Nasıl hesaplanır
+
+**Matrah** `= en yüksek(beyan edilen satış bedeli, emlak vergisi değeri)`
+**Alıcı harcı** `= matrah × binde 20`; **satıcı harcı** `= matrah × binde 20`; toplam yük `binde 40 (%4)`
+**Tapu müdürlüğüne ödenecek** `= alıcı harcı + satıcı harcı + döner sermaye ücreti`
+
+### Uyarılar ve sınırlar
+
+Bedelin gerçeğe aykırı düşük beyanı, eksik harcın vergi ziyaı cezası ve gecikme faiziyle birlikte hem alıcıdan hem satıcıdan alınmasına yol açar; gerçek bedelin beyanı satıcının değer artış kazancı hesabını da etkiler. 2026'da emlak vergisi değerleri belirgin biçimde arttığından alt sınır yükselmiştir; değeri taşınmazın bulunduğu belediyeden teyit edin. Döner sermaye ücreti il ve taşınmaz türüne göre değişir; tutarı tapu müdürlüğü randevusunda veya Web Tapu'da görürsünüz; araç bu ücreti, uygulamadaki yaygın teamüle göre alıcının payına ekler. Harcı taraflar sözleşmeyle farklı paylaşabilir ama idare karşısında her taraf kendi payından sorumludur. Şirketler, taşınmaz alımında ödedikleri tapu harcını maliyete ekleyebilir veya doğrudan gider yazabilir. Bağış, miras, ipotek ve kat irtifakı gibi işlemlerin harcı farklıdır. Araç bilgilendirme amaçlıdır.
+
+### Kaynaklar
+
+- 492 sayılı Harçlar Kanunu md. 57 ve 63 (matrah: emlak vergisi değerinden az olmamak üzere beyan edilen devir bedeli) ve (4) sayılı tarife 20/a (satışta devir alan ve devreden için ayrı ayrı binde 20)
+- 1319 sayılı Emlak Vergisi Kanunu md. 29 (emlak vergisi değeri)
+- 213 sayılı Vergi Usul Kanunu md. 270 (gayrimenkul iktisabında ödenen harçların maliyete eklenmesi veya gider yazılması)
 
 
 ---
@@ -1207,7 +1434,7 @@ Araç ön hesaplama içindir. Hangi tarihli kayıtların esas alınacağını ve
 
 - Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/yatirim-geri-donus-suresi/`
 - Kaynak dosya: `kaynak/hesap/yatirim-geri-donus.html`
-- Son değişiklik (Git): kayıt yok
+- Son değişiklik (Git): 2026-12-05
 
 ### Nasıl hesaplanır
 
@@ -1316,7 +1543,7 @@ Hafta tatili, ulusal bayram ve genel tatil günleri izin süresinden sayılmaz; 
 
 - Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/bugunku-gelecekteki-deger/`
 - Kaynak dosya: `kaynak/hesap/zaman-degeri.html`
-- Son değişiklik (Git): kayıt yok
+- Son değişiklik (Git): 2026-12-05
 
 ### Nasıl hesaplanır
 

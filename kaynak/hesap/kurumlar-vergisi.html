@@ -1,0 +1,74 @@
+<!--META {"yol": "/hesaplama-merkezi/kurumlar-vergisi/", "baslik": "Kurumlar vergisi hesaplama 2026: indirimli oranlar, asgari kurumlar vergisi ve mahsup · SNS İş Dünyası Hesaplama Merkezi", "aciklama": "Ticari kârdan matraha: ihracat ve üretim indirimli oranları, %10 asgari kurumlar vergisi, geçici vergi ve stopaj mahsubuyla 2026 kurumlar vergisi."} -->
+<section class="hm">
+<p class="hm-yol"><a href="/hesaplama-merkezi/">Hesaplama Merkezi</a> › <a href="/hesaplama-merkezi/#k-vergi">Vergi ve muhasebe</a> › Kurumlar vergisi</p>
+<!--PDFBASLIK-->
+<p class="hm-ust">Hesaplama Merkezi · Vergi ve muhasebe</p>
+<h1>Kurumlar vergisi hesaplama</h1>
+<p class="hm-giris">Yıllık beyannamenin iskeletini çıkarın: ticari kârdan matraha, ihracat ve üretim kazançlarına indirimli oranlarla hesaplanan vergiye, %10 asgari kurumlar vergisi karşılaştırmasına ve yıl içinde ödenen geçici vergi ile stopajın mahsubundan sonra ödenecek ya da iade alınacak tutara kadar.</p>
+<div class="hm-kart">
+<h2 style="margin-top:0">Kazanç ve matrah</h2>
+<div class="hm-ayar">
+<label>Ticari bilanço kârı, vergi öncesi (TL, ±)<input id="k-tk" inputmode="decimal" placeholder="0,00"></label>
+<label>Kanunen kabul edilmeyen giderler (TL)<input id="k-kk" inputmode="decimal" placeholder="0,00"></label>
+<label>Asgari vergide de düşülen istisnalar: iştirak kazancı, emisyon primi, teknokent, Ar-Ge vb. (TL)<input id="k-ia" inputmode="decimal" placeholder="0,00"></label>
+<label>Asgari vergide düşülmeyen indirim ve istisnalar: hizmet ihracatı, sponsorluk, bağış, yatırım indirimi vb. (TL)<input id="k-in" inputmode="decimal" placeholder="0,00"></label>
+<label>Mahsup edilecek geçmiş yıl zararları (TL)<input id="k-gz" inputmode="decimal" placeholder="0,00"></label>
+<label>Genel kurumlar vergisi oranı<select id="k-or"><option value="25">%25 (genel)</option><option value="30">%30 (banka, finans, sigorta vb.)</option></select></label>
+</div>
+<h2>İndirimli oranlar</h2>
+<div class="hm-ayar">
+<label>Matrahın mal ihracatından elde edilen kısmı: 5 puan indirim (TL)<input id="k-ik" inputmode="decimal" placeholder="0,00"></label>
+<label>Matrahın sanayi sicil belgeli üretimden elde edilen kısmı (ihracat hariç): 1 puan indirim (TL)<input id="k-uk" inputmode="decimal" placeholder="0,00"></label>
+</div>
+<h2>Asgari vergi ve mahsuplar</h2>
+<div class="hm-ayar">
+<label>Yurt içi asgari kurumlar vergisi<select id="k-akv"><option value="1">Uygulanır (%10)</option><option value="0">Uygulanmaz: kuruluşun ilk 3 hesap dönemi</option></select></label>
+<label>Geçmiş yıl zararları asgari vergi matrahında<select id="k-akz"><option value="1">Düşülür (Danıştay kararı)</option><option value="0">Düşülmez (idarenin önceki görüşü)</option></select></label>
+<label>Yıl içinde ödenen geçici vergi (TL)<input id="k-gv" inputmode="decimal" placeholder="0,00"></label>
+<label>Kesinti yoluyla ödenen vergiler: mevduat, repo stopajı vb. (TL)<input id="k-sv" inputmode="decimal" placeholder="0,00"></label>
+</div>
+<p class="hm-not">İndirimli oran alanlarına matrahın ilgili kazançtan oluşan kısmını yazın; araç toplamı matrahla sınırlar. Üretim kazancının ihracata isabet eden kısmına yalnızca 5 puan indirim uygulanır, iki indirim birleşmez.</p>
+<div class="hm-dugmeler"><button type="button" class="hm-btn" id="k-ornek">Örnek veriyle doldur</button></div>
+</div>
+<h2>Sonuç</h2>
+<div class="hm-izgara" aria-live="polite">
+<div class="hm-kutu vurgu"><small>Ödenecek kurumlar vergisi</small><b id="r-od">–</b><span id="r-od-alt"></span></div>
+<div class="hm-kutu"><small>Kurumlar vergisi matrahı</small><b id="r-m">–</b><span id="r-m-alt"></span></div>
+<div class="hm-kutu"><small>Hesaplanan kurumlar vergisi</small><b id="r-kv">–</b><span id="r-kv-alt"></span></div>
+<div class="hm-kutu"><small>Asgari kurumlar vergisi</small><b id="r-akv">–</b><span id="r-akv-alt"></span></div>
+</div>
+<h2>Beyanname özeti</h2>
+<div class="hm-tablo-kap"><table class="hm-tablo" style="min-width:0"><caption class="sr">Kurumlar vergisi hesap özeti</caption><thead><tr><th>Kalem</th><th class="sag">Tutar (TL)</th></tr></thead><tbody id="k-tab"></tbody></table></div>
+<div class="hm-dugmeler"><button type="button" class="hm-btn ana" id="k-pdf">PDF olarak kaydet</button></div>
+<h2>Nasıl hesaplanır?</h2>
+<div class="hm-formul"><b>Kurum kazancı</b> <code>= ticari bilanço kârı + kanunen kabul edilmeyen giderler</code><br><b>Matrah</b> <code>= kurum kazancı − istisnalar − geçmiş yıl zararları − diğer indirimler</code>; zarar ve indirimler kalan kazançla sınırlıdır, iştirak kazancı gibi istisnalar dönem zararı doğurabilir<br><b>Hesaplanan vergi</b> <code>= ihracat kısmı × (oran − 5) + üretim kısmı × (oran − 1) + kalan × oran</code><br><b>Asgari kurumlar vergisi</b> <code>= (kurum kazancı − asgari vergide düşülebilen istisnalar − geçmiş yıl zararları) × %10</code><br><b>Beyan edilen vergi</b> <code>= en yüksek(hesaplanan vergi, asgari vergi)</code><br><b>Ödenecek / iade</b> <code>= beyan edilen vergi − geçici vergi − kesinti yoluyla ödenen vergiler</code>; eksi sonuç mahsup veya iade talebine konu olur</div>
+<div class="hm-uyari">Asgari vergi matrahından yalnızca Kanunun 32/C maddesinde sayılan istisnalar düşülebilir (iştirak kazançları, emisyon primi, teknoloji geliştirme ve serbest bölge, Ar-Ge ve tasarım, korumalı işyeri, transit ticaret, nitelikli hizmet merkezi, İstanbul Finans Merkezi finansal hizmet ihracı gibi); hizmet ihracatı indirimi (10/1-ğ), sponsorluk, bağış ve yatırım indirimi düşülemez. 7577 ve 7582 sayılı Kanunlarla listeye eklenen kalemler 1.7.2026'dan sonra verilecek beyannamelerde, 2026 kazançlarına uygulanır. Geçmiş yıl zararlarının asgari vergi matrahından düşülemeyeceğine ilişkin tebliğ hükmü Danıştay kararıyla iptal edilmiştir; karar kesinleşmemiş olabileceğinden iki seçenek de sunulmuştur. Yeni kurulan şirketler ilk üç hesap döneminde asgari vergi hesaplamaz. Üretim kazancına 1 puan indirim 2026'da sürer; 2027 ve sonraki dönemler için nitelikli üretim kazançlarına %12,5 oranı öngörülmüştür. Teşvik belgeli yatırımlarda indirimli kurumlar vergisi, yurt dışında ödenen vergilerin mahsubu ve bankacılık sektörü özel hükümleri bu hesabın dışındadır. Araç bilgilendirme amaçlıdır.</div>
+<ul class="hm-kaynak"><li>5520 sayılı Kurumlar Vergisi Kanunu md. 6 (safi kurum kazancı), 9 (zarar mahsubu), 10 (diğer indirimler), 11 (kanunen kabul edilmeyen giderler), 32/1 (%25, finans kuruluşları %30), 32/7 (ihracat kazancına 5 puan), 32/8 (sanayi sicil belgeli üretim kazancına 1 puan), 32/C (yurt içi asgari kurumlar vergisi %10), 34 (mahsup)</li><li>Kurumlar Vergisi Genel Tebliği Seri No: 23, 25 ve 26 (7577 ve 7582 sayılı Kanunlarla asgari vergi listesine eklenen indirimler)</li><li>Danıştay kararı (25.11.2025, E.2024/5700, K.2025/4831): geçmiş yıl zararları</li></ul>
+<!--PDFALT-->
+</section>
+<script>
+(function(){var S=HM.sayi,F=HM.f,el=function(i){return document.getElementById(i)};
+ function v(i){var x=S(el(i).value);return isFinite(x)?x:0}
+ function hes(){var tk=v('k-tk'),kk=Math.max(0,v('k-kk')),ia=Math.max(0,v('k-ia')),inn=Math.max(0,v('k-in')),gz=Math.max(0,v('k-gz')),r=S(el('k-or').value)/100,
+  ik=Math.max(0,v('k-ik')),uk=Math.max(0,v('k-uk')),akvU=el('k-akv').value==='1',akz=el('k-akz').value==='1',gv=Math.max(0,v('k-gv')),sv=Math.max(0,v('k-sv'));
+  var bos=!el('k-tk').value.trim();
+  if(bos){['r-od','r-m','r-kv','r-akv'].forEach(function(x){el(x).textContent='–'});['r-od-alt','r-m-alt','r-kv-alt','r-akv-alt'].forEach(function(x){el(x).textContent=''});el('k-tab').innerHTML='<tr><td colspan="2" style="color:#666C72">Ticari bilanço kârını girdiğinizde özet oluşur.</td></tr>';return}
+  var K=tk+kk,A=K-ia,gzK=Math.min(gz,Math.max(0,A)),B=Math.max(0,A)-gzK,inK=Math.min(inn,B),M=B-inK,devZ=A<0?-A:0;
+  var ikK=Math.min(ik,M),ukK=Math.min(uk,M-ikK),kal=M-ikK-ukK;
+  var kv=ikK*Math.max(0,r-0.05)+ukK*Math.max(0,r-0.01)+kal*r;
+  var am=Math.max(0,K-ia-(akz?Math.min(gz,Math.max(0,K-ia)):0)),akv=akvU?am*0.10:0;
+  var bey=Math.max(kv,akv),fark=bey-kv,od=bey-gv-sv;
+  el('r-od').textContent=od>=0?F(od):F(-od);el('r-od-alt').textContent=od>=0?'mahsuplardan sonra ödenecek':'iade veya mahsup talep edilebilir';
+  el('r-m').textContent=F(M);el('r-m-alt').textContent=devZ>0?'dönem zararı '+F(devZ)+' sonraki yıllara devreder':(K>0?'kurum kazancının %'+F(M/K*100,1)+'\'i':'');
+  el('r-kv').textContent=F(kv);el('r-kv-alt').textContent=M>0?'ortalama oran %'+F(kv/M*100,2):'';
+  el('r-akv').textContent=akvU?F(akv):'–';el('r-akv-alt').textContent=!akvU?'ilk 3 hesap dönemi: uygulanmaz':(fark>0?'asgari vergi devrede: fark '+F(fark):'hesaplanan vergi asgari vergiden yüksek');
+  var sat=[['Ticari bilanço kârı',tk],['+ Kanunen kabul edilmeyen giderler',kk],['= Kurum kazancı',K,1],['− Asgari vergide de düşülen istisnalar',-ia],['− Geçmiş yıl zararları (mahsup edilen)',-gzK],['− Diğer indirim ve istisnalar (kullanılan)',-inK],['= Kurumlar vergisi matrahı',M,1]];
+  if(ikK>0)sat.push(['  ihracat kazancı, %'+F((r-0.05)*100,0),ikK]);if(ukK>0)sat.push(['  üretim kazancı, %'+F((r-0.01)*100,0),ukK]);if(ikK>0||ukK>0)sat.push(['  diğer, %'+F(r*100,0),kal]);
+  sat.push(['Hesaplanan kurumlar vergisi',kv,1]);
+  if(akvU){sat.push(['Asgari vergi matrahı',am]);sat.push(['Asgari kurumlar vergisi (%10)',akv]);sat.push(['Asgari vergi nedeniyle ilave',fark])}
+  sat.push(['Beyan edilen kurumlar vergisi',bey,1],['− Geçici vergi',-gv],['− Kesinti yoluyla ödenen vergiler',-sv],[od>=0?'= Ödenecek kurumlar vergisi':'= İade veya mahsup edilecek',Math.abs(od),1]);
+  el('k-tab').innerHTML=sat.map(function(s){return '<tr'+(s[2]?' style="font-weight:700"':'')+'><td>'+s[0]+'</td><td class="sag">'+F(s[1]||0)+'</td></tr>'}).join('')}
+ document.querySelector('.hm-kart').addEventListener('input',hes);document.querySelector('.hm-kart').addEventListener('change',hes);
+ el('k-ornek').addEventListener('click',function(){var o={'k-tk':'10.000.000','k-kk':'500.000','k-ia':'1.000.000','k-in':'6.000.000','k-gz':'','k-ik':'2.000.000','k-uk':'','k-gv':'600.000','k-sv':'50.000'};for(var k in o)el(k).value=o[k];el('k-or').value='25';el('k-akv').value='1';el('k-akz').value='1';hes()});
+ el('k-pdf').addEventListener('click',function(){HM.pdf('Kurumlar vergisi hesaplama')});hes();})();
+</script>

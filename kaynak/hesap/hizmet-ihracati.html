@@ -1,0 +1,61 @@
+<!--META {"yol": "/hesaplama-merkezi/hizmet-ihracati-kazanc-indirimi/", "baslik": "Hizmet ihracatı kazanç indirimi hesaplama 2026: %100 indirim, asgari kurumlar vergisi etkisi (KVK 10/1-ğ, GVK 89/1-13) · SNS İş Dünyası Hesaplama Merkezi", "aciklama": "Hizmet ihracatında %100 kazanç indirimi (2026): asgari kurumlar vergisi etkisi, gerçek efektif oran ve şahıs işletmesinde gelir vergisi tasarrufu."} -->
+<section class="hm">
+<p class="hm-yol"><a href="/hesaplama-merkezi/">Hesaplama Merkezi</a> › <a href="/hesaplama-merkezi/#k-vergi">Vergi ve muhasebe</a> › Hizmet ihracatı kazanç indirimi</p>
+<!--PDFBASLIK-->
+<p class="hm-ust">Hesaplama Merkezi · Vergi ve muhasebe</p>
+<h1>Hizmet ihracatı kazanç indirimi</h1>
+<p class="hm-giris">Yurt dışındaki müşteriye verilen ve yurt dışında yararlanılan belirli hizmetlerin kazancı 2026'dan itibaren %100 oranında matrahtan indirilebiliyor. Ancak şirketlerde bu indirim %10 asgari kurumlar vergisinden düşülemediği için "sıfır vergi" her zaman sıfır değildir. Kazançlarınızı girin; indirimin gerçek etkisini görün.</p>
+<div class="hm-kart"><div class="hm-ayar">
+<label>Mükellef<select id="h-m"><option value="k">Şirket: kurumlar vergisi (KVK 10/1-ğ)</option><option value="g">Şahıs işletmesi, serbest meslek: gelir vergisi (GVK 89/1-13)</option></select></label>
+<label>Hizmet ihracatı kazancı, giderler düşülmüş (TL)<input id="h-h" inputmode="decimal" placeholder="0,00"></label>
+<label>Diğer kazançlar, yurt içi faaliyetler (TL)<input id="h-d" inputmode="decimal" placeholder="0,00"></label>
+<label>İndirim oranı (%)<input id="h-o" inputmode="decimal" value="100"></label>
+<label>Bedel beyanname süresine kadar Türkiye'ye getirildi mi?<select id="h-tr"><option value="1">Evet</option><option value="0">Hayır: indirim uygulanmaz</option></select></label>
+<label id="h-kl">Kurumlar vergisi oranı (%)<input id="h-k" inputmode="decimal" value="25"></label>
+</div>
+<p class="hm-not" id="h-not"></p>
+<div class="hm-dugmeler"><button type="button" class="hm-btn" id="h-ornek">Örnek veriyle doldur</button></div></div>
+<h2>Sonuç</h2>
+<div class="hm-izgara" aria-live="polite">
+<div class="hm-kutu vurgu"><small>Vergi tasarrufu</small><b id="r-ts">–</b><span id="r-ts-alt"></span></div>
+<div class="hm-kutu"><small>İndirimle ödenecek vergi</small><b id="r-v1">–</b><span id="r-v1-alt"></span></div>
+<div class="hm-kutu"><small>İndirim olmasaydı</small><b id="r-v0">–</b><span id="r-v0-alt"></span></div>
+<div class="hm-kutu"><small>Hizmet ihracatı kazancının efektif vergisi</small><b id="r-ef">–</b><span id="r-ef-alt"></span></div>
+</div>
+<div class="hm-tablo-kap"><table class="hm-tablo" style="min-width:0"><caption class="sr">İndirimli ve indirimsiz karşılaştırma</caption><thead><tr><th>Kalem</th><th class="sag">İndirimsiz</th><th class="sag">İndirimli</th></tr></thead><tbody id="h-tab"></tbody></table></div>
+<div class="hm-dugmeler"><button type="button" class="hm-btn ana" id="h-pdf">PDF olarak kaydet</button></div>
+<h2>Nasıl hesaplanır?</h2>
+<div class="hm-formul"><b>İndirim</b> <code>= hizmet ihracatı kazancı × %100</code> (bedel Türkiye'ye getirilmişse)<br><b>Şirkette hesaplanan vergi</b> <code>= (toplam kazanç − indirim) × %25</code><br><b>Asgari kurumlar vergisi</b> <code>= toplam kazanç × %10</code>; hizmet ihracatı indirimi bu matrahtan düşülemez<br><b>Ödenecek</b> <code>= en yüksek(hesaplanan vergi, asgari vergi)</code><br><b>Efektif oran</b> <code>= (ödenecek − yalnız yurt içi kazanç olsaydı ödenecek) ÷ hizmet ihracatı kazancı</code>; %25 oranda yurt içi kazanç hizmet ihracatı kazancının üçte ikisinden azsa asgari vergi devreye girer (<code>eşik = hizmet kazancı × %10 ÷ (oran − %10)</code>)<br><b>Şahıs işletmesinde</b> <code>tasarruf = tarife(toplam kazanç) − tarife(toplam kazanç − indirim)</code>; gerçek kişilerde asgari vergi yoktur</div>
+<div class="hm-uyari">İndirim yalnızca Kanunda sayılan hizmetler için geçerlidir: mimarlık, mühendislik, tasarım, yazılım, tıbbi raporlama, muhasebe kaydı tutma, çağrı merkezi, ürün testi, sertifikasyon, veri saklama, veri işleme, veri analizi ile ilgili bakanlığın izin ve denetimindeki eğitim ve sağlık hizmetleri ve belirlenen mesleki eğitim hizmetleri. Genel danışmanlık, reklam yönetimi ve barındırma gibi hizmetler kapsam dışı kalabilir. Hizmetin Türkiye'de yerleşmiş olmayanlara verilmesi, münhasıran yurt dışında yararlanılması, faturanın yurt dışındaki müşteri adına düzenlenmesi, kazancın ayrı izlenmesi ve bedelin beyanname süresine kadar Türkiye'ye getirilmesi gerekir; şirketlerde faaliyetin ana sözleşmede yer alması aranır. Oran, 11257 sayılı Cumhurbaşkanı Kararıyla 1.1.2026'dan itibaren başlayan dönemler için %80'den %100'e çıkarılmıştır. KDV istisnası (KDVK md. 11/1-a) ayrı bir düzenlemedir. Şahıs işletmesi hesabı 2026 ücret dışı gelir tarifesini kullanır, diğer indirimleri ve geçici vergiyi dikkate almaz. Araç bilgilendirme amaçlıdır.</div>
+<ul class="hm-kaynak"><li>5520 sayılı Kurumlar Vergisi Kanunu md. 10/1-ğ ve 193 sayılı Gelir Vergisi Kanunu md. 89/1-13: yurt dışına verilen hizmetlerde kazanç indirimi</li><li>11257 sayılı Cumhurbaşkanı Kararı (RG 30.04.2026): indirim oranı 1.1.2026'dan itibaren %100</li><li>KVK md. 32/C: hizmet ihracatı indirimi yurt içi asgari kurumlar vergisi matrahından düşülemez</li><li>1 Seri No.lu Kurumlar Vergisi Genel Tebliği bölüm 10.5; GVK md. 103 (2026 gelir vergisi tarifesi)</li></ul>
+<!--PDFALT-->
+</section>
+<script>
+(function(){var S=HM.sayi,F=HM.f,el=function(i){return document.getElementById(i)};
+ var TAR=[[190000,0.15],[400000,0.20],[1000000,0.27],[5300000,0.35],[Infinity,0.40]];
+ function gv(m){var v=0,alt=0;if(!(m>0))return 0;for(var i=0;i<TAR.length;i++){var ust=TAR[i][0];if(m>alt){v+=(Math.min(m,ust)-alt)*TAR[i][1]}alt=ust}return v}
+ function v(i,d){var x=S(el(i).value);return isFinite(x)?x:d}
+ function hes(){var m=el('h-m').value,h=Math.max(0,v('h-h',NaN)),d=v('h-d',0),o=Math.min(100,Math.max(0,v('h-o',100)))/100,tr=el('h-tr').value==='1',k=v('h-k',25)/100;
+  el('h-kl').style.display=m==='k'?'':'none';
+  var bos=function(){['r-ts','r-v1','r-v0','r-ef'].forEach(function(x){el(x).textContent='–'});['r-ts-alt','r-v1-alt','r-v0-alt','r-ef-alt'].forEach(function(x){el(x).textContent=''});el('h-tab').innerHTML='';el('h-not').textContent=''};
+  if(!(h>0))return bos();
+  var top=h+d,ind=tr?h*o:0,sat;
+  if(m==='k'){var m0=Math.max(0,top),kv0=m0*k,m1=Math.max(0,top-ind),kv1=m1*k,akv=Math.max(0,top)*0.10,od1=Math.max(kv1,akv),od0=Math.max(kv0,akv),yi=Math.max(0,d)*k,ef=(od1-yi)/h;
+   el('r-ts').textContent=F(od0-od1);el('r-ts-alt').textContent=od1===akv&&akv>kv1?'asgari vergi tasarrufu sınırladı':'indirimin tamamı vergiye yansıdı';
+   el('r-v1').textContent=F(od1);el('r-v1-alt').textContent=akv>kv1?'asgari vergi devrede (%10 × '+F(top)+')':'hesaplanan kurumlar vergisi';
+   el('r-v0').textContent=F(od0);el('r-v0-alt').textContent='%'+F(k*100,0)+' × '+F(m0);
+   el('r-ef').textContent='%'+F(Math.max(0,ef)*100,2);el('r-ef-alt').textContent=ef>0.0001?'asgari vergi nedeniyle':'hizmet ihracatı kazancı vergisiz';
+   var esik=k>0.1?h*0.1/(k-0.1):Infinity;el('h-not').textContent='Asgari vergi, yurt içi kazanç '+F(esik)+' TL\'nin altında kaldığında devreye girer (%'+F(k*100,0)+' oranda hizmet ihracatı kazancının '+(Math.abs(k-0.25)<1e-9?'üçte ikisi':'%'+F(0.1/(k-0.1)*100,1)+'\'i')+').';
+   sat=[['Toplam kazanç',top,top],['− Hizmet ihracatı indirimi',0,-ind],['Matrah',m0,m1],['Hesaplanan kurumlar vergisi',kv0,kv1],['Asgari kurumlar vergisi (%10)',akv,akv],['Ödenecek',od0,od1]]}
+  else{var g0=gv(top),g1=gv(top-ind),ef2=(g1-gv(Math.max(0,d)))/h;
+   el('r-ts').textContent=F(g0-g1);el('r-ts-alt').textContent='gelir vergisi tarifesine göre';
+   el('r-v1').textContent=F(g1);el('r-v1-alt').textContent='matrah '+F(Math.max(0,top-ind));
+   el('r-v0').textContent=F(g0);el('r-v0-alt').textContent='matrah '+F(Math.max(0,top))+' · ortalama %'+F(top>0?g0/top*100:0,2);
+   el('r-ef').textContent='%'+F(Math.max(0,ef2)*100,2);el('r-ef-alt').textContent=ef2>0.0001?'indirim %100 değil veya transfer yok':'hizmet ihracatı kazancı vergisiz';
+   el('h-not').textContent='Gerçek kişilerde asgari vergi uygulanmaz; tasarruf kazancın girdiği en yüksek dilimlerden gelir.';
+   sat=[['Toplam kazanç',top,top],['− Hizmet ihracatı indirimi',0,-ind],['Gelir vergisi matrahı',Math.max(0,top),Math.max(0,top-ind)],['Hesaplanan gelir vergisi',g0,g1]]}
+  el('h-tab').innerHTML=sat.map(function(x,i){return '<tr'+(i===sat.length-1?' style="font-weight:700"':'')+'><td>'+x[0]+'</td><td class="sag">'+F(x[1]||0)+'</td><td class="sag">'+F(x[2]||0)+'</td></tr>'}).join('')}
+ document.querySelector('.hm-kart').addEventListener('input',hes);document.querySelector('.hm-kart').addEventListener('change',hes);
+ el('h-ornek').addEventListener('click',function(){el('h-m').value='k';el('h-h').value='6.000.000';el('h-d').value='1.000.000';el('h-o').value='100';el('h-tr').value='1';el('h-k').value='25';hes()});
+ el('h-pdf').addEventListener('click',function(){HM.pdf('Hizmet ihracatı kazanç indirimi')});hes();})();
+</script>

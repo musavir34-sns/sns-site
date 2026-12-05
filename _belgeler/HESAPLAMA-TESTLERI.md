@@ -11,6 +11,7 @@
 | `amortisman` | Amortisman hesaplama | çalıştı |
 | `arac-al-kirala` | Şirkete araç almak mı, kiralamak mı? | çalıştı |
 | `basa-bas-noktasi` | Başa baş noktası (break-even) | çalıştı |
+| `binek-arac-gider-kisitlamasi` | Binek araç gider kısıtlaması | çalıştı |
 | `bugunku-gelecekteki-deger` | Bugünkü ve gelecekteki değer | çalıştı |
 | `cek-senet-iskonto` | Çek ve senet iskontosu, yıl sonu reeskont | çalıştı |
 | `cifte-vergilendirme-anlasmalari` | Çifte vergilendirme anlaşmaları: ülke bazlı rehber | örnek veri yok |
@@ -18,8 +19,11 @@
 | `faktoring-maliyeti` | Faktoring maliyeti | çalıştı |
 | `finansal-oran-analizi` | Finansal oran analizi | çalıştı |
 | `finansal-saglik-testi` | Şirket finansal sağlık testi | çalıştı |
+| `finansman-gider-kisitlamasi` | Finansman gider kısıtlaması | çalıştı |
 | `fob-cif` | FOB · CFR · CIF kıymet | çalıştı |
+| `gecikme-zammi-faizi` | Gecikme zammı, gecikme faizi ve pişmanlık zammı | çalıştı |
 | `gercek-vergi-yuku` | Şirketimin gerçek vergi yükü | çalıştı |
+| `hizmet-ihracati-kazanc-indirimi` | Hizmet ihracatı kazanç indirimi | çalıştı |
 | `huzur-hakki` | Huzur hakkı hesaplama | çalıştı |
 | `ihracat-belgeleri` | Commercial Invoice, Proforma ve Packing List | çalıştı |
 | `incoterms` | Incoterms® 2020 rehberi | örnek veri yok |
@@ -36,15 +40,19 @@
 | `kredi-hesaplama` | Kredi hesaplama | çalıştı |
 | `kur-donusumu` | Kur dönüşümü | örnek veri yok |
 | `kur-farki-hesaplama` | Kur farkı hesaplama | çalıştı |
+| `kurumlar-vergisi` | Kurumlar vergisi hesaplama | çalıştı |
 | `leasing-kredi-karsilastirma` | Leasing mi kredi mi? | çalıştı |
 | `mevduat-net-getiri` | Mevduat net getirisi | çalıştı |
 | `nakit-akis-projeksiyonu` | 12 aylık nakit akış projeksiyonu | çalıştı |
+| `ortulu-sermaye` | Örtülü sermaye hesaplama | çalıştı |
 | `packing-list` | Packing list ve taşıma ağırlığı | çalıştı |
 | `reel-faiz` | Reel faiz | çalıştı |
 | `sahis-limited-karsilastirma` | Şahıs şirketi mi, limited şirket mi? | çalıştı |
+| `serbest-meslek-makbuzu` | Serbest meslek makbuzu hesaplama | çalıştı |
 | `sirket-degerleme` | Şirket değerleme | çalıştı |
 | `sirketim-ne-kadar-eder` | Şirketim ne kadar eder? | çalıştı |
 | `sirketten-para-cekme` | Şirketimden nasıl para çekmeliyim? | çalıştı |
+| `tapu-harci` | Tapu harcı hesaplama | çalıştı |
 | `tasima-karsilastirma` | Taşıma şekli karşılaştırma | çalıştı |
 | `turkiyede-is-kurma-maliyeti` | Cost of setting up a company in Türkiye | çalıştı |
 | `uluslararasi-proje-karliligi` | Uluslararası proje kârlılığı | çalıştı |
@@ -199,6 +207,54 @@
 | 1.125 | 1.406.250 | 787.500 | 385.000 | 233.750 | 175.313 |
 | 1.350 | 1.687.500 | 945.000 | 385.000 | 357.500 | 268.125 |
 | 1.800 | 2.250.000 | 1.260.000 | 385.000 | 605.000 | 453.750 |
+
+---
+
+## Binek araç gider kısıtlaması
+
+`/hesaplama-merkezi/binek-arac-gider-kisitlamasi/`
+
+### Girdiler
+
+| Alan | Değer |
+| --- | --- |
+| Edinme şekli | Satın alındı (2026'da) |
+| Araç bedeli, ÖTV ve KDV hariç (TL) | 2.000.000 |
+| ÖTV tutarı (TL) | 1.600.000 |
+| KDV tutarı (TL) | 720.000 |
+| ÖTV ve KDV | İlk yıl gider yazılır |
+| Edinme ayı | Ocak |
+| Yıllık işletme giderleri: yakıt, bakım, sigorta, otopark vb., KDV hariç (TL) | 300.000 |
+| Vergi oranı (%) | 25 |
+
+### Sonuçlar
+
+| Sonuç | Değer | Açıklama |
+| --- | --- | --- |
+| Kanunen kabul edilmeyen gider | 1.334.000,00 | matraha eklenecek tutar |
+| Gider yazılabilen | 1.686.000,00 | toplam 3.020.000,00 içinden |
+| Vergi etkisi | 333.500,00 | KKEG nedeniyle %25 oranla ek vergi |
+| Kısıtlama oranı | %44,2 | giderlerin indirilemeyen payı |
+
+**Binek araç giderleri ve kısıtlama**
+
+| Kalem | Toplam | Gider yazılan | KKEG |
+| --- | --- | --- | --- |
+| ÖTV + KDV (ilk yıl) | 2.320.000,00 | 1.200.000,00 | 1.120.000,00 |
+| Amortisman (ilk yıl) | 400.000,00 | 276.000,00 | 124.000,00 |
+| İşletme giderleri | 300.000,00 | 210.000,00 | 90.000,00 |
+| Toplam | 3.020.000,00 | 1.686.000,00 | 1.334.000,00 |
+
+**Yıllara göre amortisman**
+
+| Yıl | Amortisman | Gider yazılan | KKEG |
+| --- | --- | --- | --- |
+| 2026 | 400.000,00 | 276.000,00 | 124.000,00 |
+| 2027 | 400.000,00 | 276.000,00 | 124.000,00 |
+| 2028 | 400.000,00 | 276.000,00 | 124.000,00 |
+| 2029 | 400.000,00 | 276.000,00 | 124.000,00 |
+| 2030 | 400.000,00 | 276.000,00 | 124.000,00 |
+| Toplam | 2.000.000,00 | 1.380.000,00 | 620.000,00 |
 
 ---
 
@@ -507,6 +563,31 @@
 
 ---
 
+## Finansman gider kısıtlaması
+
+`/hesaplama-merkezi/finansman-gider-kisitlamasi/`
+
+### Girdiler
+
+| Alan | Değer |
+| --- | --- |
+| Yabancı kaynaklar toplamı: kısa + uzun vadeli borçlar (TL) | 20.000.000 |
+| Öz kaynaklar (TL, ±) | 8.000.000 |
+| Dönemin finansman giderleri: faiz, kur farkı, komisyon vb. (TL) | 4.000.000 |
+| Kısıtlama oranı (%) | 10 |
+| Kurumlar vergisi oranı (%) | 25 |
+
+### Sonuçlar
+
+| Sonuç | Değer | Açıklama |
+| --- | --- | --- |
+| Kanunen kabul edilmeyen gider | 240.000,00 | matraha eklenecek tutar |
+| Vergi etkisi | 60.000,00 | %25 vergi oranıyla ek vergi |
+| Kısıtlamaya tabi gider | 2.400.000,00 | aşan kısım oranı %60,00 |
+| Kısıtlamadan çıkmak için | 12.000.000,00 | öz kaynak artışı; nakit artırımla borç kapatılırsa 6.000.000,00 |
+
+---
+
 ## FOB · CFR · CIF kıymet
 
 `/hesaplama-merkezi/fob-cif/`
@@ -530,6 +611,52 @@
 | CFR | 104.500,00 USD |  |
 | Sigorta primi | 345,99 USD | Teminat (%110): 115.330,59 USD |
 | CIF | 104.845,99 USD | ≈ 5.336.650,50 TL (TCMB satış 50,8999, 04.12.2026) |
+
+---
+
+## Gecikme zammı, gecikme faizi ve pişmanlık zammı
+
+`/hesaplama-merkezi/gecikme-zammi-faizi/`
+
+### Girdiler
+
+| Alan | Değer |
+| --- | --- |
+| Hesap türü | Gecikme zammı (vadesinde ödenmeyen borç) |
+| Borç aslı (TL) | 100.000 |
+| Vade tarihi (normal vade) | 2025-09-26 |
+| Ödeme tarihi | 2026-12-15 |
+
+### Sonuçlar
+
+| Sonuç | Değer | Açıklama |
+| --- | --- | --- |
+| Gecikme zammı | 55.107,85 | borcun %55,11'i |
+| Toplam ödenecek | 155.107,85 | asıl 100.000,00 + gecikme zammı |
+| Geçen süre | 14 ay 19 gün | 445 gün · 26.09.2025 – 15.12.2026 |
+| Ortalama aylık oran | %3,77 | 14,63 ay karşılığı |
+
+**Oran dönemlerine göre döküm**
+
+| Dönem | Süre | Aylık oran | Tutar |
+| --- | --- | --- | --- |
+| 26.09.2025 – 26.10.2025 | 1 ay | %4,5 | 4.500,00 |
+| 26.10.2025 – 26.11.2025 | 1 ay | %4,165 karma | 4.164,52 |
+| 26.11.2025 – 26.11.2026 | 12 ay | %3,7 | 44.400,00 |
+| 26.11.2026 – 15.12.2026 | 19 gün | %3,226 | 2.043,33 |
+| Toplam |  |  | 55.107,85 |
+
+**Gecikme zammı oranları**
+
+| Yürürlük | Aylık oran |
+| --- | --- |
+| 27.11.2026 | %3,2 |
+| 13.11.2025 | %3,7 |
+| 21.05.2024 | %4,5 |
+| 14.11.2023 | %3,5 |
+| 21.07.2022 | %2,5 |
+| 30.12.2019 | %1,6 |
+| 19.10.2010 | %1,4 |
 
 ---
 
@@ -589,6 +716,43 @@
 | Kâr payı stopajı (50% dağıtım) | 680.250,00 | %5,3 |
 | Devlete giden toplam | 4.400.250,00 | %34,4 |
 | Vergiler öncesi kazanç (ticari kâr + diğer vergi ve yükler) | 12.790.000,00 |  |
+
+---
+
+## Hizmet ihracatı kazanç indirimi
+
+`/hesaplama-merkezi/hizmet-ihracati-kazanc-indirimi/`
+
+### Girdiler
+
+| Alan | Değer |
+| --- | --- |
+| Mükellef | Şirket: kurumlar vergisi (KVK 10/1-ğ) |
+| Hizmet ihracatı kazancı, giderler düşülmüş (TL) | 6.000.000 |
+| Diğer kazançlar, yurt içi faaliyetler (TL) | 1.000.000 |
+| İndirim oranı (%) | 100 |
+| Bedel beyanname süresine kadar Türkiye'ye getirildi mi? | Evet |
+| Kurumlar vergisi oranı (%) | 25 |
+
+### Sonuçlar
+
+| Sonuç | Değer | Açıklama |
+| --- | --- | --- |
+| Vergi tasarrufu | 1.050.000,00 | asgari vergi tasarrufu sınırladı |
+| İndirimle ödenecek vergi | 700.000,00 | asgari vergi devrede (%10 × 7.000.000,00) |
+| İndirim olmasaydı | 1.750.000,00 | %25 × 7.000.000,00 |
+| Hizmet ihracatı kazancının efektif vergisi | %7,50 | asgari vergi nedeniyle |
+
+**İndirimli ve indirimsiz karşılaştırma**
+
+| Kalem | İndirimsiz | İndirimli |
+| --- | --- | --- |
+| Toplam kazanç | 7.000.000,00 | 7.000.000,00 |
+| − Hizmet ihracatı indirimi | 0,00 | -6.000.000,00 |
+| Matrah | 7.000.000,00 | 1.000.000,00 |
+| Hesaplanan kurumlar vergisi | 1.750.000,00 | 250.000,00 |
+| Asgari kurumlar vergisi (%10) | 700.000,00 | 700.000,00 |
+| Ödenecek | 1.750.000,00 | 700.000,00 |
 
 ---
 
@@ -1232,6 +1396,54 @@
 
 ---
 
+## Kurumlar vergisi hesaplama
+
+`/hesaplama-merkezi/kurumlar-vergisi/`
+
+### Girdiler
+
+| Alan | Değer |
+| --- | --- |
+| Ticari bilanço kârı, vergi öncesi (TL, ±) | 10.000.000 |
+| Kanunen kabul edilmeyen giderler (TL) | 500.000 |
+| Asgari vergide de düşülen istisnalar: iştirak kazancı, emisyon primi, teknokent, Ar-Ge vb. (TL) | 1.000.000 |
+| Asgari vergide düşülmeyen indirim ve istisnalar: hizmet ihracatı, sponsorluk, bağış, yatırım indirimi vb. (TL) | 6.000.000 |
+| Genel kurumlar vergisi oranı | %25 (genel) |
+| Matrahın mal ihracatından elde edilen kısmı: 5 puan indirim (TL) | 2.000.000 |
+| Yurt içi asgari kurumlar vergisi | Uygulanır (%10) |
+| Geçmiş yıl zararları asgari vergi matrahında | Düşülür (Danıştay kararı) |
+| Yıl içinde ödenen geçici vergi (TL) | 600.000 |
+| Kesinti yoluyla ödenen vergiler: mevduat, repo stopajı vb. (TL) | 50.000 |
+
+### Sonuçlar
+
+| Sonuç | Değer | Açıklama |
+| --- | --- | --- |
+| Ödenecek kurumlar vergisi | 300.000,00 | mahsuplardan sonra ödenecek |
+| Kurumlar vergisi matrahı | 3.500.000,00 | kurum kazancının %33,3'i |
+| Hesaplanan kurumlar vergisi | 775.000,00 | ortalama oran %22,14 |
+| Asgari kurumlar vergisi | 950.000,00 | asgari vergi devrede: fark 175.000,00 |
+
+**Kurumlar vergisi hesap özeti** (ilk 14 satır / 18)
+
+| Kalem | Tutar (TL) |
+| --- | --- |
+| Ticari bilanço kârı | 10.000.000,00 |
+| + Kanunen kabul edilmeyen giderler | 500.000,00 |
+| = Kurum kazancı | 10.500.000,00 |
+| − Asgari vergide de düşülen istisnalar | -1.000.000,00 |
+| − Geçmiş yıl zararları (mahsup edilen) | 0,00 |
+| − Diğer indirim ve istisnalar (kullanılan) | -6.000.000,00 |
+| = Kurumlar vergisi matrahı | 3.500.000,00 |
+| ihracat kazancı, %20 | 2.000.000,00 |
+| diğer, %25 | 1.500.000,00 |
+| Hesaplanan kurumlar vergisi | 775.000,00 |
+| Asgari vergi matrahı | 9.500.000,00 |
+| Asgari kurumlar vergisi (%10) | 950.000,00 |
+| Asgari vergi nedeniyle ilave | 175.000,00 |
+
+---
+
 ## Leasing mi kredi mi?
 
 `/hesaplama-merkezi/leasing-kredi-karsilastirma/`
@@ -1393,6 +1605,32 @@
 
 ---
 
+## Örtülü sermaye hesaplama
+
+`/hesaplama-merkezi/ortulu-sermaye/`
+
+### Girdiler
+
+| Alan | Değer |
+| --- | --- |
+| Dönem başı öz sermaye, VUK'a göre (TL, ±) | 2.000.000 |
+| Ortaktan ve ilişkili kişilerden alınan borç, yıl içindeki en yüksek bakiye (TL) | 10.000.000 |
+| Bu borçlara ait dönem faizi, kur farkı ve benzeri giderler (TL) | 3.000.000 |
+| Borç veren | Gerçek kişi ortak veya dar mükellef: kâr payı stopajı |
+| Kâr payı stopaj oranı (%) | 15 |
+| Kurumlar vergisi oranı (%) | 25 |
+
+### Sonuçlar
+
+| Sonuç | Değer | Açıklama |
+| --- | --- | --- |
+| Gider yazılamayacak faiz ve kur farkı | 1.200.000,00 | giderlerin %40,00'i KKEG ve dağıtılmış kâr payı |
+| Örtülü sermaye tutarı | 4.000.000,00 | sınır 6.000.000,00 (öz sermaye × 3) · dikkate alınan borç 10.000.000,00 |
+| Kurumlar vergisi etkisi | 300.000,00 | %25 oranla borç alan şirkette ek vergi |
+| Kâr payı stopajı | 180.000,00 | dağıtılmış sayılan kâr payı üzerinden |
+
+---
+
 ## Packing list ve taşıma ağırlığı
 
 `/hesaplama-merkezi/packing-list/`
@@ -1517,6 +1755,43 @@
 | 10.000.000 TL | 3.671.500 | %36,7 | 3.787.813 | %37,9 | %26,1 |
 | 15.000.000 TL | 5.671.500 | %37,8 | 5.707.500 | %38,1 | %25,8 |
 | 20.000.000 TL | 7.671.500 | %38,4 | 7.707.500 | %38,5 | %25,6 |
+
+---
+
+## Serbest meslek makbuzu hesaplama
+
+`/hesaplama-merkezi/serbest-meslek-makbuzu/`
+
+### Girdiler
+
+| Alan | Değer |
+| --- | --- |
+| Bilinen tutar | Brüt ücret |
+| Tutar (TL) | 10.000 |
+| Gelir vergisi stopajı | %20 kesilir (müşteri şirket, kurum veya işletme) |
+| KDV oranı (%) | %20 |
+| KDV tevkifatı | Yok |
+
+### Sonuçlar
+
+| Sonuç | Değer | Açıklama |
+| --- | --- | --- |
+| Tahsil edilecek | 10.000,00 | KDV dahil, kesintiler sonrası |
+| Brüt ücret | 10.000,00 | makbuzdaki brüt ücret |
+| Gelir vergisi stopajı | 2.000,00 | müşteri keser, sizin adınıza öder |
+| Net ücret | 8.000,00 | KDV hariç elinize geçen |
+
+**Serbest meslek makbuzu dökümü**
+
+| Makbuz satırı | Tutar (TL) |
+| --- | --- |
+| Brüt ücret | 10.000,00 |
+| Gelir vergisi stopajı (%20) | -2.000,00 |
+| Net ücret | 8.000,00 |
+| KDV (%20) | 2.000,00 |
+| Tahsil edilecek tutar | 10.000,00 |
+| Müşterinin vergi dairesine ödeyeceği (stopaj + tevkif KDV) | 2.000,00 |
+| Müşterinin toplam maliyeti (brüt + KDV) | 12.000,00 |
 
 ---
 
@@ -1660,6 +1935,31 @@
 | Toplam vergi ve prim | 854.380,43 | 1.026.250,00 | 807.370,43 |
 | Ortağın eline geçen net | 2.145.619,57 | 1.973.750,00 | 2.192.629,57 |
 | Toplam yük oranı | %28,5 | %34,2 | %26,9 |
+
+---
+
+## Tapu harcı hesaplama
+
+`/hesaplama-merkezi/tapu-harci/`
+
+### Girdiler
+
+| Alan | Değer |
+| --- | --- |
+| Beyan edilecek satış bedeli (TL) | 5.000.000 |
+| Emlak vergisi değeri (TL) | 3.200.000 |
+| Harç oranı, her taraf için (binde) | 20 |
+| Harcı kim ödeyecek | Kanuni dağılım: her taraf kendi payını |
+| Taşınmaz adedi | 1 |
+
+### Sonuçlar
+
+| Sonuç | Değer | Açıklama |
+| --- | --- | --- |
+| Toplam tapu harcı | 200.000,00 | matrahın %4,0'i · döner sermaye dahil 200.000,00 |
+| Alıcının ödeyeceği | 100.000,00 | harç 100.000,00 |
+| Satıcının ödeyeceği | 100.000,00 | kendi payı |
+| Harca esas matrah | 5.000.000,00 | beyan edilen bedel |
 
 ---
 

@@ -6,7 +6,7 @@
 
 | Bölüm | Sayfa |
 | --- | ---: |
-| Hesaplama Merkezi | 47 |
+| Hesaplama Merkezi | 55 |
 | Yazılar | 23 |
 | Bölüm sayfaları | 13 |
 | AR | 8 |
@@ -14,7 +14,7 @@
 | FA | 8 |
 | Bülten | 3 |
 | Ana sayfa | 1 |
-| **Toplam** | **111** |
+| **Toplam** | **119** |
 
 ## Kontrol bulguları
 
@@ -144,6 +144,7 @@
 | `/hesaplama-merkezi/amortisman/` | tr | Amortisman hesaplama: normal ve azalan bakiyeler, binek otomobil sınırı · SNS İş Dünyası H | 175 | ar en fa | WebApplication, BreadcrumbList |
 | `/hesaplama-merkezi/arac-al-kirala/` | tr | Şirkete araç almak mı, kiralamak mı? 2026 binek otomobil karşılaştırması · SNS İş Dünyası  | 238 | ar en fa | WebApplication, BreadcrumbList |
 | `/hesaplama-merkezi/basa-bas-noktasi/` | tr | Başa baş noktası (break-even) hesaplama · SNS İş Dünyası Hesaplama Merkezi | 158 | ar en fa | WebApplication, BreadcrumbList |
+| `/hesaplama-merkezi/binek-arac-gider-kisitlamasi/` | tr | Binek araç gider kısıtlaması hesaplama 2026: kira sınırı, ÖTV-KDV, amortisman ve %70 kural | 133 | ar en fa | WebApplication, BreadcrumbList |
 | `/hesaplama-merkezi/bugunku-gelecekteki-deger/` | tr | Bugünkü ve gelecekteki değer hesaplama: paranın zaman değeri · SNS İş Dünyası Hesaplama Me | 167 | ar en fa | WebApplication, BreadcrumbList |
 | `/hesaplama-merkezi/cek-senet-iskonto/` | tr | Çek ve senet iskontosu ile yıl sonu reeskont hesaplama (VUK 281) · SNS İş Dünyası Hesaplam | 169 | ar en fa | WebApplication, BreadcrumbList |
 | `/hesaplama-merkezi/cifte-vergilendirme-anlasmalari/` | tr | Çifte vergilendirmeyi önleme anlaşmaları: ülke bazlı stopaj oranları rehberi · SNS İş Düny | 215 | ar en fa | WebApplication, BreadcrumbList |
@@ -151,8 +152,11 @@
 | `/hesaplama-merkezi/faktoring-maliyeti/` | tr | Faktoring maliyeti hesaplama: net ele geçen tutar ve yıllık maliyet · SNS İş Dünyası Hesap | 187 | ar en fa | WebApplication, BreadcrumbList |
 | `/hesaplama-merkezi/finansal-oran-analizi/` | tr | Finansal oran analizi: bilanço ve gelir tablosu analizi · SNS İş Dünyası Hesaplama Merkezi | 206 | ar en fa | WebApplication, BreadcrumbList |
 | `/hesaplama-merkezi/finansal-saglik-testi/` | tr | Şirket finansal sağlık testi: likidite, borçluluk, kârlılık ve risk puanı · SNS İş Dünyası | 185 | ar en fa | WebApplication, BreadcrumbList |
+| `/hesaplama-merkezi/finansman-gider-kisitlamasi/` | tr | Finansman gider kısıtlaması hesaplama (KVK 11/1-i, %10 KKEG) · SNS İş Dünyası Hesaplama Me | 130 | ar en fa | WebApplication, BreadcrumbList |
 | `/hesaplama-merkezi/fob-cif/` | tr | FOB, CFR ve CIF kıymet hesaplama · SNS İş Dünyası Hesaplama Merkezi | 148 | ar en fa | WebApplication, BreadcrumbList |
+| `/hesaplama-merkezi/gecikme-zammi-faizi/` | tr | Gecikme zammı, gecikme faizi ve pişmanlık zammı hesaplama (oran değişiklikleriyle, 2026) · | 134 | ar en fa | WebApplication, BreadcrumbList |
 | `/hesaplama-merkezi/gercek-vergi-yuku/` | tr | Şirketimin gerçek vergi yükü: kurumlar vergisi, asgari vergi, KKEG ve diğer vergilerle efe | 264 | ar en fa | WebApplication, BreadcrumbList |
+| `/hesaplama-merkezi/hizmet-ihracati-kazanc-indirimi/` | tr | Hizmet ihracatı kazanç indirimi hesaplama 2026: %100 indirim, asgari kurumlar vergisi etki | 146 | ar en fa | WebApplication, BreadcrumbList |
 | `/hesaplama-merkezi/huzur-hakki/` | tr | Huzur hakkı hesaplama 2026: brütten nete, netten brüte · SNS İş Dünyası Hesaplama Merkezi | 177 | ar en fa | WebApplication, BreadcrumbList |
 | `/hesaplama-merkezi/ihracat-belgeleri/` | tr | Commercial Invoice, Proforma Invoice ve Packing List hazırlama · SNS İş Dünyası Hesaplama  | 212 | ar en fa | WebApplication, BreadcrumbList |
 | `/hesaplama-merkezi/incoterms/` | tr | Incoterms 2020 rehberi: masraf ve risk kimde? · SNS İş Dünyası Hesaplama Merkezi | 171 | ar en fa | WebApplication, BreadcrumbList |
@@ -169,15 +173,19 @@
 | `/hesaplama-merkezi/kredi-hesaplama/` | tr | Kredi hesaplama: taksit, faiz, KKDF, BSMV ve ödeme planı · SNS İş Dünyası Hesaplama Merkez | 216 | ar en fa | WebApplication, BreadcrumbList |
 | `/hesaplama-merkezi/kur-donusumu/` | tr | TCMB kuru ile döviz çevirme · SNS İş Dünyası Hesaplama Merkezi | 111 | ar en fa | WebApplication, BreadcrumbList |
 | `/hesaplama-merkezi/kur-farki-hesaplama/` | tr | Kur farkı hesaplama: dövizli alacak, borç ve banka hesaplarının dönem sonu değerlemesi (VU | 200 | ar en fa | WebApplication, BreadcrumbList |
+| `/hesaplama-merkezi/kurumlar-vergisi/` | tr | Kurumlar vergisi hesaplama 2026: indirimli oranlar, asgari kurumlar vergisi ve mahsup · SN | 146 | ar en fa | WebApplication, BreadcrumbList |
 | `/hesaplama-merkezi/leasing-kredi-karsilastirma/` | tr | Leasing mi kredi mi? Finansal kiralama ile banka kredisi karşılaştırması · SNS İş Dünyası  | 180 | ar en fa | WebApplication, BreadcrumbList |
 | `/hesaplama-merkezi/mevduat-net-getiri/` | tr | Mevduat faizi net getiri hesaplama: stopaj, bileşik getiri ve reel getiri (2026) · SNS İş  | 159 | ar en fa | WebApplication, BreadcrumbList |
 | `/hesaplama-merkezi/nakit-akis-projeksiyonu/` | tr | 12 aylık nakit akış projeksiyonu: tahsilat, ödeme, KDV ve kredi · SNS İş Dünyası Hesaplama | 236 | ar en fa | WebApplication, BreadcrumbList |
+| `/hesaplama-merkezi/ortulu-sermaye/` | tr | Örtülü sermaye hesaplama (KVK 12): ortaktan borç, öz sermayenin üç katı, KKEG ve kâr payı  | 131 | ar en fa | WebApplication, BreadcrumbList |
 | `/hesaplama-merkezi/packing-list/` | tr | Packing list ve taşıma ağırlığı hesaplama · SNS İş Dünyası Hesaplama Merkezi | 220 | ar en fa | WebApplication, BreadcrumbList |
 | `/hesaplama-merkezi/reel-faiz/` | tr | Reel faiz hesaplama: enflasyondan arındırılmış getiri ve maliyet · SNS İş Dünyası Hesaplam | 149 | ar en fa | WebApplication, BreadcrumbList |
 | `/hesaplama-merkezi/sahis-limited-karsilastirma/` | tr | Şahıs şirketi mi, limited şirket mi? 2026 vergi yükü karşılaştırma · SNS İş Dünyası Hesapl | 239 | ar en fa | WebApplication, BreadcrumbList |
+| `/hesaplama-merkezi/serbest-meslek-makbuzu/` | tr | Serbest meslek makbuzu hesaplama 2026: brütten nete, netten brüte, stopaj ve KDV tevkifatı | 115 | ar en fa | WebApplication, BreadcrumbList |
 | `/hesaplama-merkezi/sirket-degerleme/` | tr | Şirket değerleme: net aktif değer, FAVÖK (EBITDA) çarpanı ve indirgenmiş nakit akışı · SNS | 203 | ar en fa | WebApplication, BreadcrumbList |
 | `/hesaplama-merkezi/sirketim-ne-kadar-eder/` | tr | Şirketim ne kadar eder? Ciro, EBITDA ve sektör çarpanlarıyla değer aralığı · SNS İş Dünyas | 220 | ar en fa | WebApplication, BreadcrumbList |
 | `/hesaplama-merkezi/sirketten-para-cekme/` | tr | Şirketimden nasıl para çekmeliyim? Ücret, huzur hakkı ve kâr payı karşılaştırması · SNS İş | 241 | ar en fa | WebApplication, BreadcrumbList |
+| `/hesaplama-merkezi/tapu-harci/` | tr | Tapu harcı hesaplama 2026: alıcı ve satıcı payı, emlak vergisi değeri, döner sermaye · SNS | 133 | ar en fa | WebApplication, BreadcrumbList |
 | `/hesaplama-merkezi/tasima-karsilastirma/` | tr | Taşıma şekli karşılaştırma: ekspres, hava, kara, deniz · SNS İş Dünyası Hesaplama Merkezi | 197 | ar en fa | WebApplication, BreadcrumbList |
 | `/hesaplama-merkezi/turkiyede-is-kurma-maliyeti/` | tr | Türkiye'de iş kurmanın maliyeti: yabancı yatırımcılar için kuruluş, personel, ofis ve verg | 194 | ar en fa | WebApplication, BreadcrumbList |
 | `/hesaplama-merkezi/uluslararasi-proje-karliligi/` | tr | Uluslararası proje kârlılığı: yerel vergiler, proje giderleri ve Türkiye'de kurumlar vergi | 247 | ar en fa | WebApplication, BreadcrumbList |

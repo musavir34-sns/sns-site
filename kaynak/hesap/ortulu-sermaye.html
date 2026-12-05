@@ -1,0 +1,47 @@
+<!--META {"yol": "/hesaplama-merkezi/ortulu-sermaye/", "baslik": "Örtülü sermaye hesaplama (KVK 12): ortaktan borç, öz sermayenin üç katı, KKEG ve kâr payı stopajı · SNS İş Dünyası Hesaplama Merkezi", "aciklama": "Örtülü sermaye: ortaktan borcun öz sermayenin üç katını aşan kısmı, gider yazılamayan faiz ve kur farkı, kâr payı stopajı (KVK 12)."} -->
+<section class="hm">
+<p class="hm-yol"><a href="/hesaplama-merkezi/">Hesaplama Merkezi</a> › <a href="/hesaplama-merkezi/#k-vergi">Vergi ve muhasebe</a> › Örtülü sermaye</p>
+<!--PDFBASLIK-->
+<p class="hm-ust">Hesaplama Merkezi · Vergi ve muhasebe</p>
+<h1>Örtülü sermaye hesaplama</h1>
+<p class="hm-giris">Şirketi ortağın borç vererek finanse etmesi, sermaye koymasından vergisel olarak daha avantajlı görünebilir; Kanun bu yüzden sınır koyar. Ortaktan ve ilişkili kişilerden alınan borcun dönem başı öz sermayenin üç katını aşan kısmına isabet eden faiz ve kur farkı gider yazılamaz ve dağıtılmış kâr payı sayılır.</p>
+<div class="hm-kart"><div class="hm-ayar">
+<label>Dönem başı öz sermaye, VUK'a göre (TL, ±)<input id="o-s" inputmode="decimal" placeholder="0,00"></label>
+<label>Ortaktan ve ilişkili kişilerden alınan borç, yıl içindeki en yüksek bakiye (TL)<input id="o-b" inputmode="decimal" placeholder="0,00"></label>
+<label>Bunun ilişkili banka veya kredi kurumundan alınan kısmı (TL)<input id="o-k" inputmode="decimal" placeholder="0,00"></label>
+<label>Bu borçlara ait dönem faizi, kur farkı ve benzeri giderler (TL)<input id="o-g" inputmode="decimal" placeholder="0,00"></label>
+<label>Borç veren<select id="o-t"><option value="g">Gerçek kişi ortak veya dar mükellef: kâr payı stopajı</option><option value="k">Tam mükellef kurum ortak: stopaj yok</option></select></label>
+<label>Kâr payı stopaj oranı (%)<input id="o-r" inputmode="decimal" value="15"></label>
+<label>Kurumlar vergisi oranı (%)<input id="o-v" inputmode="decimal" value="25"></label>
+</div>
+<p class="hm-not">İlişkili kişi: ortağın doğrudan veya dolaylı en az %10 payına, oyuna veya kâr payı hakkına sahip olduğu kişiler. Faaliyet konusuna uygun çalışan ilişkili banka ve kredi kurumlarından alınan borçların yarısı dikkate alınır. Öz sermaye sıfır veya negatifse ortak borcunun tamamı örtülü sermayedir.</p>
+<div class="hm-dugmeler"><button type="button" class="hm-btn" id="o-ornek">Örnek veriyle doldur</button></div></div>
+<h2>Sonuç</h2>
+<div class="hm-izgara" aria-live="polite">
+<div class="hm-kutu vurgu"><small>Gider yazılamayacak faiz ve kur farkı</small><b id="r-kk">–</b><span id="r-kk-alt"></span></div>
+<div class="hm-kutu"><small>Örtülü sermaye tutarı</small><b id="r-os">–</b><span id="r-os-alt"></span></div>
+<div class="hm-kutu"><small>Kurumlar vergisi etkisi</small><b id="r-v">–</b><span id="r-v-alt"></span></div>
+<div class="hm-kutu"><small>Kâr payı stopajı</small><b id="r-st">–</b><span id="r-st-alt"></span></div>
+</div>
+<div class="hm-dugmeler"><button type="button" class="hm-btn ana" id="o-pdf">PDF olarak kaydet</button></div>
+<h2>Nasıl hesaplanır?</h2>
+<div class="hm-formul"><b>Sınır</b> <code>= dönem başı öz sermaye × 3</code><br><b>Dikkate alınan borç</b> <code>= diğer ilişkili borçlar + ilişkili banka borcu × %50</code><br><b>Örtülü sermaye</b> <code>= dikkate alınan borç − sınır</code> (öz sermaye sıfır veya negatifse borcun tamamı)<br><b>Gider yazılamayacak tutar</b> <code>= faiz ve kur farkı × örtülü sermaye ÷ dikkate alınan borç</code><br><b>Kâr payı stopajı</b> <code>= gider yazılamayan tutar × %15</code> (borç veren gerçek kişi veya dar mükellefse)</div>
+<div class="hm-uyari">Araç, örtülü sermayenin yıl boyunca aynı oranda sürdüğünü varsayan basit bir oranlama yapar; gerçekte faiz, borcun sınırı aştığı süreye ve tutara göre gün gün hesaplanır. Örtülü sermayeye isabet eden faiz hesap dönemi sonunda dağıtılmış kâr payı, dar mükelleflerde ana merkeze aktarılan tutar sayılır; çifte vergilendirmeyi önleme anlaşmaları stopaj oranını düşürebilir. Borç veren taraf, borç alanın vergileri kesinleşip ödendikten sonra düzeltme yapabilir. Örtülü sermaye nedeniyle gider yazılmayan faiz ayrıca finansman gider kısıtlamasına konu edilmez. Mal ve hizmet alımından doğan olağan ticari borçların değerlendirilmesi ve borsa hisseleri için özel kurallar bu hesabın dışındadır. Araç bilgilendirme amaçlıdır.</div>
+<ul class="hm-kaynak"><li>5520 sayılı Kurumlar Vergisi Kanunu md. 12 (örtülü sermaye: üç kat sınırı, ilişkili kişi, banka borçlarının %50'si, dağıtılmış kâr payı ve düzeltme) ve md. 11/1-b (örtülü sermaye faiz ve kur farkları gider yazılamaz)</li><li>193 sayılı Gelir Vergisi Kanunu md. 94/6-b-i ve KVK md. 30/3: kâr payı stopajı; 9286 sayılı Cumhurbaşkanı Kararı (%15)</li><li>1 Seri No.lu Kurumlar Vergisi Genel Tebliği bölüm 12 (örtülü sermaye uygulama esasları)</li></ul>
+<!--PDFALT-->
+</section>
+<script>
+(function(){var S=HM.sayi,F=HM.f,el=function(i){return document.getElementById(i)};
+ function v(i,d){var x=S(el(i).value);return isFinite(x)?x:d}
+ function hes(){var s=v('o-s',NaN),b=v('o-b',NaN),k=Math.max(0,v('o-k',0)),g=Math.max(0,v('o-g',0)),t=el('o-t').value,r=v('o-r',15)/100,vk=v('o-v',25)/100;
+  var bos=function(){['r-kk','r-os','r-v','r-st'].forEach(function(x){el(x).textContent='–'});['r-kk-alt','r-os-alt','r-v-alt','r-st-alt'].forEach(function(x){el(x).textContent=''})};
+  if(!(isFinite(s)&&b>0))return bos();
+  k=Math.min(k,b);var d=(b-k)+k*0.5,sin=s>0?3*s:0,os=s>0?Math.max(0,d-sin):d,or=d>0?os/d:0,kk=g*or,ve=kk*vk,st=t==='g'?kk*r:0;
+  el('r-os').textContent=F(os);el('r-os-alt').textContent=s>0?'sınır '+F(sin)+' (öz sermaye × 3) · dikkate alınan borç '+F(d):'öz sermaye sıfır veya negatif: borcun tamamı';
+  el('r-kk').textContent=F(kk);el('r-kk-alt').textContent=os>0?'giderlerin %'+F(or*100,2)+'\'i KKEG ve dağıtılmış kâr payı':'borç sınırın altında: örtülü sermaye yok';
+  el('r-v').textContent=F(ve);el('r-v-alt').textContent='%'+F(vk*100,0)+' oranla borç alan şirkette ek vergi';
+  el('r-st').textContent=F(st);el('r-st-alt').textContent=t==='g'?'dağıtılmış sayılan kâr payı üzerinden':'tam mükellef kuruma kâr payında stopaj yok'}
+ document.querySelector('.hm-kart').addEventListener('input',hes);document.querySelector('.hm-kart').addEventListener('change',hes);
+ el('o-ornek').addEventListener('click',function(){el('o-s').value='2.000.000';el('o-b').value='10.000.000';el('o-k').value='';el('o-g').value='3.000.000';el('o-t').value='g';el('o-r').value='15';el('o-v').value='25';hes()});
+ el('o-pdf').addEventListener('click',function(){HM.pdf('Örtülü sermaye hesaplama')});hes();})();
+</script>

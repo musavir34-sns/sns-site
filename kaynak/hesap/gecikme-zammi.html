@@ -1,0 +1,75 @@
+<!--META {"yol": "/hesaplama-merkezi/gecikme-zammi-faizi/", "baslik": "Gecikme zammı, gecikme faizi ve pişmanlık zammı hesaplama (oran değişiklikleriyle, 2026) · SNS İş Dünyası Hesaplama Merkezi", "aciklama": "Vade ve ödeme tarihine göre gecikme zammı, gecikme faizi ve pişmanlık zammı: 2010'dan bugüne oran değişiklikleri ve dönem dönem döküm."} -->
+<section class="hm">
+<p class="hm-yol"><a href="/hesaplama-merkezi/">Hesaplama Merkezi</a> › <a href="/hesaplama-merkezi/#k-vergi">Vergi ve muhasebe</a> › Gecikme zammı ve faizi</p>
+<!--PDFBASLIK-->
+<p class="hm-ust">Hesaplama Merkezi · Vergi ve muhasebe</p>
+<h1>Gecikme zammı, gecikme faizi ve pişmanlık zammı</h1>
+<p class="hm-giris">Üçü de aynı aylık orana bağlıdır ama süreyi farklı sayar. Tutarı ve tarihleri girin; araç vadeden itibaren her ayı yürürlükteki oranla, oran değişen ayları gün ağırlığıyla, ay kesirlerini ise hesap türünün kuralına göre hesaplar ve dönem dönem gösterir.</p>
+<div class="hm-kart"><div class="hm-ayar">
+<label>Hesap türü<select id="g-t"><option value="gz">Gecikme zammı (vadesinde ödenmeyen borç)</option><option value="pz">Pişmanlık zammı (pişmanlıkla beyan)</option><option value="gf">Gecikme faizi (ikmalen, re'sen tarhiyat)</option></select></label>
+<label>Borç aslı (TL)<input id="g-a" inputmode="decimal" placeholder="0,00"></label>
+<label>Vade tarihi (normal vade)<input id="g-v" type="date" min="2010-10-19" max="2035-12-31"></label>
+<label><span id="g-bl">Ödeme tarihi</span><input id="g-o" type="date" min="2010-10-19" max="2035-12-31"></label>
+<label id="g-kl">Pişmanlıkta ay kesri<select id="g-k"><option value="ay">Bir ay sayılır (idarenin uygulaması)</option><option value="gun">Gün hesabıyla (Danıştay 4. D. kararı)</option></select></label>
+</div>
+<p class="hm-not" id="g-not"></p>
+<div class="hm-dugmeler"><button type="button" class="hm-btn" id="g-ornek">Örnek veriyle doldur</button></div></div>
+<h2>Sonuç</h2>
+<div class="hm-izgara" aria-live="polite">
+<div class="hm-kutu vurgu"><small id="r-z-b">Gecikme zammı</small><b id="r-z">–</b><span id="r-z-alt"></span></div>
+<div class="hm-kutu"><small>Toplam ödenecek</small><b id="r-t">–</b><span id="r-t-alt"></span></div>
+<div class="hm-kutu"><small>Geçen süre</small><b id="r-s">–</b><span id="r-s-alt"></span></div>
+<div class="hm-kutu"><small>Ortalama aylık oran</small><b id="r-o">–</b><span id="r-o-alt"></span></div>
+</div>
+<h2>Dönem dönem döküm</h2>
+<div class="hm-tablo-kap"><table class="hm-tablo" style="min-width:0"><caption class="sr">Oran dönemlerine göre döküm</caption><thead><tr><th>Dönem</th><th class="sag">Süre</th><th class="sag">Aylık oran</th><th class="sag">Tutar</th></tr></thead><tbody id="g-tab"></tbody></table></div>
+<h2>Oran geçmişi</h2>
+<div class="hm-tablo-kap"><table class="hm-tablo" style="min-width:0"><caption class="sr">Gecikme zammı oranları</caption><thead><tr><th>Yürürlük</th><th class="sag">Aylık oran</th></tr></thead><tbody id="g-oran"></tbody></table></div>
+<div class="hm-dugmeler"><button type="button" class="hm-btn ana" id="g-pdf">PDF olarak kaydet</button></div>
+<h2>Nasıl hesaplanır?</h2>
+<div class="hm-formul"><b>Tam aylar</b> vade tarihinden başlayarak her ay için <code>borç × o ayın aylık oranı</code>; vade ayın son günlerindeyse izleyen ayların son günü esas alınır<br><b>Oranın ay içinde değiştiği ay</b> <code>borç × (eski oran × eski günler + yeni oran × yeni günler) ÷ ayın gün sayısı</code><br><b>Ay kesri, gecikme zammı</b> <code>borç × aylık oran ÷ 30 × gün</code>; yeni oran yürürlüğe girdiği gün dahil sonraki günlere uygulanır<br><b>Ay kesri, gecikme faizi</b> dikkate alınmaz; süre vadeden tarhiyatın tahakkuk tarihine (uzlaşmada tutanağın imzalandığı tarihe) kadar sayılır<br><b>Ay kesri, pişmanlık zammı</b> Kanun "her ay ve kesri için" der: idare kesri bir ay sayar, Danıştay 4. Dairesi gün hesabıyla hesaplanacağına karar vermiştir; seçiminize göre hesaplanır</div>
+<div class="hm-uyari">Gecikme zammı, 6183 sayılı Kanun kapsamındaki vergi ve benzeri amme alacakları içindir; SGK prim borçlarında 5510 sayılı Kanunun 89. maddesindeki ayrı gecikme cezası ve zammı uygulanır. Pişmanlıkla beyan edilen vergi ve zammın beyandan itibaren 15 gün içinde ödenmesi gerekir. Gecikme faizi uygulanan dönem için ayrıca gecikme zammı hesaplanmaz; tahakkuktan sonra ödeme vadesini geçen tutara gecikme zammı işler. Tecil faizi ayrı bir orandır. Hesap 2010 sonrası oranları kapsar; resmî tutar için vergi dairesi hesabı esastır. Araç bilgilendirme amaçlıdır.</div>
+<ul class="hm-kaynak"><li>6183 sayılı Amme Alacaklarının Tahsil Usulü Hakkında Kanun md. 51: gecikme zammı, ay kesirlerinin günlük hesaplanması</li><li>213 sayılı Vergi Usul Kanunu md. 112/3 (gecikme faizi, ay kesirleri dikkate alınmaz) ve md. 371 (pişmanlık ve ıslah, "her ay ve kesri için" pişmanlık zammı)</li><li>Gecikme zammı oranları: %1,4 (19.10.2010), %1,6 (30.12.2019), %2,5 (21.07.2022), %3,5 (14.11.2023), %4,5 (21.05.2024), %3,7 (13.11.2025), %3,2 (27.11.2026) Cumhurbaşkanı ve Bakanlar Kurulu kararları</li><li>Danıştay 4. Dairesi E.2013/5168: pişmanlık zammının ay kesirlerine isabet eden kısmının günlük hesaplanması</li></ul>
+<!--PDFALT-->
+</section>
+<script>
+(function(){var S=HM.sayi,F=HM.f,el=function(i){return document.getElementById(i)};
+ var R=[['2010-10-19',1.4],['2019-12-30',1.6],['2022-07-21',2.5],['2023-11-14',3.5],['2024-05-21',4.5],['2025-11-13',3.7],['2026-11-27',3.2]];
+ var RD=R.map(function(x){return [gun(x[0]),x[1]]});
+ function gun(s){var p=s.split('-');return Date.UTC(+p[0],+p[1]-1,+p[2])/864e5}
+ function yaz(d){var t=new Date(d*864e5);return ('0'+t.getUTCDate()).slice(-2)+'.'+('0'+(t.getUTCMonth()+1)).slice(-2)+'.'+t.getUTCFullYear()}
+ function oran(d){var o=RD[0][1];for(var i=0;i<RD.length;i++)if(RD[i][0]<=d)o=RD[i][1];return o}
+ function ayEkle(v,n){var t=new Date(v*864e5),y=t.getUTCFullYear(),m=t.getUTCMonth()+n,g=t.getUTCDate(),son=new Date(Date.UTC(y,m+1,0)).getUTCDate();return Date.UTC(y,m,Math.min(g,son))/864e5}
+ function parca(a,b){var p=[],s=a;RD.forEach(function(r){if(r[0]>a&&r[0]<b){p.push([s,r[0],oran(s)]);s=r[0]}});p.push([s,b,oran(s)]);return p}
+ function ayOran(a,b){var top=0;parca(a,b).forEach(function(x){top+=x[2]*(x[1]-x[0])});return top/(b-a)}
+ function gunTutar(a,b){var top=0;parca(a,b).forEach(function(x){top+=x[2]/30*(x[1]-x[0])});return top}
+ el('g-oran').innerHTML=R.slice().reverse().map(function(x){return '<tr><td>'+yaz(gun(x[0]))+'</td><td class="sag">%'+F(x[1],1)+'</td></tr>'}).join('');
+ function bugunS(){var t=new Date();return t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2)}
+ function hes(){var t=el('g-t').value,a=S(el('g-a').value),vs=el('g-v').value,os=el('g-o').value,km=el('g-k').value;
+  el('g-kl').style.display=t==='pz'?'':'none';
+  el('g-bl').textContent=t==='gf'?'Tahakkuk tarihi':'Ödeme tarihi';
+  el('r-z-b').textContent=t==='gz'?'Gecikme zammı':(t==='gf'?'Gecikme faizi':'Pişmanlık zammı');
+  el('g-not').textContent=t==='gz'?'Ay kesirleri günlük hesaplanır (aylık oran ÷ 30).':(t==='gf'?'Ay kesirleri dikkate alınmaz; bitiş tarihi tarhiyatın tahakkuk ettiği tarihtir.':'Normal vade tarihinden pişmanlıkla beyan edilen verginin ödendiği tarihe kadar hesaplanır.');
+  var bos=function(m){['r-z','r-t','r-s','r-o'].forEach(function(x){el(x).textContent='–'});['r-z-alt','r-t-alt','r-s-alt','r-o-alt'].forEach(function(x){el(x).textContent=''});el('g-tab').innerHTML='<tr><td colspan="4" style="color:#666C72">'+m+'</td></tr>'};
+  if(!(a>0&&vs&&os))return bos('Tutar ve iki tarih girildiğinde döküm oluşur.');
+  var v=gun(vs),o=gun(os);if(v<RD[0][0])return bos('Araç 19.10.2010 ve sonrasındaki vadeleri hesaplar.');if(o<=v)return bos('Bitiş tarihi vade tarihinden sonra olmalıdır.');
+  var sat=[],top=0,n=0,bas=v;
+  while(ayEkle(v,n+1)<=o){var b=ayEkle(v,n+1),r=ayOran(bas,b),tt=a*r/100;top+=tt;
+   var karma=parca(bas,b).length>1,son=sat[sat.length-1];
+   if(son&&!son.karma&&!karma&&son.r===r&&son.tur==='ay'){son.bit=b;son.ay++;son.t+=tt}else sat.push({bas:bas,bit:b,ay:1,r:r,t:tt,tur:'ay',karma:karma});
+   n++;bas=b}
+  var kg=o-bas;
+  if(kg>0){if(t==='gz'||(t==='pz'&&km==='gun')){var kt=a*gunTutar(bas,o)/100;top+=kt;sat.push({bas:bas,bit:o,gun:kg,r:kt/a*100*30/kg,t:kt,tur:'gun'})}
+   else if(t==='pz'){var b2=ayEkle(v,n+1),r2=ayOran(bas,b2),t2=a*r2/100;top+=t2;sat.push({bas:bas,bit:o,gun:kg,r:r2,t:t2,tur:'kesir-ay'})}
+   else sat.push({bas:bas,bit:o,gun:kg,r:0,t:0,tur:'yok'})}
+  el('r-z').textContent=F(top);el('r-z-alt').textContent='borcun %'+F(top/a*100,2)+'\'i';
+  el('r-t').textContent=F(a+top);el('r-t-alt').textContent='asıl '+F(a)+' + '+el('r-z-b').textContent.toLowerCase();
+  el('r-s').textContent=n+' ay '+kg+' gün';el('r-s-alt').textContent=(o-v)+' gün · '+yaz(v)+' – '+yaz(o);
+  var ayE=n+(kg>0?(t==='gf'?0:(t==='pz'&&km==='ay'?1:kg/30)):0);el('r-o').textContent=ayE>0?'%'+F(top/a*100/ayE,2):'–';el('r-o-alt').textContent=ayE>0?F(ayE,2)+' ay karşılığı':'tam ay yok';
+  el('g-tab').innerHTML=sat.map(function(s){var sure=s.tur==='ay'?s.ay+' ay':s.gun+' gün',ac=s.tur==='kesir-ay'?' (1 ay sayıldı)':(s.tur==='yok'?' (dikkate alınmaz)':''),or=s.tur==='yok'?'–':'%'+F(s.r,s.karma||s.tur==='gun'?3:1)+(s.karma?' karma':'');
+   return '<tr><td>'+yaz(s.bas)+' – '+yaz(s.bit)+'</td><td class="sag">'+sure+ac+'</td><td class="sag">'+or+'</td><td class="sag">'+F(s.t)+'</td></tr>'}).join('')+'<tr style="font-weight:700"><td>Toplam</td><td></td><td></td><td class="sag">'+F(top)+'</td></tr>'}
+ document.querySelector('.hm-kart').addEventListener('input',hes);document.querySelector('.hm-kart').addEventListener('change',hes);
+ el('g-ornek').addEventListener('click',function(){el('g-t').value='gz';el('g-a').value='100.000';el('g-v').value='2025-09-26';el('g-o').value='2026-12-15';hes()});
+ el('g-o').value=bugunS();
+ el('g-pdf').addEventListener('click',function(){HM.pdf('Gecikme zammı hesaplama')});hes();})();
+</script>
