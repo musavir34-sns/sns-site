@@ -25,7 +25,7 @@
 | `_config.yml` | GitHub Pages ayarı: `kaynak/`, `araclar/`, `README.md` yayından hariç | Dikkatle |
 
 ## Derleme betikleri (`araclar/`)
-- `sayfala.py`: ana derleme. Menü verisi, sayfa başlıkları, yapılandırılmış veri (AccountingService, Person, Article, FAQPage, WebApplication, BreadcrumbList), Open Graph, hreflang, site haritası (`lastmod` Git tarihinden), Cloudflare ve Metricool ölçüm kodu (`?sayma=1` istisnası), araç sayfalarında "Son güncelleme / Hazırlayan" satırı ve "İlgili araçlar" bloğu.
+- `sayfala.py`: ana derleme. Menü verisi, sayfa başlıkları, yapılandırılmış veri (AccountingService, Person, Article, FAQPage, WebApplication, BreadcrumbList), Open Graph, hreflang, site haritası (`lastmod` Git tarihinden), Cloudflare ve Metricool ölçüm kodu (`?sayma=1` istisnası; yalnızca snsdanismanlik.com.tr alan adında ve otomasyon tarayıcısı değilken çalışır), araç sayfalarında "Son güncelleme / Hazırlayan" satırı ve "İlgili araçlar" bloğu.
 - `belge_hesap.py`: araçların formül/kaynak dökümü → `_belgeler/HESAPLAMA-KAYNAKLARI.md` (sayfala.py sonunda otomatik çalışır).
 - `belge_envanter.py`: sayfa envanteri ve SEO kontrolleri → `_belgeler/SITE-ENVANTERI.md` (sayfala.py sonunda otomatik çalışır).
 - `hesap_testleri.js`: yerel sunucu açıkken her araçta örnek veriyi çalıştırıp girdi/sonuç dökümü → `_belgeler/HESAPLAMA-TESTLERI.md` (elle çalıştırılır; formül değişikliğinden sonra yenilenir).

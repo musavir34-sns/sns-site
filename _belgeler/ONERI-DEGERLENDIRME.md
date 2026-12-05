@@ -55,6 +55,6 @@ ChatGPT (veya başka kaynak) önerileri burada kayda geçer. Değerlendirmeyi Cl
 - Öneri: Libya bilgi merkezi; CBM/hacimsel/konteyner bütünleştirme; ithalat içeriği; FOB/CFR/CIF örnekleri; yabancılara şirket kuruluşu çok dilli; medya/sinema/kooperatif içerikleri; iç bağlantılar; Metricool localhost ve test trafiği
 - Mevcut durum ve değerlendirme: `_belgeler/GELISTIRME-PLANI-2026-12.md`
 - Claude görüşü: 8 ve 7 hemen uygula; 4 ve 2 değiştirerek (yeni URL/araç açmadan); 3, 5 mevcut URL'lerde uygula; 1 tek yeni URL ile, kapsam daraltılarak; 6 aylık takvimle. Tespit: localhost trafiğinin olası kaynağı her push'ta çalışan erişilebilirlik testi (ölçüm kodunda alan adı kontrolü yok)
-- Karar (Serdar Saraç): ortak inceleme bekliyor
-- Uygulama: —
+- Karar (Serdar Saraç): öneri 8 (ölçüm temizliği) beklemeden uygulansın · 05.12.2026; diğerleri ortak inceleme bekliyor
+- Uygulama: öneri 8 uygulandı (sayfala.py ölçüm koşulu); Metricool panelindeki alan adı ayarı Serdar Bey kontrolünde
 
