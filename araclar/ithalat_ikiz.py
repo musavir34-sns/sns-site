@@ -12,7 +12,7 @@ from pathlib import Path
 
 
 def sayi(v):
-    """HM.sayi ile aynı (bilinen belirsizlikleri dahil, bkz. D007-15/16)."""
+    """HM.sayi ile aynı. Bilinen hataları (D007-15/16) burada test edilmez; bkz. araclar/sayi_bicim_testi.js."""
     if v is None:
         return math.nan
     v = re.sub(r"\s", "", str(v).strip())
@@ -74,11 +74,6 @@ def main():
         ok = s == t["beklenen"]
         hata += not ok
         print(f"{t['kod']} {'TAMAM' if ok else 'FARK'}  {t['ad']}" + ("" if ok else f"\n   beklenen {t['beklenen']}\n   bulunan  {s}"))
-    for t in v["bilinen_hatali"]:
-        b = sayi(t["girdi"])
-        ok = b == t["bugun"]
-        hata += not ok
-        print(f"{t['kod']} {'TAMAM' if ok else 'FARK'}  '{t['girdi']}' bugün {b} (2.0: {t['2.0']})")
     sys.exit(1 if hata else 0)
 
 

@@ -1,20 +1,85 @@
 {
-  "aciklama": "İthalat Maliyeti aracı test vektörleri (SNS-D003/D007). 'regresyon' bugünkü motorun korunacak davranışıdır (plan 18 §9.1). 'bilinen_hatali' bugünkü davranışı belgeler ama kilitlemez; 2.0'da N-testleriyle değişecek (plan 18 §9.2).",
+  "aciklama": "İthalat Maliyeti aracı test vektörleri (SNS-D003/D007). 'regresyon' yalnız bugünkü motorun DOĞRU olduğu doğrulanmış ve 2.0'da korunacak davranışıdır (plan 18 §9.1; S1–S4 ChatGPT R01 ile bağımsız doğrulandı). R02 kararı gereği bilinen hatalı davranışlar burada kilitlenmez; düzeltilmiş davranış N-senaryolarında ve araclar/sayi_bicim_vektorleri.json'da (kasıt = doğru değer) test edilir.",
   "tarih": "2026-12-06",
-  "taban": {"i-kur": "50,8999", "i-fob": "100.000", "i-nav": "4.500", "i-sig": "340", "i-mik": "1.000", "i-gv": "6,5", "i-igv": "10", "i-otv": "0", "i-harc": "0", "i-once": "0", "i-sonra": "35.000", "i-kdv": "20", "i-indir": "1"},
+  "taban": {
+    "i-kur": "50,8999",
+    "i-fob": "100.000",
+    "i-nav": "4.500",
+    "i-sig": "340",
+    "i-mik": "1.000",
+    "i-gv": "6,5",
+    "i-igv": "10",
+    "i-otv": "0",
+    "i-harc": "0",
+    "i-once": "0",
+    "i-sonra": "35.000",
+    "i-kdv": "20",
+    "i-indir": "1"
+  },
   "regresyon": [
-    {"kod": "R-01", "ad": "S1 örnek veri", "degisen": {}, "beklenen": {"vergi": "2.123.865,52 TL", "mal": "6.251.842,53 TL", "birim": "6.251,84 TL"}},
-    {"kod": "R-02", "ad": "S2 KDV indirilemez", "degisen": {"i-indir": "0"}, "beklenen": {"vergi": "2.123.865,52 TL", "mal": "7.495.211,03 TL", "birim": "7.495,21 TL"}},
-    {"kod": "R-03", "ad": "S3 ÖTV %20, harç 5.000, öncesi 10.000", "degisen": {"i-otv": "20", "i-harc": "5.000", "i-once": "10.000"}, "beklenen": {"vergi": "3.627.507,72 TL", "mal": "7.513.211,03 TL", "birim": "7.513,21 TL"}},
-    {"kod": "R-04", "ad": "S4 KDV %10, GV %0, İGV %0", "degisen": {"i-kdv": "10", "i-gv": "0", "i-igv": "0"}, "beklenen": {"vergi": "533.634,55 TL", "mal": "5.371.345,52 TL", "birim": "5.371,35 TL"}},
-    {"kod": "R-05", "ad": "S5 mal bedeli 0", "degisen": {"i-fob": "0", "i-nav": "0", "i-sig": "0"}, "beklenen": {"vergi": "–", "mal": "–", "birim": "–"}}
-  ],
-  "bilinen_hatali": [
-    {"kod": "H-15", "bulgu": "D007-15", "girdi": "1000abc", "bugun": 1000, "2.0": "hata"},
-    {"kod": "H-16a", "bulgu": "D007-16", "girdi": "1.500", "bugun": 1500, "2.0": 1500},
-    {"kod": "H-16b", "bulgu": "D007-16", "girdi": "1.5", "bugun": 1.5, "2.0": "belirsizlik uyarısı"},
-    {"kod": "H-16c", "bulgu": "D007-16", "girdi": "1,500", "bugun": 1.5, "2.0": "belirsizlik uyarısı"},
-    {"kod": "H-16d", "bulgu": "D007-16", "girdi": "1500.50", "bugun": 1500.5, "2.0": "belirsizlik uyarısı"},
-    {"kod": "H-16e", "bulgu": "D007-16", "girdi": "1.500,50", "bugun": 1500.5, "2.0": 1500.5}
+    {
+      "kod": "R-01",
+      "ad": "S1 örnek veri",
+      "degisen": {},
+      "beklenen": {
+        "vergi": "2.123.865,52 TL",
+        "mal": "6.251.842,53 TL",
+        "birim": "6.251,84 TL"
+      }
+    },
+    {
+      "kod": "R-02",
+      "ad": "S2 KDV indirilemez",
+      "degisen": {
+        "i-indir": "0"
+      },
+      "beklenen": {
+        "vergi": "2.123.865,52 TL",
+        "mal": "7.495.211,03 TL",
+        "birim": "7.495,21 TL"
+      }
+    },
+    {
+      "kod": "R-03",
+      "ad": "S3 ÖTV %20, harç 5.000, öncesi 10.000",
+      "degisen": {
+        "i-otv": "20",
+        "i-harc": "5.000",
+        "i-once": "10.000"
+      },
+      "beklenen": {
+        "vergi": "3.627.507,72 TL",
+        "mal": "7.513.211,03 TL",
+        "birim": "7.513,21 TL"
+      }
+    },
+    {
+      "kod": "R-04",
+      "ad": "S4 KDV %10, GV %0, İGV %0",
+      "degisen": {
+        "i-kdv": "10",
+        "i-gv": "0",
+        "i-igv": "0"
+      },
+      "beklenen": {
+        "vergi": "533.634,55 TL",
+        "mal": "5.371.345,52 TL",
+        "birim": "5.371,35 TL"
+      }
+    },
+    {
+      "kod": "R-05",
+      "ad": "S5 mal bedeli 0",
+      "degisen": {
+        "i-fob": "0",
+        "i-nav": "0",
+        "i-sig": "0"
+      },
+      "beklenen": {
+        "vergi": "–",
+        "mal": "–",
+        "birim": "–"
+      }
+    }
   ]
 }

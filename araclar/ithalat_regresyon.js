@@ -15,11 +15,17 @@ const V = JSON.parse(fs.readFileSync(__dirname + '/ithalat_vektorler.json', 'utf
   function yaz(kod, ad, ok, ek) { hata += !ok; console.log(kod + ' ' + (ok ? 'TAMAM' : 'FARK') + '  ' + ad + (ok ? '' : '\n   ' + ek)); }
   for (const t of V.regresyon) { const p = await sayfa(); await doldur(p, Object.assign({}, V.taban, t.degisen)); const s = await sonuc(p);
     yaz(t.kod, t.ad, JSON.stringify(s) === JSON.stringify(t.beklenen), 'beklenen ' + JSON.stringify(t.beklenen) + '\n   bulunan  ' + JSON.stringify(s)); await p.close(); }
-  // R-06: #cif aktarımı, navlun girilmeden → maliyet = CIF × kur
-  { const p = await sayfa('#cif=1000&pb=USD'); await doldur(p, {'i-kur': '50,0000', 'i-mik': '1', 'i-gv': '0', 'i-igv': '0', 'i-otv': '0', 'i-harc': '0', 'i-once': '0', 'i-sonra': '0'});
-    const s = await sonuc(p); yaz('R-06', '#cif aktarımı (navlun yok)', s.mal === '50.000,00 TL', 'bulunan ' + s.mal); await p.close(); }
-  // R-07: kâr marjı bağlantısı birim maliyeti taşır (2.0'da URL yerine sessionStorage olacak, bkz. N-21)
-  { const p = await sayfa(); await doldur(p, V.taban); const h = await p.getAttribute('#i-kar', 'href');
-    yaz('R-07', 'kâr marjı aktarımı', /#maliyet=6251\.84&pb=TL$/.test(h || ''), 'bulunan ' + h); await p.close(); }
+  // R-06 ve R-07 aktarım yolundan bağımsızdır (R02: bilinen hata kilitlenmez). Bugün URL ile, 2.0'da sekme içi aktarımla aynı sonucu vermeli.
+  // R-06: FOB/CIF aracından ithalata aktarım → ithalat aracında mal bedeli alanı CIF tutarını gösterir
+  { const p = await b.newPage(); await p.route(/metricool|cloudflareinsights/, r => r.abort());
+    await p.goto(TABAN + '/hesaplama-merkezi/fob-cif/', {waitUntil: 'networkidle'}); await p.click('#v-ornek'); await p.waitForTimeout(150);
+    const cif = (await p.textContent('#r-cif')).trim().split(' ')[0]; // FOB/CIF aracının ekranda gösterdiği CIF
+    await Promise.all([p.waitForURL(/ithalat-maliyeti/), p.click('#v-ithalat')]); await p.waitForLoadState('networkidle');
+    const fob = await p.inputValue('#i-fob'); const nav = await p.inputValue('#i-nav');
+    yaz('R-06', 'FOB/CIF → ithalat aktarımı', fob === cif && nav === '', 'i-fob ' + fob + ' · i-nav "' + nav + '" (beklenen ' + cif + ' ve boş)'); await p.close(); }
+  // R-07: ithalattan kâr marjına aktarım → kâr marjı aracında maliyet alanı birim maliyeti gösterir
+  { const p = await sayfa(); await doldur(p, V.taban);
+    await Promise.all([p.waitForURL(/kar-marji/), p.click('#i-kar')]); await p.waitForLoadState('networkidle');
+    const m = await p.inputValue('#k-mal'); yaz('R-07', 'ithalat → kâr marjı aktarımı', m === '6.251,84', 'k-mal ' + m + ' (beklenen 6.251,84)'); await p.close(); }
   await b.close(); console.log(hata ? hata + ' fark' : 'Tümü tamam'); process.exit(hata ? 1 : 0);
 })();
