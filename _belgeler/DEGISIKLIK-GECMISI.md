@@ -1,0 +1,153 @@
+# Değişiklik geçmişi
+
+> Sitedeki önemli değişikliklerin kaydı. En yeni en üstte. Ayrıntı ve tam fark için Git geçmişi esastır (`git log`).
+> Otomatik günlük işler (TCMB kurları, TÜRMOB/İSMMMO duyuruları) ve geçici teknik denemeler burada listelenmez.
+
+Kayıt biçimi: `## YYYY-AA-GG` başlığı altında her değişiklik bir satır; mevzuata dayanan değişikliklerde dayanak (RG tarihi, tebliğ) yazılır.
+
+## 2026-12-05
+
+- Proje belgeleri: `_belgeler/` (çalışma kuralları, mimari, yol haritası, değişiklik geçmişi, otomatik formül/kaynak dökümü, öneri değerlendirme defteri, ChatGPT proje özeti); başlangıç sürüm etiketi `surum-2026-12-05`
+- Hakkımızda: Yolculuğum, Neden kendi büromu kurdum, Nasıl çalışırım, Bundan sonrası; mezuniyet 1998, Öner Mali Müşavirlik
+
+## 2026-12-04
+
+- Menü: Hesaplama Merkezi açıklaması kategorilere göre güncellendi
+- Menü: Hakkımızda için açılır panel (özgeçmiş, büro, yasal bilgiler); Hakkımızda bölümlerine bağlantı kimlikleri
+- Menü: Hesaplama Merkezi paneli simgeli kategori kartları ve sık kullanılanlar
+- Hesaplama Merkezi: huzur hakkı, şahıs/limited karşılaştırma, şirket değerleme; likidite aracı vergi borcu taksitlendirme olarak taşındı; gecikme zammı %3,2
+- Hesaplama Merkezi: kira geliri vergisi (götürü/gerçek gider) ve gayrimenkul değer artış kazancı (Yİ-ÜFE endeksleme)
+- Hesaplama Merkezi: şirkete araç almak mı kiralamak mı (2026 binek otomobil sınırları)
+- Hesaplama Merkezi: yıllık izin hakkı ve işsizlik maaşı
+- Hesaplama Merkezi: 12 aylık nakit akış projeksiyonu ve finansal oran analizi; değerlemede EBITDA ifadesi
+- Menü: Hesaplama Merkezi çerçeveli ve kalın vurgulu
+- İletişim: serdar.sarac@ adresi ilk sırada (TR/EN/AR/FA)
+- Hesaplama Merkezi: kâr dağıtımı ve temettü vergisi
+- Hesaplama Merkezi: şirketten para çekme, finansal sağlık testi, şirketim ne kadar eder, Türkiye'de iş kurma maliyeti (TR/EN/AR/FA), gerçek vergi yükü; şahıs/limited aracına ciro, gider, personel ve işletme maliyetleri
+- Hesaplama Merkezi SEO: araç sayfalarına WebApplication ve BreadcrumbList verisi, güncelleme tarihi ve hazırlayan, ilgili araçlar bloğu; site haritasına lastmod
+- Uluslararası proje kârlılığı ve ÇVÖA ülke rehberi; serdar.sarac@ iletişimde ilk sırada
+- Aylık bülten bölümü: /bulten/ arşivi, Kasım ve Aralık 2026 bültenleri, PDF'ler; Rehberler bandı ve Gündem menüsüne bağlantı
+- Ana ekrana ekle: LinkedIn, Instagram, X vb. uygulama içi tarayıcıları tanı; Safari/Chrome'da açma düğmesi ve bağlantı kopyalama
+- İstatistik: büro cihazları için ?sayma=1 ile kendi ziyaretlerini saymama
+
+## 2026-12-03
+
+- 72 ay taksit yazısı yayımlanan tebliğe göre güncellendi (Tahsilat GT B-21, RG 03.12.2026); gecikme zammı yazısında not güncellendi
+- Sosyal medya: 72 ay taksit tebliğ görsel ve video
+- Hesaplama Merkezi: likidite oranı ve taksit süresi aracı (Tahsilat GT B-21); 72 ay yazısından bağlantı
+- 72 ay taksit yazısına likidite oranı aracı bağlantıları ve çağrı kutusu
+- Menü: Hesaplama Merkezi altına likidite oranı aracı
+- Hesaplama Merkezi: kredi hesaplama aracı (taksit, KKDF/BSMV, tahsis, yıllık maliyet oranı, ödeme planı); menü ve katalog
+- Kredi hesaplama: vadeye göre maliyet grafiği, ticari kredi türleri (TL, rotatif, spot, döviz, ihracat), geri ödeme şekilleri, KKDF/BSMV tablosu
+- Hesaplama Merkezi: kategori kartları, arama, kategoriye göre araç listesi; menü ve sayfa yolları kategorilere göre
+- Hesaplama Merkezi: yurt dışı ödeme stopajı ve gross-up, kira stopajı, amortisman araçları; uluslararası ve gayrimenkul kategorileri açıldı
+
+## 2026-12-01
+
+- Yeni yazı: Gecikme zammı %3,2, tecil faizi %29 (RG 27.11.2026); 72 ay taksit yazısı güncellendi
+- Sosyal medya: gecikme zammı ve tecil faizi görsel ve video
+
+## 2026-11-29
+
+- Yeni yazi: 2026 yil sonu yeniden degerleme (VUK mük. 298/C, %27,83)
+- Yeniden degerleme hesaplayici (298/C) ve Hesaplama Merkezi icin kurulabilir uygulama (PWA)
+- Ust menude titreme duzeltmesi (daralma esiginde histerezis), menuye 'Telefona uygulama olarak ekle'
+- Uygulama kurulumu: sayfa ici kutu yerine mobilde alt bant ve adim adim ekleme penceresi
+- Yeni yazi: vergi borclarina 72 aya kadar taksit, tecil faizi %18
+- Alt bilgi ve schema: X ve Instagram bağlantıları
+- Metricool ziyaret ölçümü (çerezsiz) ve gizlilik metinlerine bildirim
+- Facebook bağlantısı ve sosyal medya görselleri (/sosyal/)
+- Hesaplama Merkezi: nefes molası; X kullanıcı adı SerdarSaracSMMM
+- İletişim: ana sayfa ve iletişim sayfasında canlı Google Haritası
+- Facebook bağlantısı: facebook.com/serdarsaracsmmm
+- Sosyal medya: 72 ay taksit kısa video
+- Yeni yazı: Bilgi fişi kalkıyor, yazarkasadan e-Arşiv fatura (VUK 598); sosyal medya görsel ve video
+
+## 2026-11-26
+
+- Gündem: 2026 yeniden değerleme oranı ve VUK 598 e-belge değişiklikleri; ziyaret sayacı musavir34 Cloudflare hesabına taşındı
+
+## 2026-11-22
+
+- Üst kısımda Rehberler bağlantısı (Şirket işlemleri · Yabancılar için şirket kurma)
+- Sektör SSS'leri, yurt dışı proje teklif aracı, LED + yurt dışı kurulum yazısı, Hakkımızda proje kartı
+
+## 2026-11-21
+
+- Yeni yazı: Libya'ya ihracatta akreditif ve tahsilat; Uluslararası sayfasına SSS (TR/EN, FAQPage)
+- Yeni sayfa: Şirket İşlemleri Rehberi (genel kurul/YK yetkileri, pay devri, yeni ortak, tek ortaklık, vergi)
+- Şirket İşlemleri Rehberi: ana sayfa, Gündem menüsü ve yazılar sayfasından bağlantı
+- IndexNow (Bing/Yandex anlık bildirim) ve zenginleştirilmiş yazar/büro yapılandırılmış verisi
+- IndexNow: elle calistirmada tum site haritasini bildir
+- Arapça bölüm yayında (anadil kontrolünden geçti); İngilizce ile eşitleme: giriş cümlesi, maliyet tablosu, SSS
+- Hizmet bölgelerine Mısır ve İran eklendi (yapılandırılmış veri)
+- Yeni yazı: Yabancıların Türkiye'de şirket kurması; Farsça bölüm yayında (anadil kontrolünden geçti)
+- Taslak: Yabancıların şirket kurması rehberi EN/AR/FA çevirileri
+- Erişilebilirlik: kaydırılabilir tablolar klavyeyle odaklanabilir
+- Yeni okuyucu sorusu: Mal ihracatı ve yurt dışına mimarlık hizmeti; KVK 32/7 kapsam düzeltmesi (hizmet ihracatı dahil)
+
+## 2026-11-20
+
+- Uluslararası ticaret: boş [$] kârlılık tablosu yerine kalem/kapsam/hesaplama aracı tablosu (TR/EN)
+
+## 2026-11-19
+
+- Büro kaydına Google İşletme Profili bağlantısı
+- İngilizce bölüm: /en/ altında 6 sayfa ve 1 yazı, dil seçici, hreflang
+- İngilizce başlıklar dengeli satır kırılımıyla
+- Bing Webmaster Tools doğrulama etiketi
+- Yandex Webmaster doğrulama dosyası
+- Ana sayfa: dış ticaret odağı (Libya, Katar, Irak) giriş cümlesine eklendi (TR/EN)
+
+## 2026-11-18
+
+- Ziyaret sayacı: Cloudflare Web Analytics (çerezsiz) tüm sayfalara eklendi; çerez politikası güncellendi
+- Doğrulanmamış büro sicil numarası (27853) siteden kaldırıldı; oda sicil ve ruhsat no aynen duruyor
+- Büro sicil no 27853 geri eklendi (İSMMMO şirket bilgileri ekranıyla doğrulandı)
+- Adres resmî belgelere göre düzeltildi: Çelik Özer İş Merkezi No: 49/1 İç Kapı No: 2 (vergi levhası ve oda faaliyet belgesi)
+- Google Search Console doğrulama dosyası
+- İlk okuyucu sorusu yazısı: ihracatta vergisel avantajlar
+- Okuyucu soruları: son güncelleme tarihi en yeni yanıta göre
+- Yapılandırılmış büro verisi (schema.org) ve llms.txt
+
+## 2026-11-14
+
+- Eski adreslerden gelenleri ana sayfaya yönlendir
+- Yönlendirme hedefini index.html yap
+- Döviz bandı: kurumsal yazı tipi, telefonda tek satır
+- Açılır menü (PwC tarzı): Hizmetler, Sektörler, Yat & Tekne, Uluslararası, Yazılar, Pratik Bilgiler
+- Sekme simgesi (S logo) ve menü açılış efekti
+- Gündem sayfası, ana sayfada canlı TÜRMOB/İSMMMO başlıkları, günde üç kez otomatik güncelleme
+- Sayfalar ayrı adreslere bölündü (Google için), sitemap.xml ve robots.txt eklendi; eski #bağlantılar yeni adreslere yönleniyor
+- Belgeler: Hakkımızda'da tam liste, ilgili sayfalarda tek satırlık notlar
+- SNS İş Dünyası Hesaplama Merkezi: ana sayfa ve packing list / taşıma ağırlığı aracı (PDF çıktılı); menüde Hesaplama Merkezi
+- Hesaplama Merkezi: CBM/konteyner, FOB-CFR-CIF, ithalat maliyeti ve kur dönüşümü araçları; kurlara TCMB satış kuru eklendi
+- ExcelJS 4.4.0 (MIT)
+- İhracat belgeleri: kendi logolu Commercial Invoice ve Packing List (PDF + düzenlenebilir Excel), taslak kaydetme; ExcelJS sitede barındırılıyor
+- Proforma Invoice, KDV tevkifatı ve kâr marjı araçları; ithalat maliyetinden kâr marjına aktarım; belgelerde İngilizce büyük harf düzeltmesi
+- Proforma Invoice: üstte belge türü seçimi, #proforma bağlantısı, menüde ayrı giriş
+- Paylaşım görselleri (Open Graph) ve sosyal medya etiketleri
+- Incoterms 2020 rehberi: kural seçme yardımcısı, masraf/risk tablosu, 11 kural karşılaştırması
+- Taşıma şekli karşılaştırma aracı; packing list'ten aktarım
+- Yazı inceleme aracı; onay bekleyen taslaklar depoya alınmıyor
+- 12 yazı ayrı sayfalarda: mevzuata göre güncellenmiş metinler, paylaşım kartları, eski bağlantı yönlendirmeleri
+- Yat ve tekne Sektörler altına alındı: üst menü, ana sayfa vurgu bölümü ve koyu karo kaldırıldı
+- Kur bandına pariteler (EUR/USD, GBP/USD, EUR/GBP, USD/QAR); mesai paneli: 8 şehir, mesai/hafta sonu durumu, saat farkı
+- Mesai paneline Shenzhen eklendi
+- Üst bölüm: beyaz zemin, ince alt çizgi, dolgulu İletişim düğmesi, masaüstünde sabit ve kaydırınca sıkışan menü
+- Ticari faturaya menşe beyanı (origin declaration): 6.000 EUR kontrolü, onaylanmış ihracatçı no, kümülasyon ifadesi, PDF/Excel; sabit menüde bölüm bağlantısı kaydırma payı
+- Teknik sağlık: yazı tipleri engellemeden yüklenir, kur bandı ve menü etiketleri sunucuda hazır (kayma yok), metin kontrastı, başlık sırası, form etiketleri
+- Erişilebilirlik: içeriğe geç bağlantısı, belirgin klavye odağı, kur bandı ve saat için ekran okuyucu etiketleri, hesap sonuçlarının bildirilmesi, erişilebilirlik beyanı sayfası
+- Odaya kayıtlı büro unvanı, büro sicil no ve oda kayıt tarihi (mesleğe başlama) eklendi
+- Pratik bilgiler: muhtasar ve prim hizmet beyannamesi damga vergisi 949,70 TL; kaldırılan Form Ba/Bs takvimden çıkarıldı; 7577 s. Kanunla 300 TL SGK yemek istisnası
+- Ana sayfa: güncel yazılar öne alındı (hizmet ihracatı %100, KURGAN, e-ticaret gümrüğü)
+- Ana sayfaya erişilebilirlik bölümü, iletişim notuna bildirim cümlesi
+- Erişilebilirlik ve içerik: canlı vergi takvimi, Kısaca kutuları, sonucu kopyala, İngilizce terim işaretleme, tablo başlıkları, hareketi azalt, otomatik axe testi
+- Erişilebilirlik testi: axe için tarayıcı bağlamı
+- Erişilebilirlik testi bulguları: kaydırılan alanlara klavye erişimi, form etiketleri, kontrast
+- Okuyucu soruları bölümü: isimsiz, genel yazı olarak yanıt; menü, yazılar ve KVKK bağlantıları
+- Okuyucu soruları: Soru gönder düğmesi Microsoft Forms'a bağlandı; e-posta yedek yol olarak kaldı; KVKK notu güncellendi
+
+## 2026-11-13
+
+- SNS Danışmanlık sitesi: ilk yayın

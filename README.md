@@ -14,3 +14,6 @@ snsdanismanlik.com.tr adresinde yayınlanan sitenin dosyaları.
 ## Diğer
 - `404.html`: bulunamayan adresleri ana sayfaya yönlendirir
 - `CNAME`: alan adı tanımı
+
+## Proje belgeleri
+- `_belgeler/` klasörü: çalışma kuralları, teknik yapı, yol haritası, değişiklik geçmişi ve hesaplama araçlarının formül/kaynak dökümü. Bu klasör sitede yayınlanmaz.

@@ -893,3 +893,7 @@ open("llms.txt", "w", encoding="utf-8").write(_llms)
 
 for h, y, n in uretilen:
     print("%-34s %-24s %7d bayt" % (h, y, n))
+
+# Proje belgesi: hesaplama araçlarının formül ve kaynak dökümü (_belgeler/HESAPLAMA-KAYNAKLARI.md; sitede yayınlanmaz)
+import subprocess as _sp, sys as _sys
+_sp.run([_sys.executable, "araclar/belge_hesap.py"], check=False)
