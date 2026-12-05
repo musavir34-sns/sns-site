@@ -294,12 +294,72 @@ def _git_tarih(yol):
 _hub = open("kaynak/hesap/index.html", encoding="utf-8").read()
 HM_KAT = {}    # kategori kimliği -> (ad, [(href, başlık), ...])
 HM_ARAC = {}   # href -> (başlık, [kategori kimlikleri])
+HM_ACIK = {}   # href -> katalog kartındaki kısa açıklama
 for _m in re.finditer(r'<section class="hk-bolum" id="(k-[a-z-]+)".*?<h2 id="[^"]+">(.*?)</h2>(.*?)</section>', _hub, re.S):
     _kid, _kad, _ic = _m.group(1), re.sub(r"<[^>]+>", "", _m.group(2)).strip(), _m.group(3)
     _lst = re.findall(r'<a class="hm-arac" href="([^"]+)"><h3>(.*?)</h3>', _ic)
+    for _h, _p in re.findall(r'<a class="hm-arac" href="([^"]+)"><h3>.*?</h3><p>(.*?)</p>', _ic):
+        HM_ACIK.setdefault(_h, _p)
     HM_KAT[_kid] = (_kad, _lst)
     for _h, _b in _lst:
         HM_ARAC.setdefault(_h, (_b, []))[1].append(_kid)
+# --- Yazı ↔ araç bağlantıları (tek yerden yönetilir; Ö-20261205-03, öneri 7) ---
+# Anahtar: Türkçe yazı slug'ı; değer: araç adresleri (önem sırasıyla). Araç sayfalarındaki "Konuyla ilgili yazılar" kutusu bu tablonun tersinden üretilir.
+YAZI_ARAC = {
+    "gecikme-zammi-yuzde-3-2-tecil-faizi-yuzde-29": ["gecikme-zammi-faizi", "vergi-borcu-taksitlendirme"],
+    "vergi-borclarina-72-ay-taksit-yuzde-18-tecil-faizi": ["vergi-borcu-taksitlendirme", "gecikme-zammi-faizi"],
+    "hizmet-ihracati-yuzde-100-kazanc-indirimi": ["hizmet-ihracati-kazanc-indirimi", "kurumlar-vergisi"],
+    "ihracatta-vergisel-avantajlar": ["hizmet-ihracati-kazanc-indirimi", "kurumlar-vergisi", "ihracat-belgeleri"],
+    "mal-ihracati-ve-yurt-disina-mimarlik-hizmeti": ["kurumlar-vergisi", "hizmet-ihracati-kazanc-indirimi"],
+    "led-ekran-yurt-disinda-kurulum-mal-mi-hizmet-mi": ["yurt-disi-proje-teklifi", "hizmet-ihracati-kazanc-indirimi", "ihracat-belgeleri"],
+    "libyaya-ihracatta-akreditif-ve-tahsilat": ["incoterms", "fob-cif", "ihracat-belgeleri", "kur-farki-hesaplama"],
+    "gecici-ihracat-4-kritik-husus": ["ihracat-belgeleri", "packing-list"],
+    "e-ticaret-yeni-gumruk-kurallari": ["ithalat-maliyeti", "kur-donusumu"],
+    "yabancilarin-turkiyede-sirket-kurmasi": ["turkiyede-is-kurma-maliyeti", "sahis-limited-karsilastirma"],
+    "madde-18-mi-sirket-mi-2026": ["sahis-limited-karsilastirma", "serbest-meslek-makbuzu"],
+    "gelir-vergisi-beyannamesinde-cozum-yollari": ["binek-arac-gider-kisitlamasi", "hizmet-ihracati-kazanc-indirimi", "kira-geliri-vergisi"],
+    "yil-sonu-yeniden-degerleme-2026": ["yeniden-degerleme", "amortisman"],
+    "yeniden-degerleme-orani-2026-ve-e-belge-degisiklikleri": ["yeniden-degerleme", "amortisman"],
+    "kurgan-vergi-denetimi": ["finansal-saglik-testi", "finansal-oran-analizi"],
+    "kamera-arkasindaki-gizli-kahraman": ["uluslararasi-proje-karliligi", "kur-farki-hesaplama", "gercek-vergi-yuku"],
+    "turk-dizi-sektorunun-finansal-analizi": ["uluslararasi-proje-karliligi", "cifte-vergilendirme-anlasmalari", "kur-farki-hesaplama"],
+    "sinema-salon-isletmeciligi": ["basa-bas-noktasi", "nakit-akis-projeksiyonu"],
+}
+# Yabancı dil yazıları yalnızca o dilde çalışan araçlara bağlanır (dil uyumu): Türkçe yazı slug'ı -> [(araç, {dil: başlık})]
+YAZI_ARAC_DIL = {
+    "yabancilarin-turkiyede-sirket-kurmasi": [("turkiyede-is-kurma-maliyeti", {"en": "Cost of setting up a company in Türkiye", "ar": "تكلفة تأسيس شركة في تركيا", "fa": "هزینه تأسیس شرکت در ترکیه"})],
+}
+ARAC_KUTU_DIL = {"en": "Calculate it", "ar": "احسبها بنفسك", "fa": "خودتان محاسبه کنید"}
+_YZ_BASLIK = {}
+for _d in glob.glob("kaynak/yazilar/*.html"):
+    _mm = json.loads(re.match(r"<!--META (\{.*?\}) -->\n", open(_d, encoding="utf-8").read(), re.S).group(1))
+    _YZ_BASLIK[_mm["slug"]] = _mm["baslik"]
+for _y, _al in YAZI_ARAC.items():
+    if _y not in _YZ_BASLIK: raise SystemExit("YAZI_ARAC: yazı yok: " + _y)
+    for _a in _al:
+        if "/hesaplama-merkezi/%s/" % _a not in HM_ARAC: raise SystemExit("YAZI_ARAC: araç katalogda yok: " + _a)
+ARAC_YAZI = {}
+for _y, _al in YAZI_ARAC.items():
+    for _a in _al:
+        ARAC_YAZI.setdefault("/hesaplama-merkezi/%s/" % _a, []).append(_y)
+def yazi_arac_kutu(slug):
+    al = YAZI_ARAC.get(slug)
+    if not al: return ""
+    return ('<nav class="yz-araclar" aria-labelledby="yz-araclar-b"><h2 id="yz-araclar-b">Bu konuda hesaplayın</h2><ul>'
+            + "".join('<li><a href="/hesaplama-merkezi/%s/">%s</a>%s</li>' % (a, HM_ARAC["/hesaplama-merkezi/%s/" % a][0],
+                      ("<small>%s</small>" % HM_ACIK["/hesaplama-merkezi/%s/" % a]) if "/hesaplama-merkezi/%s/" % a in HM_ACIK else "") for a in al)
+            + "</ul></nav>\n")
+def yazi_arac_kutu_dil(tr_yol, dil):
+    m = re.match(r"/yazilar/([a-z0-9-]+)/$", tr_yol or "")
+    al = YAZI_ARAC_DIL.get(m.group(1)) if m else None
+    if not al: return ""
+    return ('<nav class="yz-araclar" aria-labelledby="yz-araclar-b"><h2 id="yz-araclar-b">%s</h2><ul>' % ARAC_KUTU_DIL[dil]
+            + "".join('<li><a href="/hesaplama-merkezi/%s/#dil=%s">%s</a></li>' % (a, dil, ad[dil]) for a, ad in al if dil in ad) + "</ul></nav>\n")
+def hm_yazilar(yol, n=3):
+    yl = ARAC_YAZI.get(yol, [])[:n]
+    if not yl: return ""
+    return ('<nav class="hm-ilgili hm-yazilar" aria-label="Konuyla ilgili yazılar"><h2>Konuyla ilgili yazılar</h2><ul>'
+            + "".join('<li><a href="/yazilar/%s/">%s</a></li>' % (y, _YZ_BASLIK[y]) for y in yl) + "</ul></nav>\n")
 def hm_ilgili(yol, n=4):
     if yol not in HM_ARAC: return ""
     sec = []
@@ -313,7 +373,7 @@ def hm_ilgili(yol, n=4):
             + '</ul><p>Sonucu kendi durumunuza göre birlikte değerlendirmek isterseniz <a href="/iletisim/">bize yazın</a>.</p></nav>\n')
 HM_ILGILI_CSS = (".hm-ilgili{margin:28px 0 8px;padding:18px 20px;background:#FFFFFF;border-radius:14px}.hm-ilgili h2{margin:0 0 10px;font:500 20px/1.3 Fraunces,serif}"
                  ".hm-ilgili ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px 18px}"
-                 ".hm-ilgili li a{color:#157A4F;font-weight:600}.hm-ilgili p{margin:12px 0 0;color:#4A5055;font-size:14.5px}"
+                 ".hm-ilgili li a{color:#157A4F;font-weight:600}.hm-yazilar ul{grid-template-columns:1fr}.hm-ilgili p{margin:12px 0 0;color:#4A5055;font-size:14.5px}"
                  ".hm-guncel{margin:-4px 0 18px;color:#666C72;font-size:13.5px}@media print{.hm-ilgili{display:none}}")
 def hm_ld(yol, baslik, aciklama, tarih):
     kat = HM_ARAC.get(yol, (None, []))[1]
@@ -338,7 +398,7 @@ for dosya in sorted(glob.glob("kaynak/hesap/*.html")):
     if meta["yol"] != "/hesaplama-merkezi/":
         gt = datetime.date.fromisoformat(tarih).strftime("%d.%m.%Y")
         icerik = re.sub(r'(<p class="hm-giris">.*?</p>)', r'\1\n<p class="hm-guncel">Son güncelleme: ' + gt + ' · Hazırlayan: <a href="/hakkimizda/">Serdar Saraç, Serbest Muhasebeci Mali Müşavir</a></p>', icerik, count=1, flags=re.S)
-        icerik = icerik.replace("<!--PDFALT-->", hm_ilgili(meta["yol"]) + "<!--PDFALT-->", 1)
+        icerik = icerik.replace("<!--PDFALT-->", hm_yazilar(meta["yol"]) + hm_ilgili(meta["yol"]) + "<!--PDFALT-->", 1)
     icerik = icerik.replace("<!--PDFBASLIK-->", PDF_BASLIK).replace("<!--PDFALT-->", PDF_ALT)
     pid = "hesap-" + os.path.basename(dosya)[:-5]
     govde = re.sub(r'<div class="sayfa"[^>]*>', '<div class="sayfa" id="%s">' % pid, ust, count=1) + "\n<script>%s</script>\n" % ortak_js + icerik + "\n" + alt
@@ -402,6 +462,11 @@ YZ_CSS = (".yz-tablo{overflow-x:auto;margin:10px 0 18px}.yz table{width:100%;min
           ".yz-sorular{list-style:none;margin:0 0 18px;padding:0;border-top:1px solid #E1E4DE}.yz .yz-sorular li{margin:0;border-bottom:1px solid #E1E4DE}"
           ".yz-sorular a{display:block;padding:14px 0 2px;color:#2B2F33;text-decoration:none;font:400 19px/1.4 Fraunces,serif}.yz-sorular a:hover{color:#157A4F}.yz-sorular small{display:block;padding-bottom:14px;font-size:13px;color:#666C72}"
           ".yz .yz-bos{color:#5F656B;font-style:italic}"
+          ".yz-araclar{margin:30px 0 0;padding:18px 22px 10px;background:#FFF;border:1px solid #E1E4DE;border-radius:12px}"
+          ".yz-araclar h2{margin:0 0 10px;font:600 12px/1.3 Manrope,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#157A4F}"
+          ".yz-araclar ul{list-style:none;margin:0;padding:0}.yz .yz-araclar li{margin:0 0 12px;font-size:16px;line-height:1.5}"
+          ".yz-araclar a{color:#157A4F;font-weight:600}.yz-araclar small{display:block;color:#5F656B;font-size:14px;line-height:1.5}"
+          "[dir=rtl] .yz-araclar h2{letter-spacing:0;text-transform:none;font-size:15px}@media print{.yz-araclar{display:none}}"
           "@media(max-width:700px){.yz{padding:40px 16px 0}.yz p{font-size:16.5px}}")
 def kisaca_yap(meta):
     if not meta.get("kisaca"):
@@ -433,6 +498,7 @@ for i, slug in enumerate(YAZI_SIRASI):
              % (meta["kategori"], meta["kategori"].split(" · ")[0], meta["baslik"], meta["guncelleme"], kisaca_yap(meta), icerik)
              + ('<p class="yz-dayanak"><b>Dayanak:</b> %s</p>' % kaynak.group(1).strip() if kaynak else "")
              + '<p class="yz-not">Bu yazı genel bilgilendirme amaçlıdır; mevzuat değişebileceğinden somut durumlar için güncel mevzuat ayrıca değerlendirilmelidir.</p>'
+             + yazi_arac_kutu(slug)
              + '<nav class="yz-diger" aria-label="Diğer yazılar"><h2>Diğer yazılar</h2>'
              + "".join('<a href="/yazilar/%s/"><small>%s</small>%s</a>' % (d, yz_meta[d][0]["kategori"].split(" · ")[0], yz_meta[d][0]["baslik"]) for d in diger)
              + '<a href="/yazilar/" style="font:600 13px/1 Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#157A4F;border:0">Tüm yazılar →</a></nav></article>\n' + yz_alt)
@@ -729,7 +795,7 @@ for meta in dil_sayfalar:
         icerik = ('<article class="yz"><p class="yz-ust">%s</p><h1>%s</h1><p class="yz-meta">%s</p>\n%s%s\n'
                   % (meta["kategori"], meta["baslik"], D["yaz_meta"] % meta["guncelleme"], kis, icerik)
                   + ('<p class="yz-dayanak"><b>%s:</b> %s</p>' % (D["dayanak"], kaynak.group(1).strip()) if kaynak else "")
-                  + '<p class="yz-not">%s</p></article>\n' % D["yazi_not"])
+                  + '<p class="yz-not">%s</p>' % D["yazi_not"] + yazi_arac_kutu_dil(meta.get("tr"), dil) + '</article>\n')
         tarih_iso = "-".join(reversed(meta["guncelleme"].split(".")))
         ld = {"@context": "https://schema.org", "@type": "Article", "headline": meta["baslik"], "description": meta["aciklama"],
               "dateModified": tarih_iso, "inLanguage": dil, "mainEntityOfPage": ALAN + yol,

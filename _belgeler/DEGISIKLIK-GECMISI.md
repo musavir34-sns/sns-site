@@ -7,6 +7,7 @@ Kayıt biçimi: `## YYYY-AA-GG` başlığı altında her değişiklik bir satır
 
 ## 2026-12-05
 
+- Yazı ↔ araç bağlantıları (Ö-20261205-03, öneri 7): `sayfala.py`'de tek eşleme tablosu (`YAZI_ARAC`, `YAZI_ARAC_DIL`); 18 Türkçe yazıda "Bu konuda hesaplayın" kutusu, 24 araçta "Konuyla ilgili yazılar" kutusu; EN/AR/FA şirket kuruluşu yazıları aynı dilde açılan maliyet aracına (`#dil=`) bağlanır. Test: 21 yazı ve 24 araç kutusunda kırık bağlantı 0, yabancı dil bağlantılarının tamamı kendi dilinde açılıyor, 1280/390 genişlikte taşma yok
 - Ölçüm temizliği ek katman (ChatGPT revizyon 1): erişilebilirlik testi, hesaplama testleri ve bülten PDF betiklerinde Playwright Cloudflare/Metricool isteklerini engeller
 - Ölçüm temizliği: Cloudflare ve Metricool kodları artık yalnızca snsdanismanlik.com.tr alan adında ve `navigator.webdriver` olmayan (otomasyon dışı) tarayıcıda çalışır; her push'ta localhost üzerinde çalışan erişilebilirlik testi ve yerel testler istatistiğe girmez (Ö-20261205-03, öneri 8)
 - Mevduat net getirisi: ChatGPT bağımsız mevzuat denetimi uygulandı; kaynaklar 2006/10731 BKK, 10041, 7332 ve 10680 sayılı kararlarla tamamlandı; hatalı "oranlar 31.12.2026'ya kadar" ifadesi kaldırıldı (geçici 67 süresi 31.12.2030, oranlar sabit değil); açılış/vade yenileme notu; enflasyona bağlı değişken faizli hesap (%0) seçeneği
