@@ -65,3 +65,10 @@ ChatGPT (veya başka kaynak) önerileri burada kayda geçer. Değerlendirmeyi Cl
 - Karar (Serdar Saraç): öneri 8 (ölçüm temizliği) beklemeden uygulansın · 05.12.2026; diğerleri için nihai onay bekleniyor
 - Uygulama: öneri 8 uygulandı (sayfala.py ölçüm koşulu; commit fff5498; test: localhost'ta ve otomasyon tarayıcısında istek yok, snsdanismanlik.com.tr + normal tarayıcıda Cloudflare ve Metricool istekleri gidiyor; CI başarılı); revizyon 1: Playwright betiklerinde analitik istek engeli. öneri 4 uygulandı (incoterms örnek ve SSS, 05.12.2026); öneri 7 uygulandı (Serdar Bey onayı 05.12.2026): yazı ↔ araç bağlantı tablosu, 21 yazı ve 24 araç kutusu, kırık bağlantı ve dil testi temiz. Metricool API ile görüldü: markanın web bağlantısı `http://localhost` olarak tanımlıydı; Serdar Bey 05.12.2026'da panelden `snsdanismanlik.com.tr` olarak düzeltti, API ile doğrulandı (izleme hash'i değişmedi, sitedeki kodla aynı)
 
+### SNS-LI-001 · LinkedIn profil geliştirme projesi (ChatGPT, 05.12.2026)
+- Kaynak: ChatGPT proje tanımı · 05.12.2026
+- Kapsam: kişisel LinkedIn profili denetimi, başlık, Hakkında (TR/EN), deneyim, öne çıkanlar, kapak, İngilizce profil, SEO uyumu, eski paylaşımlar, kurumsal sayfa, 90 günlük takvim
+- Durum: Claude salt okuma denetimi yaptı (LinkedIn'de değişiklik yok); plan `11-LINKEDIN-GELISTIRME-PLANI.md` ve kapak taslağı Serdar Bey'e iletildi. Kişisel iletişim bilgisi içerdiği için plan bu herkese açık depoya konmadı.
+- Başlıca bulgular: eğitim yılı (1999 → 1998), deneyim unvan/tarih uyumsuzlukları (site biyografisine göre), Hizmetler metnindeki "SMMM unvanıyla 20 yılı aşkın" ifadesi, iletişimde eski işveren e-postası, kurumsal sayfa yok, 17 gönderiden 9'unda güncelleme/teyit ihtiyacı. Claude görüşü: başlıkta "CFO" ve "Maritime" kullanılmasın (taşınmamış unvan, abartılı kapsam).
+- Karar (Serdar Saraç): ChatGPT değerlendirmesi ve onay bekleniyor
+
