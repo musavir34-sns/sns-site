@@ -902,7 +902,8 @@ for h, y, n in uretilen:
         t2 = re.sub(r'class="hm-izgara"(?![^>]*aria-live)', 'class="hm-izgara" aria-live="polite"', t2, count=1)
     if h.startswith("yazilar/") and h != "yazilar/index.html":
         a = t2.find('<article class="yz">'); b = t2.find('</article>', a)
-        t2 = t2[:a] + t2[a:b].replace("<h3>", '<h2 class="yz-ara">').replace("</h3>", "</h2>") + t2[b:]
+        # düz <h3> ve yalnız id taşıyan <h3 id="..."> ara başlık olur (içindekiler bağlantıları için); sınıflı h3'ler (SSS soruları) korunur
+        t2 = t2[:a] + re.sub(r'<h3((?:\s+id="[^"]*")?)>(.*?)</h3>', r'<h2 class="yz-ara"\1>\2</h2>', t2[a:b], flags=re.S) + t2[b:]
     # erişilebilirlik: kaydırılabilir tablolar klavyeyle odaklanabilsin (axe: scrollable-region-focusable)
     if '<div class="yz-tablo">' in t2:
         m_dil = re.search(r'<html lang="([a-z]+)"', t2)
