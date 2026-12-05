@@ -70,5 +70,7 @@ ChatGPT (veya başka kaynak) önerileri burada kayda geçer. Değerlendirmeyi Cl
 - Kapsam: kişisel LinkedIn profili denetimi, başlık, Hakkında (TR/EN), deneyim, öne çıkanlar, kapak, İngilizce profil, SEO uyumu, eski paylaşımlar, kurumsal sayfa, 90 günlük takvim
 - Durum: Claude salt okuma denetimi yaptı (LinkedIn'de değişiklik yok); plan `11-LINKEDIN-GELISTIRME-PLANI.md` ve kapak taslağı Serdar Bey'e iletildi. Kişisel iletişim bilgisi içerdiği için plan bu herkese açık depoya konmadı.
 - Başlıca bulgular: eğitim yılı (1999 → 1998), deneyim unvan/tarih uyumsuzlukları (site biyografisine göre), Hizmetler metnindeki "SMMM unvanıyla 20 yılı aşkın" ifadesi, iletişimde eski işveren e-postası, kurumsal sayfa yok, 17 gönderiden 9'unda güncelleme/teyit ihtiyacı. Claude görüşü: başlıkta "CFO" ve "Maritime" kullanılmasın (taşınmamış unvan, abartılı kapsam).
-- Karar (Serdar Saraç): ChatGPT değerlendirmesi ve onay bekleniyor
+- Serdar Bey kararları (05.12.2026): SNS başlangıcı Mart 2024; Öner kaydı eklenmez (tarih bilinmiyor); PwC "Şirketlerde İç Kontrol ve İç Denetim Fonksiyonu" eklenir; başlık Claude'a bırakıldı; mevcut kapak kalır; kurumsal sayfa şimdilik açılmaz; iletişim e-postasını kendisi değiştirecek.
+- SNS-LI-001-R01 (ChatGPT, 05.12.2026): plan uygun; TR/EN başlık metinleri revize edildi; ruhsat no boş; öne çıkanlarda üç yazı ilgili denetimler sonrası; GVK 89 düzeltmesi (birikimli hayat %50, diğer şahıs sigortaları %100, %15 ve asgari ücret sınırı; eğitim-sağlık %10); diğer eski gönderi düzeltmeleri denetim sonrası; otomatik yayın yok; gizlilik/güvenlik/telefon/doğum günü ayarlarına dokunulmaz; sonuç `12-LINKEDIN-UYGULAMA-RAPORU.md`.
+- Karar (Serdar Saraç): nihai onay bekleniyor
 
