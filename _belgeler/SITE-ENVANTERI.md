@@ -87,7 +87,7 @@
 | `/yazilar/ihracatta-vergisel-avantajlar/` | açıklama uzun (210 karakter; arama sonucunda kesilebilir) |
 | `/yazilar/kurgan-vergi-denetimi/` | açıklama uzun (182 karakter; arama sonucunda kesilebilir) |
 | `/yazilar/led-ekran-yurt-disinda-kurulum-mal-mi-hizmet-mi/` | açıklama uzun (262 karakter; arama sonucunda kesilebilir) |
-| `/yazilar/libyaya-ihracatta-akreditif-ve-tahsilat/` | açıklama uzun (229 karakter; arama sonucunda kesilebilir) |
+| `/yazilar/libyaya-ihracatta-akreditif-ve-tahsilat/` | açıklama uzun (235 karakter; arama sonucunda kesilebilir) |
 | `/yazilar/madde-18-mi-sirket-mi-2026/` | açıklama uzun (169 karakter; arama sonucunda kesilebilir) |
 | `/yazilar/mal-ihracati-ve-yurt-disina-mimarlik-hizmeti/` | açıklama uzun (241 karakter; arama sonucunda kesilebilir) |
 | `/yazilar/vergi-borclarina-72-ay-taksit-yuzde-18-tecil-faizi/` | açıklama uzun (329 karakter; arama sonucunda kesilebilir) |
@@ -208,7 +208,7 @@
 | `/yazilar/kooperatif-dis-denetci-zorunlulugu/` | tr | Kooperatif Dış Denetçisi Zorunluluğu ve Sağladığı 3 Kritik Fayda · SNS Danışmanlık | 157 | ar en fa | Person, Article |
 | `/yazilar/kurgan-vergi-denetimi/` | tr | Vergi Denetiminde 'Yapay Zeka' Dönemi: KURGAN Radarına Takılmamak İçin Bilmeniz Gerekenler | 182 | ar en fa | Person, Article |
 | `/yazilar/led-ekran-yurt-disinda-kurulum-mal-mi-hizmet-mi/` | tr | LED Ekranı Yurt Dışında Kurmak: Mal mı Satıyorsunuz, Hizmet mi? · SNS Danışmanlık | 262 | ar en fa | Person, Article |
-| `/yazilar/libyaya-ihracatta-akreditif-ve-tahsilat/` | tr | Libya'ya İhracatta Akreditif, Vesaik Mukabili Tahsilat ve İhracat Bedelinin Yurda Getirilm | 229 | ar en fa | Person, Article |
+| `/yazilar/libyaya-ihracatta-akreditif-ve-tahsilat/` | tr | Libya'ya İhracatta Akreditif, Vesaik Mukabili Tahsilat ve İhracat Bedelinin Yurda Getirilm | 235 | ar en fa | Person, Article, FAQPage |
 | `/yazilar/madde-18-mi-sirket-mi-2026/` | tr | Madde 18 mi, Şirket mi? 2026'da Eser Sahipleri İçin Hangisi? · SNS Danışmanlık | 169 | ar en fa | Person, Article |
 | `/yazilar/mal-ihracati-ve-yurt-disina-mimarlik-hizmeti/` | tr | Aynı Şirkette Mal İhracatı ve Yurt Dışına Mimarlık Hizmeti: Kurumlar Vergisi Nasıl Hesapla | 241 | ar en fa | Person, Article |
 | `/yazilar/sinema-salon-isletmeciligi/` | tr | Sinema Salon İşletmeciliği Mücadelesi · SNS Danışmanlık | 142 | ar en fa | Person, Article |

@@ -7,6 +7,8 @@ Kayıt biçimi: `## YYYY-AA-GG` başlığı altında her değişiklik bir satır
 
 ## 2026-12-06
 
+- Libya yazısı revize edildi ve yayımlandı (SNS-D002 R02–R04; ChatGPT denetimi, Serdar Bey onayı): Karar 555/2026 (02.11.2026, paralel piyasa dövizi ile ithalata 31.03.2027'ye kadar geçici izin) eklendi, "erteleme ya da değişiklik açıklanmadı" ifadesi kaldırıldı; 449/2026 uygulama tarihi 30.09.2026, bireysel faaliyet istisnası ve geçiş hükmü; PTS (465/2026) üç ölçüt (1 milyon, 750.000, 100.000 USD) Trablus Ticaret Müşavirliği kaynağıyla; CoI ifadesi yumuşatıldı, CoC ürün bazında teyit; UCP 600 md. 14/b–14/c ve 16; 180 gün genel kural; %35'in 31.01.2027'ye kadar İBKB/DAB tarihine bağlı uygulanması; muhasebe örneğinde komisyon ayrı kayıt (Tebliğ 2018-32/48 md. 7/1, Genelge md. 21/2); VUK 280 / 590 sıra no.lu Tebliğ; içindekiler, doğrulama düzeyli mevzuat ve kaynak tablosu, 7 soruluk SSS (FAQPage). URL ve canonical korundu
+- Yazı ara başlıkları: `sayfala.py` artık `<h3 id="…">` biçimini de ara başlığa çeviriyor (içindekiler çapaları için); "Yeniden değerleme oranı 2026" yazısındaki eski `<h3>…</h2>` kapanış hatası bununla düzeldi
 - Hakkında (EN/AR/FA): mezuniyet yılı 1999 → 1998 düzeltildi (Türkçe biyografi, Serdar Bey beyanı ve LinkedIn ile tutarlı; SNS-LI-001 son kontrolünde bulundu)
 
 ## 2026-12-05
