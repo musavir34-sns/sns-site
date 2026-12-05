@@ -1,6 +1,6 @@
 # Geliştirme planı · Search Console ilk analizi sonrası (taslak, ortak inceleme için)
 
-> Hazırlayan: Claude · 05.12.2026 · Durum: **öneri, uygulanmadı**. ChatGPT incelemesi ve Serdar Saraç onayından sonra uygulanacak.
+> Hazırlayan: Claude · 05.12.2026 · Durum: **ChatGPT koşullu genel onay verdi (05.12.2026); öneri 8 uygulandı, diğerleri Serdar Bey'in nihai onayını bekliyor**. ChatGPT ek koşulları: Libya merkezi TR/EN/AR ve Katar, Irak, İran, Mısır için yeniden kullanılabilir şablon; navlun veri aktarımı için önce teknik tasarım; ticari veriler analitiğe gönderilmez; uzmanlık konularına denizcilik eklendi. ChatGPT incelemesi ve Serdar Saraç onayından sonra uygulanacak.
 > Girdi: ChatGPT'nin 05.12.2026 Search Console özeti (266 gösterim, 12 tıklama, %4,51 TO, ort. konum 31,49, 36 sorgu, 46 sayfa, 24 ülke) ve 8 öncelik önerisi.
 > Kurallar: mevcut URL'ler korunur, tekrarlanan içerik açılmaz, TÜRMOB reklam yasağına uyulur (müşteri adı, üstünlük iddiası, ücret, çağrı yok), mevzuat birincil kaynakla doğrulanır.
 
