@@ -25,6 +25,7 @@ Bu klasör sitenin **geliştirme belgeleridir**. Adı alt çizgiyle başladığ�
 | [SITE-ENVANTERI.md](SITE-ENVANTERI.md) | Tüm sayfalar, dil karşılıkları, başlık/açıklama, yapılandırılmış veri ve otomatik SEO kontrolleri |
 | [SEO-GEO-DURUMU.md](SEO-GEO-DURUMU.md) | Uygulanmış SEO / GEO / AEO çalışmaları ve bilinen eksikler |
 | [ONERI-DEGERLENDIRME.md](ONERI-DEGERLENDIRME.md) | ChatGPT önerileri için kayıt şablonu ve karar defteri |
+| [ITHALAT-MALIYETI-DENETIM.md](ITHALAT-MALIYETI-DENETIM.md) | İthalat maliyeti aracının denetim dosyası: formüller, kod, kaynaklar, testler, eksiklikler (SNS-D003, SNS-D007) |
 | [LIBYA-YAZI-REVIZYON-ONERISI.md](LIBYA-YAZI-REVIZYON-ONERISI.md) | Libya yazısı için SNS-D002 karşılaştırması ve revizyon önerisi (yayımlanmadı) |
 | [GELISTIRME-PLANI-2026-12.md](GELISTIRME-PLANI-2026-12.md) | Search Console ilk analizi sonrası geliştirme planı (taslak, ortak inceleme) |
 | [CHATGPT-PROJE-OZETI.md](CHATGPT-PROJE-OZETI.md) | ChatGPT'ye verilecek proje özeti (öneriler mevcut sisteme uygun olsun diye) |
