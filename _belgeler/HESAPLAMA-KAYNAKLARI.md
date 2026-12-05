@@ -290,7 +290,11 @@ Huzur hakkı ödenebilmesi için anonim şirkette genel kurul kararı, limited �
 
 ### Nasıl hesaplanır
 
-_Sayfada formül bölümü yok (belge/rehber türü araç)._
+**Kalem tutarı** `= miktar × birim fiyat`
+**Fatura toplamı** `= kalem tutarları toplamı + navlun + sigorta − indirim`
+**Hacim** `= en × boy × yükseklik × kap adedi` (cm girildiyse ÷ 1.000.000, mm girildiyse ÷ 1.000.000.000 ile m³)
+**Toplamlar** kap adedi, brüt ve net ağırlık satırlardaki değerlerin toplamıdır; aynı kaba konan kalemlerde kap ve ağırlık yalnız ilk satıra yazılır.
+**Menşe beyanı kontrolü** fatura toplamı TCMB kurlarıyla EUR'ya çevrilir; `≤ 6.000 EUR` ise her ihracatçı, üzerindeyse yalnız onaylanmış ihracatçı (yetki numarasıyla) menşe beyanı düzenleyebilir; aksi hâlde EUR.1 dolaşım belgesi alınır.
 
 ### Uyarılar ve sınırlar
 
@@ -298,7 +302,10 @@ Bu araç belge hazırlamaya yardımcı olur; belgelerdeki bilgilerin doğruluğu
 
 ### Kaynaklar
 
-_Sayfada kaynak listesi yok — eklenmeli._
+- 213 sayılı Vergi Usul Kanunu md. 229–231: faturanın tanımı, zorunlu bilgileri ve düzenleme süresi; VUK Genel Tebliği (Sıra No. 509): ihracat faturalarının e-Fatura / e-Arşiv düzenlenmesi
+- 3065 sayılı KDV Kanunu md. 11/1-a ve md. 12: ihracat teslimlerinde KDV istisnası ve ihracat teslimi tanımı
+- Pan-Avrupa-Akdeniz Tercihli Menşe Kurallarına İlişkin Bölgesel Konvansiyon ve Türkiye'nin serbest ticaret anlaşmalarındaki menşe protokolleri: fatura üzerinde menşe beyanı, 6.000 EUR eşiği, onaylanmış ihracatçı, kümülasyon
+- GTİP sınıflandırması: Gümrük Tarife Cetveli (Ticaret Bakanlığı TARA uygulaması)
 
 
 ---
@@ -311,11 +318,15 @@ _Sayfada kaynak listesi yok — eklenmeli._
 
 ### Nasıl hesaplanır
 
-_Sayfada formül bölümü yok (belge/rehber türü araç)._
+**Kural seçme yardımcısı** taşıma şekli ve beş soruya verdiğiniz cevaplarla (ana navlunu kim öder, risk nerede geçer, sigortayı kim yaptırır, ithalat vergileri ve boşaltma kimde, teslim yeri neresi) Incoterms® 2020 kurallarından birine ulaşır.
+**Her taşıma şekli** `EXW · FCA · CPT · CIP · DAP · DPU · DDP`
+**Yalnız deniz ve iç su yolu** `FAS · FOB · CFR · CIF`
+**Risk ve masraf** tabloları her kural için ICC metnindeki A (satıcı) ve B (alıcı) yükümlülüklerinin özetidir; risk, teslim noktasında alıcıya geçer, masrafın geçtiği nokta (C kurallarında) ondan farklı olabilir.
 
 ### Kaynaklar
 
-_Sayfada kaynak listesi yok — eklenmeli._
+- ICC, Incoterms® 2020 — ICC Rules for the Use of Domestic and International Trade Terms (ICC Yayın No. 723E); Incoterms® ICC'nin tescilli markasıdır
+- 4458 sayılı Gümrük Kanunu md. 27: ithalatta gümrük kıymetine ithal yerine kadar taşıma ve sigorta giderlerinin eklenmesi
 
 
 ---
@@ -328,7 +339,15 @@ _Sayfada kaynak listesi yok — eklenmeli._
 
 ### Nasıl hesaplanır
 
-_Sayfada formül bölümü yok (belge/rehber türü araç)._
+**Nasıl hesaplanır?**
+**Rekabet Kurumu payı** `sermaye × 0,0004`
+**Kuruluş giderleri** `Rekabet payı + sicil, ilan, oda kaydı ve noter + çeviri ve apostil + kuruluş hizmeti`
+**A.Ş. sermayesi** `tescilden önce sermayenin %25'i bankaya yatırılır` (gider değildir)
+**Personel** `(Türk + yabancı personel sayısı) × aylık brüt ücret × (1 + işveren SGK oranı) × 12`
+**Yıllık işletme** `personel + aylık kira × 12 + aylık muhasebe × 12 + diğer giderler`
+**Kurumlar vergisi** `vergi öncesi kâr × %25`
+**Kâr payı stopajı** `kâr × 0,75 × dağıtım oranı × stopaj oranı` (anlaşma oranı girilebilir)
+**İlk yıl nakit ihtiyacı** `kuruluş + yıllık işletme + vergiler`; döviz karşılıkları TCMB döviz satış kuruyla
 
 ### Uyarılar ve sınırlar
 
@@ -441,7 +460,9 @@ Stopaj, kâr payının nakden ödendiği tarihe bakılmaksızın genel kurulun d
 
 ### Kaynaklar
 
-_Sayfada kaynak listesi yok — eklenmeli._
+- Kâr marjı ve kâr oranı (markup) yasal değil, işletme yönetiminde kullanılan hesap tanımlarıdır; hesap KDV hariç tutarlar üzerinden yapılır.
+- 3065 sayılı Katma Değer Vergisi Kanunu md. 28 ve 2007/13033 sayılı Karar: genel oran %20, indirimli oranlar %10 ve %1 (7346 sayılı Cumhurbaşkanı Kararı, RG 07.07.2023, yürürlük 10.07.2023)
+- KDVK md. 11/1-a ve md. 12: ihracat teslimlerinde KDV istisnası (%0 seçeneği)
 
 
 ---
@@ -646,7 +667,10 @@ Projeksiyon, girdiğiniz varsayımların sonucudur. Satış ve tahsilat tahminle
 
 ### Kaynaklar
 
-_Sayfada kaynak listesi yok — eklenmeli._
+- 3065 sayılı KDV Kanunu md. 41 ve 46; VUK-149/2022-12 sayılı Vergi Usul Kanunu Sirküleri: KDV beyannamesi ve ödemesi dönemi izleyen ayın 28'i (sorumlu sıfatıyla verilen 2 No.lu beyanname için 25'i, VUK-164/2024-2)
+- KDVK md. 29/2: indirilemeyen KDV'nin sonraki dönemlere devri
+- 193 sayılı Gelir Vergisi Kanunu md. 98: muhtasar ve prim hizmet beyannamesi izleyen ayın 26'sı; 5510 sayılı Kanun md. 88: sigorta primlerinin izleyen ayın sonuna kadar ödenmesi (araç personel maliyetini sadeleştirerek aynı ay nakit çıkışı sayar)
+- Tahsilat, alış ve gider varsayımları kullanıcının girdisidir; mevzuattan gelmez.
 
 
 ---

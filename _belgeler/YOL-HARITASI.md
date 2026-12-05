@@ -12,7 +12,7 @@ Son güncelleme: 05.12.2026. Durum işaretleri: ✅ tamamlandı · 🔄 sürüyo
 - ✅ Proje belgeleri (`_belgeler/`), formül/kaynak dökümü otomatik
 
 ## 2. Sırada ⏳ (öncelik sırasıyla)
-1. ⏳ **Eksik formül/kaynak tamamlama**: kaynak listesi olmayan araçlar — Commercial Invoice/Packing List, Incoterms (ICC Incoterms 2020 atfı), Kâr marjı, 12 aylık nakit akış; formül bölümü olmayan: Türkiye'de iş kurma maliyeti. (Bkz. HESAPLAMA-KAYNAKLARI.md)
+1. ✅ **Eksik formül/kaynak tamamlama** (05.12.2026): Commercial Invoice/Packing List, Incoterms, Kâr marjı, 12 aylık nakit akış kaynak listeleri; Türkiye'de iş kurma maliyetine 4 dilde formül bölümü. Tüm araçlarda formül ve kaynak var.
 2. ⏳ **EN / AR / FA "About" sayfaları**: Türkçe Hakkımızda anlatısıyla eşitleme (AR/FA anadil kontrolü sonrası yayın).
 3. ⏳ **İlk isimsiz vaka analizi**: Irak'ta medya merkezi projesi — ihracat yapısı ve finansal kontrol (yöntem ayrıntısı verilmeden).
 4. ⏳ **Yazı ↔ araç çapraz bağlantıları**: her yazıda ilgili araç, her araçta ilgili yazı.
