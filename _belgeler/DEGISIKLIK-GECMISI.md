@@ -7,7 +7,7 @@ Kayıt biçimi: `## YYYY-AA-GG` başlığı altında her değişiklik bir satır
 
 ## 2026-12-05
 
-- Proje belgeleri: `_belgeler/` (çalışma kuralları, mimari, yol haritası, değişiklik geçmişi, otomatik formül/kaynak dökümü, öneri değerlendirme defteri, ChatGPT proje özeti); başlangıç sürüm etiketi `surum-2026-12-05`
+- Proje belgeleri: `_belgeler/` (çalışma kuralları, mimari, yol haritası, değişiklik geçmişi, otomatik formül/kaynak dökümü, öneri değerlendirme defteri, ChatGPT proje özeti); başlangıç yedek dalı `yedek/2026-12-05`
 - Hakkımızda: Yolculuğum, Neden kendi büromu kurdum, Nasıl çalışırım, Bundan sonrası; mezuniyet 1998, Öner Mali Müşavirlik
 
 ## 2026-12-04

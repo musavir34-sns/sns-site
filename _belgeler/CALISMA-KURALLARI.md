@@ -10,8 +10,9 @@ Kurallar 05.12.2026'da Serdar Saraç tarafından belirlendi.
 
 ## 2. Yedek
 - Depo GitHub'da; her değişiklik Git geçmişinde saklanır ve geri alınabilir.
-- **Büyük değişiklikten önce** (menü, ana yapı, derleme betiği, toplu içerik) bir etiket atılır:
-  `git tag yedek-YYYYAAGG-konu && git push origin yedek-YYYYAAGG-konu`
+- **Büyük değişiklikten önce** (menü, ana yapı, derleme betiği, toplu içerik) o anki durumun yedek dalı açılır:
+  `git push origin HEAD:refs/heads/yedek/AAAA-AA-GG-konu` (etiket gönderimi bu ortamda kapalı olduğu için dal kullanılır).
+- Başlangıç yedeği: `yedek/2026-12-05` (proje belgelerinin eklendiği durum).
 - Geri dönüş: ilgili commit `git revert <commit>` ile geri alınır (geçmiş silinmez).
 
 ## 3. Kayıt
