@@ -17,6 +17,7 @@ Son güncelleme: 05.12.2026. Durum işaretleri: ✅ tamamlandı · 🔄 sürüyo
 3. ⏳ **İlk isimsiz vaka analizi**: Irak'ta medya merkezi projesi — ihracat yapısı ve finansal kontrol (yöntem ayrıntısı verilmeden).
 4. ⏳ **Yazı ↔ araç çapraz bağlantıları**: her yazıda ilgili araç, her araçta ilgili yazı.
 5. ⏳ **Ülke sayfaları**: önce Libya, sonra Katar ve Irak (TR/EN/AR); yalnızca gerçek deneyime dayalı; yerel mevzuat bölümleri "yerel meslek mensubuyla teyit" uyarılı.
+   - ✅ 06.12.2026: Libya yazısı (TR) SNS-D002 R02–R04 revizyonuyla yayımlandı (`/yazilar/libyaya-ihracatta-akreditif-ve-tahsilat/`). Sırada: Search Console URL denetimi (Serdar Bey), LinkedIn duyurusu (onaya sunuldu), EN/AR sürümler, `/uluslararasi-ticaret/libya/` ülke rehberi, PTS kontrol kutusu (yalnız doğrulanmış ölçütlerle). Açık mevzuat araştırmaları: `LIBYA-ACIK-MADDELER-2026-12-06.md` §9
 6. ⏳ **Araç SSS'leri**: en çok kullanılan 8–10 araca kısa SSS (FAQPage).
 
 7. ⏳ **Meta açıklamaların kısaltılması** (≤ 160 karakter) — SITE-ENVANTERI.md listesine göre; önce Hesaplama Merkezi ve yabancı dil sayfaları.
