@@ -5,6 +5,10 @@
 
 Kayıt biçimi: `## YYYY-AA-GG` başlığı altında her değişiklik bir satır; mevzuata dayanan değişikliklerde dayanak (RG tarihi, tebliğ) yazılır.
 
+## 2026-12-06
+
+- Hakkında (EN/AR/FA): mezuniyet yılı 1999 → 1998 düzeltildi (Türkçe biyografi, Serdar Bey beyanı ve LinkedIn ile tutarlı; SNS-LI-001 son kontrolünde bulundu)
+
 ## 2026-12-05
 
 - Libya yazısı güncellendi (SNS-D002, R01; Serdar Bey onayı): TCMB İhracat Genelgesi Ek-3 kapsamında %50 tasarruf serbestisi, %35 satışın İBKB/DAB matrahı ve 31.01.2027 (geçici md. 4), 100.000 USD iki senaryo (17.500 / 35.000 USD), Karar 428/2026 (20.08.2026) yıllık işlem tavanı, karar tarihleri 449 (06.09.2026) ve 465 (13.09.2026) LTFU portalına göre; 449 yürürlük tarihi, PTS 750.000 USD ölçütü, Genelge md. 8/4–8/5 ve CoI/CoC teyit bekliyor
