@@ -1,0 +1,81 @@
+<!--META {"yol":"/hesaplama-merkezi/leasing-kredi-karsilastirma/","baslik":"Leasing mi kredi mi? Finansal kiralama ile banka kredisi karşılaştırması · SNS İş Dünyası Hesaplama Merkezi","aciklama":"Makine, ekipman veya araç için finansal kiralama (leasing) ile banka kredisinin taksit, toplam ödeme, KDV nakit etkisi, faiz gideri vergi avantajı ve bugünkü değer karşılaştırması."} -->
+<section class="hm">
+<p class="hm-yol"><a href="/hesaplama-merkezi/">Hesaplama Merkezi</a> › <a href="/hesaplama-merkezi/#k-finans">Finans ve yatırım</a> › Leasing mi kredi mi?</p>
+<!--PDFBASLIK-->
+<p class="hm-ust">Hesaplama Merkezi · Finans</p>
+<h1>Leasing mi kredi mi?</h1>
+<p class="hm-giris">Aynı makineyi, ekipmanı ya da aracı finansal kiralamayla (leasing) mi, banka kredisiyle mi almak daha ucuz? Her iki teklifin oranlarını girin; aylık ödemeleri, KDV'nin nakit akışına etkisini, faiz giderinin vergi avantajını ve paranın zaman değerini hesaba katarak karşılaştırın.</p>
+<div class="hm-kart">
+<h2 style="margin-top:0">Varlık ve vergi</h2>
+<div class="hm-ayar">
+<label>Varlık bedeli, KDV hariç (TL)<input id="l-b" inputmode="decimal" placeholder="5.000.000"></label>
+<label>KDV oranı<select id="l-kdv"><option value="20" selected>%20</option><option value="10">%10</option><option value="1">%1</option></select></label>
+<label>Vade (ay)<input id="l-n" inputmode="numeric" value="36"></label>
+<label>KDV'nin indirimle geri dönüş süresi (ay)<input id="l-kg" inputmode="numeric" value="1"></label>
+<label>Kurumlar vergisi oranı (%)<input id="l-kv" inputmode="decimal" value="25"></label>
+<label>Paranın alternatif maliyeti, aylık (%)<input id="l-r" inputmode="decimal" placeholder="ör. mevduat veya kredi faizi"></label>
+</div>
+<h2>Leasing teklifi</h2>
+<div class="hm-ayar">
+<label>Peşin kira (bedelin %'si)<input id="l-lp" inputmode="decimal" value="10"></label>
+<label>Aylık faiz / kira oranı (%)<input id="l-li" inputmode="decimal" placeholder="teklifteki oran"></label>
+<label>Dosya ve masraflar (TL)<input id="l-lm" inputmode="decimal" placeholder="isteğe bağlı"></label>
+<label>Süre sonu devir bedeli (TL)<input id="l-ld" inputmode="decimal" placeholder="sembolik bedel"></label>
+</div>
+<h2>Kredi teklifi</h2>
+<div class="hm-ayar">
+<label>Peşinat (bedelin %'si)<input id="l-kp" inputmode="decimal" value="10"></label>
+<label>Aylık faiz oranı (%)<input id="l-ki" inputmode="decimal" placeholder="teklifteki oran"></label>
+<label>BSMV (faiz üzerinden %)<input id="l-kb" inputmode="decimal" value="5"></label>
+<label>KKDF (faiz üzerinden %)<input id="l-kk" inputmode="decimal" value="0"></label>
+<label>Tahsis ücreti ve masraflar (TL)<input id="l-km" inputmode="decimal" placeholder="isteğe bağlı"></label>
+</div>
+<div class="hm-dugmeler"><button type="button" class="hm-btn" id="l-ornek">Örnek veriyle doldur</button></div></div>
+<h2>Sonuç</h2>
+<div class="hm-izgara" aria-live="polite">
+<div class="hm-kutu vurgu"><small>Daha avantajlı seçenek</small><b id="r-sec">–</b><span id="r-sec-alt"></span></div>
+<div class="hm-kutu"><small>Leasing aylık kira (KDV hariç)</small><b id="r-lt">–</b><span id="r-lt-alt"></span></div>
+<div class="hm-kutu"><small>Kredi aylık taksit</small><b id="r-kt">–</b><span id="r-kt-alt"></span></div>
+<div class="hm-kutu"><small>Başlangıçta cepten çıkan</small><b id="r-bas">–</b><span id="r-bas-alt"></span></div>
+</div>
+<div class="hm-tablo-kap"><table class="hm-tablo" style="min-width:0"><caption class="sr">Leasing ve kredi karşılaştırması</caption><thead><tr><th>Kalem</th><th class="sag">Leasing</th><th class="sag">Kredi</th></tr></thead><tbody id="l-tab"></tbody></table></div>
+<p class="hm-not" id="l-not"></p>
+<div class="hm-dugmeler"><button type="button" class="hm-btn ana" id="l-pdf">PDF olarak kaydet</button></div>
+<h2>Nasıl hesaplanır?</h2>
+<div class="hm-formul"><b>Leasing</b> finanse edilen <code>L = bedel × (1 − peşin kira %)</code>; aylık kira <code>= L × i ÷ (1 − (1 + i)<sup>−vade</sup>)</code>; her kiraya ve peşin kiraya <b>malın KDV oranı</b> eklenir, KDV her ödemede parça parça çıkar ve indirimle geri döner<br><b>Kredi</b> varlık satıcıya <b>KDV dahil peşin</b> ödenir; kredi <code>K = bedel × (1 − peşinat %)</code>; vergili aylık oran <code>i<sub>v</sub> = i × (1 + BSMV + KKDF)</code>; taksit <code>= K × i<sub>v</sub> ÷ (1 − (1 + i<sub>v</sub>)<sup>−vade</sup>)</code><br><b>Vergi avantajı</b> faiz (kredide faiz + BSMV + KKDF) ve masraflar gider yazılır: <code>kalkan = gider × kurumlar vergisi oranı</code>, giderin oluştuğu ayda varsayılır. Amortisman her iki yolda aynı bedel üzerinden ayrıldığı için (VUK mük. 290) karşılaştırmayı değiştirmez ve dışarıda bırakılır<br><b>Karşılaştırma</b> her ayın net nakit çıkışı (ödeme + KDV − KDV iadesi − vergi kalkanı) paranın alternatif maliyetiyle bugüne indirilir: <code>BD = Σ nakit<sub>t</sub> ÷ (1 + r)<sup>t</sup></code>; bugünkü değeri düşük olan daha avantajlıdır</div>
+<div class="hm-uyari">Leasing sözleşmelerinde KDV, kiralanan malın tabi olduğu oranda uygulanır; kira ödemelerine yayıldığı için kredide başlangıçta ödenen KDV'ye göre nakit avantajı sağlar. Finansal kiralama sözleşmeleri damga vergisi ve harçtan istisnadır (6361 s. Kanun md. 37). Leasing faizi değişken, kur korumalı veya dövize endeksli olabilir; kur riski bu hesaba dahil değildir. Finansman giderleri, yabancı kaynak öz kaynağı aşıyorsa gider kısıtlamasına tabi olabilir; binek otomobillerde ayrıca gider ve amortisman sınırları vardır (bkz. araç al mı kirala mı aracı). Teklifteki ödeme planı esastır; araç bilgilendirme amaçlıdır.</div>
+<ul class="hm-kaynak"><li>213 sayılı Vergi Usul Kanunu mükerrer md. 290: finansal kiralama işlemlerinde değerleme; kiracı varlığı aktifleştirir, amortisman ayırır, kira ödemelerini anapara ve faiz olarak ayrıştırır</li><li>6361 sayılı Finansal Kiralama, Faktoring, Finansman ve Tasarruf Finansman Şirketleri Kanunu; md. 37: sözleşmelerin damga vergisi ve harç istisnası</li><li>3065 sayılı KDV Kanunu md. 28 ve 2007/13033 sayılı Karar: 31.01.2007'den sonraki finansal kiralama sözleşmelerinde kiralanan malın tabi olduğu KDV oranı; genel oran %20 (7346 s. CBK)</li><li>6802 sayılı Gider Vergileri Kanunu md. 28–33 (BSMV) ve KKDF kararları: TL ticari kredilerde BSMV %5, KKDF %0</li><li>5520 sayılı KVK md. 8 ve 32: finansman giderlerinin indirimi, kurumlar vergisi oranı %25; KVK md. 11/1-i finansman gideri kısıtlaması</li></ul>
+<!--PDFALT-->
+</section>
+<script>
+(function(){var S=HM.sayi,F=HM.f,el=function(i){return document.getElementById(i)};
+ function v(i,d){var x=S(el(i).value);return isFinite(x)?x:(d==null?NaN:d)}
+ function ann(P,i,n){return i>0?P*i/(1-Math.pow(1+i,-n)):P/n}
+ function hes(){var B=v('l-b'),kdv=+el('l-kdv').value/100,n=Math.round(v('l-n',36)),kg=Math.max(0,Math.round(v('l-kg',1))),kv=v('l-kv',25)/100,r=v('l-r')/100,
+   lp=v('l-lp',0)/100,li=v('l-li')/100,lm=v('l-lm',0),ld=v('l-ld',0),kp=v('l-kp',0)/100,ki=v('l-ki')/100,kb=v('l-kb',5)/100,kk=v('l-kk',0)/100,km=v('l-km',0),TL=function(x){return isFinite(x)?F(x,0)+' TL':'–'};
+  if(!(B>0&&n>0&&li>=0&&ki>=0)){['r-sec','r-lt','r-kt','r-bas'].forEach(function(x){el(x).textContent='–'});['r-sec-alt','r-lt-alt','r-kt-alt','r-bas-alt'].forEach(function(x){el(x).textContent=''});el('l-tab').innerHTML='<tr><td colspan="3" style="color:#666C72">Bedel, vade ve iki teklifin faiz oranı girildiğinde karşılaştırma listelenir.</td></tr>';el('l-not').textContent='';return}
+  if(!isFinite(r))r=ki;
+  var M=n+kg+2,cL=new Array(M).fill(0),cK=new Array(M).fill(0),T={L:{od:0,kdv:0,faiz:0,kal:0},K:{od:0,kdv:0,faiz:0,kal:0}};
+  // Leasing
+  var Lf=B*(1-lp),kira=ann(Lf,li,n),bak=Lf,pes=B*lp;
+  cL[0]+=pes*(1+kdv)+lm;cL[Math.min(kg,M-1)]-=pes*kdv;cL[0]-=lm*kv;T.L.od+=pes+lm;T.L.kdv+=pes*kdv;T.L.kal+=lm*kv;
+  for(var t=1;t<=n;t++){var fz=bak*li,ana=kira-fz;bak-=ana;cL[t]+=kira*(1+kdv);cL[Math.min(t+kg,M-1)]-=kira*kdv;cL[t]-=fz*kv;T.L.od+=kira;T.L.kdv+=kira*kdv;T.L.faiz+=fz;T.L.kal+=fz*kv}
+  if(ld>0){cL[n]+=ld*(1+kdv);cL[Math.min(n+kg,M-1)]-=ld*kdv;T.L.od+=ld}
+  // Kredi
+  var K=B*(1-kp),iv=ki*(1+kb+kk),tak=ann(K,iv,n),bk=K;
+  cK[0]+=B*(1+kdv)-K+km;cK[Math.min(kg,M-1)]-=B*kdv;cK[0]-=km*kv;T.K.od+=B*kp+km;T.K.kdv+=B*kdv;T.K.kal+=km*kv;
+  for(t=1;t<=n;t++){var fv=bk*iv,an=tak-fv;bk-=an;cK[t]+=tak;cK[t]-=fv*kv;T.K.od+=tak;T.K.faiz+=fv;T.K.kal+=fv*kv}
+  function bd(c){return c.reduce(function(a,x,t){return a+x/Math.pow(1+r,t)},0)}
+  var bL=bd(cL),bK=bd(cK),fark=Math.abs(bL-bK),lea=bL<bK;
+  el('r-sec').textContent=Math.abs(bL-bK)<1?'Eşit':(lea?'Leasing':'Kredi');el('r-sec-alt').textContent='bugünkü değerle '+TL(fark)+' daha düşük maliyet';
+  el('r-lt').textContent=TL(kira);el('r-lt-alt').textContent='KDV dahil '+TL(kira*(1+kdv))+' · '+n+' ay';
+  el('r-kt').textContent=TL(tak);el('r-kt-alt').textContent='BSMV ve KKDF dahil · '+n+' ay';
+  var bL0=pes*(1+kdv)+lm,bK0=B*(1+kdv)-K+km;el('r-bas').textContent='Leasing '+TL(bL0);el('r-bas-alt').textContent='Kredi '+TL(bK0)+' (KDV dahil peşin ödeme − kredi)';
+  var sat=[['Peşin ödeme / peşinat (KDV hariç)',pes,B*kp],['Toplam kira / taksit (KDV hariç)',kira*n,tak*n],['Faiz (kredide BSMV ve KKDF dahil)',T.L.faiz,T.K.faiz],['Masraflar ve devir bedeli',lm+ld,km],['Toplam ödeme (KDV hariç)',pes+kira*n+lm+ld,B*kp+tak*n+km,1],['Ödenen KDV (indirimle geri alınır)',T.L.kdv+(ld>0?ld*kdv:0),T.K.kdv],['Faiz ve masrafın vergi avantajı',-T.L.kal,-T.K.kal],['Vergi sonrası toplam maliyet (faiz + masraf − avantaj)',T.L.faiz+lm+ld-T.L.kal,T.K.faiz+km-T.K.kal,1],['Bugünkü değer: net nakit çıkışı',bL,bK,1]];
+  el('l-tab').innerHTML=sat.map(function(x){var b1=x[3]?'<b>':'',b2=x[3]?'</b>':'';return '<tr><td>'+b1+x[0]+b2+'</td><td class="sag">'+b1+F(x[1],0)+b2+'</td><td class="sag">'+b1+F(x[2],0)+b2+'</td></tr>'}).join('');
+  var kdvEt=B*kdv*(1-1/Math.pow(1+r,kg));
+  el('l-not').textContent='Bugünkü değer hesabında aylık %'+F(r*100,2)+' alternatif maliyet kullanıldı'+(isFinite(v('l-r'))?'':' (girilmediği için kredi faiz oranı)')+'. Kredide varlığın KDV\'si başta peşin ödenir ve '+kg+' ay sonra indirimle döner; bunun finansman maliyeti bugünkü değerle '+TL(kdvEt)+'. Amortisman her iki yolda aynı olduğundan karşılaştırmaya dahil edilmedi.'}
+ document.querySelector('.hm-kart').addEventListener('input',hes);document.querySelector('.hm-kart').addEventListener('change',hes);
+ el('l-ornek').addEventListener('click',function(){var o={'l-b':'5.000.000','l-n':'36','l-kg':'1','l-kv':'25','l-r':'3','l-lp':'10','l-li':'3,1','l-lm':'15.000','l-ld':'1.000','l-kp':'10','l-ki':'3','l-kb':'5','l-kk':'0','l-km':'25.000'};for(var k in o)el(k).value=o[k];el('l-kdv').value='20';hes()});
+ el('l-pdf').addEventListener('click',function(){HM.pdf('Leasing mi kredi mi')});hes();})();
+</script>

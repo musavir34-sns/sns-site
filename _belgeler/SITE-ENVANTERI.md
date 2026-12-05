@@ -6,7 +6,7 @@
 
 | Bölüm | Sayfa |
 | --- | ---: |
-| Hesaplama Merkezi | 36 |
+| Hesaplama Merkezi | 40 |
 | Yazılar | 23 |
 | Bölüm sayfaları | 13 |
 | AR | 8 |
@@ -14,7 +14,7 @@
 | FA | 8 |
 | Bülten | 3 |
 | Ana sayfa | 1 |
-| **Toplam** | **100** |
+| **Toplam** | **104** |
 
 ## Kontrol bulguları
 
@@ -38,8 +38,10 @@
 | `/fa/services/` | açıklama uzun (166 karakter; arama sonucunda kesilebilir) |
 | `/hesaplama-merkezi/amortisman/` | açıklama uzun (175 karakter; arama sonucunda kesilebilir) |
 | `/hesaplama-merkezi/arac-al-kirala/` | açıklama uzun (238 karakter; arama sonucunda kesilebilir) |
+| `/hesaplama-merkezi/cek-senet-iskonto/` | açıklama uzun (169 karakter; arama sonucunda kesilebilir) |
 | `/hesaplama-merkezi/cifte-vergilendirme-anlasmalari/` | açıklama uzun (215 karakter; arama sonucunda kesilebilir) |
 | `/hesaplama-merkezi/deger-artis-kazanci/` | açıklama uzun (199 karakter; arama sonucunda kesilebilir) |
+| `/hesaplama-merkezi/faktoring-maliyeti/` | açıklama uzun (187 karakter; arama sonucunda kesilebilir) |
 | `/hesaplama-merkezi/finansal-oran-analizi/` | açıklama uzun (206 karakter; arama sonucunda kesilebilir) |
 | `/hesaplama-merkezi/finansal-saglik-testi/` | açıklama uzun (185 karakter; arama sonucunda kesilebilir) |
 | `/hesaplama-merkezi/gercek-vergi-yuku/` | açıklama uzun (264 karakter; arama sonucunda kesilebilir) |
@@ -55,6 +57,7 @@
 | `/hesaplama-merkezi/kira-geliri-vergisi/` | açıklama uzun (202 karakter; arama sonucunda kesilebilir) |
 | `/hesaplama-merkezi/kira-stopaj/` | açıklama uzun (172 karakter; arama sonucunda kesilebilir) |
 | `/hesaplama-merkezi/kredi-hesaplama/` | açıklama uzun (216 karakter; arama sonucunda kesilebilir) |
+| `/hesaplama-merkezi/leasing-kredi-karsilastirma/` | açıklama uzun (180 karakter; arama sonucunda kesilebilir) |
 | `/hesaplama-merkezi/nakit-akis-projeksiyonu/` | açıklama uzun (236 karakter; arama sonucunda kesilebilir) |
 | `/hesaplama-merkezi/packing-list/` | açıklama uzun (220 karakter; arama sonucunda kesilebilir) |
 | `/hesaplama-merkezi/sahis-limited-karsilastirma/` | açıklama uzun (239 karakter; arama sonucunda kesilebilir) |
@@ -136,8 +139,11 @@
 | `/hesaplama-merkezi/` | tr | SNS İş Dünyası Hesaplama Merkezi · Dış ticaret, vergi ve bordro hesaplamaları | 173 | ar en fa | – |
 | `/hesaplama-merkezi/amortisman/` | tr | Amortisman hesaplama: normal ve azalan bakiyeler, binek otomobil sınırı · SNS İş Dünyası H | 175 | ar en fa | WebApplication, BreadcrumbList |
 | `/hesaplama-merkezi/arac-al-kirala/` | tr | Şirkete araç almak mı, kiralamak mı? 2026 binek otomobil karşılaştırması · SNS İş Dünyası  | 238 | ar en fa | WebApplication, BreadcrumbList |
+| `/hesaplama-merkezi/basa-bas-noktasi/` | tr | Başa baş noktası (break-even) hesaplama · SNS İş Dünyası Hesaplama Merkezi | 158 | ar en fa | WebApplication, BreadcrumbList |
+| `/hesaplama-merkezi/cek-senet-iskonto/` | tr | Çek ve senet iskontosu ile yıl sonu reeskont hesaplama (VUK 281) · SNS İş Dünyası Hesaplam | 169 | ar en fa | WebApplication, BreadcrumbList |
 | `/hesaplama-merkezi/cifte-vergilendirme-anlasmalari/` | tr | Çifte vergilendirmeyi önleme anlaşmaları: ülke bazlı stopaj oranları rehberi · SNS İş Düny | 215 | ar en fa | WebApplication, BreadcrumbList |
 | `/hesaplama-merkezi/deger-artis-kazanci/` | tr | Gayrimenkul değer artış kazancı vergisi 2026: Yİ-ÜFE endeksleme ve 150.000 TL istisna · SN | 199 | ar en fa | WebApplication, BreadcrumbList |
+| `/hesaplama-merkezi/faktoring-maliyeti/` | tr | Faktoring maliyeti hesaplama: net ele geçen tutar ve yıllık maliyet · SNS İş Dünyası Hesap | 187 | ar en fa | WebApplication, BreadcrumbList |
 | `/hesaplama-merkezi/finansal-oran-analizi/` | tr | Finansal oran analizi: bilanço ve gelir tablosu analizi · SNS İş Dünyası Hesaplama Merkezi | 206 | ar en fa | WebApplication, BreadcrumbList |
 | `/hesaplama-merkezi/finansal-saglik-testi/` | tr | Şirket finansal sağlık testi: likidite, borçluluk, kârlılık ve risk puanı · SNS İş Dünyası | 185 | ar en fa | WebApplication, BreadcrumbList |
 | `/hesaplama-merkezi/fob-cif/` | tr | FOB, CFR ve CIF kıymet hesaplama · SNS İş Dünyası Hesaplama Merkezi | 148 | ar en fa | WebApplication, BreadcrumbList |
@@ -155,6 +161,7 @@
 | `/hesaplama-merkezi/konteyner/` | tr | CBM ve konteyner doluluğu hesaplama · SNS İş Dünyası Hesaplama Merkezi | 154 | ar en fa | WebApplication, BreadcrumbList |
 | `/hesaplama-merkezi/kredi-hesaplama/` | tr | Kredi hesaplama: taksit, faiz, KKDF, BSMV ve ödeme planı · SNS İş Dünyası Hesaplama Merkez | 216 | ar en fa | WebApplication, BreadcrumbList |
 | `/hesaplama-merkezi/kur-donusumu/` | tr | TCMB kuru ile döviz çevirme · SNS İş Dünyası Hesaplama Merkezi | 111 | ar en fa | WebApplication, BreadcrumbList |
+| `/hesaplama-merkezi/leasing-kredi-karsilastirma/` | tr | Leasing mi kredi mi? Finansal kiralama ile banka kredisi karşılaştırması · SNS İş Dünyası  | 180 | ar en fa | WebApplication, BreadcrumbList |
 | `/hesaplama-merkezi/nakit-akis-projeksiyonu/` | tr | 12 aylık nakit akış projeksiyonu: tahsilat, ödeme, KDV ve kredi · SNS İş Dünyası Hesaplama | 236 | ar en fa | WebApplication, BreadcrumbList |
 | `/hesaplama-merkezi/packing-list/` | tr | Packing list ve taşıma ağırlığı hesaplama · SNS İş Dünyası Hesaplama Merkezi | 220 | ar en fa | WebApplication, BreadcrumbList |
 | `/hesaplama-merkezi/sahis-limited-karsilastirma/` | tr | Şahıs şirketi mi, limited şirket mi? 2026 vergi yükü karşılaştırma · SNS İş Dünyası Hesapl | 239 | ar en fa | WebApplication, BreadcrumbList |

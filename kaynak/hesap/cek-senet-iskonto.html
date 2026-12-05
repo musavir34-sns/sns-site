@@ -1,0 +1,69 @@
+<!--META {"yol":"/hesaplama-merkezi/cek-senet-iskonto/","baslik":"Çek ve senet iskontosu ile yıl sonu reeskont hesaplama (VUK 281) · SNS İş Dünyası Hesaplama Merkezi","aciklama":"Vadeli çek ve senetleri bankada kırdırınca net ele geçen tutar; yıl sonu değerlemesinde VUK 281 ve 285'e göre alacak ve borç senetleri reeskontu, çoklu senet listesiyle."} -->
+<section class="hm">
+<p class="hm-yol"><a href="/hesaplama-merkezi/">Hesaplama Merkezi</a> › <a href="/hesaplama-merkezi/#k-finans">Finans ve yatırım</a> › Çek ve senet iskontosu</p>
+<!--PDFBASLIK-->
+<p class="hm-ust">Hesaplama Merkezi · Finans</p>
+<h1>Çek ve senet iskontosu, yıl sonu reeskont</h1>
+<p class="hm-giris">İki hesap tek araçta: vadeli çek veya senedi bankaya ya da faktoring şirketine kırdırdığınızda bugün eline geçecek tutar; ve bilanço esasına göre defter tutan işletmelerin yıl sonunda vadesi gelmemiş senetli alacak ve borçları için ayırdığı reeskont (VUK 281 ve 285). Senetleri satır satır girin.</p>
+<div class="hm-kart"><div class="hm-ayar">
+<label>Hesap türü<select id="c-tur"><option value="isk">Bankada kırdırma (dış iskonto)</option><option value="rs">Yıl sonu reeskont (iç iskonto, VUK 281/285)</option></select></label>
+<label>Değerleme / kırdırma tarihi<input id="c-dt" type="date"></label>
+<label id="c-i-et">Yıllık iskonto faizi (%)<input id="c-i" inputmode="decimal" placeholder="bankanın oranı"></label>
+<label id="c-b-et">BSMV (faiz üzerinden %)<input id="c-b" inputmode="decimal" value="5"></label>
+<label id="c-m-et">Senet başına masraf (TL)<input id="c-m" inputmode="decimal" placeholder="isteğe bağlı"></label>
+<label id="c-y-et">Reeskontun yönü<select id="c-y"><option value="a">Alacak senetleri (gider: 657)</option><option value="b">Borç senetleri (gelir: 647)</option></select></label>
+</div>
+<h2>Senetler</h2>
+<div class="hm-tablo-kap"><table class="hm-tablo" style="min-width:0"><caption class="sr">Senet listesi</caption><thead><tr><th>#</th><th>Vade tarihi</th><th class="sag">Tutar (TL)</th><th class="sag" id="c-oran-bas">Senetteki faiz % (yoksa boş)</th><th class="sag">Gün</th><th class="sag" id="c-sonuc-bas">İskonto</th><th class="sag" id="c-net-bas">Net</th></tr></thead><tbody id="c-sat"></tbody></table></div>
+<div class="hm-dugmeler"><button type="button" class="hm-btn" id="c-ekle">Satır ekle</button><button type="button" class="hm-btn" id="c-ornek">Örnek veriyle doldur</button></div></div>
+<h2>Sonuç</h2>
+<div class="hm-izgara" aria-live="polite">
+<div class="hm-kutu vurgu"><small id="r-1-et">Bugün net ele geçen</small><b id="r-1">–</b><span id="r-1-alt"></span></div>
+<div class="hm-kutu"><small id="r-2-et">Toplam iskonto ve masraf</small><b id="r-2">–</b><span id="r-2-alt"></span></div>
+<div class="hm-kutu"><small>Toplam nominal</small><b id="r-3">–</b><span id="r-3-alt"></span></div>
+<div class="hm-kutu"><small id="r-4-et">Ağırlıklı ortalama vade</small><b id="r-4">–</b><span id="r-4-alt"></span></div>
+</div>
+<p class="hm-not" id="c-not"></p>
+<div class="hm-dugmeler"><button type="button" class="hm-btn ana" id="c-pdf">PDF olarak kaydet</button></div>
+<h2>Nasıl hesaplanır?</h2>
+<div class="hm-formul"><b>Gün</b> <code>= vade tarihi − değerleme (kırdırma) tarihi</code><br><b>Bankada kırdırma, dış iskonto</b> <code>iskonto = tutar × yıllık faiz × gün ÷ 360</code>; <code>BSMV = iskonto × %5</code>; <code>net = tutar − iskonto − BSMV − masraf</code><br><b>Yıl sonu reeskont, iç iskonto</b> <code>reeskont = tutar × oran × gün ÷ (36.000 + oran × gün)</code> (oran yüzde olarak)<br><b>Reeskontta oran</b> senette faiz yazılıysa o oran; yazılı değilse TCMB'nin reeskont tarihinde geçerli <b>avans işlemlerinde uygulanan faiz oranı</b><br><b>Kayıt</b> alacak senetlerinde <code>657 Reeskont Faiz Giderleri / 122 Alacak Senetleri Reeskontu</code>; borç senetlerinde <code>322 Borç Senetleri Reeskontu / 647 Reeskont Faiz Gelirleri</code>; yeni dönemin başında ters kayıtla kapatılır</div>
+<div class="hm-uyari">Reeskont yalnız bilanço esasına göre defter tutanlar için ve senede bağlı alacak/borçlarda uygulanır (vadeli çekler dahil); alacak senetlerine reeskont ayrılmışsa borç senetlerine de ayrılması zorunludur. Senette faiz yoksa kullanılacak TCMB avans faiz oranını reeskont tarihinde TCMB'nin ilan ettiği tablodan kontrol edin; oran yıl içinde değişebilir. Bankada kırdırmada bankanın gün esası, valör ve masrafları sonucu değiştirir; dekont esastır. Araç bilgilendirme amaçlıdır.</div>
+<ul class="hm-kaynak"><li>213 sayılı Vergi Usul Kanunu md. 281 (alacakların değerlemesi, senetli alacaklarda reeskont) ve md. 285 (borçların değerlemesi, senetli borçlarda reeskont)</li><li>Vergi Usul Kanunu Genel Tebliği (Sıra No. 238): senette faiz oranı yoksa TCMB avans işlemlerinde uygulanan faiz oranının kullanılması</li><li>TCMB, Reeskont ve Avans Faiz Oranları tablosu (tcmb.gov.tr, Para Politikası); 1211 sayılı TCMB Kanunu md. 45</li><li>6802 sayılı Gider Vergileri Kanunu md. 28–33: banka ve sigorta muameleleri vergisi (iskonto faizi üzerinden %5)</li><li>Tekdüzen Hesap Planı (Muhasebe Sistemi Uygulama Genel Tebliği): 122, 322, 647, 657 hesapları</li></ul>
+<!--PDFALT-->
+</section>
+<script>
+(function(){var S=HM.sayi,F=HM.f,el=function(i){return document.getElementById(i)},GUN=864e5,ORNEK=false;
+ function bugun(){var d=new Date();return d.toISOString().slice(0,10)}
+ if(!el('c-dt').value){var d=new Date();el('c-dt').value=(d.getMonth()===11||d.getMonth()<1?(d.getMonth()===11?d.getFullYear():d.getFullYear()-1)+'-12-31':bugun())}
+ function satirEkle(vt,t,o){var tb=el('c-sat'),n=tb.rows.length+1,tr=document.createElement('tr');
+  tr.innerHTML='<td>'+n+'</td><td><input type="date" aria-label="'+n+'. senet vade tarihi" value="'+(vt||'')+'"></td><td class="sag"><input inputmode="decimal" aria-label="'+n+'. senet tutarı" value="'+(t||'')+'" style="text-align:right;max-width:140px"></td><td class="sag"><input inputmode="decimal" aria-label="'+n+'. senetteki faiz oranı" value="'+(o||'')+'" style="text-align:right;max-width:90px"></td><td class="sag gun">–</td><td class="sag isk">–</td><td class="sag net">–</td>';tb.appendChild(tr)}
+ for(var k=0;k<4;k++)satirEkle();
+ function goster(id,on){var e=el(id);e.hidden=!on;e.style.display=on?'':'none'}
+ function hes(){var tur=el('c-tur').value,rs=tur==='rs',dt=new Date(el('c-dt').value),i=S(el('c-i').value),b=(isFinite(S(el('c-b').value))?S(el('c-b').value):5)/100,m=S(el('c-m').value)||0,yon=el('c-y').value;
+  goster('c-b-et',!rs);goster('c-m-et',!rs);goster('c-y-et',rs);
+  el('c-i-et').firstChild.textContent=rs?'TCMB avans faiz oranı (%) — senette faiz yoksa':'Yıllık iskonto faizi (%)';
+  el('c-oran-bas').textContent=rs?'Senetteki faiz % (yoksa boş)':'Farklı faiz % (yoksa boş)';el('c-sonuc-bas').textContent=rs?'Reeskont':'İskonto + BSMV';el('c-net-bas').textContent=rs?'Değerlenmiş tutar':'Net';
+  el('r-1-et').textContent=rs?(yon==='a'?'Toplam reeskont gideri':'Toplam reeskont geliri'):'Bugün net ele geçen';el('r-2-et').textContent=rs?'Değerlenmiş toplam':'Toplam iskonto, BSMV ve masraf';
+  var top=0,topR=0,topN=0,agr=0,say=0,ozel=0;
+  [].forEach.call(el('c-sat').rows,function(tr){var x=tr.querySelectorAll('input'),vt=new Date(x[0].value),t=S(x[1].value),o=S(x[2].value),g=Math.round((vt-dt)/GUN),oran=isFinite(o)?o:i;
+   var c=function(s,v){tr.querySelector('.'+s).textContent=v};
+   if(!(t>0)||!isFinite(g)){c('gun','–');c('isk','–');c('net','–');return}
+   if(g<=0){c('gun',g);c('isk','vadesi geçmiş');c('net',F(t));top+=t;topN+=t;say++;return}
+   if(!isFinite(oran)){c('gun',g);c('isk','oran girin');c('net','–');return}
+   if(isFinite(o))ozel++;
+   var r,n;if(rs){r=t*oran*g/(36000+oran*g);n=t-r}else{var is=t*oran/100*g/360;r=is*(1+b)+m;n=t-r}
+   c('gun',g);c('isk',F(r));c('net',F(n));top+=t;topR+=r;topN+=n;agr+=t*g;say++});
+  var TL=function(x){return F(x)+' TL'};
+  if(!say){['r-1','r-2','r-3','r-4'].forEach(function(x){el(x).textContent='–'});['r-1-alt','r-2-alt','r-3-alt','r-4-alt'].forEach(function(x){el(x).textContent=''});el('c-not').textContent='';return}
+  if(rs){el('r-1').textContent=TL(topR);el('r-1-alt').textContent=yon==='a'?'657 Reeskont Faiz Giderleri / 122 Alacak Senetleri Reeskontu':'322 Borç Senetleri Reeskontu / 647 Reeskont Faiz Gelirleri';el('r-2').textContent=TL(topN);el('r-2-alt').textContent='bilançoya yansıyan değer'}
+  else{el('r-1').textContent=TL(topN);el('r-1-alt').textContent='bugün hesabınıza geçecek tahmini tutar';el('r-2').textContent=TL(topR);el('r-2-alt').textContent=top>0?'nominalin %'+F(topR/top*100,2)+"'si":''}
+  el('r-3').textContent=TL(top);el('r-3-alt').textContent=say+' senet';
+  el('r-4').textContent=top>0?F(agr/top,0)+' gün':'–';el('r-4-alt').textContent='tutara göre ağırlıklı';
+  el('c-not').textContent=rs?(ozel?ozel+' senette senette yazılı faiz oranı kullanıldı; diğerlerinde girdiğiniz TCMB avans faiz oranı.':'Senette faiz oranı yazılı değilse TCMB avans işlemlerinde uygulanan faiz oranı kullanılır.')+' Alacak senetlerine reeskont ayrılıyorsa borç senetlerine de ayrılmalıdır.'+(ORNEK?' Örnekteki %39,75, TCMB\'nin 20.12.2025\'te ilan ettiği avans faiz oranıdır; değerleme tarihindeki güncel oranı TCMB\'den kontrol edin.':''):''}
+ el('c-ekle').addEventListener('click',function(){satirEkle();hes()});
+ document.querySelector('.hm-kart').addEventListener('input',hes);document.querySelector('.hm-kart').addEventListener('change',hes);
+ el('c-ornek').addEventListener('click',function(){ORNEK=true;el('c-tur').value='rs';el('c-y').value='a';var y=new Date(el('c-dt').value).getFullYear()||2026;el('c-dt').value=y+'-12-31';el('c-i').value='39,75';
+  var o=[[(y+1)+'-01-31','250.000',''],[(y+1)+'-02-28','400.000',''],[(y+1)+'-03-15','180.000','36'],[(y+1)+'-04-30','320.000','']];
+  [].forEach.call(el('c-sat').rows,function(tr,k){var x=tr.querySelectorAll('input'),r=o[k]||['','',''];x[0].value=r[0];x[1].value=r[1];x[2].value=r[2]});hes()});
+ el('c-pdf').addEventListener('click',function(){HM.pdf('Çek ve senet iskontosu')});hes();})();
+</script>

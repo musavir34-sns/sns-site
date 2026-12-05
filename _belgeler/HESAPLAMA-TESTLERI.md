@@ -10,8 +10,11 @@
 | --- | --- | --- |
 | `amortisman` | Amortisman hesaplama | çalıştı |
 | `arac-al-kirala` | Şirkete araç almak mı, kiralamak mı? | çalıştı |
+| `basa-bas-noktasi` | Başa baş noktası (break-even) | çalıştı |
+| `cek-senet-iskonto` | Çek ve senet iskontosu, yıl sonu reeskont | çalıştı |
 | `cifte-vergilendirme-anlasmalari` | Çifte vergilendirme anlaşmaları: ülke bazlı rehber | örnek veri yok |
 | `deger-artis-kazanci` | Gayrimenkul değer artış kazancı | çalıştı |
+| `faktoring-maliyeti` | Faktoring maliyeti | çalıştı |
 | `finansal-oran-analizi` | Finansal oran analizi | çalıştı |
 | `finansal-saglik-testi` | Şirket finansal sağlık testi | çalıştı |
 | `fob-cif` | FOB · CFR · CIF kıymet | çalıştı |
@@ -29,6 +32,7 @@
 | `konteyner` | CBM ve konteyner doluluğu | çalıştı |
 | `kredi-hesaplama` | Kredi hesaplama | çalıştı |
 | `kur-donusumu` | Kur dönüşümü | örnek veri yok |
+| `leasing-kredi-karsilastirma` | Leasing mi kredi mi? | çalıştı |
 | `nakit-akis-projeksiyonu` | 12 aylık nakit akış projeksiyonu | çalıştı |
 | `packing-list` | Packing list ve taşıma ağırlığı | çalıştı |
 | `sahis-limited-karsilastirma` | Şahıs şirketi mi, limited şirket mi? | çalıştı |
@@ -153,6 +157,77 @@
 
 ---
 
+## Başa baş noktası (break-even)
+
+`/hesaplama-merkezi/basa-bas-noktasi/`
+
+### Girdiler
+
+| Alan | Değer |
+| --- | --- |
+| Birim satış fiyatı, KDV hariç (TL) | 1.250 |
+| Birim değişken maliyet (TL) | 700 |
+| Aylık sabit giderler (TL) | 385.000 |
+| Hedef aylık kâr, vergi öncesi (TL) | 100.000 |
+| Planlanan aylık satış (adet) | 900 |
+| Kurumlar vergisi oranı (%) | 25 |
+
+### Sonuçlar
+
+| Sonuç | Değer | Açıklama |
+| --- | --- | --- |
+| Başa baş satış adedi (aylık) | 700 adet | birim katkı payı 550,00 TL · katkı payı oranı %44,0 |
+| Başa baş cirosu (aylık) | 875.000 TL | yıllık 10.500.000 TL |
+| Hedef kâr için satış | 882 adet | ciro 1.102.500 TL · vergi sonrası kâr 75.000 TL |
+| Güvenlik marjı | %22,2 | satış %22,2 düşerse başa baş · aylık kâr 110.000 TL · faaliyet kaldıracı 4,50 |
+
+**Satış adedine göre kâr ve zarar**
+
+| Satış (adet) | Ciro | Değişken gider | Sabit gider | Vergi öncesi kâr | Vergi sonrası kâr |
+| --- | --- | --- | --- | --- | --- |
+| 450 | 562.500 | 315.000 | 385.000 | -137.500 | -137.500 |
+| 675 | 843.750 | 472.500 | 385.000 | -13.750 | -13.750 |
+| 700 (başa baş) | 875.000 | 490.000 | 385.000 | 0 | 0 |
+| 900 (planlanan) | 1.125.000 | 630.000 | 385.000 | 110.000 | 82.500 |
+| 1.125 | 1.406.250 | 787.500 | 385.000 | 233.750 | 175.313 |
+| 1.350 | 1.687.500 | 945.000 | 385.000 | 357.500 | 268.125 |
+| 1.800 | 2.250.000 | 1.260.000 | 385.000 | 605.000 | 453.750 |
+
+---
+
+## Çek ve senet iskontosu, yıl sonu reeskont
+
+`/hesaplama-merkezi/cek-senet-iskonto/`
+
+### Girdiler
+
+| Alan | Değer |
+| --- | --- |
+| Hesap türü | Yıl sonu reeskont (iç iskonto, VUK 281/285) |
+| Değerleme / kırdırma tarihi | 2026-12-31 |
+| TCMB avans faiz oranı (%) — senette faiz yoksa | 39,75 |
+| Reeskontun yönü | Alacak senetleri (gider: 657) |
+
+### Sonuçlar
+
+| Sonuç | Değer | Açıklama |
+| --- | --- | --- |
+| Toplam reeskont gideri | 82.580,17 TL | 657 Reeskont Faiz Giderleri / 122 Alacak Senetleri Reeskontu |
+| Değerlenmiş toplam | 1.067.419,83 TL | bilançoya yansıyan değer |
+| Toplam nominal | 1.150.000,00 TL | 4 senet |
+| Ağırlıklı ortalama vade | 72 gün | tutara göre ağırlıklı |
+
+**Senet listesi**
+
+| # | Vade tarihi | Tutar (TL) | Senetteki faiz % (yoksa boş) | Gün | Reeskont | Değerlenmiş tutar |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 2027-01-31 | 250.000 |  | 31 | 8.274,08 | 241.725,92 |
+| 2 | 2027-02-28 | 400.000 |  | 59 | 24.464,57 | 375.535,43 |
+| 3 | 2027-03-15 | 180.000 | 36 | 74 | 12.402,23 | 167.597,77 |
+| 4 | 2027-04-30 | 320.000 |  | 120 | 37.439,29 | 282.560,71 |
+
+---
+
 ## Gayrimenkul değer artış kazancı
 
 `/hesaplama-merkezi/deger-artis-kazanci/`
@@ -195,6 +270,49 @@
 | İstisna (2026) | 150.000,00 |
 | Vergi matrahı | 1.256.788,53 |
 | Gelir vergisi | 322.375,99 |
+
+---
+
+## Faktoring maliyeti
+
+`/hesaplama-merkezi/faktoring-maliyeti/`
+
+### Girdiler
+
+| Alan | Değer |
+| --- | --- |
+| Fatura / alacak tutarı, KDV dahil (TL) | 1.000.000 |
+| Vadeye kalan gün | 90 |
+| Ön ödeme oranı (%) | 90 |
+| Yıllık iskonto faizi (%) | 42 |
+| Faktoring komisyonu (fatura tutarının %'si) | 0,30 |
+| BSMV (faiz ve komisyon üzerinden %) | 5 |
+| KKDF (faiz üzerinden %) | 0 |
+| Diğer masraflar (TL) | 1.500 |
+| Gün esası | 360 gün (genel uygulama) |
+| Karşılaştırma: banka kredisi yıllık faizi (%) | 40 |
+
+### Sonuçlar
+
+| Sonuç | Değer | Açıklama |
+| --- | --- | --- |
+| Bugün net ele geçen | 796.125,00 TL | ön ödeme 900.000,00 TL (%90) |
+| Toplam faktoring maliyeti | 103.875,00 TL | faturanın %10,39'si · net tutarın %13,05'si |
+| Efektif yıllık maliyet | %64,44 | bileşik · basit yıllık %52,92 |
+| Vade sonunda kalan tahsilat | 100.000,00 TL | 90 gün sonra, borçlu ödediğinde |
+
+**Faktoring maliyet dökümü**
+
+| Kalem | Tutar (TL) | Faturaya oranı |
+| --- | --- | --- |
+| Ön ödeme | 900.000,00 | %90,00 |
+| İskonto faizi | -94.500,00 | %-9,45 |
+| Komisyon | -3.000,00 | %-0,30 |
+| BSMV | -4.875,00 | %-0,49 |
+| Diğer masraflar | -1.500,00 | %-0,15 |
+| Bugün net ele geçen | 796.125,00 | %79,61 |
+| Vade sonunda kalan | 100.000,00 | %10,00 |
+| Toplam tahsilat | 896.125,00 | %89,61 |
 
 ---
 
@@ -962,6 +1080,55 @@
 | Spot TL ticari kredi | %5 | %0 |
 | Döviz cinsinden ticari kredi (yurt içi banka) | %5 | %1 |
 | İstisna kapsamındaki ihracat kredisi | %0 | %0 |
+
+---
+
+## Leasing mi kredi mi?
+
+`/hesaplama-merkezi/leasing-kredi-karsilastirma/`
+
+### Girdiler
+
+| Alan | Değer |
+| --- | --- |
+| Varlık bedeli, KDV hariç (TL) | 5.000.000 |
+| KDV oranı | %20 |
+| Vade (ay) | 36 |
+| KDV'nin indirimle geri dönüş süresi (ay) | 1 |
+| Kurumlar vergisi oranı (%) | 25 |
+| Paranın alternatif maliyeti, aylık (%) | 3 |
+| Peşin kira (bedelin %'si) | 10 |
+| Aylık faiz / kira oranı (%) | 3,1 |
+| Dosya ve masraflar (TL) | 15.000 |
+| Süre sonu devir bedeli (TL) | 1.000 |
+| Peşinat (bedelin %'si) | 10 |
+| Aylık faiz oranı (%) | 3 |
+| BSMV (faiz üzerinden %) | 5 |
+| KKDF (faiz üzerinden %) | 0 |
+| Tahsis ücreti ve masraflar (TL) | 25.000 |
+
+### Sonuçlar
+
+| Sonuç | Değer | Açıklama |
+| --- | --- | --- |
+| Daha avantajlı seçenek | Leasing | bugünkü değerle 31.237 TL daha düşük maliyet |
+| Leasing aylık kira (KDV hariç) | 209.204 TL | KDV dahil 251.045 TL · 36 ay |
+| Kredi aylık taksit | 210.756 TL | BSMV ve KKDF dahil · 36 ay |
+| Başlangıçta cepten çıkan | Leasing 615.000 TL | Kredi 1.525.000 TL (KDV dahil peşin ödeme − kredi) |
+
+**Leasing ve kredi karşılaştırması**
+
+| Kalem | Leasing | Kredi |
+| --- | --- | --- |
+| Peşin ödeme / peşinat (KDV hariç) | 500.000 | 500.000 |
+| Toplam kira / taksit (KDV hariç) | 7.531.347 | 7.587.222 |
+| Faiz (kredide BSMV ve KKDF dahil) | 3.031.347 | 3.087.222 |
+| Masraflar ve devir bedeli | 16.000 | 25.000 |
+| Toplam ödeme (KDV hariç) | 8.047.347 | 8.112.222 |
+| Ödenen KDV (indirimle geri alınır) | 1.606.469 | 1.000.000 |
+| Faiz ve masrafın vergi avantajı | -761.587 | -778.056 |
+| Vergi sonrası toplam maliyet (faiz + masraf − avantaj) | 2.285.760 | 2.334.167 |
+| Bugünkü değer: net nakit çıkışı | 4.586.191 | 4.617.428 |
 
 ---
 

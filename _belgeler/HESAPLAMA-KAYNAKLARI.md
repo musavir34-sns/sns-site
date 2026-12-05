@@ -3,14 +3,17 @@
 > Bu dosya `araclar/belge_hesap.py` tarafından araç sayfalarından **otomatik** üretilir; elle düzenlemeyin.
 > Bir formül veya kaynak değişecekse ilgili `kaynak/hesap/*.html` dosyası düzeltilir, sonra `python3 araclar/sayfala.py` çalıştırılır.
 
-Toplam araç: 35
+Toplam araç: 39
 
 ## İçindekiler
 
 - [Amortisman hesaplama: normal ve azalan bakiyeler, binek otomobil sınırı](#amortisman-hesaplama-normal-ve-azalan-bakiyeler-binek-otomobil-sınırı) · `/hesaplama-merkezi/amortisman/`
 - [Şirkete araç almak mı, kiralamak mı? 2026 binek otomobil karşılaştırması](#şirkete-araç-almak-mı-kiralamak-mı-2026-binek-otomobil-karşılaştırması) · `/hesaplama-merkezi/arac-al-kirala/`
+- [Başa baş noktası (break-even) hesaplama](#başa-baş-noktası-break-even-hesaplama) · `/hesaplama-merkezi/basa-bas-noktasi/`
+- [Çek ve senet iskontosu ile yıl sonu reeskont hesaplama (VUK 281)](#çek-ve-senet-iskontosu-ile-yıl-sonu-reeskont-hesaplama-vuk-281) · `/hesaplama-merkezi/cek-senet-iskonto/`
 - [Çifte vergilendirmeyi önleme anlaşmaları: ülke bazlı stopaj oranları rehberi](#çifte-vergilendirmeyi-önleme-anlaşmaları-ülke-bazlı-stopaj-oranları-rehberi) · `/hesaplama-merkezi/cifte-vergilendirme-anlasmalari/`
 - [Gayrimenkul değer artış kazancı vergisi 2026: Yİ-ÜFE endeksleme ve 150.000 TL istisna](#gayrimenkul-değer-artış-kazancı-vergisi-2026-yi-üfe-endeksleme-ve-150000-tl-istisna) · `/hesaplama-merkezi/deger-artis-kazanci/`
+- [Faktoring maliyeti hesaplama: net ele geçen tutar ve yıllık maliyet](#faktoring-maliyeti-hesaplama-net-ele-geçen-tutar-ve-yıllık-maliyet) · `/hesaplama-merkezi/faktoring-maliyeti/`
 - [Finansal oran analizi: bilanço ve gelir tablosu analizi](#finansal-oran-analizi-bilanço-ve-gelir-tablosu-analizi) · `/hesaplama-merkezi/finansal-oran-analizi/`
 - [Şirket finansal sağlık testi: likidite, borçluluk, kârlılık ve risk puanı](#şirket-finansal-sağlık-testi-likidite-borçluluk-krlılık-ve-risk-puanı) · `/hesaplama-merkezi/finansal-saglik-testi/`
 - [Şirketimin gerçek vergi yükü: kurumlar vergisi, asgari vergi, KKEG ve diğer vergilerle efektif oran](#şirketimin-gerçek-vergi-yükü-kurumlar-vergisi-asgari-vergi-kkeg-ve-diğer-vergilerle-efektif-oran) · `/hesaplama-merkezi/gercek-vergi-yuku/`
@@ -29,6 +32,7 @@ Toplam araç: 35
 - [CBM ve konteyner doluluğu hesaplama](#cbm-ve-konteyner-doluluğu-hesaplama) · `/hesaplama-merkezi/konteyner/`
 - [Kredi hesaplama: taksit, faiz, KKDF, BSMV ve ödeme planı](#kredi-hesaplama-taksit-faiz-kkdf-bsmv-ve-ödeme-planı) · `/hesaplama-merkezi/kredi-hesaplama/`
 - [TCMB kuru ile döviz çevirme](#tcmb-kuru-ile-döviz-çevirme) · `/hesaplama-merkezi/kur-donusumu/`
+- [Leasing mi kredi mi? Finansal kiralama ile banka kredisi karşılaştırması](#leasing-mi-kredi-mi-finansal-kiralama-ile-banka-kredisi-karşılaştırması) · `/hesaplama-merkezi/leasing-kredi-karsilastirma/`
 - [12 aylık nakit akış projeksiyonu: tahsilat, ödeme, KDV ve kredi](#12-aylık-nakit-akış-projeksiyonu-tahsilat-ödeme-kdv-ve-kredi) · `/hesaplama-merkezi/nakit-akis-projeksiyonu/`
 - [Packing list ve taşıma ağırlığı hesaplama](#packing-list-ve-taşıma-ağırlığı-hesaplama) · `/hesaplama-merkezi/packing-list/`
 - [Şirketimden nasıl para çekmeliyim? Ücret, huzur hakkı ve kâr payı karşılaştırması](#şirketimden-nasıl-para-çekmeliyim-ücret-huzur-hakkı-ve-kr-payı-karşılaştırması) · `/hesaplama-merkezi/sirketten-para-cekme/`
@@ -102,6 +106,64 @@ Hesap yıllık dönemlerle yapılır; alımın yıl başında yapıldığı, ver
 
 ---
 
+## Başa baş noktası (break-even) hesaplama
+
+- Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/basa-bas-noktasi/`
+- Kaynak dosya: `kaynak/hesap/basa-bas.html`
+- Son değişiklik (Git): kayıt yok
+
+### Nasıl hesaplanır
+
+**Birim katkı payı** `= birim fiyat − birim değişken maliyet`
+**Katkı payı oranı** `= birim katkı payı ÷ birim fiyat`
+**Başa baş adedi** `= sabit giderler ÷ birim katkı payı` (yukarı yuvarlanır)
+**Başa baş cirosu** `= sabit giderler ÷ katkı payı oranı`
+**Hedef kâr için adet** `= (sabit giderler + hedef kâr) ÷ birim katkı payı`
+**Güvenlik marjı** `= (planlanan satış − başa baş satış) ÷ planlanan satış`
+**Faaliyet kaldıracı** `= toplam katkı payı ÷ vergi öncesi kâr`: satıştaki %1 değişimin kârı yaklaşık kaç % değiştirdiği
+**Vergi sonrası kâr** `= vergi öncesi kâr × (1 − kurumlar vergisi oranı)`; zarar varsa vergi hesaplanmaz
+
+### Uyarılar ve sınırlar
+
+Sabit ve değişken gider ayrımını doğru yapmak sonucu en çok etkileyen adımdır: satışla birlikte artan her gider (malzeme, satış komisyonu, kargo, pazaryeri payı, satışa bağlı prim) değişkendir; satış olmasa da ödenen giderler (kira, sabit personel, muhasebe, sigorta, kredi faizi) sabittir. Birden fazla ürün satılıyorsa ortalama fiyat ve ortalama değişken maliyet kullanılır; ürün karması değişirse başa baş noktası da değişir. Tutarlar KDV hariç girilmelidir. Araç bilgilendirme amaçlıdır.
+
+### Kaynaklar
+
+- Maliyet–hacim–kâr (başa baş) analizi: maliyet ve yönetim muhasebesinde genel kabul görmüş tanım ve formüller; yasal bir düzenlemeye dayanmaz
+- 5520 sayılı Kurumlar Vergisi Kanunu md. 32: kurumlar vergisi oranı %25 (vergi sonrası kâr sütunu için)
+
+
+---
+
+## Çek ve senet iskontosu ile yıl sonu reeskont hesaplama (VUK 281)
+
+- Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/cek-senet-iskonto/`
+- Kaynak dosya: `kaynak/hesap/cek-senet-iskonto.html`
+- Son değişiklik (Git): kayıt yok
+
+### Nasıl hesaplanır
+
+**Gün** `= vade tarihi − değerleme (kırdırma) tarihi`
+**Bankada kırdırma, dış iskonto** `iskonto = tutar × yıllık faiz × gün ÷ 360`; `BSMV = iskonto × %5`; `net = tutar − iskonto − BSMV − masraf`
+**Yıl sonu reeskont, iç iskonto** `reeskont = tutar × oran × gün ÷ (36.000 + oran × gün)` (oran yüzde olarak)
+**Reeskontta oran** senette faiz yazılıysa o oran; yazılı değilse TCMB'nin reeskont tarihinde geçerli **avans işlemlerinde uygulanan faiz oranı**
+**Kayıt** alacak senetlerinde `657 Reeskont Faiz Giderleri / 122 Alacak Senetleri Reeskontu`; borç senetlerinde `322 Borç Senetleri Reeskontu / 647 Reeskont Faiz Gelirleri`; yeni dönemin başında ters kayıtla kapatılır
+
+### Uyarılar ve sınırlar
+
+Reeskont yalnız bilanço esasına göre defter tutanlar için ve senede bağlı alacak/borçlarda uygulanır (vadeli çekler dahil); alacak senetlerine reeskont ayrılmışsa borç senetlerine de ayrılması zorunludur. Senette faiz yoksa kullanılacak TCMB avans faiz oranını reeskont tarihinde TCMB'nin ilan ettiği tablodan kontrol edin; oran yıl içinde değişebilir. Bankada kırdırmada bankanın gün esası, valör ve masrafları sonucu değiştirir; dekont esastır. Araç bilgilendirme amaçlıdır.
+
+### Kaynaklar
+
+- 213 sayılı Vergi Usul Kanunu md. 281 (alacakların değerlemesi, senetli alacaklarda reeskont) ve md. 285 (borçların değerlemesi, senetli borçlarda reeskont)
+- Vergi Usul Kanunu Genel Tebliği (Sıra No. 238): senette faiz oranı yoksa TCMB avans işlemlerinde uygulanan faiz oranının kullanılması
+- TCMB, Reeskont ve Avans Faiz Oranları tablosu (tcmb.gov.tr, Para Politikası); 1211 sayılı TCMB Kanunu md. 45
+- 6802 sayılı Gider Vergileri Kanunu md. 28–33: banka ve sigorta muameleleri vergisi (iskonto faizi üzerinden %5)
+- Tekdüzen Hesap Planı (Muhasebe Sistemi Uygulama Genel Tebliği): 122, 322, 647, 657 hesapları
+
+
+---
+
 ## Çifte vergilendirmeyi önleme anlaşmaları: ülke bazlı stopaj oranları rehberi
 
 - Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/cifte-vergilendirme-anlasmalari/`
@@ -147,7 +209,7 @@ Tablo, anlaşmalarda kâr payı, faiz ve gayrimaddi hak için öngörülen en y�
 
 - Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/deger-artis-kazanci/`
 - Kaynak dosya: `kaynak/hesap/deger-artis.html`
-- Son değişiklik (Git): 2026-12-04
+- Son değişiklik (Git): 2026-12-05
 
 ### Nasıl hesaplanır
 
@@ -167,6 +229,38 @@ Satış bedeli olarak tapuda beyan edilen gerçek bedel esas alınır; emlak ver
 - 213 sayılı Vergi Usul Kanunu md. 262: maliyet bedeli alış bedeli ile alışa bağlı giderlerin toplamıdır
 - Değer artışı kazancı istisnası: 2025 için 120.000 TL, 2026 için 150.000 TL; 2027 tutarı yıl sonunda Gelir Vergisi Genel Tebliğiyle ilan edilecek; %27,83 yeniden değerleme oranı uygulanırsa 191.745 TL, GVK md. 123/2 gereği %5'i aşmayan kesirler atılınca tahminen 190.000 TL
 - Yİ-ÜFE (2003=100): TÜİK; endeks tablosu Kasım 2026 dahil
+
+
+---
+
+## Faktoring maliyeti hesaplama: net ele geçen tutar ve yıllık maliyet
+
+- Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/faktoring-maliyeti/`
+- Kaynak dosya: `kaynak/hesap/faktoring.html`
+- Son değişiklik (Git): kayıt yok
+
+### Nasıl hesaplanır
+
+**Ön ödeme** `P = fatura tutarı × ön ödeme oranı`
+**İskonto faizi** `= P × yıllık faiz × gün ÷ 360` (ön ödemeden peşin düşülür)
+**Komisyon** `= fatura tutarı × komisyon oranı`
+**BSMV** `= (faiz + komisyon) × %5` · **KKDF** `= faiz × KKDF oranı`
+**Bugün net ele geçen** `= P − faiz − komisyon − BSMV − KKDF − diğer masraflar`
+**Vade sonunda** borçlu ödediğinde faktoring şirketi kalan `fatura − P` tutarını size öder
+**Efektif yıllık maliyet** `= (P ÷ net ele geçen)365 ÷ gün − 1`; basit yıllık oran `= maliyet ÷ net × 365 ÷ gün`
+**Kredi karşılaştırması** aynı net tutarı aynı vadede banka kredisiyle bulmanın faiz + BSMV maliyeti
+
+### Uyarılar ve sınırlar
+
+Faktoring şirketlerinin aldığı faiz ve komisyon KDV'ye değil BSMV'ye tabidir; faktoring şirketinin düzenlediği faturadaki tutarlar esastır. Faiz, komisyon ve BSMV işletme için finansman gideridir; şirketin yabancı kaynakları öz kaynağını aşıyorsa finansman gideri kısıtlamasına (KVK md. 11/1-i, GVK md. 41/1-11) tabi olabilir. Rücu hakkı olan faktoringde alacak tahsil edilemezse risk sizde kalır. Oranlar şirketten şirkete ve alacağın borçlusuna göre değişir; araç bilgilendirme amaçlıdır.
+
+### Kaynaklar
+
+- 6361 sayılı Finansal Kiralama, Faktoring, Finansman ve Tasarruf Finansman Şirketleri Kanunu (faktoring işlemi ve faktoring şirketleri)
+- 6802 sayılı Gider Vergileri Kanunu md. 28–33: banka ve sigorta muameleleri vergisi; faktoring şirketlerinin lehe aldıkları faiz ve komisyonlar üzerinden genel oran %5
+- 3065 sayılı KDV Kanunu md. 17/4-e: BSMV kapsamındaki işlemler KDV'den istisna
+- KKDF: 88/12944 sayılı Kaynak Kullanımını Destekleme Fonu Kararı ve oran kararları (sözleşmedeki uygulama esastır)
+- 5520 sayılı KVK md. 11/1-i ve 193 sayılı GVK md. 41/1-11: finansman gideri kısıtlaması
 
 
 ---
@@ -643,6 +737,34 @@ Araç bilgilendirme amaçlıdır; sonuçlar yaklaşıktır. Bankanın sözleşme
 
 - TCMB, gösterge niteliğindeki döviz kurları (today.xml), iş günlerinde ilan edilir
 - 213 sayılı VUK md. 280; T.C. Ticaret Bakanlığı gümrük kıymeti sıkça sorulan sorular
+
+
+---
+
+## Leasing mi kredi mi? Finansal kiralama ile banka kredisi karşılaştırması
+
+- Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/leasing-kredi-karsilastirma/`
+- Kaynak dosya: `kaynak/hesap/leasing-kredi.html`
+- Son değişiklik (Git): kayıt yok
+
+### Nasıl hesaplanır
+
+**Leasing** finanse edilen `L = bedel × (1 − peşin kira %)`; aylık kira `= L × i ÷ (1 − (1 + i)−vade)`; her kiraya ve peşin kiraya **malın KDV oranı** eklenir, KDV her ödemede parça parça çıkar ve indirimle geri döner
+**Kredi** varlık satıcıya **KDV dahil peşin** ödenir; kredi `K = bedel × (1 − peşinat %)`; vergili aylık oran `iv = i × (1 + BSMV + KKDF)`; taksit `= K × iv ÷ (1 − (1 + iv)−vade)`
+**Vergi avantajı** faiz (kredide faiz + BSMV + KKDF) ve masraflar gider yazılır: `kalkan = gider × kurumlar vergisi oranı`, giderin oluştuğu ayda varsayılır. Amortisman her iki yolda aynı bedel üzerinden ayrıldığı için (VUK mük. 290) karşılaştırmayı değiştirmez ve dışarıda bırakılır
+**Karşılaştırma** her ayın net nakit çıkışı (ödeme + KDV − KDV iadesi − vergi kalkanı) paranın alternatif maliyetiyle bugüne indirilir: `BD = Σ nakitt ÷ (1 + r)t`; bugünkü değeri düşük olan daha avantajlıdır
+
+### Uyarılar ve sınırlar
+
+Leasing sözleşmelerinde KDV, kiralanan malın tabi olduğu oranda uygulanır; kira ödemelerine yayıldığı için kredide başlangıçta ödenen KDV'ye göre nakit avantajı sağlar. Finansal kiralama sözleşmeleri damga vergisi ve harçtan istisnadır (6361 s. Kanun md. 37). Leasing faizi değişken, kur korumalı veya dövize endeksli olabilir; kur riski bu hesaba dahil değildir. Finansman giderleri, yabancı kaynak öz kaynağı aşıyorsa gider kısıtlamasına tabi olabilir; binek otomobillerde ayrıca gider ve amortisman sınırları vardır (bkz. araç al mı kirala mı aracı). Teklifteki ödeme planı esastır; araç bilgilendirme amaçlıdır.
+
+### Kaynaklar
+
+- 213 sayılı Vergi Usul Kanunu mükerrer md. 290: finansal kiralama işlemlerinde değerleme; kiracı varlığı aktifleştirir, amortisman ayırır, kira ödemelerini anapara ve faiz olarak ayrıştırır
+- 6361 sayılı Finansal Kiralama, Faktoring, Finansman ve Tasarruf Finansman Şirketleri Kanunu; md. 37: sözleşmelerin damga vergisi ve harç istisnası
+- 3065 sayılı KDV Kanunu md. 28 ve 2007/13033 sayılı Karar: 31.01.2007'den sonraki finansal kiralama sözleşmelerinde kiralanan malın tabi olduğu KDV oranı; genel oran %20 (7346 s. CBK)
+- 6802 sayılı Gider Vergileri Kanunu md. 28–33 (BSMV) ve KKDF kararları: TL ticari kredilerde BSMV %5, KKDF %0
+- 5520 sayılı KVK md. 8 ve 32: finansman giderlerinin indirimi, kurumlar vergisi oranı %25; KVK md. 11/1-i finansman gideri kısıtlaması
 
 
 ---

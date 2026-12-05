@@ -25,6 +25,16 @@ Son güncelleme: 05.12.2026. Durum işaretleri: ✅ tamamlandı · 🔄 sürüyo
 10. ✅ `kaynak/` ve `araclar/` klasörleri yayından çıkarıldı (`_config.yml`, 05.12.2026).
 11. ✅ Değer artış aracında 2027 istisnası "tahmini 190.000 TL" olarak işaretlendi (05.12.2026).
 
+
+## 2a. Yeni araç planı (ChatGPT listesinden, 05.12.2026'da Serdar Bey onayıyla; mevcut olanlar çıkarıldı)
+Her araç: formül + mevzuat kaynağı + örnek veri + masaüstü/telefon testi + katalog; HESAPLAMA-TESTLERI.md yenilenir.
+- **Paket 1 · Finansman** ✅ (05.12.2026): Leasing mi kredi mi? · Faktoring maliyeti · Çek ve senet iskontosu / yıl sonu reeskont · Başa baş noktası
+- **Paket 2 · Finans** ⏳: İşletme sermayesi ihtiyacı · Mevduat net getirisi (stopaj) · Reel faiz · Yatırım geri dönüş süresi (NBD, İVO) · Bugünkü ve gelecekteki değer · Kur farkı (dövizli borç/alacak, VUK 280) · Kredi erken kapama
+- **Paket 3 · Vergi** ⏳: Kurumlar vergisi (indirim ve istisnalarla) · Asgari kurumlar vergisi · Gecikme zammı, gecikme faizi ve pişmanlık zammı (tarih bazlı) · Serbest meslek makbuzu · Tapu harcı · Finansman gideri kısıtlaması · Örtülü sermaye · Hizmet ihracatı vergi avantajı · Binek araç gider kısıtlaması · Ecrimisil
+- **Paket 4 · Personel** ⏳: İşveren toplam personel maliyeti (teşvikli) · 12 aylık net maaş tablosu · Fazla mesai · SGK teşvik karşılaştırması · Yemek ve yol yardımı · İşe iade tazminatı
+- **Paket 5 · Dış ticaret** ⏳: İhracat satış fiyatı ve kârlılık analizi · İhracat KDV iadesi tahmini · Akreditif maliyeti · İhracat finansmanı (reeskont kredisi / ticari kredi) · Demuraj ve detention
+- Listede olup sitede zaten bulunanlar: nakit akış, şirket değerleme, finansal oran, şahıs/limited, kâr dağıtımı, kira, değer artış, amortisman (azalan bakiyeler dahil), vergi borcu taksitlendirme, yıllık izin (kullanılmayan izin ücreti dahil), işsizlik maaşı, huzur hakkı, şirketten para çekme (huzur hakkı–temettü), ithalat maliyeti, yurt dışı ödeme stopajı ve gross-up, hava kargo desi (packing list), proje kârlılığı, ÇVÖA, finansal sağlık, şirketim ne kadar eder, araç al/kirala, iş kurma maliyeti, gerçek vergi yükü.
+
 ## 3. Girdi veya onay bekleyen 🕓
 - 🕓 Profesyonel portre fotoğrafı; plaket ve belgelerin net fotoğrafları (Hakkımızda "Belgeler").
 - 🕓 Aylık bülten zamanlanmış görevinin metninde adres (49/1 İç Kapı No: 2) ve e-posta düzeltmesi; onaydan sonra bültenin siteye eklenmesi adımı.

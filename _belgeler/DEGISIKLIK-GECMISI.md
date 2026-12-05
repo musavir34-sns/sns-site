@@ -7,6 +7,7 @@ Kayıt biçimi: `## YYYY-AA-GG` başlığı altında her değişiklik bir satır
 
 ## 2026-12-05
 
+- Yeni araçlar (Paket 1): Leasing mi kredi mi? (VUK mük. 290, 6361 md. 37), Faktoring maliyeti (6802 BSMV, KDVK 17/4-e), Çek ve senet iskontosu / yıl sonu reeskont (VUK 281/285, 238 s. GT), Başa baş noktası; Finans kategorisi 12 araç
 - Değer artış kazancı aracı: 2027 istisnası kesin değil, tahmini 190.000 TL olarak işaretlendi (GVK md. 123/2 yuvarlaması; GİB tebliği bekleniyor)
 - `_config.yml`: `kaynak/`, `araclar/`, `README.md` canlı sitede yayından çıkarıldı
 - Proje belgeleri: SITE-ENVANTERI (otomatik), SEO-GEO-DURUMU, HESAPLAMA-TESTLERI (çalışan koddan örnek sonuç dökümü); ChatGPT ilk değerlendirmesi karar defterine işlendi

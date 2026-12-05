@@ -1,0 +1,51 @@
+<!--META {"yol":"/hesaplama-merkezi/basa-bas-noktasi/","baslik":"Başa baş noktası (break-even) hesaplama · SNS İş Dünyası Hesaplama Merkezi","aciklama":"Sabit giderler, birim fiyat ve birim değişken maliyetle kâra geçilecek satış adedi ve cirosu; hedef kâr için gereken satış, güvenlik marjı ve senaryo tablosu."} -->
+<section class="hm">
+<p class="hm-yol"><a href="/hesaplama-merkezi/">Hesaplama Merkezi</a> › <a href="/hesaplama-merkezi/#k-finans">Finans ve yatırım</a> › Başa baş noktası</p>
+<!--PDFBASLIK-->
+<p class="hm-ust">Hesaplama Merkezi · Finans</p>
+<h1>Başa baş noktası (break-even)</h1>
+<p class="hm-giris">Şirketin zarar etmeden ayakta kalması için ayda kaç adet satması, ne kadar ciro yapması gerektiğini görün. Birim satış fiyatını, birim değişken maliyeti ve aylık sabit giderleri girin; isterseniz hedef kârı ve planlanan satışı da ekleyin.</p>
+<div class="hm-kart"><div class="hm-ayar">
+<label>Birim satış fiyatı, KDV hariç (TL)<input id="b-f" inputmode="decimal" placeholder="1.250"></label>
+<label>Birim değişken maliyet (TL)<input id="b-d" inputmode="decimal" placeholder="malzeme, komisyon, kargo"></label>
+<label>Aylık sabit giderler (TL)<input id="b-s" inputmode="decimal" placeholder="kira, personel, muhasebe, finansman"></label>
+<label>Hedef aylık kâr, vergi öncesi (TL)<input id="b-h" inputmode="decimal" placeholder="isteğe bağlı"></label>
+<label>Planlanan aylık satış (adet)<input id="b-p" inputmode="decimal" placeholder="isteğe bağlı"></label>
+<label>Kurumlar vergisi oranı (%)<input id="b-kv" inputmode="decimal" value="25"></label>
+</div>
+<div class="hm-dugmeler"><button type="button" class="hm-btn" id="b-ornek">Örnek veriyle doldur</button></div></div>
+<h2>Sonuç</h2>
+<div class="hm-izgara" aria-live="polite">
+<div class="hm-kutu vurgu"><small>Başa baş satış adedi (aylık)</small><b id="r-adet">–</b><span id="r-adet-alt"></span></div>
+<div class="hm-kutu"><small>Başa baş cirosu (aylık)</small><b id="r-ciro">–</b><span id="r-ciro-alt"></span></div>
+<div class="hm-kutu"><small>Hedef kâr için satış</small><b id="r-hedef">–</b><span id="r-hedef-alt"></span></div>
+<div class="hm-kutu"><small>Güvenlik marjı</small><b id="r-gm">–</b><span id="r-gm-alt"></span></div>
+</div>
+<h2>Satış adedine göre kâr ve zarar</h2>
+<div class="hm-tablo-kap"><table class="hm-tablo" style="min-width:0"><caption class="sr">Satış adedine göre kâr ve zarar</caption><thead><tr><th>Satış (adet)</th><th class="sag">Ciro</th><th class="sag">Değişken gider</th><th class="sag">Sabit gider</th><th class="sag">Vergi öncesi kâr</th><th class="sag">Vergi sonrası kâr</th></tr></thead><tbody id="b-tab"></tbody></table></div>
+<div class="hm-dugmeler"><button type="button" class="hm-btn ana" id="b-pdf">PDF olarak kaydet</button></div>
+<h2>Nasıl hesaplanır?</h2>
+<div class="hm-formul"><b>Birim katkı payı</b> <code>= birim fiyat − birim değişken maliyet</code><br><b>Katkı payı oranı</b> <code>= birim katkı payı ÷ birim fiyat</code><br><b>Başa baş adedi</b> <code>= sabit giderler ÷ birim katkı payı</code> (yukarı yuvarlanır)<br><b>Başa baş cirosu</b> <code>= sabit giderler ÷ katkı payı oranı</code><br><b>Hedef kâr için adet</b> <code>= (sabit giderler + hedef kâr) ÷ birim katkı payı</code><br><b>Güvenlik marjı</b> <code>= (planlanan satış − başa baş satış) ÷ planlanan satış</code><br><b>Faaliyet kaldıracı</b> <code>= toplam katkı payı ÷ vergi öncesi kâr</code>: satıştaki %1 değişimin kârı yaklaşık kaç % değiştirdiği<br><b>Vergi sonrası kâr</b> <code>= vergi öncesi kâr × (1 − kurumlar vergisi oranı)</code>; zarar varsa vergi hesaplanmaz</div>
+<div class="hm-uyari">Sabit ve değişken gider ayrımını doğru yapmak sonucu en çok etkileyen adımdır: satışla birlikte artan her gider (malzeme, satış komisyonu, kargo, pazaryeri payı, satışa bağlı prim) değişkendir; satış olmasa da ödenen giderler (kira, sabit personel, muhasebe, sigorta, kredi faizi) sabittir. Birden fazla ürün satılıyorsa ortalama fiyat ve ortalama değişken maliyet kullanılır; ürün karması değişirse başa baş noktası da değişir. Tutarlar KDV hariç girilmelidir. Araç bilgilendirme amaçlıdır.</div>
+<ul class="hm-kaynak"><li>Maliyet–hacim–kâr (başa baş) analizi: maliyet ve yönetim muhasebesinde genel kabul görmüş tanım ve formüller; yasal bir düzenlemeye dayanmaz</li><li>5520 sayılı Kurumlar Vergisi Kanunu md. 32: kurumlar vergisi oranı %25 (vergi sonrası kâr sütunu için)</li></ul>
+<!--PDFALT-->
+</section>
+<script>
+(function(){var S=HM.sayi,F=HM.f,el=function(i){return document.getElementById(i)};
+ function v(i){var x=S(el(i).value);return isFinite(x)?x:NaN}
+ function hes(){var f=v('b-f'),d=v('b-d')||0,s=v('b-s')||0,h=v('b-h'),p=v('b-p'),kv=(isFinite(v('b-kv'))?v('b-kv'):25)/100,TL=function(x,k){return isFinite(x)?F(x,k==null?2:k)+' TL':'–'};
+  var kp=f-d,kpo=kp/f;
+  if(!(f>0)||!(kp>0)){['r-adet','r-ciro','r-hedef','r-gm'].forEach(function(i){el(i).textContent='–'});['r-adet-alt','r-ciro-alt','r-hedef-alt','r-gm-alt'].forEach(function(i){el(i).textContent=''});
+   if(f>0&&!(kp>0))el('r-adet-alt').textContent='Birim fiyat değişken maliyetin altında: her satış zarar ettirir.';
+   el('b-tab').innerHTML='<tr><td colspan="6" style="color:#666C72">Birim fiyat ve maliyet girildiğinde tablo listelenir.</td></tr>';return}
+  var be=s/kp,beA=Math.ceil(be-1e-9),beC=s/kpo;
+  el('r-adet').textContent=F(beA,0)+' adet';el('r-adet-alt').textContent='birim katkı payı '+TL(kp)+' · katkı payı oranı %'+F(kpo*100,1);
+  el('r-ciro').textContent=TL(beC,0);el('r-ciro-alt').textContent='yıllık '+TL(beC*12,0);
+  if(h>0){var ha=Math.ceil((s+h)/kp-1e-9);el('r-hedef').textContent=F(ha,0)+' adet';el('r-hedef-alt').textContent='ciro '+TL(ha*f,0)+' · vergi sonrası kâr '+TL(h*(1-kv),0)}else{el('r-hedef').textContent='–';el('r-hedef-alt').textContent='hedef kâr girilmedi'}
+  if(p>0){var gm=(p-be)/p,kar=p*kp-s;el('r-gm').textContent='%'+F(gm*100,1);el('r-gm-alt').textContent=(gm>=0?'satış %'+F(gm*100,1)+' düşerse başa baş':'planlanan satış başa başın altında')+' · aylık kâr '+TL(kar,0)+(kar>0?' · faaliyet kaldıracı '+F(p*kp/kar,2):'')}else{el('r-gm').textContent='–';el('r-gm-alt').textContent='planlanan satış girilmedi'}
+  var taban=p>0?p:beA,adim=[0.5,0.75,1,1.25,1.5,2].map(function(x){return Math.round(taban*x)});if(adim.indexOf(beA)<0)adim.push(beA);adim=adim.filter(function(x,i,a){return a.indexOf(x)===i}).sort(function(a,b){return a-b});
+  el('b-tab').innerHTML=adim.map(function(a){var c=a*f,dg=a*d,vo=c-dg-s,vs=vo>0?vo*(1-kv):vo,bb=a===beA;return '<tr'+(bb?' style="font-weight:700"':'')+'><td>'+F(a,0)+(bb?' (başa baş)':'')+(p>0&&a===p?' (planlanan)':'')+'</td><td class="sag">'+F(c,0)+'</td><td class="sag">'+F(dg,0)+'</td><td class="sag">'+F(s,0)+'</td><td class="sag">'+F(vo,0)+'</td><td class="sag">'+F(vs,0)+'</td></tr>'}).join('')}
+ document.querySelector('.hm-kart').addEventListener('input',hes);
+ el('b-ornek').addEventListener('click',function(){el('b-f').value='1.250';el('b-d').value='700';el('b-s').value='385.000';el('b-h').value='100.000';el('b-p').value='900';el('b-kv').value='25';hes()});
+ el('b-pdf').addEventListener('click',function(){HM.pdf('Başa baş noktası')});hes();})();
+</script>

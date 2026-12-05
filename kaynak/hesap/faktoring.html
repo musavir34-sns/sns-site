@@ -1,0 +1,53 @@
+<!--META {"yol":"/hesaplama-merkezi/faktoring-maliyeti/","baslik":"Faktoring maliyeti hesaplama: net ele geçen tutar ve yıllık maliyet · SNS İş Dünyası Hesaplama Merkezi","aciklama":"Faturalı alacağınızı faktoring şirketine devrettiğinizde ön ödeme, iskonto faizi, komisyon ve BSMV düşülerek net ele geçen tutar, efektif yıllık maliyet ve banka kredisiyle karşılaştırma."} -->
+<section class="hm">
+<p class="hm-yol"><a href="/hesaplama-merkezi/">Hesaplama Merkezi</a> › <a href="/hesaplama-merkezi/#k-finans">Finans ve yatırım</a> › Faktoring maliyeti</p>
+<!--PDFBASLIK-->
+<p class="hm-ust">Hesaplama Merkezi · Finans</p>
+<h1>Faktoring maliyeti</h1>
+<p class="hm-giris">Vadeli faturanızı faktoring şirketine devrettiğinizde bugün elinize ne kadar geçeceğini ve bu finansmanın yıllık maliyetini görün. Faktoring şirketinin teklifindeki oranları girin; isterseniz aynı tutarı banka kredisiyle bulmanın maliyetiyle karşılaştırın.</p>
+<div class="hm-kart"><div class="hm-ayar">
+<label>Fatura / alacak tutarı, KDV dahil (TL)<input id="f-t" inputmode="decimal" placeholder="1.000.000"></label>
+<label>Vadeye kalan gün<input id="f-g" inputmode="numeric" placeholder="90"></label>
+<label>Ön ödeme oranı (%)<input id="f-o" inputmode="decimal" value="90"></label>
+<label>Yıllık iskonto faizi (%)<input id="f-i" inputmode="decimal" placeholder="teklifteki oran"></label>
+<label>Faktoring komisyonu (fatura tutarının %'si)<input id="f-k" inputmode="decimal" placeholder="0,30"></label>
+<label>BSMV (faiz ve komisyon üzerinden %)<input id="f-b" inputmode="decimal" value="5"></label>
+<label>KKDF (faiz üzerinden %)<input id="f-kk" inputmode="decimal" value="0"></label>
+<label>Diğer masraflar (TL)<input id="f-m" inputmode="decimal" placeholder="istihbarat, dosya vb."></label>
+<label>Gün esası<select id="f-e"><option value="360">360 gün (genel uygulama)</option><option value="365">365 gün</option></select></label>
+<label>Karşılaştırma: banka kredisi yıllık faizi (%)<input id="f-kr" inputmode="decimal" placeholder="isteğe bağlı"></label>
+</div>
+<div class="hm-dugmeler"><button type="button" class="hm-btn" id="f-ornek">Örnek veriyle doldur</button></div></div>
+<h2>Sonuç</h2>
+<div class="hm-izgara" aria-live="polite">
+<div class="hm-kutu vurgu"><small>Bugün net ele geçen</small><b id="r-net">–</b><span id="r-net-alt"></span></div>
+<div class="hm-kutu"><small>Toplam faktoring maliyeti</small><b id="r-mal">–</b><span id="r-mal-alt"></span></div>
+<div class="hm-kutu"><small>Efektif yıllık maliyet</small><b id="r-yil">–</b><span id="r-yil-alt"></span></div>
+<div class="hm-kutu"><small>Vade sonunda kalan tahsilat</small><b id="r-kal">–</b><span id="r-kal-alt"></span></div>
+</div>
+<div class="hm-tablo-kap"><table class="hm-tablo" style="min-width:0"><caption class="sr">Faktoring maliyet dökümü</caption><thead><tr><th>Kalem</th><th class="sag">Tutar (TL)</th><th class="sag">Faturaya oranı</th></tr></thead><tbody id="f-tab"></tbody></table></div>
+<p class="hm-not" id="f-kar"></p>
+<div class="hm-dugmeler"><button type="button" class="hm-btn ana" id="f-pdf">PDF olarak kaydet</button></div>
+<h2>Nasıl hesaplanır?</h2>
+<div class="hm-formul"><b>Ön ödeme</b> <code>P = fatura tutarı × ön ödeme oranı</code><br><b>İskonto faizi</b> <code>= P × yıllık faiz × gün ÷ 360</code> (ön ödemeden peşin düşülür)<br><b>Komisyon</b> <code>= fatura tutarı × komisyon oranı</code><br><b>BSMV</b> <code>= (faiz + komisyon) × %5</code> · <b>KKDF</b> <code>= faiz × KKDF oranı</code><br><b>Bugün net ele geçen</b> <code>= P − faiz − komisyon − BSMV − KKDF − diğer masraflar</code><br><b>Vade sonunda</b> borçlu ödediğinde faktoring şirketi kalan <code>fatura − P</code> tutarını size öder<br><b>Efektif yıllık maliyet</b> <code>= (P ÷ net ele geçen)<sup>365 ÷ gün</sup> − 1</code>; basit yıllık oran <code>= maliyet ÷ net × 365 ÷ gün</code><br><b>Kredi karşılaştırması</b> aynı net tutarı aynı vadede banka kredisiyle bulmanın faiz + BSMV maliyeti</div>
+<div class="hm-uyari">Faktoring şirketlerinin aldığı faiz ve komisyon KDV'ye değil BSMV'ye tabidir; faktoring şirketinin düzenlediği faturadaki tutarlar esastır. Faiz, komisyon ve BSMV işletme için finansman gideridir; şirketin yabancı kaynakları öz kaynağını aşıyorsa finansman gideri kısıtlamasına (KVK md. 11/1-i, GVK md. 41/1-11) tabi olabilir. Rücu hakkı olan faktoringde alacak tahsil edilemezse risk sizde kalır. Oranlar şirketten şirkete ve alacağın borçlusuna göre değişir; araç bilgilendirme amaçlıdır.</div>
+<ul class="hm-kaynak"><li>6361 sayılı Finansal Kiralama, Faktoring, Finansman ve Tasarruf Finansman Şirketleri Kanunu (faktoring işlemi ve faktoring şirketleri)</li><li>6802 sayılı Gider Vergileri Kanunu md. 28–33: banka ve sigorta muameleleri vergisi; faktoring şirketlerinin lehe aldıkları faiz ve komisyonlar üzerinden genel oran %5</li><li>3065 sayılı KDV Kanunu md. 17/4-e: BSMV kapsamındaki işlemler KDV'den istisna</li><li>KKDF: 88/12944 sayılı Kaynak Kullanımını Destekleme Fonu Kararı ve oran kararları (sözleşmedeki uygulama esastır)</li><li>5520 sayılı KVK md. 11/1-i ve 193 sayılı GVK md. 41/1-11: finansman gideri kısıtlaması</li></ul>
+<!--PDFALT-->
+</section>
+<script>
+(function(){var S=HM.sayi,F=HM.f,el=function(i){return document.getElementById(i)};
+ function v(i){var x=S(el(i).value);return isFinite(x)?x:NaN}
+ function hes(){var T=v('f-t'),g=v('f-g'),o=(isFinite(v('f-o'))?v('f-o'):100)/100,i=v('f-i')/100,k=(v('f-k')||0)/100,b=(isFinite(v('f-b'))?v('f-b'):5)/100,kk=(v('f-kk')||0)/100,m=v('f-m')||0,e=+el('f-e').value,kr=v('f-kr')/100,TL=function(x){return isFinite(x)?F(x)+' TL':'–'};
+  if(!(T>0&&g>0&&i>=0)){['r-net','r-mal','r-yil','r-kal'].forEach(function(x){el(x).textContent='–'});['r-net-alt','r-mal-alt','r-yil-alt','r-kal-alt'].forEach(function(x){el(x).textContent=''});el('f-tab').innerHTML='<tr><td colspan="3" style="color:#666C72">Tutar, gün ve faiz girildiğinde döküm listelenir.</td></tr>';el('f-kar').textContent='';return}
+  var P=T*o,fz=P*i*g/e,km=T*k,bs=(fz+km)*b,kf=fz*kk,mal=fz+km+bs+kf+m,net=P-mal,kal=T-P,ef=Math.pow(P/net,365/g)-1,bas=mal/net*365/g;
+  el('r-net').textContent=TL(net);el('r-net-alt').textContent='ön ödeme '+TL(P)+' (%'+F(o*100,0)+')';
+  el('r-mal').textContent=TL(mal);el('r-mal-alt').textContent='faturanın %'+F(mal/T*100,2)+"'si · net tutarın %"+F(mal/net*100,2)+"'si";
+  el('r-yil').textContent=net>0?'%'+F(ef*100,2):'–';el('r-yil-alt').textContent=net>0?'bileşik · basit yıllık %'+F(bas*100,2):'';
+  el('r-kal').textContent=TL(kal);el('r-kal-alt').textContent=kal>0?g+' gün sonra, borçlu ödediğinde':'tamamı peşin finanse edildi';
+  var sat=[['Ön ödeme',P,1],['İskonto faizi',-fz],['Komisyon',-km],['BSMV',-bs],['KKDF',-kf],['Diğer masraflar',-m],['Bugün net ele geçen',net,1],['Vade sonunda kalan',kal],['Toplam tahsilat',net+kal,1]];
+  el('f-tab').innerHTML=sat.filter(function(r){return r[2]||Math.abs(r[1])>0.004}).map(function(r){var b1=r[2]?'<b>':'',b2=r[2]?'</b>':'';return '<tr><td>'+b1+r[0]+b2+'</td><td class="sag">'+b1+F(r[1])+b2+'</td><td class="sag">%'+F(r[1]/T*100,2)+'</td></tr>'}).join('');
+  if(kr>0){var kf2=net*kr*g/e*(1+0.05);el('f-kar').textContent='Karşılaştırma: aynı '+F(net)+' TL\'yi '+g+' gün vadeli banka kredisiyle %'+F(kr*100,2)+' faiz ve %5 BSMV ile bulmanın maliyeti '+F(kf2)+' TL. Faktoring '+(mal>kf2?F(mal-kf2)+' TL daha pahalı; ancak bilançoda borç doğurmaz ve kredi limitinizi kullanmaz.':F(kf2-mal)+' TL daha ucuz.')}else el('f-kar').textContent=''}
+ document.querySelector('.hm-kart').addEventListener('input',hes);document.querySelector('.hm-kart').addEventListener('change',hes);
+ el('f-ornek').addEventListener('click',function(){el('f-t').value='1.000.000';el('f-g').value='90';el('f-o').value='90';el('f-i').value='42';el('f-k').value='0,30';el('f-b').value='5';el('f-kk').value='0';el('f-m').value='1.500';el('f-e').value='360';el('f-kr').value='40';hes()});
+ el('f-pdf').addEventListener('click',function(){HM.pdf('Faktoring maliyeti')});hes();})();
+</script>
