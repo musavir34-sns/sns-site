@@ -10,7 +10,7 @@ const TABAN = process.argv[2] || 'http://localhost:8765';
     const f = path.join(dizin, d, 'index.html');
     return fs.existsSync(f) && !/http-equiv="refresh"/.test(fs.readFileSync(f, 'utf8').slice(0, 3000));
   }).sort();
-  const b = await chromium.launch(); const p = await b.newPage({viewport: {width: 1280, height: 900}});
+  const b = await chromium.launch(); const p = await b.newPage({viewport: {width: 1280, height: 900}}); await p.route(/metricool|cloudflareinsights/, r => r.abort()); // test ziyaretleri istatistiğe gitmesin
   const kurlar = JSON.parse(fs.readFileSync('kurlar.json', 'utf8'));
   const c = ['# Hesaplama araçları: örnek girdi ve sonuç dökümü', '',
     '> `araclar/hesap_testleri.js` ile üretildi (' + new Date().toISOString().slice(0, 10) + '). Her araçta sayfadaki **Örnek veriyle doldur** düğmesi çalıştırılmış, ekrandaki girdiler ve sonuçlar olduğu gibi yazılmıştır.',

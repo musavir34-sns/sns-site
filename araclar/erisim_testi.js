@@ -15,6 +15,7 @@ const GORUNUM = [['masaüstü', { width: 1366, height: 900 }], ['mobil', { width
   const bulgular = [];
   for (const [ad, boyut] of GORUNUM) {
     const baglam = await tarayici.newContext({ viewport: boyut });
+    await baglam.route(/metricool|cloudflareinsights/, r => r.abort()); // test ziyaretleri istatistiğe gitmesin
     const sayfa = await baglam.newPage();
     for (const yol of adresler) {
       await sayfa.goto(KOK + yol, { waitUntil: 'networkidle' });

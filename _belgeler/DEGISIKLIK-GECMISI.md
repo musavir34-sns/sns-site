@@ -7,6 +7,7 @@ Kayıt biçimi: `## YYYY-AA-GG` başlığı altında her değişiklik bir satır
 
 ## 2026-12-05
 
+- Ölçüm temizliği ek katman (ChatGPT revizyon 1): erişilebilirlik testi, hesaplama testleri ve bülten PDF betiklerinde Playwright Cloudflare/Metricool isteklerini engeller
 - Ölçüm temizliği: Cloudflare ve Metricool kodları artık yalnızca snsdanismanlik.com.tr alan adında ve `navigator.webdriver` olmayan (otomasyon dışı) tarayıcıda çalışır; her push'ta localhost üzerinde çalışan erişilebilirlik testi ve yerel testler istatistiğe girmez (Ö-20261205-03, öneri 8)
 - Mevduat net getirisi: ChatGPT bağımsız mevzuat denetimi uygulandı; kaynaklar 2006/10731 BKK, 10041, 7332 ve 10680 sayılı kararlarla tamamlandı; hatalı "oranlar 31.12.2026'ya kadar" ifadesi kaldırıldı (geçici 67 süresi 31.12.2030, oranlar sabit değil); açılış/vade yenileme notu; enflasyona bağlı değişken faizli hesap (%0) seçeneği
 - Yeni araçlar (Paket 3, vergi): Kurumlar vergisi (KVK 32/7 ihracat 5 puan, 32/8 üretim 1 puan, 32/C asgari vergi; KV GT Seri 26) · Gecikme zammı / gecikme faizi / pişmanlık zammı (6183 md. 51, VUK 112 ve 371; 2010–2026 oran geçmişi) · Serbest meslek makbuzu (GVK 94/2-b, KDV tevkifatı) · Finansman gider kısıtlaması (KVK 11/1-i, 3490 s. CBK) · Örtülü sermaye (KVK 12, 9286 s. CBK) · Hizmet ihracatı kazanç indirimi (KVK 10/1-ğ, GVK 89/1-13, 11257 s. CBK %100) · Tapu harcı (492 s. K. md. 63, (4) s. tarife) · Binek araç gider kısıtlaması (332 s. GV GT); Vergi 16, Gayrimenkul ve araç 7 araç; Pratik Bilgiler gecikme zammı kutusuna ayrıntılı araç bağlantısı
