@@ -22,10 +22,13 @@
 | `vendor/` | Üçüncü taraf kütüphane (ExcelJS 4.4.0, MIT) | Hayır |
 | `araclar/` | Derleme ve otomasyon betikleri | Evet (dikkatle) |
 | `_belgeler/` | Proje belgeleri (yayınlanmaz) | Evet |
+| `_config.yml` | GitHub Pages ayarı: `kaynak/`, `araclar/`, `README.md` yayından hariç | Dikkatle |
 
 ## Derleme betikleri (`araclar/`)
 - `sayfala.py`: ana derleme. Menü verisi, sayfa başlıkları, yapılandırılmış veri (AccountingService, Person, Article, FAQPage, WebApplication, BreadcrumbList), Open Graph, hreflang, site haritası (`lastmod` Git tarihinden), Cloudflare ve Metricool ölçüm kodu (`?sayma=1` istisnası), araç sayfalarında "Son güncelleme / Hazırlayan" satırı ve "İlgili araçlar" bloğu.
 - `belge_hesap.py`: araçların formül/kaynak dökümü → `_belgeler/HESAPLAMA-KAYNAKLARI.md` (sayfala.py sonunda otomatik çalışır).
+- `belge_envanter.py`: sayfa envanteri ve SEO kontrolleri → `_belgeler/SITE-ENVANTERI.md` (sayfala.py sonunda otomatik çalışır).
+- `hesap_testleri.js`: yerel sunucu açıkken her araçta örnek veriyi çalıştırıp girdi/sonuç dökümü → `_belgeler/HESAPLAMA-TESTLERI.md` (elle çalıştırılır; formül değişikliğinden sonra yenilenir).
 - `bulten_pdf.js`: `araclar/bulten-baski/*.html` (sayfala.py üretir, Git'e girmez) → `bulten/pdf/SNS-Bulten-<Ay>-<Yıl>.pdf`. Fraunces ve Manrope yazı tiplerinin yerel kurulu olması gerekir.
 - `kurlar.py`, `duyurular.py`: otomatik işler (aşağıda).
 - `erisim_testi.js`: axe ile erişilebilirlik testi (CI).

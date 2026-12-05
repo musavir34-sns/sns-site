@@ -154,7 +154,7 @@ Tablo, anlaşmalarda kâr payı, faiz ve gayrimaddi hak için öngörülen en y�
 **Beş yıl şartı** alış tarihinden itibaren beş yıl dolmadan yapılan satış vergilendirilir; miras ve bağışla edinilenlerde değer artışı kazancı doğmaz
 **Endeksleme** `artış = satıştan önceki ayın Yİ-ÜFE'si ÷ alıştan önceki ayın Yİ-ÜFE'si − 1`; artış %10 veya üzerindeyse `endekslenmiş maliyet = (alış bedeli + alış giderleri) × endeks oranı`
 **Kazanç** `= satış bedeli − endekslenmiş maliyet − satışta üstlenilen giderler`
-**Matrah** `= kazanç − istisna` (2026 satışlarında 150.000 TL; 2025'te 120.000 TL; 2027'de 191.745 TL)
+**Matrah** `= kazanç − istisna` (2026 satışlarında 150.000 TL; 2025'te 120.000 TL; 2027 tutarı henüz ilan edilmedi, araç tahmini 190.000 TL kullanır)
 **Vergi** `= tarife(matrah + diğer gelirler) − tarife(diğer gelirler)`; 2026 tarifesi `190.000'e kadar %15 · 400.000'e kadar %20 · 1.000.000'a kadar %27 · 5.300.000'e kadar %35 · fazlası %40`
 
 ### Uyarılar ve sınırlar
@@ -165,7 +165,7 @@ Satış bedeli olarak tapuda beyan edilen gerçek bedel esas alınır; emlak ver
 
 - 193 sayılı Gelir Vergisi Kanunu mükerrer md. 80/6 (iktisap tarihinden itibaren beş yıl içinde elden çıkarılan gayrimenkuller; bedelsiz edinilenler hariç), mükerrer md. 81 (safi kazanç ve Yİ-ÜFE ile endeksleme), md. 103 (tarife)
 - 213 sayılı Vergi Usul Kanunu md. 262: maliyet bedeli alış bedeli ile alışa bağlı giderlerin toplamıdır
-- Değer artışı kazancı istisnası: 2025 için 120.000 TL, 2026 için 150.000 TL; 2027 için yeniden değerleme oranı %27,83 ile 191.745 TL
+- Değer artışı kazancı istisnası: 2025 için 120.000 TL, 2026 için 150.000 TL; 2027 tutarı yıl sonunda Gelir Vergisi Genel Tebliğiyle ilan edilecek; %27,83 yeniden değerleme oranı uygulanırsa 191.745 TL, GVK md. 123/2 gereği %5'i aşmayan kesirler atılınca tahminen 190.000 TL
 - Yİ-ÜFE (2003=100): TÜİK; endeks tablosu Kasım 2026 dahil
 
 
@@ -286,7 +286,7 @@ Huzur hakkı ödenebilmesi için anonim şirkette genel kurul kararı, limited �
 
 - Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/ihracat-belgeleri/`
 - Kaynak dosya: `kaynak/hesap/ihracat-belgeleri.html`
-- Son değişiklik (Git): 2026-12-03
+- Son değişiklik (Git): 2026-12-05
 
 ### Nasıl hesaplanır
 
@@ -314,7 +314,7 @@ Bu araç belge hazırlamaya yardımcı olur; belgelerdeki bilgilerin doğruluğu
 
 - Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/incoterms/`
 - Kaynak dosya: `kaynak/hesap/incoterms.html`
-- Son değişiklik (Git): 2026-12-03
+- Son değişiklik (Git): 2026-12-05
 
 ### Nasıl hesaplanır
 
@@ -335,7 +335,7 @@ Bu araç belge hazırlamaya yardımcı olur; belgelerdeki bilgilerin doğruluğu
 
 - Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/turkiyede-is-kurma-maliyeti/`
 - Kaynak dosya: `kaynak/hesap/is-kurma-maliyeti.html`
-- Son değişiklik (Git): 2026-12-04
+- Son değişiklik (Git): 2026-12-05
 
 ### Nasıl hesaplanır
 
@@ -448,7 +448,7 @@ Stopaj, kâr payının nakden ödendiği tarihe bakılmaksızın genel kurulun d
 
 - Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/kar-marji/`
 - Kaynak dosya: `kaynak/hesap/kar-marji.html`
-- Son değişiklik (Git): 2026-12-03
+- Son değişiklik (Git): 2026-12-05
 
 ### Nasıl hesaplanır
 
@@ -651,7 +651,7 @@ Araç bilgilendirme amaçlıdır; sonuçlar yaklaşıktır. Bankanın sözleşme
 
 - Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/nakit-akis-projeksiyonu/`
 - Kaynak dosya: `kaynak/hesap/nakit-akis.html`
-- Son değişiklik (Git): 2026-12-04
+- Son değişiklik (Git): 2026-12-05
 
 ### Nasıl hesaplanır
 

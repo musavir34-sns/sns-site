@@ -7,6 +7,9 @@ Kayıt biçimi: `## YYYY-AA-GG` başlığı altında her değişiklik bir satır
 
 ## 2026-12-05
 
+- Değer artış kazancı aracı: 2027 istisnası kesin değil, tahmini 190.000 TL olarak işaretlendi (GVK md. 123/2 yuvarlaması; GİB tebliği bekleniyor)
+- `_config.yml`: `kaynak/`, `araclar/`, `README.md` canlı sitede yayından çıkarıldı
+- Proje belgeleri: SITE-ENVANTERI (otomatik), SEO-GEO-DURUMU, HESAPLAMA-TESTLERI (çalışan koddan örnek sonuç dökümü); ChatGPT ilk değerlendirmesi karar defterine işlendi
 - Hesaplama araçları: Commercial Invoice/Packing List ve Incoterms'e "Nasıl hesaplanır/çalışır" ve kaynak; Kâr marjı (KDVK 28, 7346 s. CBK) ve 12 aylık nakit akışa (KDVK 41/46, VUK-149/2022-12, GVK 98, 5510 md. 88) kaynak; Türkiye'de iş kurma maliyetine TR/EN/AR/FA formül bölümü
 - Proje belgeleri: `_belgeler/` (çalışma kuralları, mimari, yol haritası, değişiklik geçmişi, otomatik formül/kaynak dökümü, öneri değerlendirme defteri, ChatGPT proje özeti); başlangıç yedek dalı `yedek/2026-12-05`
 - Hakkımızda: Yolculuğum, Neden kendi büromu kurdum, Nasıl çalışırım, Bundan sonrası; mezuniyet 1998, Öner Mali Müşavirlik

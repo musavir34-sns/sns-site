@@ -1,0 +1,6 @@
+# GitHub Pages yayın ayarı: kaynak dosyalar ve derleme betikleri sitede yayınlanmaz.
+# (Alt çizgiyle başlayan klasörler, ör. _belgeler, zaten yayınlanmaz.)
+exclude:
+  - kaynak
+  - araclar
+  - README.md

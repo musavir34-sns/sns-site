@@ -21,5 +21,8 @@ Bu klasör sitenin **geliştirme belgeleridir**. Adı alt çizgiyle başladığ�
 | [YOL-HARITASI.md](YOL-HARITASI.md) | Tamamlananlar, sıradakiler, bekleyenler, reddedilen/ertelenen öneriler |
 | [DEGISIKLIK-GECMISI.md](DEGISIKLIK-GECMISI.md) | Önemli değişikliklerin tarihli kaydı |
 | [HESAPLAMA-KAYNAKLARI.md](HESAPLAMA-KAYNAKLARI.md) | Her aracın formülü, uyarıları ve mevzuat kaynakları (otomatik üretilir) |
+| [HESAPLAMA-TESTLERI.md](HESAPLAMA-TESTLERI.md) | Her aracın örnek girdileri ve **çalışan koddan** alınmış sonuçları (`node araclar/hesap_testleri.js` ile üretilir) |
+| [SITE-ENVANTERI.md](SITE-ENVANTERI.md) | Tüm sayfalar, dil karşılıkları, başlık/açıklama, yapılandırılmış veri ve otomatik SEO kontrolleri |
+| [SEO-GEO-DURUMU.md](SEO-GEO-DURUMU.md) | Uygulanmış SEO / GEO / AEO çalışmaları ve bilinen eksikler |
 | [ONERI-DEGERLENDIRME.md](ONERI-DEGERLENDIRME.md) | ChatGPT önerileri için kayıt şablonu ve karar defteri |
 | [CHATGPT-PROJE-OZETI.md](CHATGPT-PROJE-OZETI.md) | ChatGPT'ye verilecek proje özeti (öneriler mevcut sisteme uygun olsun diye) |

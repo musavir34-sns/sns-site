@@ -19,6 +19,12 @@ Son güncelleme: 05.12.2026. Durum işaretleri: ✅ tamamlandı · 🔄 sürüyo
 5. ⏳ **Ülke sayfaları**: önce Libya, sonra Katar ve Irak (TR/EN/AR); yalnızca gerçek deneyime dayalı; yerel mevzuat bölümleri "yerel meslek mensubuyla teyit" uyarılı.
 6. ⏳ **Araç SSS'leri**: en çok kullanılan 8–10 araca kısa SSS (FAQPage).
 
+7. ⏳ **Meta açıklamaların kısaltılması** (≤ 160 karakter) — SITE-ENVANTERI.md listesine göre; önce Hesaplama Merkezi ve yabancı dil sayfaları.
+8. ⏳ **KVKK sayfasına H1**; **çerez politikasında tarayıcı belleği (localStorage) ifadesinin** işlevsel kullanımı kapsayacak şekilde düzeltilmesi (Serdar Bey onayıyla, yasal metin).
+9. ⏳ **Bağımsız denetim (ChatGPT)**: HESAPLAMA-TESTLERI.md üzerinden araç sonuçlarının doğrulanması; bulgular ONERI-DEGERLENDIRME.md'ye.
+10. ✅ `kaynak/` ve `araclar/` klasörleri yayından çıkarıldı (`_config.yml`, 05.12.2026).
+11. ✅ Değer artış aracında 2027 istisnası "tahmini 190.000 TL" olarak işaretlendi (05.12.2026).
+
 ## 3. Girdi veya onay bekleyen 🕓
 - 🕓 Profesyonel portre fotoğrafı; plaket ve belgelerin net fotoğrafları (Hakkımızda "Belgeler").
 - 🕓 Aylık bülten zamanlanmış görevinin metninde adres (49/1 İç Kapı No: 2) ve e-posta düzeltmesi; onaydan sonra bültenin siteye eklenmesi adımı.

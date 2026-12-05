@@ -897,3 +897,4 @@ for h, y, n in uretilen:
 # Proje belgesi: hesaplama araçlarının formül ve kaynak dökümü (_belgeler/HESAPLAMA-KAYNAKLARI.md; sitede yayınlanmaz)
 import subprocess as _sp, sys as _sys
 _sp.run([_sys.executable, "araclar/belge_hesap.py"], check=False)
+_sp.run([_sys.executable, "araclar/belge_envanter.py"], check=False)
