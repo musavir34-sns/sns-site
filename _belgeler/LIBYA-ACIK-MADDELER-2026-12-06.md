@@ -137,3 +137,29 @@ Yayın kuralı (R01): Güncelleme notu ve tarih eklenir. Libya kuralları için 
 2. İngilizce ve Arapça sürümler.
 3. `/uluslararasi-ticaret/libya/` ülke rehberi taslağı.
 4. PTS kayıt kontrol kutusu: yalnız doğrulanmış üç ölçüt (1 milyon, 750.000 ve 100.000 USD) ve tarihleri. Sonuç "kayıt gerekebilir / teyit edin" biçiminde olacak; kesin hüküm verilmeyecek.
+
+## 9. SNS-D002-R04 (ChatGPT, 06.12.2026): koşullu yayın onayı ve son işlemler
+
+| # | R04 | Uygulama |
+|---|---|---|
+| 1 | UCP 600 kapsamı | "Akreditif metninde UCP 600'e tabi olduğu belirtilmişse (md. 1)" ve "görevlendirmesi kapsamında hareket eden görevli banka" eklendi |
+| 2 | 41,75 TL kurunun niteliği | Merkez Bankası'nın işlem günü için ilan ettiği döviz alış kuru (Genelge geçici md. 4 resmî metni); örnekte varsayımsal; 41,80 ile farkı kambiyo zararı |
+| 3 | Resmî bağlantılar | Tebliğ 2018-32/48 → RG 04.09.2018 (20180904-2.htm); VUK 590 → RG 24.01.2026 (20260124-4.htm). İkisi de Chrome ile açılıp metni okundu |
+| 4 | Komisyon mahsubu birincil metin | **Tebliğ 2018-32/48 md. 7/1:** komisyon dahil ihracatla ilgili masrafların indirimi ve mahsubu bankalarca incelenip sonuçlandırılır (RG metni okundu). **İhracat Genelgesi md. 21/2:** eksik gönderim aracı bankaya belgelendirilir, İBKB'ye gider türü ve tutarı not edilir (TCMB resmî PDF). Yazıdaki atıflar md. 7/1 ve md. 21 olarak düzeltildi |
+| 5 | PTS "önceki yıl" belirsizliği | PTS maddesine ve SSS'ye okuyucu uyarısı eklendi |
+| 6 | Açık denetimler | Aşağıda korunuyor |
+| 7 | URL / canonical | Değişmedi |
+| 8 | Son testler | 1280 ve 390 piksel genişlikte taşma yok; konsol hatası 0; tek h1; çapa kırığı 0. İç bağlantılar 83 adres, hepsi 200. Dış kaynak bağlantıları 10 adet, hepsi açılıyor (lawsociety 428/449/555 başlıklarıyla doğrulandı). Yapılandırılmış veri: Article + FAQPage (7) |
+
+**Taslak:** `taslak/libya-r02` dalı. Yayın: Serdar Bey nihai onayından sonra.
+
+### Açık mevzuat denetimleri (yayımlanmaz, takipte)
+
+| Konu | Durum |
+|---|---|
+| TCMB Genelgesi md. 8/4–8/5 | ChatGPT Nisan 2026 PDF'inde okudu; Claude TCMB PDF'inde md. 8/4 a–d ve 8/5'i doğruladı (WebFetch). 30.07.2026 sonrası konsolide metinle son kontrol ve yazıya ekleme kararı bekliyor |
+| 23.11.2026 PTS kayıt rehberi | Bulunamadı |
+| CoI yeni uygulaması | Bureau Veritas 31.08.2026 duyurusu (01.09.2026'dan itibaren varışta CoI sona erdi) incelenmedi |
+| Libya kararlarının imzalı nüshaları | Yok; hukuk arşivi kayıtları ve Türk resmî açıklamaları kullanılıyor |
+| 449 madde numaraları | Doğrulanamadı |
+| PTS "önceki yıl" referans dönemi | Belirsiz; okuyucuya bildirildi |
