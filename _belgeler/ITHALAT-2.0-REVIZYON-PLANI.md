@@ -2,17 +2,17 @@
 
 > Hazırlayan: Claude · 06.12.2026 · Dayanak: ChatGPT "SNS-D003 + SNS-D007-R01 – Bağımsız Denetim Bulguları" (06.12.2026) ve `17-SNS-ITHALAT-2.0-DENETIM-PAKETI.md`
 > Durum: **Plan. Canlı hesap motorunda değişiklik yok.** Açık mevzuat denetimleri tamamlanıp Serdar Bey onayı alınmadan motora müdahale edilmeyecek.
-> Revizyon: **R03 güncellemesi 06.12.2026** (ChatGPT "SNS-D003 + SNS-D007-R03"): D007-29…31, VUK/TMS 2 tablosu (§13), HM.sayi envanteri (§14), TR/EN/AR/FA sayı testleri (§15), birleşik bulgu tablosu (§2), açık mevzuat listesi (§10), URL'den tutarların kaldırılması ilk geliştirme aşamasına (§11). Değişiklik özeti §16.
-> ⚠️ **D007-23…28 (R02 denetimi) bu plana işlenemedi:** R02 metni Claude'a ulaşmadı (oturumdaki ekler yalnız R01 ve R03). Satırlar §2'de yer tutucu olarak açıldı; metin gelince doldurulacak.
-> İşaretler: ✅ **Kabul** · ⚖️ **Kabul, kapsam notuyla** · ❌ **İtiraz** · 🔎 **Açık araştırma** · ⏳ **Metin bekleniyor**
+> Revizyon: **R02 + R03 birleşik güncelleme, 06.12.2026** (ChatGPT "SNS-D003 + SNS-D007-R02" ve "-R03"). R02 bulguları D007-23…28 ve R02 mevzuat sonuçları (§3, §10) işlendi; D007-29…31, VUK/TMS 2 tablosu (§13), HM.sayi envanteri (§14), TR/EN/AR/FA sayı testleri (§15), birleşik bulgu tablosu (§2), 15 takip kalemli açık mevzuat listesi (§10), URL'den tutarların kaldırılması ilk geliştirme aşamasında (§11). Değişiklik özeti §16.
+> R02 metni 06.12.2026 01:50'de ulaştı; önceki sürümdeki yer tutucular dolduruldu.
+> İşaretler: ✅ **Kabul** · ⚖️ **Kabul, kapsam notuyla** · ❌ **İtiraz** · 🔎 **Açık araştırma**
 
 ## 0. Özet
 
 | Grup | Bulgu | ✅ | ⚖️ | ❌ | 🔎 | ⏳ |
 |---|---|---|---|---|---|---|
 | A. Matematik | 1 | 1 | – | – | – | – |
-| B. Kod ve test (D007-13…31) | 19 | 11 | 2 | – | – | 6 |
-| C. Mevzuat | 8 | 5 | 1 | – | 2 | – |
+| B. Kod ve test (D007-13…31) | 19 | 17 | 2 | – | – | – |
+| C. Mevzuat (C-1…C-8, C-4a) | 9 | 7 | 1 | – | 1 | – |
 | D. Mimari | 12 | 11 | 1 | – | – | – |
 | E. Dört sonuç ekranı | 1 | – | 1 | – | – | – |
 | F. Raporlama ve güvenlik | 3 | 3 | – | – | – | – |
@@ -46,12 +46,12 @@
 | D007-20 | R01 | Kur geçerlilik tarihi kontrolü yok | Tarih yalnız üst kur bandında | ✅ | Kur altında kaynak ve tarih; tescil tarihiyle uyuşmazlık uyarısı (GK md. 30) | N-06 |
 | D007-21 | R01 | "Örnek" düğmesi tercihleri sıfırlamıyor | KDV 10, indirilemez, EUR, kur 99, GTİP kaldı | ✅ | "Örnek" tam senaryo yükler | N-07 |
 | D007-22 | R01 | "Temizle" işlem bilgilerini silmiyor | Tanım, GTİP, menşe, birim, kur, KDV ve indirim kaldı | ⚖️ | Her şey silinir, seçimler varsayılana döner; kur son TCMB kuruna döner | N-08 |
-| D007-23 | R02 | _R02 metni bekleniyor_ | – | ⏳ | – | – |
-| D007-24 | R02 | _R02 metni bekleniyor_ | – | ⏳ | – | – |
-| D007-25 | R02 | _R02 metni bekleniyor_ | – | ⏳ | – | – |
-| D007-26 | R02 | _R02 metni bekleniyor_ | – | ⏳ | – | – |
-| D007-27 | R02 | _R02 metni bekleniyor_ | – | ⏳ | – | – |
-| D007-28 | R02 | _R02 metni bekleniyor_ | – | ⏳ | – | – |
+| D007-23 | R02 | Oranlarda genel %100 üst sınırı olmamalı; bazı ÖTV oranları %100'ü aşabilir | Eski N-02 "%100 üstü oran → hata" diyordu (Claude hatası) | ✅ | Vergi türüne özgü doğrulama: KDV yalnız yürürlükteki oran kümesinden; GV, İGV, EMY, önlemler ve ÖTV ≥ 0, genel tavan yok. Türün olağan aralığı dışında **uyarı** verilir, hesap durmaz. Oran kümeleri tarihli parametre dosyasından gelir | N-02 (yeni) |
+| D007-24 | R02 | Muhasebesel stok maliyeti gümrük kıymetinden değil, muhasebeleştirilen ticari bedelden başlamalı | Bugünkü motor ve eski §7 satır 3 gümrük kıymetinden başlıyordu | ✅ | Stok maliyeti = ticari bedel (muhasebe kuruyla) + §13'teki maliyet unsurları. Gümrük kıymeti yalnız vergi matrahıdır. İki büyüklük arasındaki fark (kur farkı, gözetim farkı, kıymet düzeltmeleri) mutabakatta ayrı satır | N-24 |
+| D007-25 | R02 | Ekonomik maliyette kur farkı ve finansman gideri mükerrer sayılmamalı | Eski §7 satır 4: "3 + finansman + ödeme/gümrük kuru farkı". 3'e VUK 262/c ile giren faiz ve kur farkı ikinci kez eklenebiliyordu | ✅ | Her tutar tek kaynak etiketi taşır (`stok`, `donemGideri`, `ekonomik`). Ekonomik maliyet = 3 + yalnız `donemGideri` ve `ekonomik` etiketli tutarlar. Kur farkı ödeme kuru − muhasebe kuru üzerinden bir kez hesaplanır | N-25 |
+| D007-26 | R02 | Hamilton: önce aşağı yuvarlama, sonra kalan kuruşların dağıtımı | Eski D-12 "kuruşa yuvarlanır" diyordu; yuvarlama yönü belirsizdi | ✅ | Her pay kuruşa **aşağı** yuvarlanır (floor). Toplamdan eksik kalan kuruş sayısı, atılan kesri en büyük olan kalemlerden başlayarak birer kuruş dağıtılır; eşitlikte kalem sırası | N-09, N-26 |
+| D007-27 | R02 | Kur ilan tarihi ile yürürlük tarihi ayrı tutulmalı; hafta sonu ve tatil senaryoları | Bugün yalnız tek bir "kur tarihi" var (üst bant) | ✅ | Kur kaydı: `ilanTarihi`, `yururlukBaslangic`, `yururlukBitis`, `tur`, `kaynak`. Gümrük kuru tescil anında yürürlükte olan kayıttan seçilir. Hafta sonu ve resmî tatilde son ilan edilen kur geçerliliğini korur (kural 🔎-4'te teyit edilecek) | N-27a–d |
+| D007-28 | R02 | URL'deki hassas maliyet tutarları ilk geliştirme aşamasında kaldırılmalı | §14.2: üç zincir tutar taşıyor | ✅ | §11 adım 1. R-06 ve R-07 aktarım yolundan bağımsız hâle getirildi (§9.1) | N-21, R-06, R-07 |
 | D007-29 | R03 | İndirilemeyen KDV'nin stok maliyetine otomatik eklenmesi genel kural olmamalı | Eski N-17 "stok maliyetine eklenir" diyordu | ✅ | Sınıflandırma kullanıcı seçimi ve iki görünüm (§13): VUK'ta işin mahiyetine göre maliyet veya gider; TMS 2'de geri alınamayan vergiler stok maliyetinde. Varsayılan yok; seçim raporda yazılır | N-17 (yeni) |
 | D007-30 | R03 | Maktu ve oransal vergiler her durumda toplanmamalı | Eski N-18 "ikisi toplanır" diyordu | ✅ | Birleşim türü parametresi: `toplam` (karma), `buyuk` (hangisi yüksekse / asgari maktu), `azami` (tavan); tarife satırından gelir, varsayılan yok | N-18a–d (yeni) |
 | D007-31 | R03 | "Stok maliyeti ≤ nakit çıkışı" genel doğrulama kuralı olmamalı | Eski N-19 bu eşitsizliği kuruyordu | ✅ | Eşitsizlik yerine **mutabakat**: nakit − stok maliyeti = kalem kalem açıklanan farklar (indirilebilir KDV, gider yazılanlar, ödeme/muhasebe kuru farkı, teminat, finansman); kalan fark ≤ 1 kuruş | N-19 (yeni) |
@@ -61,10 +61,10 @@
 | # | Bulgu | Claude kontrolü | Karar | 2.0 davranışı |
 |---|---|---|---|---|
 | C-1 | KKDF yalnız ödeme şekline göre belirlenemez; 2015/7511 sayılı BKK sıfır oranlı GTİP'ler ve diğer istisnalar | Doğrulandı. 2015/7511 sayılı BKK (RG 10.04.2015, 29322) ekli listedeki malların kabul kredili, vadeli akreditif ve mal mukabili ithalatında KKDF %0 (TÜRMOB sirküleri, EY Gümrükte Gündem) | ✅ | KKDF = ödeme şekli × GTİP istisna kontrolü. Liste otomatik eşlenmez; kullanıcı "listede / değil / bilmiyorum" seçer. "Bilmiyorum"da iki senaryo gösterilir |
-| C-2 | Vesaik mukabili, ithalattan önce ödeme şartı sağlanınca KKDF dışında kalabilir; 2009/110 Genelge; güncel uygulama teyit edilecek | Genelge metni bu oturumda okunmadı | 🔎 | Kesinleşene kadar vesaik mukabili için otomatik oran yok. Kullanıcı ödeme tarihini girer; tescilden önce veya tescil günü ödenmişse "KKDF uygulanmayabilir, teyit edin" uyarısı |
-| C-3 | KKDF matrahı, kur türü ve tarihi kesinleşmeden otomatik hesap yok; kısmi peşin/kısmi vadeli desteklensin | — | ✅ | KKDF kesinleşene kadar **bilgi amaçlı tahmin**, "kesinleşmemiş" etiketiyle ve toplamlardan ayrı. Ödeme planı tablosu: tutar, ödeme şekli, ödeme tarihi; kısmi peşin/vadeli |
+| C-2 | Vesaik mukabili, ithalattan önce ödeme şartı sağlanınca KKDF dışında kalabilir; güncel genelge | **R02 düzeltmesi:** 2009/110 sayılı Genelge **mülga** (2011/5 ile kaldırıldı; Ticaret Bakanlığı genelge listesi), dayanak olarak kullanılmaz. Zincir: 2011/5'i kaldıran 2011/16 sayılı Genelge peşin, akreditifli ve vesaik mukabili ödemelerin KKDF'ye tabi olmadığını belirtiyor (orgtr metni); 2017/20 ve sonraki değişiklikler araştırılacak | 🔎 | Kesinleşene kadar vesaik mukabili için otomatik oran yok. Ödeme tarihi girilir; tescilden önce ödenmişse "KKDF uygulanmayabilir, tevsik edin" uyarısı |
+| C-3 | KKDF matrahı, kur türü ve tarihi kesinleşmeden otomatik hesap yok; kısmi peşin/kısmi vadeli desteklensin | **R02:** KKDF vadeli ithalatta gümrükte 991 kodu ile tahsil ediliyor; beyannamede **döviz alış kuru** esas alınıyor (Ticaret Bakanlığı açıklaması, 17.10.2014; Claude açıklamayı okudu). Kurun tarihi açıklamada yok | ✅ (kur tarihi 🔎) | KKDF kuru ayrı parametre (§5). Tarih kesinleşene kadar tahmin "kesinleşmemiş" etiketiyle ve toplamlardan ayrı. Ödeme planı tablosu (tutar, şekil, tarih) |
 | C-4 | Damga vergisi 2026: 1.605,80 TL; DVK (1) sayılı tablo IV/2-c; 71 Seri No.lu Tebliğ; beyanname bazında | Tutar KPMG ve muhasebetr ile tutarlı. Tablo yeri muhasebetr listesindeki sıralamayla uyumlu (b. vergi beyannameleri, c. gümrük idarelerine verilen beyannameler) | ✅ | Parametre: beyanname başına 1.605,80 TL (01.01.2026–31.12.2026). Beyanname sayısı girdisi. KDV matrahına girişi 🔎 (C-4a) |
-| C-4a | Damga vergisinin KDV matrahına dahil olup olmadığı | Paketteki açık nokta; R01'de yanıt yok | 🔎 | Parametre bayrağı `kdvMatrahina: belirsiz`; iki sonuç farkı gösterilir |
+| C-4a | Damga vergisinin KDV matrahına dahil olup olmadığı | **Kapandı (R02):** KDV Genel Uygulama Tebliği (GİB 2026 derlemesi, s. 212) ve GİB özelgesi (11.11.2016) | ✅ | `kdvMatrahina: true` |
 | C-5 | Gümrük kuru: GK md. 30 ve GY md. 57; yükümlülüğün başladığı tarihte yürürlükte TCMB döviz satış kuru | GK md. 30 metni doğrulandı (vergidegundem/KPMG aktarımı; Ticaret Bakanlığı SSS). GY md. 57 numarası Claude tarafından açılmadı | ✅ (GY md. 57 teyidi 🔎) | Gümrük kuru = tescil (yükümlülük) tarihinde yürürlükte TCMB döviz satış kuru. Kaynak ve tarih raporda |
 | C-6 | 7846 sayılı CB Kararı kapsamında indirilemeyen KDV, normal ithalat KDV'sinden ayrılmalı | Kapsam metni okunmadı; ikincil kaynakla (Andersen) tutarlı | ✅ | KDV iki satır: "indirilebilir ithalat KDV'si" ve "7846 kapsamında indirimi kabul edilmeyen KDV". Kapsam kullanıcı beyanıyla (evet/hayır/bilmiyorum) |
 | C-7 | 2.600.000 TL, altı aylık ithalat toplamına ilişkin bildirim / YMM raporu sınırı; indirim yasağı sınırı değil | Andersen sirkülerindeki anlatımla tutarlı | ⚖️ | Paketteki ifade düzeltilir. Araç bu sınırı hesaba katmaz, yalnız bilgi notu verir: altı aylık toplamı izlemek kullanıcının işidir |
@@ -77,7 +77,7 @@
 | D-1 | Basit ve profesyonel mod | ✅ | Paket §9 |
 | D-2 | Saf hesaplama motoru | ✅ | `hesapla(girdi, parametreler, tarih)` |
 | D-3 | Parametreler yürürlük başlangıç ve bitiş tarihleriyle | ✅ | Her parametre: `deger, baslangic, bitis, kaynak, sonKontrol`. Motor hesap tarihine göre geçerli kaydı seçer; boşluk veya çakışma test hatasıdır |
-| D-4 | Gümrük kuru, fiilî ödeme kuru ve muhasebe kuru ayrı | ✅ | §5 |
+| D-4 | Dört kur türü ayrı: gümrük, KKDF, fiilî ödeme, muhasebe (R02) | ✅ | §5 |
 | D-5 | Gümrük kıymeti ve fiilî ticari bedel ayrı | ✅ | §5 |
 | D-6 | İGV, EMY, damping, telafi, korunma, maktu vergiler ayrı veri türleri | ✅ | Ortak yapı: `{tur, oran?, maktu?, birim?, paraBirimi?, matrah: 'kiymet'|'miktar', kdvMatrahina, otvMatrahina}` |
 | D-7 | Gözetim farkı otomatik olarak mal bedeline eklenmez | ✅ | Paketle uyumlu; yalnız uyarı |
@@ -85,32 +85,35 @@
 | D-9 | ÖTV ve KDV matrahlarından önce dağıtımlar tamamlanır | ✅ | Hesap sırası (§6) |
 | D-10 | Farklı para birimlerinde dağıtım ortak para birimine çevrilerek | ✅ | Dağıtım anahtarı TL karşılıklarla hesaplanır (gümrük kuru) |
 | D-11 | Farklı ölçü birimleri doğrudan toplanmaz | ✅ (Claude hatası) | Miktar oranında dağıtım yalnız tüm kalemlerin birimi aynıysa açılır; değilse ağırlık veya kıymet zorunlu |
-| D-12 | "En büyük kaleme ekleme" ile "en büyük kalan" karıştırılmamalı | ⚖️ (Claude hatası) | **Seçim: en büyük kalan (Hamilton) yöntemi.** Tutarlar kuruşa yuvarlanır; eksik kalan kuruşlar, kesirli kısmı en büyük kalemlerden başlayarak birer kuruş dağıtılır; eşitlikte kalem sırası. Gerekçe: sonuç kalem sırasından ve tek kalemin büyüklüğünden bağımsızdır. Beyannamedeki uygulamayla uyumu 🔎 (paket §15/12) |
+| D-12 | "En büyük kaleme ekleme" ile "en büyük kalan" karıştırılmamalı | ⚖️ (Claude hatası) | **Seçim: en büyük kalan (Hamilton).** D007-26 ile kesinleşti: paylar kuruşa aşağı yuvarlanır, eksik kuruşlar atılan kesri en büyük kalemlerden başlayarak birer birer dağıtılır; eşitlikte kalem sırası. Beyannamedeki uygulamayla uyumu takip kalemi 13'te |
 
 ## 5. Kur ve bedel modeli (D-4, D-5, D007-17)
 
 | Kavram | Tanım | Kullanıldığı yer |
 |---|---|---|
 | Gümrük kuru | Yükümlülüğün başladığı (tescil) tarihte yürürlükte TCMB döviz satış kuru (GK md. 30) | Gümrük kıymeti, gümrük vergileri, ÖTV ve KDV matrahı |
+| KKDF kuru (R02) | Döviz alış kuru (Ticaret Bakanlığı, 17.10.2014); esas tarih 🔎 (takip 2) | KKDF tahmini |
 | Ödeme kuru | Mal bedelinin fiilen ödendiği gün bankanın uyguladığı kur (kısmi ödemelerde her ödeme için) | Toplam nakit ihtiyacı |
-| Muhasebe kuru | Kayıt tarihindeki TCMB döviz alış kuru veya işletmenin politikası; dönem sonu VUK 280 | Stok maliyeti, kur farkı |
+| Muhasebe kuru | Kayıt tarihindeki TCMB döviz alış kuru veya işletmenin politikası; dönem sonu VUK 280 | Stok maliyetinin başlangıcı (D007-24), kur farkı |
+
+**Kur kaydı (D007-27):** her kur değeri `{tur, paraBirimi, deger, ilanTarihi, yururlukBaslangic, yururlukBitis, kaynak}` olarak tutulur. Hesap, işlem tarihinde yürürlükte olan kaydı seçer; ilan tarihi raporda ayrıca yazılır.
 
 **Bedeller:**
 - **Gümrük kıymeti:** satış bedeli ± GK md. 27–28 düzeltmeleri; navlun ve sigorta giriş yerine kadar.
 - **Ticari bedel:** faturada fiilen ödenen tutar, iskonto ve ödeme planıyla.
 
-Basit modda üç kur varsayılan olarak aynı kabul edilir ve ekranda bu varsayım yazılır.
+Basit modda dört kur varsayılan olarak aynı kabul edilir ve ekranda bu varsayım yazılır. Profesyonel modda her biri ayrı girilir.
 
 ## 6. Hesap sırası (2.0, D-9 ile)
 
 1. Girdi doğrulama (D007-14/15/16)
-2. Kalem bazında ticari bedel (döviz) → gümrük kuru ile TL
+2. Kalem bazında ticari bedel (döviz) → gümrük kuru ile TL (vergi matrahı için); ayrıca muhasebe kuru ile TL (stok maliyeti için, D007-24)
 3. Navlun ve sigorta dağıtımı (D-10, D-11, D-12) → kalem gümrük kıymeti
 4. Kalem bazında GV, İGV/EMY, önlemler (oransal ve maktu)
 5. Beyanname bazlı yükler (damga, KKDF tahmini, tescil öncesi giderler) → kalemlere dağıtım (D-8)
 6. ÖTV (oransal, maktu, asgari maktu; I sayılı listede teminat tutarı ayrı)
 7. KDV matrahı (KDVK 21 a–ç) → KDV; 7846 kapsamı ayrı satır (C-6)
-8. Dört sonuç (§7)
+8. Dört sonuç (§7); her tutar tek kaynak etiketiyle (D007-25) ve mutabakat (D007-31)
 9. Birim maliyet (kalem bazında; farklı birimler toplanmaz)
 
 ## 7. Dört sonuç ekranı (E) · ⚖️
@@ -119,8 +122,8 @@ Basit modda üç kur varsayılan olarak aynı kabul edilir ve ekranda bu varsay�
 |---|---|---|---|
 | 1 | Gümrükte ödenecek | GV + İGV/EMY + önlemler + ÖTV (teminat hariç) + damga + KKDF (kesinleşince) + KDV | — |
 | 2 | Toplam nakit ihtiyacı | Ticari bedel (ödeme kuruyla) + navlun + sigorta + 1 + ÖTV teminatı (varsa) + tescil öncesi ve sonrası giderler + giderlerin KDV'si | Teminatın nakit mi banka teminatı mı olduğu kullanıcı seçimi |
-| 3 | Muhasebesel stok maliyeti | VUK md. 262 ve 274 çerçevesinde unsur unsur (§13). İndirilemeyen KDV ve seçimlik unsurlar kullanıcının sınıflandırmasına göre (D007-29). **TMS 2 görünümü ayrı sekmede** | §13'teki 🔎 satırlar kesinleşene kadar ilgili unsur "sınıflandırma bekliyor" etiketiyle gösterilir |
-| 4 | Ekonomik maliyet | 3 + finansman maliyeti (vade × faiz, kullanıcı girdisi) + akreditif/banka masrafları + ödeme kuru ile gümrük kuru arasındaki fark + diğer ticari giderler | Yönetim bilgisi; vergi veya muhasebe sonucu değildir. Ekranda bu açıklama yer alır |
+| 3 | Muhasebesel stok maliyeti | **Muhasebeleştirilen ticari bedelden başlar (D007-24)**, sonra VUK md. 262 ve 274 çerçevesinde unsur unsur eklenir (§13). Gümrük kıymeti başlangıç değildir. İndirilemeyen KDV ve seçimlik unsurlar kullanıcının sınıflandırmasına göre (D007-29). **TMS 2 görünümü ayrı sekmede** | §13'teki 🔎 satırlar kesinleşene kadar ilgili unsur "sınıflandırma bekliyor" etiketiyle gösterilir |
+| 4 | Ekonomik maliyet | 3 + yalnız 3'e girmemiş (`donemGideri` veya `ekonomik` etiketli) tutarlar: stoğa giriş sonrası faiz ve kur farkı, finansman nitelikli banka masrafları, diğer ticari giderler. **Hiçbir tutar iki kez sayılmaz (D007-25)** | Yönetim bilgisi; vergi veya muhasebe sonucu değildir. Ekranda bu açıklama yer alır |
 
 **Kâr marjı aracına aktarım:** varsayılan 3 (muhasebesel). Kullanıcı 4'ü seçebilir.
 
@@ -136,7 +139,7 @@ Basit modda üç kur varsayılan olarak aynı kabul edilir ve ekranda bu varsay�
 
 ### 9.1 Regresyon (bugünkü motorun davranışını korur)
 
-Amaç: basit mod, bugünkü girdilerle bugünkü sonuçları verir. Bu küme yalnız "düzeltilmiş olmayan" davranışı doğrular. Mevzuat gereği değişmesi gereken sonuçlar buraya girmez.
+Amaç: bugünkü motorun **doğru olduğu bağımsız olarak doğrulanmış** davranışını (S1–S4, ChatGPT R01) 2.0'da korumak. **R02 kararı: bilinen hatalı davranışı koruyan regresyon testi yazılmaz.** Bu yüzden önceki sürümdeki H-15/16 vektörleri ve ikizdeki "bugünkü hatalı sonuç" doğrulaması kaldırıldı; düzeltilmiş davranış §9.2 ve §15'te test edilir.
 
 | Kod | Senaryo | Beklenen |
 |---|---|---|
@@ -145,8 +148,8 @@ Amaç: basit mod, bugünkü girdilerle bugünkü sonuçları verir. Bu küme yal
 | R-03 | S3 ÖTV %20, harç 5.000, öncesi 10.000 | Vergiler 3.627.507,72 · maliyet 7.513.211,03 TL |
 | R-04 | S4 KDV %10, GV %0, İGV %0 | Vergiler 533.634,55 · maliyet 5.371.345,52 TL |
 | R-05 | S5 mal bedeli 0 | Sonuç "–" |
-| R-06 | `#cif=` aktarımı, navlun girilmeden | CIF × kur |
-| R-07 | Kâr marjı aktarımı | Birim maliyet aktarılır (2.0'da URL yerine sessionStorage) |
+| R-06 | FOB/CIF aracından ithalata aktarım (aktarım yolundan bağımsız) | İthalat aracında mal bedeli = FOB/CIF aracının gösterdiği CIF; navlun boş |
+| R-07 | İthalattan kâr marjına aktarım (aktarım yolundan bağımsız) | Kâr marjı aracında maliyet = 6.251,84 |
 
 **Not:** R-03'te "diğer harç" alanı 2.0'da ayrı türlere bölünecek. Regresyon, bu tutarı "türü belirtilmemiş diğer yük" olarak aynı matrahlara ekleyen geçiş alanıyla çalıştırılır.
 
@@ -155,14 +158,14 @@ Amaç: basit mod, bugünkü girdilerle bugünkü sonuçları verir. Bu küme yal
 | Kod | Konu | Beklenen davranış |
 |---|---|---|
 | N-01 | D007-13 | CIF aktarımında navlun ve sigorta kilitli; kilit açılmadan eklenemez |
-| N-02 | D007-14 | Negatif tutar veya oran ya da %100 üstü oran → hata, hesap yok |
+| N-02 | D007-14, D007-23 | Negatif tutar veya oran → hata, hesap yok. KDV oranı yürürlükteki kümede değilse → hata. ÖTV %220 gibi %100 üstü oranlar kabul edilir; türün olağan aralığı dışı → yalnız uyarı |
 | N-03 | D007-15 | "1000abc" → hata |
 | N-04 | D007-16 | "1,500" → belirsizlik uyarısı; "1.500,50" → 1500,50; okunan değer gösterilir |
 | N-05 | D007-19 | "%0 oran" ile "istisna" raporda ayrı |
 | N-06 | D007-20 | Kur tarihi ≠ tescil tarihi → uyarı |
 | N-07 | D007-21 | "Örnek" tüm alanları ve seçimleri yükler; önceki seçimler kalmaz |
 | N-08 | D007-22 | "Temizle" bütün işlem bilgilerini siler; kur son TCMB kuruna döner |
-| N-09 | Çok kalem + kıymet oranında dağıtım | Pay toplamı = navlun; Hamilton ile kuruş farkı yok |
+| N-09 | Çok kalem + kıymet oranında dağıtım (D007-26) | Pay toplamı = navlun, kuruşu kuruşuna; paylar önce aşağı yuvarlanır, kalan kuruşlar en büyük kesirden başlayarak dağıtılır |
 | N-10 | Farklı birimler | Miktar oranında dağıtım seçeneği kapalı |
 | N-11 | Farklı para birimleri | Dağıtım TL karşılıklarla; sonuç para birimi sırasından bağımsız |
 | N-12 | Damga | Beyanname başına 1.605,80 TL (2026); iki beyanname → 3.211,60 TL; kalemlere dağıtım toplamı korur |
@@ -178,51 +181,62 @@ Amaç: basit mod, bugünkü girdilerle bugünkü sonuçları verir. Bu küme yal
 | N-19 | Dört sonuç mutabakatı (D007-31) | Nakit (2) − stok maliyeti (3) = indirilebilir KDV + gider yazılanlar + ödeme/muhasebe kuru farkı + teminat + finansman; kalan ≤ 0,01 TL. Ödeme kuru > muhasebe kuru ve < muhasebe kuru vakaları ayrı test edilir (eşitsizlik varsayılmaz). 4 = 3 + ekonomik ekler |
 | N-20 | Parametre tarihi | 31.12.2026 ve 01.01.2027 tarihli hesaplarda doğru damga kaydı seçilir; boşluk → hata |
 | N-21 | Güvenlik | Hesap sırasında ağ isteği yok (analitik dahil); URL'de tutar yok |
+| N-24 | Stok maliyetinin başlangıcı (D007-24) | Muhasebe kuru ≠ gümrük kuru iken stok maliyeti ticari bedel × muhasebe kuru ile başlar; gümrük kıymetiyle farkı mutabakatta ayrı satır |
+| N-25 | Mükerrer sayım (D007-25) | Stoğa girişe kadar oluşan kur farkı stokta ise ekonomik maliyette ikinci kez görünmez; toplam = 3 + yalnız dönem gideri ve ekonomik etiketliler |
+| N-26 | Hamilton eşitlik ve sınır durumları (D007-26) | Eşit kesirde kalem sırası; tek kalem; sıfır kıymetli kalem pay almaz; 1 kuruşluk navlun üç kaleme |
+| N-27a | Hafta içi tescil (D007-27) | O gün yürürlükteki kur; ilan tarihi raporda |
+| N-27b | Cumartesi/pazar tescil | Son ilan edilen ve yürürlükte olan kur (kural 🔎-4 teyidine bağlı) |
+| N-27c | Resmî tatil ve arife | Aynı; tatil takvimi parametre dosyasından |
+| N-27d | Kur kaydı boşluğu veya çakışması | Hesap yapılmaz, hata |
 
 Her senaryo JS motoru, Python ikizi ve (F-2) Excel'de aynı sonucu vermeli.
 
-## 10. Açık mevzuat ve uygulama başlıkları · ana liste (hiçbiri kapatılmadan silinmez)
+## 10. Açık mevzuat başlıkları · 15 takip kalemi (R02 §5; 17 numaralı paketin §15 başlıklarının tamamı korunur)
 
-Durum: 🔎 açık · 🟡 kısmen (ikincil kaynakla, resmî metin bekleniyor) · ✅ kapandı (kaynakla).
+Statüler ayrı tutulur: ✅ **doğrulanmış** (birincil veya resmî kaynakla) · 🟡 **kısmen doğrulanmış** (bir kısmı doğrulandı ya da yalnız ikincil kaynak var) · 🔎 **açık araştırma**. Bir alt başlık kapanmadan kalem kapanmaz ve hiçbir başlık silinmez.
 
-| # | Konu | Durum | Gelinen nokta / kaynak | Sonraki adım (sorumlu) |
-|---|---|---|---|---|
-| 🔎-1 | Vesaik mukabili ödemede KKDF (C-2; Genelge 2009/110, güncel uygulama) | 🔎 | Genelge metni okunmadı | Bakanlık belgesi + güncel özelge (ChatGPT) |
-| 🔎-2a | KKDF'nin KDV matrahına girişi | 🟡 | 7846 özelgesi KKDF'yi KDV matrahına dâhil unsurlar arasında sayıyor (§12.1) | Resmî özelge metni (ChatGPT) |
-| 🔎-2b | KKDF matrahı (fatura bedeli, CIF), kur türü ve tarihi | 🔎 | KKDF 6 Sıra No.lu Tebliğ md. 2; GS043 tam metin okunmadı | 88/12944 ve tebliğler resmî metin (ChatGPT) |
-| 🔎-2c | Peşin ödemede KKDF tevsiki | 🟡 | Yükümlülük başlamadan transfer + tevsik → KKDF yok (GİB özelgeleri) | N-15'e tevsik bayrağı (Claude) |
-| 🔎-2d | 2015/7511 BKK listesinin güncel GTİP karşılığı | 🔎 | Liste karar tarihindeki GTİP'lere göre; sonraki tarife değişikliklerinde eşleme sorusu var (muhasebetr özelge özeti) | Güncel GİB/Bakanlık görüşü (ChatGPT) |
-| 🔎-3 | Damga vergisinin KDV matrahına girişi | ✅ | KDVK 21/b; GİB özelgesi 11.11.2016 (§12.1) | — |
-| 🔎-3a | Damga vergisi pişmanlık zammının KDV matrahına girişi | 🔎 | Uygulamada tartışmalı (§12.1) | Araç kapsamı dışı; yalnız not |
-| 🔎-4 | GY md. 57 (kur) | 🔎 | Kur hükmünün yönetmelikteki yeri teyit edilemedi; GK md. 30 yeterli | Resmî metin (düşük öncelik) |
-| 🔎-5 | Beyannamede kalem bazında yuvarlama ve navlun dağıtım uygulaması (D-12) | 🔎 | — | BİLGE uygulaması; gümrük müşaviri gözlemi (Serdar Bey) |
-| 🔎-6 | VUK – TMS 2 maliyet unsurları | 🟡 | §13 tablosu; 🔎 satırlar orada | ChatGPT denetimi |
-| 🔎-7 | 7846 kapsamı | 🟡 | Kapsam ve 2.600.000 TL bildirim/rapor sınırı doğrulandı (§12.1) | — |
-| 🔎-7a | İGV'nin tek başına 7846 kapsamına girip girmediği | 🔎 | Yalnız korunma önlemi niteliğindeyse | Özelge taraması (ChatGPT) |
-| 🔎-7b | 2.600.000 TL için "ithalat bedeli" tanımı (toplam mı, kapsamdaki mi) | 🔎 | Tebliğde tanım yok, görüş ayrılığı var (EY) | Bilgi notu; araç hesaplamaz |
-| 🔎-8 | Damga vergisinin beyanname sayısı ve kalemlere dağıtımı (C-4) | 🟡 | 2026: 1.605,80 TL/beyanname; tablo yeri ikincil kaynakla | DVK (1) sayılı tablo resmî metin (ChatGPT) |
-| 🔎-9 | ÖTV (I) teminatı (KDVK 21/ç) uygulama ayrıntısı: teminatın çözülmesi ve muhasebesi | 🔎 | Matraha giriş doğrulandı (7555) | 55 Seri KDV GUT değişikliği metni (ChatGPT) |
-| 🔎-10 | Maktu/oransal birleşim türlerinin tarife cetvelindeki gösterimi (D007-30) | 🔎 | Karma, asgari ve tavan örnekleri tarife satırından okunmalı | Gümrük Tarife Cetveli örnekleri (ChatGPT) |
-| 🔎-11 | Kur farkı, KKDF, akreditif/banka masrafı ve depolamanın VUK'taki yeri (§13 🔎 satırları) | 🔎 | §13 | Özelge taraması (ChatGPT) |
-| ⏳ | R02 denetimi D007-23…28'deki mevzuat başlıkları | ⏳ | R02 metni bekleniyor | Serdar Bey / ChatGPT metni iletir |
+| # | Takip kalemi | Statü | Doğrulanan kısım (kaynak) | Açık kalan kısım | Paket §15 / önceki kod |
+|---|---|---|---|---|---|
+| 1 | KKDF ödeme şekilleri ve güncel genelge | 🔎 | 2015/7511 BKK listesindeki mallarda %0 (C-1) ✅. Peşin ödemede yükümlülük başlamadan transfer ve tevsik varsa KKDF yok (GİB özelgeleri) 🟡. 2009/110 sayılı Genelge mülga, 2011/5 ile kaldırıldı (Ticaret Bakanlığı listesi) ✅ | Güncel genelge zinciri: 2011/5 → 2011/16 → 2017/20 ve sonrası; vesaik mukabilinin güncel durumu; 2015/7511 listesinin güncel GTİP karşılığı | §15/1; 🔎-1, 2c, 2d; C-2 |
+| 2 | KKDF matrahı ve kur tarihi | 🟡 | Gümrükte 991 kodu ile tahsil; beyannamede döviz alış kuru (Ticaret Bakanlığı, 17.10.2014) ✅. Gözetimli malda KKDF CIF bedeli üzerinden; tevsik edilemeyen gözetim farkı üzerinden KKDF oluşmaz (GİB özelgesi E-39044742-130[Özelge]-220245, 16.02.2026; gib.gov.tr/mevzuat/kanun/436/ozelge/39032), **yalnız o somut olay için** 🟡. KKDF'nin KDV matrahına girişi (aynı özelge) 🟡 | Genel KKDF matrahı (fatura bedeli mi, CIF mi); kurun esas alınacağı tarih; maliyet mi finansman gideri mi (takip 15) | §15/1; 🔎-2a, 2b; C-3 |
+| 3 | Damga vergisinin KDV matrahına girmesi | ✅ | KDV GUT (GİB 2026 derlemesi s. 212, ChatGPT R02); GİB özelgesi 11.11.2016 | Alt kalem 3a 🟡: 2026 tutarı 1.605,80 TL, DVK (1) sayılı tablodaki yeri ve beyanname mi nüsha mı esası. Alt kalem 3b 🔎: pişmanlık zammı (araç kapsamı dışı, yalnız not) | §15/2; 🔎-3, 3a, 8; C-4, C-4a |
+| 4 | Gümrük kuru ve yönetmelik dayanağı | 🟡 | GK md. 30: yükümlülüğün başladığı tarihte yürürlükte TCMB döviz satış kuru ✅ | GY md. 57 dayanağı; ilan ve yürürlük tarihi ayrımı; hafta sonu ve tatil kuralı (D007-27) | §15/3; 🔎-4; C-5 |
+| 5 | Navlun ve sigorta dağıtımı | 🔎 | — | Çok kalemli beyannamede esas alınan dağıtım anahtarı (kıymet mi, ağırlık mı) | §15/4; D-10, D-11 |
+| 6 | Bilinmeyen sigorta bedeli | 🔎 | — | İdari oran veya kabul uygulaması | §15/5 |
+| 7 | Gözetim kıymeti | 🟡 | 7846 kapsamında gözetim farkı ve bu fark nedeniyle doğan vergi, resim ve harçlara isabet eden KDV indirilemez (GİB özelgeleri; 7846) ✅ | Beyan edilen kıymet gözetim kıymetinin altındaysa matraha etkisi ve ek beyan uygulaması | §15/6; D-7 |
+| 8 | Ticaret politikası önlemleri | 🟡 | KDV matrahına "ithalat sırasında ödenen her türlü vergi, resim, harç ve paylar" girer (KDVK 21/b) ✅ | Damping, telafi ve korunma vergilerinin ÖTV matrahına girişi | §15/7; D-6 |
+| 9 | EMY ve İGV ayrımı | 🔎 | Normal ithalatta (korunma önlemi niteliği taşımayan) İGV nedeniyle ödenen KDV genel şartlarla indirilebilir (özelge 39032; 2024 tarihli İGV özelgesi) 🟡 | Güncel İthalat Rejimi Kararı'nda İGV ile EMY'nin ayrımı ve araçtaki adlandırma | §15/8; 🔎-7a |
+| 10 | Maktu ve asgari maktu ÖTV | 🔎 | Birleşim mekanizması tasarlandı (D007-30) | Liste bazında matrah uygulaması; tarife cetvelindeki gösterim; alt kalem 10a: ÖTV (I) teminatının çözülmesi ve muhasebesi (KDVK 21/ç matraha girişi ✅, 7555) | §15/9; 🔎-9, 10 |
+| 11 | 7846 sayılı Karar ve YMM raporu | 🟡 | Kapsam: normal ithalatta KKDF ve İGV nedeniyle ödenen KDV genel şartlarla indirilebilir; gözetim farkı ve buna bağlı vergi ve harçlara isabet eden KDV indirilemez (özelge 39032, somut olay korunarak). 2.600.000 TL bildirim ve Özel Amaçlı YMM Raporu sınırı (57 Seri KDV GUT, KDV Sirküleri/71) ✅ | "İthalat bedeli"nin tanımı (toplam mı, kapsamdaki mi); araçta bilgi notunun metni | §15/10; 🔎-7, 7a, 7b; C-6, C-7 |
+| 12 | Kur farklarının KDV matrahı | 🟡 | KDVK 21/c: tescile kadar mal bedeli üzerinden hesaplanan kur farkı matraha girer ✅ | Hesaplama biçimi; peşin ödemede ödeme kuru tescil kurundan yüksekse (negatif fark) eklenmeyeceği yönündeki görüş (GS043'te aktarılan 2017/20 Genelge) teyit edilecek | §15/11 |
+| 13 | Beyanname yuvarlama kuralları | 🔎 | — | Kalem bazında yuvarlama ve dağıtımın BİLGE uygulaması (D007-26 ile uyum) | §15/12; 🔎-5; D-12 |
+| 14 | Gümrük kıymeti düzeltmeleri | 🔎 | — | GK md. 27–28 ve Gümrük Yönetmeliği'ndeki güncel madde numaraları; eklenecek ve indirilecek unsurlar | §15/13 |
+| 15 | VUK ve TMS 2 maliyet ayrımı | 🟡 | §13 tablosu; VUK 262 (7338 sonrası) unsurları ikincil kaynakla | §13'teki 🔎 ve 🟡 satırlar: KKDF, satıcı borcu kur farkı, akreditif masrafları, tescil sonrası depolama, damga | §15 dışı (R01 E/D007-29); 🔎-6, 11 |
+
+**Statüye göre:**
+- ✅ Doğrulanmış (1): 3.
+- 🟡 Kısmen doğrulanmış (8): 2, 4, 7, 8, 11, 12, 15 ve alt kalem 3a.
+- 🔎 Açık araştırma (8): 1, 5, 6, 9, 10, 13, 14 ve alt kalem 3b.
+
+**Denetim dosyasına eklenen kaynak (R02 §1.4):** GİB özelgesi, gib.gov.tr/mevzuat/kanun/436/ozelge/39032. Claude bu sayfayı doğrudan açamadı; aynı içerik E-39044742-130[Özelge]-220245, 16.02.2026 sayılı özelge olarak alomaliye ve muhasebenews aktarımlarıyla okundu. Özelgenin hükmü somut olay kapsamında tutulur; genel KKDF matrahı araştırması (takip 2) kapanmaz.
 
 ## 11. Uygulama sırası (onaydan sonra) · R03'e göre yeniden sıralandı
 
 0. **Hazırlık (yapıldı, canlıya dokunmadan):** test vektörleri, Python ikizi, regresyon testi, sayı biçimi testleri (`taslak/ithalat-2.0-regresyon` dalı).
-1. **İlk geliştirme aşaması · URL'deki hassas verilerin kaldırılması (N-21, F-3).** Motordan bağımsız, düşük riskli ve hemen yararlı olduğu için öne alındı. Kapsam §14.2'deki üç aktarım zinciri:
+1. **İlk geliştirme aşaması · URL'deki hassas verilerin kaldırılması (D007-28, N-21, F-3).** Motordan bağımsız, düşük riskli ve hemen yararlı olduğu için öne alındı. Kapsam §14.2'deki üç aktarım zinciri:
    - kıymet → ithalat (`#cif`),
    - ithalat → kâr marjı (`#maliyet`),
    - çeki listesi → taşıma (`#kg`, `#m3`).
    Aktarım sekme içi `sessionStorage` ile yapılır ve alındığı anda silinir. Eski bağlantılar bir geçiş süresi boyunca okunur, okunduktan sonra adres satırından temizlenir (`history.replaceState`).
    R-06 ve R-07 yeni aktarımla yeniden yazılır. Kullanıcı onayıyla küçük bir yayın olarak çıkar.
-2. 🔎 başlıkların kapanması (ChatGPT) ve R02 bulgularının (D007-23…28) işlenmesi.
+2. 🔎 takip kalemlerinin kapanması (ChatGPT, §10) ve Serdar Bey'in nihai onayı.
 3. Serdar Bey onayı: kapsam, dört sonuç, modlar, KKDF gösterimi, sınıflandırma seçimleri (§13).
 4. Motorun ayrılması; R-01…R-05 yeşil olmalı. Canlı davranış değişmez.
 5. Ortak sayı ayrıştırıcı (D007-15/16, §15). Bu adım bütün araçları etkiler (§14.1); ayrı yayın olur, 52 aracın regresyonuyla birlikte.
 6. D007-13…22 düzeltmeleri (N-01…N-08); küçük yayın, kullanıcı onayıyla.
 7. Parametre dosyası (tarihli) + damga + KKDF tahmini + 7846 satırı + KDVK 21/ç (N-12…N-17, N-20).
-8. Profesyonel mod: kalem tablosu, çoklu döviz, dağıtım, maktu birleşim türleri ve önlemler (N-09…N-11, N-18a–d).
-9. Dört sonuç + mutabakat + Excel/PDF + test vektörü karşılaştırması (N-19, F-2).
+8. Profesyonel mod: kalem tablosu, çoklu döviz, dağıtım (Hamilton), maktu birleşim türleri, önlemler, dört kur ve kur kaydı (N-09…N-11, N-18a–d, N-26, N-27a–d).
+9. Dört sonuç + mutabakat + Excel/PDF + test vektörü karşılaştırması (N-19, N-24, N-25, F-2).
 
 Her adım ayrı dalda yapılır. Önce yerel test yapılır, sonra kullanıcı onayı alınır ve yayımlanır; değişiklik geçmişine işlenir.
 
@@ -245,13 +259,13 @@ Dal: `taslak/ithalat-2.0-regresyon` (ana dala alınmadı). Canlı sayfa ve motor
 
 | Dosya | İşlev |
 |---|---|
-| `araclar/ithalat_vektorler.json` | Ortak test vektörleri: `regresyon` R-01…R-05 (korunacak davranış) ve `bilinen_hatali` H-15, H-16a–e (bugünkü davranış belgelenir, kilitlenmez; 2.0'da değişecek) |
+| `araclar/ithalat_vektorler.json` | Ortak test vektörleri: `regresyon` R-01…R-05 (doğrulanmış ve korunacak davranış). R02 sonrası `bilinen_hatali` bölümü kaldırıldı |
 | `araclar/ithalat_ikiz.py` | Bugünkü motorun Python ikizi. Sayfadaki JS ile satır satır aynı formüller ve `HM.sayi` taklidi. Vektörleri bağımsız hesaplar |
 | `araclar/ithalat_regresyon.js` | Aynı vektörleri yerel sitedeki araca girer (R-01…R-07); `#cif` aktarımı ve kâr marjı bağlantısı dahil |
 
 **Sonuç (06.12.2026):**
-- Python ikizi: R-01…R-05 ve H-15/16 vektörlerinin tamamı tamam.
-- Playwright: R-01…R-07'nin tamamı tamam.
+- Python ikizi: R-01…R-05 tamam (R02 sonrası yeniden çalıştırıldı).
+- Playwright: R-01…R-07 tamam; R-06 ve R-07 aktarım yolundan bağımsız sürümle.
 - Gece boyunca site derlemesinde izlenen dosyalarda değişiklik olmadı.
 
 F-2 (JS = Python = Excel) için Excel ayağı, 2.0 motoru yazılırken eklenecek.
@@ -369,15 +383,33 @@ Bu vektörler 2.0 ayrıştırıcısının kabul testi olur.
 
 | # | R03 talebi | Yapılan | Yer |
 |---|---|---|---|
-| 0 | R02 düzeltmelerini (D007-23…28) birleştir | **Yapılamadı: R02 metni Claude'a ulaşmadı.** Yer tutucular açıldı (⏳). Metin gelince işlenecek | §2, §10 |
+| 0 | R02 düzeltmelerini birleştir | ✅ R02 metni 01:50'de ulaştı; D007-23…28, mevzuat sonuçları (C-2, C-3, C-4a), dört kur, Hamilton, kur kaydı ve 15 takip kalemi işlendi; ayrıntı §16.1 | §2–§11 |
 | — | D007-29 | ✅ İndirilemeyen KDV için sınıflandırma seçimi ve iki görünüm; N-17 yeniden yazıldı | §2, §7, §9.2, §13 M-8 |
 | — | D007-30 | ✅ Birleşim türleri (`toplam`/`buyuk`/`azami`); N-18 dört teste ayrıldı; 🔎-10 eklendi | §2, §9.2, §10 |
 | — | D007-31 | ✅ Eşitsizlik kaldırıldı, mutabakat testi kondu; ödeme kuru hem büyük hem küçük senaryolarla | §2, §9.2 |
 | 1 | VUK–TMS 2 tablosu | ✅ 17 unsur; 6'sı 🟡 veya 🔎 | §13 |
 | 2 | HM.sayi envanteri | ✅ 52 araç; 2 farklı ayrıştırma yolu; sessiz 0 riski | §14.1 |
 | 3 | TR/EN/AR/FA testleri | ✅ 25 vektör; bugün 9 doğru, 16 yanlış | §15 |
-| 4 | D007-13…31 tek tablo | ✅ (23…28 ⏳) | §2 |
-| 5 | Açık mevzuat başlıkları | ✅ 18 başlıklık ana liste; yeni başlıklar: 🔎-2d, 3a, 7a, 7b, 8, 9, 10, 11 | §10 |
+| 4 | D007-13…31 tek tablo | ✅ | §2 |
+| 5 | Açık mevzuat başlıkları | ✅ R02 §5'e göre 15 takip kalemi; paket §15'in 13 başlığı ve önceki 🔎 kodları eşlendi; statüler ayrı (1 doğrulanmış, 8 kısmen, 8 açık, alt kalemler dahil) | §10 |
 | 6 | URL'deki verilerin kaldırılması ilk aşamaya | ✅ §11 adım 1; üç zincir | §11, §14.2 |
 
+Canlı hesap motoru, ortak `HM.sayi` ve site sayfaları değişmedi.
+
+### 16.1 R02 birleştirme özeti (06.12.2026, 01:50 sonrası)
+
+| R02 maddesi | Yapılan | Yer |
+|---|---|---|
+| §1.1 Damga vergisi KDV matrahında | C-4a kapatıldı (✅); takip 3 ✅ | §3, §10 |
+| §1.2 KKDF tahsilatı ve kur | Ticaret Bakanlığı açıklaması Claude tarafından da okundu: 991 kodu, döviz alış kuru. KKDF kuru ayrı parametre; tarih 🔎 | §3 C-3, §5, §10/2 |
+| §1.3 Mülga genelge | 2009/110'un mülga olduğu Bakanlık listesinde doğrulandı; C-2 düzeltildi; zincir 2011/5 → 2011/16 → 2017/20 araştırmaya alındı | §3 C-2, §10/1 |
+| §1.4 Özelge 39032 | Denetim dosyasına (plan §10) eklendi; somut olay kapsamı korundu; genel KKDF matrahı açık | §10/2, 9, 11 |
+| §2 D007-23…28 | Altısı da kabul. D007-23 ve D007-26 Claude'un önceki ifadelerini düzeltiyor (genel %100 tavanı; yuvarlama yönü) | §2, §4, §5, §7, §9.2 |
+| §4 Dört kur türü | Gümrük, KKDF, ödeme, muhasebe; kur kaydı ilan ve yürürlük tarihli | §4 D-4, §5 |
+| §5 15 takip kalemi | Paket §15'in 13 başlığının tamamı ve önceki 🔎 kodları eşlendi; statüler ayrı | §10 |
+| §6 Bilinen hataları koruyan regresyon yok | H-15/16 vektörleri ve ikizdeki doğrulama kaldırıldı; R-06/R-07 aktarım yolundan bağımsız; R-01…R-07 yeniden çalıştırıldı, hepsi tamam | §9.1, §12.2, `taslak/ithalat-2.0-regresyon` |
+| §6 URL ilk aşamada | §11 adım 1 (D007-28) | §11 |
+| §7 LinkedIn | Onaylı metin ve 07.12.2026 09:30 planı değişmedi | — |
+
+Yeni testler: N-24, N-25, N-26, N-27a–d. Güncellenen testler: N-02, N-09, R-06, R-07.
 Canlı hesap motoru, ortak `HM.sayi` ve site sayfaları değişmedi.
