@@ -48,3 +48,11 @@ ChatGPT (veya başka kaynak) önerileri burada kayda geçer. Değerlendirmeyi Cl
 - Karar (Serdar Saraç): denetimi uygulamak üzere iletti · 05.12.2026
 - Uygulama: mevduat aracı kaynakları ve uyarı metni yenilendi, "TL, enflasyona bağlı değişken faizli" hesap türü eklendi (1 yıldan uzun vadede %0); HESAPLAMA-KAYNAKLARI otomatik güncellendi
 
+### Ö-20261205-03 · Search Console ilk analizi ve 8 öncelik (ChatGPT, 05.12.2026)
+- Kaynak: ChatGPT · 05.12.2026 (266 gösterim, 12 tıklama, %4,51 TO, ort. konum 31,49)
+- Öneri: Libya bilgi merkezi; CBM/hacimsel/konteyner bütünleştirme; ithalat içeriği; FOB/CFR/CIF örnekleri; yabancılara şirket kuruluşu çok dilli; medya/sinema/kooperatif içerikleri; iç bağlantılar; Metricool localhost ve test trafiği
+- Mevcut durum ve değerlendirme: `_belgeler/GELISTIRME-PLANI-2026-12.md`
+- Claude görüşü: 8 ve 7 hemen uygula; 4 ve 2 değiştirerek (yeni URL/araç açmadan); 3, 5 mevcut URL'lerde uygula; 1 tek yeni URL ile, kapsam daraltılarak; 6 aylık takvimle. Tespit: localhost trafiğinin olası kaynağı her push'ta çalışan erişilebilirlik testi (ölçüm kodunda alan adı kontrolü yok)
+- Karar (Serdar Saraç): ortak inceleme bekliyor
+- Uygulama: —
+
