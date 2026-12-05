@@ -46,6 +46,8 @@ ChatGPT (veya başka kaynak) önerileri burada kayda geçer. Değerlendirmeyi Cl
 - Claude doğrulaması: 10041 (RG 09.07.2025) 2006/10731'in 1. maddesindeki oranları doğrudan değiştirmiştir; 10680 (RG 11.12.2025) geçici 67'nin süresini 31.12.2030'a uzatmıştır. 11444 sayılı Karar (RG 20.06.2026) yalnızca BKK geçici 4. maddesini (devlet tahvili, hazine bonosu, kira sertifikası %0) 31.12.2026'ya uzatır; bazı ikincil kaynaklar bunu TL mevduata da bağlamış, TÜRMOB sirküleri ve karar metni bunu desteklemiyor. Sitedeki "31.12.2026" ifadesi bu karışıklıktan kaynaklanan hataydı. Enflasyona bağlı değişken faizli >1 yıl %0 oranı da doğrulandı. Not: Denetim, oran tarihçesindeki 10154 ve 10706 kararlarını anmıyor; bunlar mevduat oranlarını değil geçici madde sürelerini ilgilendirdiği için araca eklenmedi.
 - Claude görüşü: Uygula (7 notun tamamı)
 - Karar (Serdar Saraç): denetimi uygulamak üzere iletti · 05.12.2026
+- Ek kontrol (ChatGPT, 05.12.2026): 10154 ve 10706 sayılı kararların araca eklenmemesi uygun bulundu; 11444 sayılı Karar (RG 20.06.2026) da incelendi, süre uzatımı standart mevduat hesabının kapsamı dışında. Mevcut kaynak yapısı korunur, araçta ilave değişiklik yok.
+- İleriye not: Devlet tahvili, Hazine bonosu veya kira sertifikası net getiri aracı geliştirilirse 2006/10731 BKK geçici 4. madde ile 10706 ve 11444 sayılı kararlar yeniden değerlendirilecek.
 - Uygulama: mevduat aracı kaynakları ve uyarı metni yenilendi, "TL, enflasyona bağlı değişken faizli" hesap türü eklendi (1 yıldan uzun vadede %0); HESAPLAMA-KAYNAKLARI otomatik güncellendi
 
 ### Ö-20261205-03 · Search Console ilk analizi ve 8 öncelik (ChatGPT, 05.12.2026)
