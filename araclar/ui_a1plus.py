@@ -264,6 +264,9 @@ def harita_blogu(dil):
         url = bag(k)
         if url:
             svg = re.sub(r'(<g class="hs" data-k="%s".*?</g>)' % k, lambda x: '<a class="hs-a" href="%s" aria-label="%s: %s">%s</a>' % (url, adlar[k], m["rehber"], x.group(1)), svg, count=1, flags=re.S)
+    if 'class="hs-a"' in svg:
+        # içinde bağlantı olan SVG "img" olamaz (axe: nested-interactive); grup olarak işaretlenir
+        svg = svg.replace('<svg class="harita" viewBox', '<svg class="harita" role="group" viewBox', 1).replace(' role="img" aria-labelledby', ' aria-labelledby', 1)
     li = "".join(('<li><a href="%s">%s</a></li>' % (bag(k), adlar[k])) if bag(k) else "<li>%s</li>" % adlar[k] for k in PAZAR_SIRA)
     return (f'<figure class="hb hb-hareket"><div class="hb-sv">{svg}</div><figcaption><b>{e(m["hb"])}</b><span class="hb-alt">{e(m["hb_alt"])}</span>'
             f'<ul class="hb-l">{li}</ul><small>{e(m["hb_not"])}</small></figcaption></figure>')
