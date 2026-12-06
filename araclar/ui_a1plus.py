@@ -17,7 +17,7 @@ HARITA_SVG = (KOK / "kaynak/ui/hedef-pazarlar.svg").read_text(encoding="utf-8")
 ANA_SAYFA = {"index.html": "tr", "en/index.html": "en", "ar/index.html": "ar", "fa/index.html": "fa"}
 # Gündem güncellik penceresi (gün): tarih = yazının dateModified (yoksa datePublished) / duyurunun tarihi
 GUNDEM_PENCERE = {"mevzuat": 120, "genel": 365, "duyuru": 30}
-MEVZUAT_KONU = {"Gündem", "Mevzuat", "Vergi", "SGK", "Duyuru"}
+MEVZUAT_KONU = {"Gündem", "Mevzuat", "Vergi", "SGK", "Duyuru", "Ticaret"}
 # Ülke rehberi hazır oldukça eklenir: {ülke kodu: {dil: adres}}; adres sitede yoksa bağlantı verilmez
 REHBER = {"LBY": {"tr": "/yazilar/libyaya-ihracatta-akreditif-ve-tahsilat/"}}
 
@@ -346,13 +346,13 @@ CSS = r"""
 #ust p[style*="border-left"]{border-color:#3DDC97!important;color:#3DDC97!important}
 #ust a{color:#3DDC97!important;text-decoration-color:#3DDC97!important}
 #ust span,#ust div[style*="color"]{color:#AEB5B9!important}
-#ust h1{max-width:760px;font-size:clamp(40px,5vw,72px)!important}
+#ust h1{max-width:700px;font-size:clamp(40px,4.6vw,64px)!important}
 .dl{overflow-x:clip}
 .dl-hero{position:relative;isolation:isolate;border-top:0!important;background:none!important;padding:60px 0 56px!important}
 .dl-hero::before{content:"";position:absolute;top:0;bottom:0;left:-100vmax;right:-100vmax;background:#121517;z-index:-2}
 .dl-hero .dl-ey{color:#3DDC97;border-color:#3DDC97}.dl-hero h1{color:#E6E9E7}.dl-hero .dl-lead,.dl-hero .dl-cta{color:#AEB5B9}.dl-hero .dl-lead a{color:#3DDC97!important}
-.dl-hero > :not(.hg){position:relative;z-index:1;max-width:min(640px,56%)}.dl-hero h1{max-width:min(16ch,56%)}
-.hg{position:absolute;inset-inline-end:max(0px,calc((100% - 1320px)/2));top:50%;transform:translateY(-50%);width:min(600px,48%);height:auto;aspect-ratio:640/420;z-index:0;
+.dl-hero > :not(.hg){position:relative;z-index:1;max-width:min(640px,57%)}.dl-hero h1{max-width:min(16ch,57%)}
+.hg{position:absolute;inset-inline-end:max(0px,calc((100% - 1320px)/2));top:50%;transform:translateY(-50%);width:min(540px,40%);height:auto;aspect-ratio:640/420;z-index:0;
  -webkit-mask-image:radial-gradient(ellipse 72% 72% at 55% 50%,#000 50%,transparent 100%);mask-image:radial-gradient(ellipse 72% 72% at 55% 50%,#000 50%,transparent 100%)}
 .dl-hero .hg{inset-inline-end:-24px;z-index:-1}
 /* iki bağlantı: Hesaplama Merkezi dolu yeşil, İletişim yeşil çerçeveli */
@@ -369,8 +369,8 @@ CSS = r"""
 @keyframes ciz{to{stroke-dashoffset:0}}
 @keyframes isik{0%{opacity:0;stroke-dashoffset:.05}10%{opacity:.9}90%{opacity:.9}100%{opacity:0;stroke-dashoffset:-1}}
 @keyframes zemin{0%{opacity:0;transform:translateX(-260px)}35%{opacity:1}100%{opacity:.55;transform:translateX(40px)}}
-/* mobil: görsel metnin arkasında değil, bağlantıların altında; daha düşük parlaklık (R04/3) */
-@media (max-width:900px){
+/* tablet ve mobil: görsel metnin arkasında değil, bağlantıların altında; daha düşük parlaklık (R04/3) */
+@media (max-width:1100px){
 #ust{display:flex;flex-direction:column}#ust > .hg{order:2}
 .dl-hero{display:flex;flex-direction:column}.dl-hero > :not(.hg){max-width:none}.dl-hero h1{max-width:none}
 .hg{position:static;transform:none;order:9;width:100%;height:150px;aspect-ratio:auto;margin:4px 0 20px;opacity:.55;
@@ -413,7 +413,7 @@ a.hs-a text{fill:#3DDC97;text-decoration:underline}a.hs-a:focus{outline:none}a.h
 @keyframes lgY{from{transform:scaleX(0)}to{transform:none}}@keyframes lgD{from{transform:scaleY(0)}to{transform:none}}
 /* hareketi azalt: yalnız bu katmanın hareketleri kapanır */
 @media (prefers-reduced-motion:reduce){
-.fb-akis{animation:none}.fb-pen{overflow-x:auto;scrollbar-width:none}.fb-seri[aria-hidden]{display:none}.fb-dur,.sg-d{display:none}
+.fb-akis,[dir=rtl] .fb-akis{animation:none!important}.fb-pen{overflow-x:auto;scrollbar-width:none}.fb-seri[aria-hidden]{display:none}.fb-dur,.sg-d{display:none}
 .sg-pen li{transition:none}.ui-cta a,.dl-cta a,.dl-card,.fb + header a,#canli > div > section,#yazilar > div:nth-of-type(2) > *{transition:none}
 .a1-s,.a1p-ana,.a1p-hale{animation:none;stroke-dashoffset:0}.a1-isik{animation:none;opacity:0}.a1p-isik{animation:none;opacity:.55;transform:translateX(40px)}
 .hb-hareket .hy{transition:none;stroke-dashoffset:0}.hs-n{animation:none!important}.lg-ilk header svg rect{animation:none!important}
