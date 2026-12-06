@@ -22,28 +22,28 @@ MEVZUAT_KONU = {"Gündem", "Mevzuat", "Vergi", "SGK", "Duyuru", "Ticaret"}
 REHBER = {"LBY": {"tr": "/yazilar/libyaya-ihracatta-akreditif-ve-tahsilat/"}}
 
 M = {
-    "tr": {"et": "TCMB döviz alış", "kiyas": "önceki iş günü", "dur": "Kur bandını durdur", "bas": "Kur bandını oynat", "yuk": "yükseliş", "dus": "düşüş",
+    "tr": {"menu": "Menü", "et_k": "TCMB", "et": "TCMB döviz alış", "kiyas": "önceki iş günü", "dur": "Kur bandını durdur", "bas": "Kur bandını oynat", "yuk": "yükseliş", "dus": "düşüş",
            "sabit": "değişmedi", "bolge": "TCMB döviz kurları ve pariteler", "eski": "güncel değil", "gundem": "SNS Gündem",
            "gbolge": "SNS Gündem: son yazılar ve mevzuat duyuruları", "tum": "Tümü", "tum_url": "/yazilar/", "onc": "Önceki başlık", "son": "Sonraki başlık",
            "gdur": "Başlıkları durdur", "gbas": "Başlıkları oynat", "hesap": "Hesaplama Merkezi", "hesap_dil": "",
            "hb": "Hedef pazarlar", "hb_alt": "Türkiye merkezli dış ticaret danışmanlığı",
            "hb_not": "Harita, büronun dış ticaret danışmanlığında odaklandığı pazarları gösterir; ofis, şube veya temsilcilik anlamı taşımaz. İşlemler İstanbul'daki bürodan yürütülür. Ülke rehberi hazırlanan pazarlar bağlantılıdır.",
            "harita_b": "Türkiye merkezli hedef pazarlar", "rehber": "rehber"},
-    "en": {"et": "CBRT buying rates", "kiyas": "previous business day", "dur": "Pause rates ticker", "bas": "Play rates ticker", "yuk": "up", "dus": "down",
+    "en": {"menu": "Menu", "et_k": "CBRT", "et": "CBRT buying rates", "kiyas": "previous business day", "dur": "Pause rates ticker", "bas": "Play rates ticker", "yuk": "up", "dus": "down",
            "sabit": "unchanged", "bolge": "CBRT exchange rates and cross rates", "eski": "not current", "gundem": "SNS Updates",
            "gbolge": "SNS Updates: latest articles", "tum": "All", "tum_url": "/en/", "onc": "Previous headline", "son": "Next headline",
            "gdur": "Pause headlines", "gbas": "Play headlines", "hesap": "Calculation Centre", "hesap_dil": " (Turkish)",
            "hb": "Target markets", "hb_alt": "Türkiye-centred foreign-trade advisory",
            "hb_not": "The map shows the markets on which the office's foreign-trade advisory focuses; it does not indicate offices, branches or representation. Work is carried out from the office in Istanbul.",
            "harita_b": "Target markets centred on Türkiye", "rehber": "guide"},
-    "ar": {"et": "المركزي التركي · شراء", "kiyas": "يوم العمل السابق", "dur": "إيقاف شريط الأسعار", "bas": "تشغيل شريط الأسعار", "yuk": "ارتفاع", "dus": "انخفاض",
+    "ar": {"menu": "القائمة", "et_k": "المركزي التركي", "et": "المركزي التركي · شراء", "kiyas": "يوم العمل السابق", "dur": "إيقاف شريط الأسعار", "bas": "تشغيل شريط الأسعار", "yuk": "ارتفاع", "dus": "انخفاض",
            "sabit": "دون تغيير", "bolge": "أسعار صرف البنك المركزي التركي", "eski": "غير محدّث", "gundem": "مستجدات SNS",
            "gbolge": "مستجدات SNS: أحدث المقالات", "tum": "الكل", "tum_url": "/ar/", "onc": "العنوان السابق", "son": "العنوان التالي",
            "gdur": "إيقاف العناوين", "gbas": "تشغيل العناوين", "hesap": "مركز الحسابات", "hesap_dil": " (بالتركية)",
            "hb": "الأسواق المستهدفة", "hb_alt": "استشارات التجارة الخارجية انطلاقاً من تركيا",
            "hb_not": "تعرض الخريطة الأسواق التي تركّز عليها استشارات المكتب في التجارة الخارجية، ولا تشير إلى مكاتب أو فروع أو تمثيل. تُنفَّذ الأعمال من المكتب في إسطنبول.",
            "harita_b": "الأسواق المستهدفة انطلاقاً من تركيا", "rehber": "دليل"},
-    "fa": {"et": "بانک مرکزی ترکیه · خرید", "kiyas": "روز کاری قبل", "dur": "توقف نوار نرخ‌ها", "bas": "پخش نوار نرخ‌ها", "yuk": "افزایش", "dus": "کاهش",
+    "fa": {"menu": "منو", "et_k": "بانک مرکزی ترکیه", "et": "بانک مرکزی ترکیه · خرید", "kiyas": "روز کاری قبل", "dur": "توقف نوار نرخ‌ها", "bas": "پخش نوار نرخ‌ها", "yuk": "افزایش", "dus": "کاهش",
            "sabit": "بدون تغییر", "bolge": "نرخ‌های ارز بانک مرکزی ترکیه", "eski": "به‌روز نیست", "gundem": "تازه‌های SNS",
            "gbolge": "تازه‌های SNS: جدیدترین مقاله‌ها", "tum": "همه", "tum_url": "/fa/", "onc": "عنوان قبلی", "son": "عنوان بعدی",
            "gdur": "توقف عنوان‌ها", "gbas": "پخش عنوان‌ها", "hesap": "مرکز محاسبات", "hesap_dil": " (به ترکی)",
@@ -126,7 +126,7 @@ def kur_bandi(KUR, dil):
     sv = lambda a: e(m[a])
     return (f'<div class="fb fb-hareket" role="region" aria-label="{sv("bolge")}" data-dil="{dil}" data-tarih="{e(KUR.get("tarih", ""))}"'
             f' data-kiyas="{sv("kiyas")}" data-yuk="{sv("yuk")}" data-dus="{sv("dus")}" data-sabit="{sv("sabit")}" data-eski="{sv("eski")}"><div class="fb-ic">'
-            f'<span class="fb-et">{sv("et")} <time>· {e(KUR.get("tarih", ""))}</time></span>'
+            f'<span class="fb-et">{sv("et_k")}<span class="fb-et-u">{e(m["et"][len(m["et_k"]):])}</span> <time>· {e(KUR.get("tarih", ""))}</time></span>'
             f'<div class="fb-pen" tabindex="0"><div class="fb-akis"><ul class="fb-seri">{seri}</ul><ul class="fb-seri" aria-hidden="true">{seri}</ul></div></div>'
             f'<button class="fb-dur" type="button" aria-pressed="false" data-dur="{sv("dur")}" data-bas="{sv("bas")}" aria-label="{sv("dur")}">'
             '<svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-dur" d="M5 3h2v10H5zM9 3h2v10H9z"/><path class="i-bas" d="M5 3l8 5-8 5z"/></svg></button>'
@@ -279,10 +279,10 @@ CSS = r"""
 .fb{background:#1C2023;color:#BFC5C8;font:500 13.5px/1 Manrope,system-ui,sans-serif;border-bottom:1px solid #2C3236}
 .fb-ic{max-width:1248px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:16px;height:36px}
 .fb-et{color:#3DDC97;font-weight:600;white-space:nowrap;flex:none;letter-spacing:.02em}.fb-et time{color:#959CA1;font-weight:500}.fb-et.eski time{color:#FFB4A9}
-.fb-pen{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);border-radius:4px}
+.fb-pen{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent);border-radius:4px;border-inline-start:1px solid #3B4246}
 .fb-pen:focus-visible{outline:2px solid #3DDC97;outline-offset:4px}
 .fb-akis{display:flex;width:max-content;animation:fbAk 80s linear infinite}
-.fb-seri{display:flex;gap:30px;padding:0 15px 0 45px;margin:0;list-style:none}[dir=rtl] .fb-seri{padding:0 45px 0 15px}
+.fb-seri{display:flex;gap:30px;padding:0 15px 0 30px;margin:0;list-style:none}[dir=rtl] .fb-seri{padding:0 30px 0 15px}.fb-seri li{line-height:1.2}
 .fb-seri li{white-space:nowrap;font-variant-numeric:tabular-nums;direction:ltr}
 .fb-seri b{color:#FFFFFF;font-weight:600;margin-inline-start:7px}
 .fb-d{font-size:12px;margin-inline-start:7px;font-weight:600}.fb-d.y{color:#3DDC97}.fb-d.a{color:#FF8A80}.fb-d.s{color:#959CA1}
@@ -294,7 +294,7 @@ CSS = r"""
 .fb:hover .fb-akis,.fb .fb-pen:focus-within .fb-akis,.fb .fb-pen:focus .fb-akis,.fb.durdu .fb-akis{animation-play-state:paused}
 @keyframes fbAk{to{transform:translateX(-50%)}}[dir=rtl] .fb-akis{animation-name:fbAkR}@keyframes fbAkR{to{transform:translateX(50%)}}
 @media (max-width:900px){.fb-not{display:none}}
-@media (max-width:600px){.fb-ic{padding:0 12px;gap:10px;height:38px}.fb-et{font-size:12px}.fb-et time{display:none}}
+@media (max-width:600px){.fb-ic{padding:0 12px;gap:10px;height:38px}.fb-et{font-size:12px}.fb-et time,.fb-et-u{display:none}.fb-seri{gap:24px}}
 /* SNS Gündem bandı */
 .sg{background:#FFFFFF;border-top:1px solid #E1E4DE;border-bottom:1px solid #E1E4DE;font:500 14px/1.3 Manrope,system-ui,sans-serif}
 .sg-ic{max-width:1248px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:14px;min-height:40px}
@@ -330,6 +330,24 @@ CSS = r"""
 .fb + header:not(.dl-ust) > a{grid-column:1;grid-row:1;gap:12px!important}.fb + header .menu-btn{grid-column:2;grid-row:1;padding:10px 12px;min-height:44px}
 .fb + header .rh-bant{grid-column:1/-1;grid-row:2;border:0!important;padding:0!important;font-size:13px}
 .fb + header:not(.dl-ust) > a > span > span:first-child{white-space:nowrap;font-size:20px!important}.fb + header nav[aria-label="Ana menü"]{grid-column:1/-1}}
+/* ortak mobil menü (dört dil): logo + MENÜ düğmesi; bağlantılar ve dil seçimi açılır panelde */
+.fb + header .menu-btn,.dl-mbtn{color:#157A4F;border:1px solid #1FA86D}
+.dl-mbtn{display:none;align-items:center;gap:10px;background:none;font:600 13px/1 Manrope,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:10px 12px;min-height:44px;cursor:pointer}
+.dl-mbtn svg{width:18px;height:18px}[dir=rtl] .dl-mbtn{letter-spacing:0;text-transform:none;font:600 15px/1 'Noto Naskh Arabic',Manrope,sans-serif}
+@media (max-width:900px){
+.dl-ust{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:10px 12px!important;align-items:center}
+.dl-mbtn{display:inline-flex}.dl-menu{display:none!important;grid-column:1/-1}
+.dl-ust.acik .dl-menu{display:flex!important;flex-direction:column;align-items:flex-start;gap:4px;border-top:1px solid #E1E4DE;padding-top:12px}
+.dl-ust.acik .dl-menu > a:not(.dl-ilet){padding:10px 0;font-size:15px}.dl-ust.acik .dl-dil{padding:8px 0}.dl-ust.acik .dl-ilet{margin-top:6px;padding:12px 22px!important}
+.fb + header:not(.dl-ust) > a > span > span:last-child{font-size:11px!important;letter-spacing:.1em!important}
+.dl-logo{gap:12px!important}.dl-logo b{font-size:20px!important;white-space:nowrap}.dl-logo small{font-size:11px!important;letter-spacing:.12em!important}}
+/* EN/AR/FA mobil giriş alanı: daha sıkı tipografi; metin aynen korunur, Hesaplama Merkezi daha yukarıda */
+@media (max-width:600px){
+.dl-hero{padding:28px 0 18px!important}
+.dl-hero .dl-ey{font-size:11.5px!important;letter-spacing:.16em!important}[dir=rtl] .dl-hero .dl-ey{font-size:13.5px!important;letter-spacing:0!important}
+.dl-hero h1{margin-top:14px!important;font-size:clamp(30px,8.4vw,36px)!important;line-height:1.1!important}[dir=rtl] .dl-hero h1{line-height:1.35!important}
+.dl-hero .dl-lead{margin-top:14px!important;font-size:16px!important;line-height:1.6!important}[dir=rtl] .dl-hero .dl-lead{line-height:1.75!important}
+.dl-hero .dl-cta{margin-top:18px!important}}
 /* zarif geçişler */
 .fb + header nav[aria-label="Ana menü"] > a,.mm-btn,.dl-menu a{position:relative}
 .fb + header nav[aria-label="Ana menü"] > a::after,.mm-btn::after,.dl-menu a:not(.dl-ilet)::after{content:"";position:absolute;inset-inline:0;bottom:-6px;height:2px;background:#1FA86D;transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
@@ -427,6 +445,7 @@ a.hs-a text{fill:#3DDC97;text-decoration:underline}a.hs-a:focus{outline:none}a.h
 JS = r"""<script>
 (function(){
  function dug(b,d){b.setAttribute('aria-pressed',d?'true':'false');b.setAttribute('aria-label',d?b.dataset.bas:b.dataset.dur)}
+ var mb=document.querySelector('.dl-mbtn');if(mb){var mh=mb.closest('header');mb.addEventListener('click',function(){var a=!mh.classList.contains('acik');mh.classList.toggle('acik',a);mb.setAttribute('aria-expanded',a?'true':'false')});document.addEventListener('keydown',function(x){if(x.key==='Escape'&&mh.classList.contains('acik')){mh.classList.remove('acik');mb.setAttribute('aria-expanded','false');mb.focus()}})}
  var bugun=new Date(),iso=bugun.getFullYear()+'-'+('0'+(bugun.getMonth()+1)).slice(-2)+'-'+('0'+bugun.getDate()).slice(-2);
  var fb=document.querySelector('.fb');
  if(fb){var fd=fb.querySelector('.fb-dur');if(fd)fd.addEventListener('click',function(){var d=!fb.classList.contains('durdu');fb.classList.toggle('durdu',d);dug(fd,d)});
@@ -486,6 +505,8 @@ def uygula(t, yol, KUR):
             t = t[:i] + bant + t[j:]
     elif bant:
         t = t.replace('<header class="dl-ust">', bant + '\n<header class="dl-ust">', 1)
+    if dl_sayfa and 'class="dl-mbtn"' not in t:
+        t = t.replace('<nav class="dl-menu"', '<button class="dl-mbtn" type="button" aria-expanded="false" aria-controls="dl-menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>%s</button>\n<nav id="dl-menu" class="dl-menu"' % e(M[dil]["menu"]), 1)
     k = t.find("</header>")
     if k > 0:
         t = t[:k + 9] + gundem_bandi(dil) + t[k + 9:]
