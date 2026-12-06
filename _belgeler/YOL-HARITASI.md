@@ -36,6 +36,8 @@ Her araç: formül + mevzuat kaynağı + örnek veri + masaüstü/telefon testi 
 - **Paket 5 · Dış ticaret** ⏳: İhracat satış fiyatı ve kârlılık analizi · İhracat KDV iadesi tahmini · Akreditif maliyeti · İhracat finansmanı (reeskont kredisi / ticari kredi) · Demuraj ve detention
 - Listede olup sitede zaten bulunanlar: nakit akış, şirket değerleme, finansal oran, şahıs/limited, kâr dağıtımı, kira, değer artış, amortisman (azalan bakiyeler dahil), vergi borcu taksitlendirme, yıllık izin (kullanılmayan izin ücreti dahil), işsizlik maaşı, huzur hakkı, şirketten para çekme (huzur hakkı–temettü), ithalat maliyeti, yurt dışı ödeme stopajı ve gross-up, hava kargo desi (packing list), proje kârlılığı, ÇVÖA, finansal sağlık, şirketim ne kadar eder, araç al/kirala, iş kurma maliyeti, gerçek vergi yükü.
 
+- **SNS Döviz Merkezi** 🔭 (gelecek; şu aşamada geliştirilmeyecek · SNS-UI-001-R05, 06.12.2026): tarihsel TCMB kurları · döviz hesaplayıcı · kur grafikleri · uluslararası pariteler · tarihe göre kur sorgulama · hedef ülkelerin resmî döviz verileri (LYD: Libya Merkez Bankası, IQD: Irak Merkez Bankası PDF bülteni, EGP: Mısır Merkez Bankası). İlkeler: TCMB dışı kurlar TCMB etiketiyle gösterilmez; Libya resmî kuru ile paralel piyasa kuru karıştırılmaz; her değer kaynak ve yayın tarihiyle; hesaplanmış çapraz kurlar açıkça "hesaplanmış" diye işaretlenir. Altyapı: `kurlar.json` önceki bülten alanı (`ozellik/ui-001-a1plus` dalında).
+
 ## 3. Girdi veya onay bekleyen 🕓
 - 🕓 Profesyonel portre fotoğrafı; plaket ve belgelerin net fotoğrafları (Hakkımızda "Belgeler").
 - 🕓 Aylık bülten zamanlanmış görevinin metninde adres (49/1 İç Kapı No: 2) ve e-posta düzeltmesi; onaydan sonra bültenin siteye eklenmesi adımı.
