@@ -1,6 +1,13 @@
 {
  "turmob": [
   {
+   "tarih": "08.12.2026",
+   "no": "135",
+   "konu": "Vergi",
+   "baslik": "2027 Yılında İşletme Hesabı Esası ve Bilanço Esasına Göre Defter Tutma ve Sınıf Değiştirme Hadleri",
+   "url": "https://www.turmob.org.tr/sirkuler/detailPdf/d375fa8a-ac8b-4847-aacc-d12a616f94a4/2027-yilinda-isletme-hesabi-esasi-ve-bilanco-esasina-gore--defter-tutma-ve-sinif-degistirme-hadleri"
+  },
+  {
    "tarih": "04.12.2026",
    "no": "134",
    "konu": "Vergi",
@@ -55,13 +62,6 @@
    "konu": "Vergi",
    "baslik": "2026 Yılı Yeniden Değerleme Oranı %27,83 Olarak Belirlendi",
    "url": "https://www.turmob.org.tr/sirkuler/detailPdf/38728aef-09b9-4f23-b4ae-32016c316bb8/2026-yili-yeniden-degerleme-orani--27-83-olarak-belirlendi"
-  },
-  {
-   "tarih": "24.11.2026",
-   "no": "125",
-   "konu": "Sosyal Güvenlik",
-   "baslik": "Denetim Elemanlarının Tutanak Tarihine Göre SGK İdari Para Cezaları Farklı Hesaplanmaktadır",
-   "url": "https://www.turmob.org.tr/sirkuler/detailPdf/1f87e684-d9f7-4a28-be43-de54df7a740f/denetim-elemanlarinin-tutanak-tarihine-gore-sgk-idari-para-cezalari-farkli-hesaplanmaktadir"
   }
  ],
  "ismmmo": [
@@ -72,5 +72,5 @@
    "url": "https://www.ismmmo.org.tr/dosya/6318/Kurumsal-Dosya/13112026-e-imzali-faaliyet-belgesi.pdf"
   }
  ],
- "guncelleme": "04.12.2026 19:06"
+ "guncelleme": "10.12.2026 09:51"
 }
