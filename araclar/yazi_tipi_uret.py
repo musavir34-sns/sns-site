@@ -1,8 +1,12 @@
 """SNS-UI-008 · Yazı tiplerinin yerel barındırılması (SNS-MASTER-R06, 11.12.2026).
 
 Google Fonts'un sitede kullandığı istekle (Fraunces opsz 9..144 wght 300..500, Manrope 400..700,
-JetBrains Mono 500, Noto Naskh Arabic 400..600, display=swap) aynı yazı tiplerini, aynı eksen
-aralıkları ve aynı alt küme (unicode-range) sınırlarıyla WOFF2 olarak üretir.
+JetBrains Mono 500, Noto Naskh Arabic 400..600, display=swap) aynı yazı tiplerini WOFF2 olarak üretir.
+Çizim Google'daki dosyalarla piksel düzeyinde aynıdır (11.12.2026, Windows Chrome, tuval karşılaştırması %0,00 fark):
+- Fraunces: Google SOFT=0 ve WONK=0 sabitliyor (WONK'un dosyadaki varsayılanı 1'dir; bırakılırsa bazı harfler
+  eğik biçimde çizilir); kalınlık ve optik boyut aralıkları daraltılmaz.
+- Manrope: kalınlık aralığı daraltılmaz (400–700'e daraltmak 600'de %2 piksel farkı yaratıyordu).
+- JetBrains Mono 500'e sabitlenir, Noto Naskh Arabic 400–600 (ikisinde de fark %0,00).
 
 Kaynak: github.com/google/fonts (ofl/fraunces, ofl/manrope, ofl/jetbrainsmono, ofl/notonaskharabic).
 Lisans: dördü de SIL Open Font License 1.1; OFL.txt dosyaları yazi-tipleri/<aile>/ altında korunur.
@@ -38,9 +42,9 @@ ARABIC = "U+0600-06FF, U+200C-200E, U+2010-2011, U+204F, U+2E41"
 AILELER = [
     # (css adı, dosya öneki, kaynak dizin, kaynak dosya, eksen sınırları, ağırlık aralığı css, alt kümeler)
     ("Fraunces", "fraunces", "fraunces", "Fraunces[SOFT,WONK,opsz,wght].ttf",
-     {"opsz": (9, 144), "wght": (300, 500), "SOFT": None, "WONK": None}, "300 500", [("latin-ext", LATIN_EXT), ("latin", LATIN)]),
+     {"SOFT": 0, "WONK": 0}, "300 500", [("latin-ext", LATIN_EXT), ("latin", LATIN)]),
     ("Manrope", "manrope", "manrope", "Manrope[wght].ttf",
-     {"wght": (400, 700)}, "400 700", [("latin-ext", LATIN_EXT), ("latin", LATIN)]),
+     {}, "400 700", [("latin-ext", LATIN_EXT), ("latin", LATIN)]),
     ("JetBrains Mono", "jetbrains-mono", "jetbrainsmono", "JetBrainsMono[wght].ttf",
      {"wght": 500}, "500", [("latin-ext", LATIN_EXT), ("latin", LATIN)]),
     ("Noto Naskh Arabic", "noto-naskh-arabic", "notonaskharabic", "NotoNaskhArabic[wght].ttf",
