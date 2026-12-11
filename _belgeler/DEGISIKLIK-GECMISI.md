@@ -5,6 +5,12 @@
 
 Kayıt biçimi: `## YYYY-AA-GG` başlığı altında her değişiklik bir satır; mevzuata dayanan değişikliklerde dayanak (RG tarihi, tebliğ) yazılır.
 
+## 2026-12-11
+
+- A1 Plus kurumsal tasarım yayına alındı (SNS-UI-001, SNS-MASTER-R04; Serdar Bey onayı): dört dilde akan TCMB kur bandı ve önceki iş günü değişimi, SNS Gündem bandı, ana sayfa giriş görseli, iki bağlantılı giriş alanı (Hesaplama Merkezi / İletişim), 9 pazarlı hedef pazar haritası, ortak mobil menü; logo ve renkler değişmedi (c264205, f4345dc)
+- Kur botu yeni TCMB bülteninde sayfaları da yeniden üretir; yalnız kur/gündem bandı değişebilir, makale ve sitemap tarihleri korunur (dd7cb63)
+- Hesaplama Merkezi: araçlar arası aktarımlarda (FOB/CIF → ithalat, ithalat → kâr marjı, packing list → taşıma) tutarlar artık adres satırına yazılmıyor; formüller değişmedi (SNS-D007-28, 32540c8)
+
 ## 2026-12-06
 
 - Libya yazısı revize edildi ve yayımlandı (SNS-D002 R02–R04; ChatGPT denetimi, Serdar Bey onayı): Karar 555/2026 (02.11.2026, paralel piyasa dövizi ile ithalata 31.03.2027'ye kadar geçici izin) eklendi, "erteleme ya da değişiklik açıklanmadı" ifadesi kaldırıldı; 449/2026 uygulama tarihi 30.09.2026, bireysel faaliyet istisnası ve geçiş hükmü; PTS (465/2026) üç ölçüt (1 milyon, 750.000, 100.000 USD) Trablus Ticaret Müşavirliği kaynağıyla; CoI ifadesi yumuşatıldı, CoC ürün bazında teyit; UCP 600 md. 14/b–14/c ve 16; 180 gün genel kural; %35'in 31.01.2027'ye kadar İBKB/DAB tarihine bağlı uygulanması; muhasebe örneğinde komisyon ayrı kayıt (Tebliğ 2018-32/48 md. 7/1, Genelge md. 21/2); VUK 280 / 590 sıra no.lu Tebliğ; içindekiler, doğrulama düzeyli mevzuat ve kaynak tablosu, 7 soruluk SSS (FAQPage). URL ve canonical korundu

@@ -18,7 +18,7 @@ Son güncelleme: 05.12.2026. Sayfa bazında ayrıntı ve otomatik kontroller: [S
 | Kaynak gösterimi | Araçlarda mevzuat kaynakları ve formüller; döküm: HESAPLAMA-KAYNAKLARI.md |
 | Paylaşım | Open Graph / sosyal kartlar, sayfa bazında görsel |
 | Teknik | Statik HTML, hızlı yükleme, mobil uyum, erişilebilirlik testi (axe) her gönderimde, PWA |
-| Ölçüm | Cloudflare Web Analytics ve Metricool (çerezsiz); büro cihazları `?sayma=1` ile hariç |
+| Ölçüm | Cloudflare Web Analytics ve Metricool (çerezsiz); büro cihazları `?sayma=1` ile hariç; ölçüm kodu yalnız snsdanismanlik.com.tr'de ve otomasyon dışı tarayıcıda çalışır (05.12.2026). **Analitik başlangıç dönemi 07.12.2026**; öncesi silinmez, karşılaştırmada kullanılmaz |
 
 ## Bilinen eksikler (yol haritasında)
 - Uzun meta açıklamalar: çok sayıda sayfada açıklama 165 karakteri aşıyor; arama sonucunda kesilebilir (liste: SITE-ENVANTERI.md).

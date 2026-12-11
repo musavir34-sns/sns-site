@@ -1,0 +1,190 @@
+{
+ "_aciklama": "SNS ülke rehberi veri şablonu. Mimari: _belgeler/ULKE-REHBERI-MIMARISI.md. durum: taslak | denetimde | onayli | yayinda. Yalnız onayli/yayinda bölümler basılır.",
+ "kod": "",
+ "ad": {
+  "tr": "",
+  "en": "",
+  "ar": "",
+  "fa": ""
+ },
+ "adres": {
+  "tr": "",
+  "en": "",
+  "ar": ""
+ },
+ "para_birimi": "",
+ "merkez_bankasi": {
+  "ad": "",
+  "adres": ""
+ },
+ "kur": {
+  "resmi_kaynak": "",
+  "resmi_kur_turu": "",
+  "paralel_piyasa": "",
+  "not": "Resmî kur ile paralel piyasa kuru ayrı tutulur; hiçbiri TCMB verisi olarak gösterilmez."
+ },
+ "bolumler": {
+  "kisaca": {
+   "durum": "taslak",
+   "metin": {
+    "tr": "",
+    "en": "",
+    "ar": ""
+   },
+   "kaynaklar": [],
+   "son_dogrulama": ""
+  },
+  "ticaret_iliskisi": {
+   "durum": "taslak",
+   "metin": {
+    "tr": "",
+    "en": "",
+    "ar": ""
+   },
+   "kaynaklar": [],
+   "son_dogrulama": ""
+  },
+  "odeme_tahsilat": {
+   "durum": "taslak",
+   "metin": {
+    "tr": "",
+    "en": "",
+    "ar": ""
+   },
+   "kaynaklar": [],
+   "son_dogrulama": ""
+  },
+  "doviz_kur": {
+   "durum": "taslak",
+   "metin": {
+    "tr": "",
+    "en": "",
+    "ar": ""
+   },
+   "kaynaklar": [],
+   "son_dogrulama": ""
+  },
+  "ithalat_rejimi": {
+   "durum": "taslak",
+   "metin": {
+    "tr": "",
+    "en": "",
+    "ar": ""
+   },
+   "kaynaklar": [],
+   "son_dogrulama": ""
+  },
+  "turkiye_tarafi": {
+   "durum": "taslak",
+   "metin": {
+    "tr": "",
+    "en": "",
+    "ar": ""
+   },
+   "kaynaklar": [],
+   "son_dogrulama": ""
+  },
+  "vergi_anlasmalari": {
+   "durum": "taslak",
+   "metin": {
+    "tr": "",
+    "en": "",
+    "ar": ""
+   },
+   "kaynaklar": [],
+   "son_dogrulama": ""
+  },
+  "muhasebe_kayitlari": {
+   "durum": "taslak",
+   "metin": {
+    "tr": "",
+    "en": "",
+    "ar": ""
+   },
+   "kaynaklar": [],
+   "son_dogrulama": ""
+  },
+  "guncel_kararlar": {
+   "durum": "taslak",
+   "metin": {
+    "tr": "",
+    "en": "",
+    "ar": ""
+   },
+   "kaynaklar": [],
+   "son_dogrulama": ""
+  },
+  "kontrol_listesi": {
+   "durum": "taslak",
+   "metin": {
+    "tr": "",
+    "en": "",
+    "ar": ""
+   },
+   "kaynaklar": [],
+   "son_dogrulama": ""
+  },
+  "sss": {
+   "durum": "taslak",
+   "metin": {
+    "tr": "",
+    "en": "",
+    "ar": ""
+   },
+   "kaynaklar": [],
+   "son_dogrulama": ""
+  },
+  "kaynaklar": {
+   "durum": "taslak",
+   "metin": {
+    "tr": "",
+    "en": "",
+    "ar": ""
+   },
+   "kaynaklar": [],
+   "son_dogrulama": ""
+  },
+  "ilgili": {
+   "durum": "taslak",
+   "metin": {
+    "tr": "",
+    "en": "",
+    "ar": ""
+   },
+   "kaynaklar": [],
+   "son_dogrulama": ""
+  }
+ },
+ "kararlar": [
+  {
+   "no": "",
+   "kurum": "",
+   "tarih": "",
+   "yururluk": "",
+   "bitis": "",
+   "konu": {
+    "tr": "",
+    "en": "",
+    "ar": ""
+   },
+   "durum": "teyitsiz",
+   "kaynak": "",
+   "dogrulama": "teyitsiz",
+   "denetim": ""
+  }
+ ],
+ "kaynaklar": [
+  {
+   "kimlik": "",
+   "baslik": "",
+   "kurum": "",
+   "adres": "",
+   "tur": "birincil",
+   "dil": "",
+   "erisim_tarihi": ""
+  }
+ ],
+ "sss": [],
+ "ilgili": [],
+ "guncelleme": ""
+}

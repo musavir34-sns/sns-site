@@ -1,0 +1,168 @@
+{
+ "_aciklama": "Libya ülke rehberi iskeleti (SNS-MASTER-R04, 11.12.2026). İçerik ChatGPT kaynak denetiminden sonra girer; şu an yayımlanmaz.",
+ "kod": "LBY",
+ "ad": {
+  "tr": "Libya",
+  "en": "Libya",
+  "ar": "ليبيا",
+  "fa": "لیبی"
+ },
+ "adres": {
+  "tr": "/uluslararasi-ticaret/libya/",
+  "en": "/en/international/libya/",
+  "ar": "/ar/international/libya/"
+ },
+ "para_birimi": "LYD",
+ "merkez_bankasi": {
+  "ad": "Central Bank of Libya (مصرف ليبيا المركزي)",
+  "adres": "https://cbl.gov.ly"
+ },
+ "kur": {
+  "resmi_kaynak": "https://cbl.gov.ly",
+  "resmi_kur_turu": "",
+  "paralel_piyasa": "var (ayrı başlıkla, resmî açıklamaya dayanarak)",
+  "not": "Resmî kur ile paralel piyasa kuru ayrı tutulur; hiçbiri TCMB verisi olarak gösterilmez."
+ },
+ "bolumler": {
+  "kisaca": {
+   "durum": "taslak",
+   "metin": {
+    "tr": "",
+    "en": "",
+    "ar": ""
+   },
+   "kaynaklar": [],
+   "son_dogrulama": ""
+  },
+  "ticaret_iliskisi": {
+   "durum": "taslak",
+   "metin": {
+    "tr": "",
+    "en": "",
+    "ar": ""
+   },
+   "kaynaklar": [],
+   "son_dogrulama": ""
+  },
+  "odeme_tahsilat": {
+   "durum": "taslak",
+   "metin": {
+    "tr": "",
+    "en": "",
+    "ar": ""
+   },
+   "kaynaklar": [],
+   "son_dogrulama": ""
+  },
+  "doviz_kur": {
+   "durum": "taslak",
+   "metin": {
+    "tr": "",
+    "en": "",
+    "ar": ""
+   },
+   "kaynaklar": [],
+   "son_dogrulama": ""
+  },
+  "ithalat_rejimi": {
+   "durum": "taslak",
+   "metin": {
+    "tr": "",
+    "en": "",
+    "ar": ""
+   },
+   "kaynaklar": [],
+   "son_dogrulama": ""
+  },
+  "turkiye_tarafi": {
+   "durum": "taslak",
+   "metin": {
+    "tr": "",
+    "en": "",
+    "ar": ""
+   },
+   "kaynaklar": [],
+   "son_dogrulama": ""
+  },
+  "vergi_anlasmalari": {
+   "durum": "taslak",
+   "metin": {
+    "tr": "",
+    "en": "",
+    "ar": ""
+   },
+   "kaynaklar": [],
+   "son_dogrulama": ""
+  },
+  "muhasebe_kayitlari": {
+   "durum": "taslak",
+   "metin": {
+    "tr": "",
+    "en": "",
+    "ar": ""
+   },
+   "kaynaklar": [],
+   "son_dogrulama": ""
+  },
+  "guncel_kararlar": {
+   "durum": "taslak",
+   "metin": {
+    "tr": "",
+    "en": "",
+    "ar": ""
+   },
+   "kaynaklar": [],
+   "son_dogrulama": ""
+  },
+  "kontrol_listesi": {
+   "durum": "taslak",
+   "metin": {
+    "tr": "",
+    "en": "",
+    "ar": ""
+   },
+   "kaynaklar": [],
+   "son_dogrulama": ""
+  },
+  "sss": {
+   "durum": "taslak",
+   "metin": {
+    "tr": "",
+    "en": "",
+    "ar": ""
+   },
+   "kaynaklar": [],
+   "son_dogrulama": ""
+  },
+  "kaynaklar": {
+   "durum": "taslak",
+   "metin": {
+    "tr": "",
+    "en": "",
+    "ar": ""
+   },
+   "kaynaklar": [],
+   "son_dogrulama": ""
+  },
+  "ilgili": {
+   "durum": "taslak",
+   "metin": {
+    "tr": "",
+    "en": "",
+    "ar": ""
+   },
+   "kaynaklar": [],
+   "son_dogrulama": ""
+  }
+ },
+ "kararlar": [],
+ "kaynaklar": [],
+ "sss": [],
+ "ilgili": [
+  "/yazilar/libyaya-ihracatta-akreditif-ve-tahsilat/",
+  "/hesaplama-merkezi/ihracat-belgeleri/",
+  "/hesaplama-merkezi/incoterms/"
+ ],
+ "guncelleme": "",
+ "_denetim_bekleyen": "_belgeler/LIBYA-ACIK-MADDELER-2026-12-06.md: TCMB İhracat Genelgesi md. 8 (30.07.2026 sürümü), PTS kayıt rehberi 23.11.2026, gözetim kuruluşu CoI duyurusu 31.08.2026; ChatGPT birincil kaynak listesi"
+}

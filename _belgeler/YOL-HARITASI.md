@@ -1,6 +1,6 @@
 # Yol haritası
 
-Son güncelleme: 05.12.2026. Durum işaretleri: ✅ tamamlandı · 🔄 sürüyor · ⏳ sırada · 🕓 girdi/onay bekliyor · ⏸ ertelendi · ✖ önerilmiyor
+Son güncelleme: 11.12.2026. Durum işaretleri: ✅ tamamlandı · 🔄 sürüyor · ⏳ sırada · 🕓 girdi/onay bekliyor · ⏸ ertelendi · ✖ önerilmiyor
 
 ## 1. Temel altyapı ✅
 - ✅ Statik site, GitHub Pages, ayrı adresli bölüm sayfaları, site haritası (`lastmod`), robots.txt (arama ve yapay zekâ botlarına açık), llms.txt
@@ -18,6 +18,7 @@ Son güncelleme: 05.12.2026. Durum işaretleri: ✅ tamamlandı · 🔄 sürüyo
 4. ⏳ **Yazı ↔ araç çapraz bağlantıları**: her yazıda ilgili araç, her araçta ilgili yazı.
 5. ⏳ **Ülke sayfaları**: önce Libya, sonra Katar ve Irak (TR/EN/AR); yalnızca gerçek deneyime dayalı; yerel mevzuat bölümleri "yerel meslek mensubuyla teyit" uyarılı.
    - ✅ 06.12.2026: Libya yazısı (TR) SNS-D002 R02–R04 revizyonuyla yayımlandı (`/yazilar/libyaya-ihracatta-akreditif-ve-tahsilat/`). Sırada: Search Console URL denetimi (Serdar Bey), LinkedIn duyurusu (onaya sunuldu), EN/AR sürümler, `/uluslararasi-ticaret/libya/` ülke rehberi, PTS kontrol kutusu (yalnız doğrulanmış ölçütlerle). Açık mevzuat araştırmaları: `LIBYA-ACIK-MADDELER-2026-12-06.md` §9
+   - 🔄 11.12.2026: `/uluslararasi-ticaret/libya/` adresi onaylandı (SNS-MASTER-R04); ortak ülke rehberi mimarisi ve şablonu hazır (`ULKE-REHBERI-MIMARISI.md`, `kaynak/ulke/`). İçerik ChatGPT kaynak denetiminden sonra; TR → EN/AR; ardından Katar ve Irak.
 6. ⏳ **Araç SSS'leri**: en çok kullanılan 8–10 araca kısa SSS (FAQPage).
 
 7. ⏳ **Meta açıklamaların kısaltılması** (≤ 160 karakter) — SITE-ENVANTERI.md listesine göre; önce Hesaplama Merkezi ve yabancı dil sayfaları.
@@ -57,3 +58,6 @@ Her araç: formül + mevzuat kaynağı + örnek veri + masaüstü/telefon testi 
 - ✖ **Google Analytics 4**: çerez onayı ve KVKK yurt dışı aktarım açık rızası gerektirir; çerezsiz ölçüm bu ölçekte yeterli.
 - ✖ **Ülke kodlu Arapça hreflang (ar-LY, ar-QA, ar-IQ)**: ayrı içerik olmadıkça gereksiz; tek `ar` yeterli.
 - ⏸ **Tarihsel veri merkezi (CSV/JSON indirme)**: değerli, ancak önce mevcut araçların kaynak eksikleri kapanmalı.
+- ✅ **A1 Plus kurumsal tasarım** yayında (11.12.2026, SNS-UI-001). Karanlık mod 🔭 sonraki aşama.
+- ✅ **Kur botu güncel HTML** (11.12.2026): JavaScript çalıştırmayan arama motorları ve yapay zekâ sistemleri de güncel TCMB kurunu okur.
+- 🔄 **İthalat Maliyeti 2.0**: adım 1 (tutarların URL'den kaldırılması) yayında (11.12.2026); adım 2 ve sonrası ChatGPT mevzuat denetimine bağlı.

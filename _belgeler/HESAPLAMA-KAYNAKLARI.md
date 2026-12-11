@@ -676,7 +676,7 @@ Hak kazanma kararını İŞKUR, işverenin SGK'ya bildirdiği işten çıkış k
 
 - Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/ithalat-maliyeti/`
 - Kaynak dosya: `kaynak/hesap/ithalat.html`
-- Son değişiklik (Git): 2026-12-03
+- Son değişiklik (Git): 2026-12-11
 
 ### Nasıl hesaplanır
 
@@ -734,7 +734,7 @@ Stopaj, kâr payının nakden ödendiği tarihe bakılmaksızın genel kurulun d
 
 - Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/kar-marji/`
 - Kaynak dosya: `kaynak/hesap/kar-marji.html`
-- Son değişiklik (Git): 2026-12-05
+- Son değişiklik (Git): 2026-12-11
 
 ### Nasıl hesaplanır
 
@@ -837,7 +837,7 @@ Stopaj, ödemenin yapıldığı ayı izleyen ayın 26'sına kadar muhtasar ve pr
 
 - Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/fob-cif/`
 - Kaynak dosya: `kaynak/hesap/kiymet.html`
-- Son değişiklik (Git): 2026-12-03
+- Son değişiklik (Git): 2026-12-11
 
 ### Nasıl hesaplanır
 
@@ -1107,7 +1107,7 @@ Araç, örtülü sermayenin yıl boyunca aynı oranda sürdüğünü varsayan ba
 
 - Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/packing-list/`
 - Kaynak dosya: `kaynak/hesap/packing-list.html`
-- Son değişiklik (Git): 2026-12-03
+- Son değişiklik (Git): 2026-12-11
 
 ### Nasıl hesaplanır
 
@@ -1386,7 +1386,7 @@ Bedelin gerçeğe aykırı düşük beyanı, eksik harcın vergi ziyaı cezası 
 
 - Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/tasima-karsilastirma/`
 - Kaynak dosya: `kaynak/hesap/tasima.html`
-- Son değişiklik (Git): 2026-12-03
+- Son değişiklik (Git): 2026-12-11
 
 ### Nasıl hesaplanır
 
