@@ -55,7 +55,7 @@ Otomatik işler depoya kendi commit'lerini attığı için yerelde gönderimden 
 - Kurulabilir uygulama (PWA): `hesaplama-merkezi/manifest.webmanifest` ve `sw.js`; araçlar bir kez açıldıktan sonra çevrimdışı çalışır. Uygulama içi tarayıcılar (LinkedIn, Instagram vb.) algılanır, Safari/Chrome'da açma yönlendirmesi gösterilir.
 
 ## Dış hizmetler
-- **Google Fonts** (Fraunces, Manrope, JetBrains Mono), **Google Haritalar** gömülü harita (iletişim).
+- **Yazı tipleri yerelde** (SNS-UI-008, 11.12.2026): `yazi-tipleri/` (Fraunces, Manrope, JetBrains Mono, Noto Naskh Arabic; WOFF2; OFL lisansları aile klasörlerinde). Üretim `araclar/yazi_tipi_uret.py`, sayfaya ekleme `araclar/yazi_tipleri.py` (satır içi @font-face, ölçüsü eşitlenmiş sistem yedekleri, AR/FA'da Naskh ön yüklemesi). Google Fonts isteği yok. **Google Haritalar** gömülü harita (iletişim).
 - **Cloudflare Web Analytics** (çerezsiz, musavir34 hesabı), **Metricool** ziyaret ölçümü (çerezsiz).
 - **Microsoft Forms** (okuyucu soruları), **TCMB** (kurlar), **TÜRMOB/İSMMMO** (duyurular).
 - Doğrulamalar: Google Search Console, Bing Webmaster, Yandex Webmaster, IndexNow anahtar dosyası.

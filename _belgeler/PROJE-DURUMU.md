@@ -1,6 +1,6 @@
 # SNS ana proje durum tablosu
 
-> Son güncelleme: 11.12.2026 · Ana takip sürümü: **SNS-MASTER-R05** (R04 mutabakatı üzerine, 11.12.2026)
+> Son güncelleme: 11.12.2026 · Ana takip sürümü: **SNS-MASTER-R06** (11.12.2026)
 > Bu dosya herkese açık depodadır: müşteri adı, özel LinkedIn istatistikleri, erişim bilgisi ve kişisel bilgi içermez.
 > Ayrıntılı karar kaydı: `ONERI-DEGERLENDIRME.md` · Yol haritası: `YOL-HARITASI.md` · Değişiklikler: `DEGISIKLIK-GECMISI.md`
 
@@ -9,6 +9,7 @@
 | Kod | Konu | Durum | Kanıt (commit / CI / test) | Sıradaki adım |
 |---|---|---|---|---|
 | SNS-UI-001 | A1 Plus kurumsal tasarım | ✅ Tamamlandı ve yayında (11.12.2026; R05: yeni tasarım alternatifi istenmiyor) | Birleştirme `c264205`, yayın derlemesi `f4345dc`; Pages run 48848515966; axe run 48847183422 ve 48848522010 (119 sayfa × 2 görünüm, bulgu yok); davranış 130/130; önceki gün uyumu 12/12; SEO 122 sayfa aynı; kırık iç bağlantı 0; 54 araç birebir | Yayın sonrası LCP en çok 340 ms (yerel), canlı AR ilk ziyarette CLS 0,097 (yazı tipi yüklenmesi; <0,1); karanlık mod sonraki aşama |
+| SNS-UI-008 | Yazı tiplerinin yerel barındırılması | ✅ Yayında (11.12.2026) | 5acd1bd, 4c593c8; Pages 48871107048; axe 48869845180; AR ilk ziyaret CLS ≤ 0,016 (lab, boş önbellek, 5+ ölçüm), canlı 0,015; görsel aynılık %0,00; Google isteği 0 | KVKK/gizlilik metninden Google Fonts maddesinin çıkarılması (onay bekliyor) |
 | SNS-UI-001 / kur | Kur botu güncel HTML üretir | ✅ Yayında (11.12.2026) | `dd7cb63`; `araclar/kur_derleme_denetimi.py`; elle çalıştırma run 48849425406 ("Yeni bülten yok" yolu) | İlk gerçek yeniden üretim 14.12.2026 bülteninde kontrol edilecek |
 | SNS-D007-28 | İthalat 2.0 adım 1: tutarlar URL'den kaldırıldı | ✅ Yayında (11.12.2026) | `32540c8`; gizlilik testi 28/28 (`araclar/aktarim_gizlilik_testi.js`); R-01…R-07 tamam; 54 araç birebir; axe run 48850673504; Pages run 48852197072 | Adım 2: açık mevzuat kalemleri (ChatGPT) |
 | SNS-D003 / D007 | İthalat Maliyeti 2.0 planı | 🕓 ChatGPT mevzuat denetimi | `ITHALAT-2.0-REVIZYON-PLANI.md` (`693d4ca`); D007-13…31: 17 kabul, 2 kapsam notuyla kabul, itiraz yok | 15 takip kaleminin kapanması; yeni vergi motoru denetim bitmeden canlıya alınmaz |
@@ -34,6 +35,7 @@
 ## 4. Bekleyen kararlar ve beklenen çalışmalar
 
 **Serdar Bey:**
+- KVKK ve çerezler sayfası ile EN/AR/FA gizlilik sayfalarından "Google Fonts" maddesinin çıkarılması (yasal metin).
 - Farsça H1 önerisi ("دفتر حسابداری رسمی" → "دفتر حسابدار رسمی"); karar verilene kadar değişmez.
 - LinkedIn mobil göz kontrolü (SNS-LI-001 kapanışı).
 - Libya yazısı için Search Console URL denetimi.
@@ -48,6 +50,7 @@
 
 | Dal | Commit | Anlamı |
 |---|---|---|
+| `yedek/2026-12-11-ui008-oncesi` | `6379814` | Yerel yazı tiplerinden hemen önceki sürüm |
 | `yedek/2026-12-11-a1plus-oncesi` | `e9a06b4` | A1 Plus yayınından hemen önceki canlı sürüm |
 | `yedek/2026-12-06-yayin-oncesi` | `01f5fa6` | R05 öncesi |
 | `yedek/2026-12-06-ui001-oncesi` | `557be4b` | SNS-UI-001 başlangıcı öncesi |

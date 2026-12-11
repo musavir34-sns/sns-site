@@ -7,6 +7,7 @@ Kayıt biçimi: `## YYYY-AA-GG` başlığı altında her değişiklik bir satır
 
 ## 2026-12-11
 
+- Yazı tipleri artık sitenin kendi sunucusundan yükleniyor; Google Fonts'a istek gitmiyor (SNS-UI-008, SNS-MASTER-R06; Serdar Bey onayı). Aynı yazı tipleri, piksel düzeyinde aynı görünüm; Arapça sayfalarda ilk ziyarette sayfa kayması giderildi (5acd1bd, 4c593c8)
 - A1 Plus kurumsal tasarım yayına alındı (SNS-UI-001, SNS-MASTER-R04; Serdar Bey onayı): dört dilde akan TCMB kur bandı ve önceki iş günü değişimi, SNS Gündem bandı, ana sayfa giriş görseli, iki bağlantılı giriş alanı (Hesaplama Merkezi / İletişim), 9 pazarlı hedef pazar haritası, ortak mobil menü; logo ve renkler değişmedi (c264205, f4345dc)
 - Kur botu yeni TCMB bülteninde sayfaları da yeniden üretir; yalnız kur/gündem bandı değişebilir, makale ve sitemap tarihleri korunur (dd7cb63)
 - Hesaplama Merkezi: araçlar arası aktarımlarda (FOB/CIF → ithalat, ithalat → kâr marjı, packing list → taşıma) tutarlar artık adres satırına yazılmıyor; formüller değişmedi (SNS-D007-28, 32540c8)
