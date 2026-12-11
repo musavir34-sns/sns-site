@@ -448,6 +448,17 @@ details.hm-acilir{margin-top:14px}details.hm-acilir summary{cursor:pointer;font-
 HM.kurlar=function(){if(!HM._k)HM._k=fetch('/kurlar.json',{cache:'no-store'}).then(function(r){return r.json()}).catch(function(){return {kurlar:{},satis:{}}});return HM._k};
 HM.PB=[['USD','ABD doları'],['EUR','Euro'],['GBP','İngiliz sterlini'],['CNY','Çin yuanı'],['CHF','İsviçre frangı'],['JPY','Japon yeni'],['RUB','Rus rublesi'],['QAR','Katar riyali'],['AED','BAE dirhemi'],['SAR','Suudi riyali']];
 HM.pbSecenek=function(sec){return HM.PB.map(function(p){return '<option value="'+p[0]+'"'+(p[0]===sec?' selected':'')+'>'+p[0]+' · '+p[1]+'</option>'}).join('')};
+/* Araçlar arası veri aktarımı (SNS-D007-28 · İthalat 2.0 adım 1, 11.12.2026): tutarlar adres satırına yazılmaz.
+   Gönderen bağlantıya tıklanınca veri yalnız bu sekmeye özel sessionStorage'a yazılır; hedef araç okur ve hemen siler (en çok 10 dk geçerli).
+   Eski #tutar bağlantıları geçiş süresince okunur ve okunur okunmaz adres satırından temizlenir. Veri sunucuya, analitiğe veya üçüncü tarafa gitmez. */
+HM.aktarGonder=function(a,veri){if(!a)return;a._aktar=veri||null;if(a._aktarBagli)return;a._aktarBagli=1;
+ a.addEventListener('click',function(){try{if(a._aktar)sessionStorage.setItem('hm-aktar',JSON.stringify({yol:a.pathname,v:a._aktar,t:Date.now()}));else sessionStorage.removeItem('hm-aktar')}catch(e){}})};
+HM.aktarAl=function(anahtarlar){var v=null;
+ try{var s=sessionStorage.getItem('hm-aktar');if(s){sessionStorage.removeItem('hm-aktar');var o=JSON.parse(s);if(o&&o.yol===location.pathname&&Date.now()-o.t<600000&&o.v)v=o.v}}catch(e){}
+ if(location.hash.length>1){var h=location.hash.slice(1).split('&').reduce(function(o,p){var x=p.split('=');try{o[x[0]]=decodeURIComponent(x[1]||'')}catch(e){o[x[0]]=''}return o},{});
+  if(anahtarlar.some(function(k){return k in h})){if(!v){v={};anahtarlar.forEach(function(k){if(h[k])v[k]=h[k]})}
+   try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}}}
+ return v};
 </script>
 <section class="hm">
 <p class="hm-yol"><a href="/hesaplama-merkezi/">Hesaplama Merkezi</a> › <a href="/hesaplama-merkezi/#k-dis-ticaret">Dış ticaret ve lojistik</a> › Packing list</p>
@@ -563,7 +574,7 @@ HM.pbSecenek=function(sec){return HM.PB.map(function(p){return '<option value="'
   y('d-g',F(ton,3)+' t');y('d-h',F(T.m3,3)+' m³');var wm=Math.max(ton,T.m3);y('d-e',F(wm,3)+' W/M'+(wm>0&&wm<1?' (çoğu tarifede en az 1)':''));
   var k='';if(T.m3>0){k='Konteyner iç hacmine göre yaklaşık doluluk: 20′ (≈33 m³) %'+F(T.m3/33*100,0)+' · 40′ (≈67 m³) %'+F(T.m3/67*100,0)+' · 40′ HC (≈76 m³) %'+F(T.m3/76*100,0)+'. Pratikte iç hacmin yaklaşık %85\'i kullanılabilir. Ayrıntılı hesap için Konteyner aracını kullanın.'}
   y('kont-not',k);
-  document.getElementById('pl-tas').href='/hesaplama-merkezi/tasima-karsilastirma/'+(T.g||T.m3?'#kg='+(+T.g.toFixed(2))+'&m3='+(+T.m3.toFixed(4)):'');
+  HM.aktarGonder(document.getElementById('pl-tas'),T.g||T.m3?{kg:String(+T.g.toFixed(2)),m3:String(+T.m3.toFixed(4))}:null);
  }
  tb.addEventListener('input',hesapla);
  tb.addEventListener('click',function(e){var b=e.target.closest('.hm-sil');if(b){b.closest('tr').remove();if(!tb.rows.length)satir();hesapla()}});

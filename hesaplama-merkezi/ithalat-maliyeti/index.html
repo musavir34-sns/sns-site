@@ -448,6 +448,17 @@ details.hm-acilir{margin-top:14px}details.hm-acilir summary{cursor:pointer;font-
 HM.kurlar=function(){if(!HM._k)HM._k=fetch('/kurlar.json',{cache:'no-store'}).then(function(r){return r.json()}).catch(function(){return {kurlar:{},satis:{}}});return HM._k};
 HM.PB=[['USD','ABD doları'],['EUR','Euro'],['GBP','İngiliz sterlini'],['CNY','Çin yuanı'],['CHF','İsviçre frangı'],['JPY','Japon yeni'],['RUB','Rus rublesi'],['QAR','Katar riyali'],['AED','BAE dirhemi'],['SAR','Suudi riyali']];
 HM.pbSecenek=function(sec){return HM.PB.map(function(p){return '<option value="'+p[0]+'"'+(p[0]===sec?' selected':'')+'>'+p[0]+' · '+p[1]+'</option>'}).join('')};
+/* Araçlar arası veri aktarımı (SNS-D007-28 · İthalat 2.0 adım 1, 11.12.2026): tutarlar adres satırına yazılmaz.
+   Gönderen bağlantıya tıklanınca veri yalnız bu sekmeye özel sessionStorage'a yazılır; hedef araç okur ve hemen siler (en çok 10 dk geçerli).
+   Eski #tutar bağlantıları geçiş süresince okunur ve okunur okunmaz adres satırından temizlenir. Veri sunucuya, analitiğe veya üçüncü tarafa gitmez. */
+HM.aktarGonder=function(a,veri){if(!a)return;a._aktar=veri||null;if(a._aktarBagli)return;a._aktarBagli=1;
+ a.addEventListener('click',function(){try{if(a._aktar)sessionStorage.setItem('hm-aktar',JSON.stringify({yol:a.pathname,v:a._aktar,t:Date.now()}));else sessionStorage.removeItem('hm-aktar')}catch(e){}})};
+HM.aktarAl=function(anahtarlar){var v=null;
+ try{var s=sessionStorage.getItem('hm-aktar');if(s){sessionStorage.removeItem('hm-aktar');var o=JSON.parse(s);if(o&&o.yol===location.pathname&&Date.now()-o.t<600000&&o.v)v=o.v}}catch(e){}
+ if(location.hash.length>1){var h=location.hash.slice(1).split('&').reduce(function(o,p){var x=p.split('=');try{o[x[0]]=decodeURIComponent(x[1]||'')}catch(e){o[x[0]]=''}return o},{});
+  if(anahtarlar.some(function(k){return k in h})){if(!v){v={};anahtarlar.forEach(function(k){if(h[k])v[k]=h[k]})}
+   try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}}}
+ return v};
 </script>
 <section class="hm">
 <p class="hm-yol"><a href="/hesaplama-merkezi/">Hesaplama Merkezi</a> › <a href="/hesaplama-merkezi/#k-dis-ticaret">Dış ticaret ve lojistik</a> › İthalat maliyeti</p>
@@ -524,13 +535,13 @@ HM.pbSecenek=function(sec){return HM.PB.map(function(p){return '<option value="'
    ['Gümrük vergisi',tl(gv),''],['İlave gümrük vergisi',tl(igv),''],['Diğer vergi, resim ve harçlar',tl(harc),''],['Beyanname öncesi giderler',tl(once),''],['ÖTV matrahı',tl(otvM),'k'],['ÖTV',tl(otv),''],['KDV matrahı',tl(kdvM),'k'],['KDV (%'+kdvO+')',tl(kdv),''],['Gümrükleme sonrası masraflar',tl(sonra),'']];
   el('i-dokum').innerHTML=satir.map(function(s){return '<tr><td style="'+(s[2]==='b'?'font-weight:600':s[2]==='k'?'color:#666C72':'')+'">'+s[0]+'</td><td class="sag" style="'+(s[2]==='b'?'font-weight:600':s[2]==='k'?'color:#666C72':'')+'">'+s[1]+'</td></tr>'}).join('');
   el('r-vergi').textContent=tl(vergi);el('r-mal').textContent=tl(mal);el('r-mal2').textContent=ok?(indir?'KDV hariç · ':'KDV dahil · ')+'≈ '+F(mal/kur)+' '+pb:'';
-  el('r-birim').textContent=ok&&mik>0?F(mal/mik)+' TL':'–';el('i-kar').href='/hesaplama-merkezi/kar-marji/'+(ok&&mik>0?'#maliyet='+(mal/mik).toFixed(2)+'&pb=TL':'');el('r-birim2').textContent=ok&&mik>0?'1 '+bir+' · ≈ '+F(mal/mik/kur,4)+' '+pb+' · CIF\'e göre ×'+F(mal/gk,3):'Miktar girilirse hesaplanır';}
+  el('r-birim').textContent=ok&&mik>0?F(mal/mik)+' TL':'–';HM.aktarGonder(el('i-kar'),ok&&mik>0?{maliyet:(mal/mik).toFixed(2),pb:'TL'}:null);el('r-birim2').textContent=ok&&mik>0?'1 '+bir+' · ≈ '+F(mal/mik/kur,4)+' '+pb+' · CIF\'e göre ×'+F(mal/gk,3):'Miktar girilirse hesaplanır';}
  ALAN.concat(['i-bir']).forEach(function(i){el(i).addEventListener('input',hes)});['i-kdv','i-indir'].forEach(function(i){el(i).addEventListener('change',hes)});
  el('i-kur').addEventListener('input',function(){kurElle=true;hes()});el('i-pb').addEventListener('change',function(){kurElle=false;kurYaz();hes()});
  el('i-ornek').addEventListener('click',function(){var v={'i-fob':'100.000','i-nav':'4.500','i-sig':'340','i-mik':'1.000','i-gv':'6,5','i-igv':'10','i-otv':'0','i-harc':'0','i-once':'0','i-sonra':'35.000'};Object.keys(v).forEach(function(k){el(k).value=v[k]});el('i-bir').value='adet';el('i-tanim').value='Örnek: endüstriyel bağlantı elemanı';el('i-mense').value='Çin';hes()});
  el('i-temizle').addEventListener('click',function(){ALAN.forEach(function(i){el(i).value=''});hes()});
  el('i-pdf').addEventListener('click',function(){HM.pdf('İthalat maliyeti')});
- var h=location.hash.slice(1).split('&').reduce(function(o,p){var a=p.split('=');o[a[0]]=a[1];return o},{});
+ var h=HM.aktarAl(['cif','pb'])||{};
  if(h.cif){el('i-fob').value=F(+h.cif);if(h.pb)el('i-pb').value=h.pb;var a=el('i-aktar');a.hidden=false;a.textContent='FOB · CFR · CIF aracından gelen CIF kıymeti mal bedeli alanına aktarıldı; navlun ve sigorta bu tutara dahildir, ayrıca girmeyin.'}
  HM.kurlar().then(function(k){K=k;kurYaz();hes()});hes();})();
 </script>

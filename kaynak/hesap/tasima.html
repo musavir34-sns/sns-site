@@ -134,7 +134,7 @@
   Object.keys(d).forEach(function(k){GIR.forEach(function(r,i){yaz(k+'-'+r[0],d[k][i])})});hes()});
  el('t-temizle').addEventListener('click',function(){document.querySelectorAll('.tk-tablo input[data-i]').forEach(function(i){i.value=''});hes()});
  el('t-pdf').addEventListener('click',function(){HM.pdf('Taşıma şekli karşılaştırma')});
- var h=location.hash.slice(1).split('&').reduce(function(a,p){var x=p.split('=');a[x[0]]=decodeURIComponent(x[1]||'');return a},{});
+ var h=HM.aktarAl(['kg','m3'])||{};
  if(h.kg||h.m3){if(h.kg)el('y-kg').value=F(+h.kg);if(h.m3)el('y-m3').value=F(+h.m3,3);var a=el('y-aktar');a.hidden=false;a.textContent='Packing list aracından gelen ağırlık ve hacim aktarıldı.'}
  hes();
 })();

@@ -39,7 +39,7 @@
   prim=cif-cfr;var u=' '+pb;el('r-fob').textContent=F(fob)+u;el('r-nav').textContent=F(nv)+u;el('r-cfr').textContent=F(cfr)+u;el('r-sig').textContent=F(prim)+u;
   el('r-sig2').textContent='Teminat (%110): '+F(cif*1.1)+u;el('r-cif').textContent=F(cif)+u;
   var k=+((K.satis||{})[pb]||0);el('r-tl').textContent=k?'≈ '+F(cif*k)+' TL (TCMB satış '+F(k,4)+', '+K.tarih+')':'';
-  el('v-ithalat').href='/hesaplama-merkezi/ithalat-maliyeti/#cif='+cif.toFixed(2)+'&pb='+pb;}
+  HM.aktarGonder(el('v-ithalat'),{cif:cif.toFixed(2),pb:pb});}
  ['v-tutar','v-navlun','v-oran','v-sig'].forEach(function(i){el(i).addEventListener('input',hes)});['v-tur','v-pb'].forEach(function(i){el(i).addEventListener('change',hes)});
  el('v-ornek').addEventListener('click',function(){el('v-tutar').value='100.000';el('v-tur').value='FOB';el('v-navlun').value='4.500';el('v-oran').value='0,30';el('v-sig').value='';hes()});
  el('v-pdf').addEventListener('click',function(){HM.pdf('FOB CFR CIF kıymet')});HM.kurlar().then(function(k){K=k;hes()});hes();})();
