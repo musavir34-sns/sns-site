@@ -874,6 +874,7 @@ RH_CSS = (".rh-bant{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;
           ".rh-bant a{color:#2B2F33;text-decoration:none;border-bottom:1px solid #1FA86D}.rh-bant a:hover,.rh-bant a:focus-visible{color:#157A4F}"
           ".rh-n{color:#8A9096}.rh-3{font-weight:600}@media (max-width:640px){.rh-n,.rh-2{display:none}.rh-3{margin-left:6px}.rh-bant{padding:7px 12px}}")
 import ui_a1plus
+import yazi_tipleri
 for h, y, n in uretilen:
     t = open(h, encoding="utf-8").read()
     t2 = menu_etiket(kur_bandi(t))
@@ -929,6 +930,8 @@ for h, y, n in uretilen:
         t2 = t2.replace("</head>", '<script type="application/ld+json">%s</script>\n</head>' % json.dumps(ld, ensure_ascii=False), 1)
     # SNS-UI-001 · A1 Plus görsel katmanı (kur ve gündem bantları, ana sayfa giriş görseli, hedef pazar haritası)
     t2 = ui_a1plus.uygula(t2, h, KUR)
+    # SNS-UI-008 · yerel yazı tipleri (Google Fonts istekleri kaldırıldı; araclar/yazi_tipleri.py)
+    t2 = yazi_tipleri.uygula(t2)
     if t2 != t:
         open(h, "w", encoding="utf-8").write(t2)
 

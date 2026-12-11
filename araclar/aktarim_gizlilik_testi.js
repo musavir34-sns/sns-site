@@ -28,11 +28,10 @@ const H = T + '/hesaplama-merkezi/';
     ok(ad + ': geçmişteki kaynak adreste tutar yok', !p.url().includes('#'), p.url());
     const iz = [rakam(goster), rakam(deger[0])].filter(x => x.length >= 4);
     const sizan = istek.filter(r => iz.some(x => rakam(r.u).includes(x) || r.g.includes(x)));
-    // Yazı tipleri (fonts.googleapis.com / fonts.gstatic.com) sitenin sabit stil dosyalarıdır; adreslerinde kullanıcı verisi
-    // yoktur ve yukarıdaki tutar denetiminden geçer. Bunların dışında hiçbir dış adrese (analitik dahil) istek gitmemelidir.
-    const dis = istek.filter(r => !r.u.startsWith(T) && !r.u.startsWith('data:') && !/^https:\/\/fonts\.(googleapis|gstatic)\.com\//.test(r.u));
+    // SNS-UI-008 (11.12.2026) sonrası yazı tipleri de yerelde; hiçbir dış adrese (Google Fonts ve analitik dahil) istek gitmemelidir.
+    const dis = istek.filter(r => !r.u.startsWith(T) && !r.u.startsWith('data:'));
     ok(ad + ': hiçbir istekte tutar yok (' + istek.length + ' istek)', sizan.length === 0, sizan.map(r => r.u).join(' '));
-    ok(ad + ': yerel sunucu ve yazı tipi dışında istek yok', dis.length === 0, dis.map(r => r.u).join(' '));
+    ok(ad + ': yerel sunucu dışında istek yok', dis.length === 0, dis.map(r => r.u).join(' '));
     await c.close(); return goster;
   }
   const cif = await zincir('FOB/CIF → ithalat', 'fob-cif/', '#v-ornek', '#r-cif', '#v-ithalat', /ithalat-maliyeti/, ['#i-fob', '#i-pb']);

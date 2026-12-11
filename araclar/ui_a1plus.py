@@ -227,6 +227,16 @@ def _ofset(nokta, o):
     return out
 
 
+def _kapanis(t, i, etiket):
+    """t[i]'de açılan <etiket> öğesinin kapanış etiketinin başlangıç konumu (iç içe aynı etiketler sayılır)."""
+    d = 0
+    for m in re.finditer(r"<(/?)%s\b[^>]*>" % etiket, t[i:]):
+        d += -1 if m.group(1) else 1
+        if d == 0:
+            return i + m.start()
+    raise ValueError("kapanış bulunamadı: " + etiket)
+
+
 def a1plus_svg():
     """Logodaki S'nin (beş çubuk) merkez çizgisi; dört yan şerit + ana vurgu çizgisi; bir kez ışık; zeminde bir kez koyu yeşil ışık."""
     s, ox, oy = 5.0, 150, 22
@@ -314,7 +324,7 @@ CSS = r"""
 [dir=rtl] .sg-b[data-y] svg{transform:scaleX(-1)}
 .sg-tum{flex:none;font-size:13px;font-weight:600;color:#157A4F!important}
 @media (max-width:700px){
-.sg-ic{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"et . dg" "pen pen pen";padding:8px 12px 10px;row-gap:8px}
+.sg-ic{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"et . dg" "pen pen pen";grid-template-rows:minmax(36px,auto) auto;padding:8px 12px 10px;row-gap:8px}
 .sg-et{grid-area:et;justify-self:start}.sg-dg{grid-area:dg}.sg-tum{display:none}
 .sg-pen{grid-area:pen}.sg-pen a{white-space:normal;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;line-height:1.35;font-size:14.5px}
 .sg-b{width:36px;height:36px}}
@@ -512,7 +522,9 @@ def uygula(t, yol, KUR):
         t = t[:k + 9] + gundem_bandi(dil) + t[k + 9:]
     ana = ANA_SAYFA.get(yol) == dil
     if ana and dil == "tr":
-        i = t.find('<section id="ust"'); j = t.find(">", i) + 1
+        # Görsel giriş bölümünün sonuna konur (SNS-UI-008): görünüm aynıdır (masaüstünde mutlak konum, mobilde zaten
+        # en sonda dizilir), ama sayfa parça parça yüklenirken arkasından gelen metin görseli itmez (CLS).
+        i = t.find('<section id="ust"'); j = _kapanis(t, i, "section")
         t = t[:j] + a1plus_svg() + t[j:]
         eski = '<div style="margin-top: 40px; display: flex; flex-wrap: wrap; gap: 18px; align-items: center">\n<a href="/iletisim/" style="'
         if eski in t:
@@ -523,7 +535,8 @@ def uygula(t, yol, KUR):
             t = t[:j] + harita_blogu(dil) + t[j:]
     elif ana:
         m = M[dil]
-        t = t.replace('<div class="dl-hero">', '<div class="dl-hero">' + a1plus_svg(), 1)
+        i = t.find('<div class="dl-hero">'); j = _kapanis(t, i, "div")
+        t = t[:j] + a1plus_svg() + t[j:]
         t = re.sub(r'<div class="dl-cta"><a class="dl-btn" href="([^"]+)">',
                    lambda x: '<div class="dl-cta ui-cta"><a class="dl-btn ui-birinci" href="/hesaplama-merkezi/" hreflang="tr">%s<span class="ui-dil">%s</span></a><a class="dl-btn ui-cerceve" href="%s">'
                    % (e(m["hesap"]), e(m["hesap_dil"]), x.group(1)), t, count=1)
