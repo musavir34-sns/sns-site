@@ -34,6 +34,174 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Bugünkü ve gelecekteki değer hesaplama: paranın zaman değeri", "url": "https://snsdanismanlik.com.tr/hesaplama-merkezi/bugunku-gelecekteki-deger/", "description": "Tek tutarın veya düzenli ödemelerin bugünkü ve gelecekteki değeri; yıllık nominal ve efektif faiz, bileşik dönem sayısı, gereken düzenli ödeme ve hedefe ulaşma süresi.", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "tr", "isAccessibleForFree": true, "dateModified": "2026-12-05", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TRY"}, "author": {"@id": "https://snsdanismanlik.com.tr/#serdar-sarac"}, "publisher": {"@id": "https://snsdanismanlik.com.tr/#buro"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Hesaplama Merkezi", "item": "https://snsdanismanlik.com.tr/hesaplama-merkezi/"}, {"@type": "ListItem", "position": 2, "name": "Finans ve yatırım", "item": "https://snsdanismanlik.com.tr/hesaplama-merkezi/#k-finans"}, {"@type": "ListItem", "position": 3, "name": "Bugünkü ve gelecekteki değer hesaplama: paranın zaman değeri"}]}</script>
 <style>.rh-bant{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;border:1px solid #1FA86D;padding:9px 16px;font-size:14px;line-height:1.3;background:#FFFFFF}.rh-e{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#157A4F;font-weight:600}.rh-bant a{color:#2B2F33;text-decoration:none;border-bottom:1px solid #1FA86D}.rh-bant a:hover,.rh-bant a:focus-visible{color:#157A4F}.rh-n{color:#8A9096}.rh-3{font-weight:600}@media (max-width:640px){.rh-n,.rh-2{display:none}.rh-3{margin-left:6px}.rh-bant{padding:7px 12px}}</style>
+<style id="ui-a1p">
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+/* finans bandı (yalnız TCMB) */
+.fb{background:#1C2023;color:#BFC5C8;font:500 13.5px/1 Manrope,system-ui,sans-serif;border-bottom:1px solid #2C3236}
+.fb-ic{max-width:1248px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:16px;height:36px}
+.fb-et{color:#3DDC97;font-weight:600;white-space:nowrap;flex:none;letter-spacing:.02em}.fb-et time{color:#959CA1;font-weight:500}.fb-et.eski time{color:#FFB4A9}
+.fb-pen{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent);border-radius:4px;border-inline-start:1px solid #3B4246}
+.fb-pen:focus-visible{outline:2px solid #3DDC97;outline-offset:4px}
+.fb-akis{display:flex;width:max-content;animation:fbAk 80s linear infinite}
+.fb-seri{display:flex;gap:30px;padding:0 15px 0 30px;margin:0;list-style:none}[dir=rtl] .fb-seri{padding:0 30px 0 15px}.fb-seri li{line-height:1.2}
+.fb-seri li{white-space:nowrap;font-variant-numeric:tabular-nums;direction:ltr}
+.fb-seri b{color:#FFFFFF;font-weight:600;margin-inline-start:7px}
+.fb-d{font-size:12px;margin-inline-start:7px;font-weight:600}.fb-d.y{color:#3DDC97}.fb-d.a{color:#FF8A80}.fb-d.s{color:#959CA1}
+.fb-not{flex:none;color:#959CA1;font-size:12px;white-space:nowrap}
+.fb-dur,.sg-b{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;padding:0;border-radius:50%;cursor:pointer;transition:background .2s,border-color .2s}
+.fb-dur{border:1px solid #3B4246;background:transparent;color:#C9CDD0}.fb-dur:hover{border-color:#3DDC97;color:#3DDC97}
+.fb-dur svg,.sg-b svg{width:12px;height:12px;fill:currentColor}
+.i-bas{display:none}[aria-pressed=true] .i-dur{display:none}[aria-pressed=true] .i-bas{display:inline}
+.fb:hover .fb-akis,.fb .fb-pen:focus-within .fb-akis,.fb .fb-pen:focus .fb-akis,.fb.durdu .fb-akis{animation-play-state:paused}
+@keyframes fbAk{to{transform:translateX(-50%)}}[dir=rtl] .fb-akis{animation-name:fbAkR}@keyframes fbAkR{to{transform:translateX(50%)}}
+@media (max-width:900px){.fb-not{display:none}}
+@media (max-width:600px){.fb-ic{padding:0 12px;gap:10px;height:38px}.fb-et{font-size:12px}.fb-et time,.fb-et-u{display:none}.fb-seri{gap:24px}}
+/* SNS Gündem bandı */
+.sg{background:#FFFFFF;border-top:1px solid #E1E4DE;border-bottom:1px solid #E1E4DE;font:500 14px/1.3 Manrope,system-ui,sans-serif}
+.sg-ic{max-width:1248px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:14px;min-height:40px}
+.sg-et{flex:none;background:#2B2F33;color:#3DDC97!important;font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:6px 10px;border-radius:4px}
+[dir=rtl] .sg-et{text-transform:none;letter-spacing:0}
+.sg-pen{flex:1;min-width:0;display:grid;min-height:22px;margin:0;padding:0;list-style:none}
+.sg-pen li{grid-area:1/1;opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .45s ease;visibility:hidden}
+.sg-pen li.on{opacity:1;transform:none;visibility:visible}
+.sg a{color:#2B2F33;text-decoration:none}
+.sg-pen a{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sg-pen a:hover,.sg-pen a:focus-visible{color:#157A4F;text-decoration:underline;text-decoration-color:#1FA86D}
+.sg-k{color:#157A4F;font-weight:700;font-size:12px;letter-spacing:.04em;margin-inline-end:10px}
+.sg-t{color:#666C72;font-size:12px;font-weight:500;margin-inline-start:6px;font-variant-numeric:tabular-nums}
+.sg-dg{display:flex;gap:4px;flex:none}
+.sg-b{border:1px solid #E1E4DE;background:#FFFFFF;color:#4A5056}.sg-b:hover{border-color:#1FA86D;color:#157A4F}
+.sg-b path[d^="M10"],.sg-b path[d^="m6"]{fill:none;stroke:currentColor;stroke-width:1.8}
+[dir=rtl] .sg-b[data-y] svg{transform:scaleX(-1)}
+.sg-tum{flex:none;font-size:13px;font-weight:600;color:#157A4F!important}
+@media (max-width:700px){
+.sg-ic{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"et . dg" "pen pen pen";padding:8px 12px 10px;row-gap:8px}
+.sg-et{grid-area:et;justify-self:start}.sg-dg{grid-area:dg}.sg-tum{display:none}
+.sg-pen{grid-area:pen}.sg-pen a{white-space:normal;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;line-height:1.35;font-size:14.5px}
+.sg-b{width:36px;height:36px}}
+/* üst alan: daha az dikey boşluk */
+.fb + header:not(.dl-ust){padding-top:10px!important;padding-bottom:10px!important;row-gap:4px!important}
+.fb + header .rh-bant{padding:5px 12px!important;font-size:13px}
+.fb + header:not(.dl-ust) > a > svg{width:36px;height:36px}
+.fb + header nav[aria-label="Ana menü"] > a[href="/iletisim/"]{padding:9px 18px!important}
+.fb + header .mm-vurgu .mm-btn{padding:7px 12px!important}
+.fb + header nav[aria-label="Ana menü"]{gap:8px 26px!important}
+.fb + header.dl-ust{padding-top:12px;padding-bottom:12px}
+@media (max-width:900px){.fb + header:not(.dl-ust){display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:10px 12px!important;align-items:center}
+.fb + header:not(.dl-ust) > a{grid-column:1;grid-row:1;gap:12px!important}.fb + header .menu-btn{grid-column:2;grid-row:1;padding:10px 12px;min-height:44px}
+.fb + header .rh-bant{grid-column:1/-1;grid-row:2;border:0!important;padding:0!important;font-size:13px}
+.fb + header:not(.dl-ust) > a > span > span:first-child{white-space:nowrap;font-size:20px!important}.fb + header nav[aria-label="Ana menü"]{grid-column:1/-1}}
+/* ortak mobil menü (dört dil): logo + MENÜ düğmesi; bağlantılar ve dil seçimi açılır panelde */
+.fb + header .menu-btn,.dl-mbtn{color:#157A4F;border:1px solid #1FA86D}
+.dl-mbtn{display:none;align-items:center;gap:10px;background:none;font:600 13px/1 Manrope,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:10px 12px;min-height:44px;cursor:pointer}
+.dl-mbtn svg{width:18px;height:18px}[dir=rtl] .dl-mbtn{letter-spacing:0;text-transform:none;font:600 15px/1 'Noto Naskh Arabic',Manrope,sans-serif}
+@media (max-width:900px){
+.dl-ust{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:10px 12px!important;align-items:center}
+.dl-mbtn{display:inline-flex}.dl-menu{display:none!important;grid-column:1/-1}
+.dl-ust.acik .dl-menu{display:flex!important;flex-direction:column;align-items:flex-start;gap:4px;border-top:1px solid #E1E4DE;padding-top:12px}
+.dl-ust.acik .dl-menu > a:not(.dl-ilet){padding:10px 0;font-size:15px}.dl-ust.acik .dl-dil{padding:8px 0}.dl-ust.acik .dl-ilet{margin-top:6px;padding:12px 22px!important}
+.fb + header:not(.dl-ust) > a > span > span:last-child{font-size:11px!important;letter-spacing:.1em!important}
+.dl-logo{gap:12px!important}.dl-logo b{font-size:20px!important;white-space:nowrap}.dl-logo small{font-size:11px!important;letter-spacing:.12em!important}}
+/* EN/AR/FA mobil giriş alanı: daha sıkı tipografi; metin aynen korunur, Hesaplama Merkezi daha yukarıda */
+@media (max-width:600px){
+.dl-hero{padding:28px 0 18px!important}
+.dl-hero .dl-ey{font-size:11.5px!important;letter-spacing:.16em!important}[dir=rtl] .dl-hero .dl-ey{font-size:13.5px!important;letter-spacing:0!important}
+.dl-hero h1{margin-top:14px!important;font-size:clamp(30px,8.4vw,36px)!important;line-height:1.1!important}[dir=rtl] .dl-hero h1{line-height:1.35!important}
+.dl-hero .dl-lead{margin-top:14px!important;font-size:16px!important;line-height:1.6!important}[dir=rtl] .dl-hero .dl-lead{line-height:1.75!important}
+.dl-hero .dl-cta{margin-top:18px!important}}
+/* zarif geçişler */
+.fb + header nav[aria-label="Ana menü"] > a,.mm-btn,.dl-menu a{position:relative}
+.fb + header nav[aria-label="Ana menü"] > a::after,.mm-btn::after,.dl-menu a:not(.dl-ilet)::after{content:"";position:absolute;inset-inline:0;bottom:-6px;height:2px;background:#1FA86D;transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+[dir=rtl] .dl-menu a::after{transform-origin:right}
+.fb + header nav[aria-label="Ana menü"] > a:hover::after,.mm-btn:hover::after,.mm-item.acik .mm-btn::after,.dl-menu a:hover::after{transform:scaleX(1)}
+.fb + header nav[aria-label="Ana menü"] > a[href="/iletisim/"]::after{display:none}
+.ui-cta a,.dl-cta a,.fb + header a[href="/iletisim/"]{transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease}
+.ui-cta a:hover,.dl-cta a:hover,.fb + header a[href="/iletisim/"]:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(31,168,109,.28)}
+#canli > div > section,#yazilar > div:nth-of-type(2) > *,#ulus-bolum div[style*="background: #FFFFFF"],.dl-card{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+#canli > div > section:hover,#yazilar > div:nth-of-type(2) > *:hover,#ulus-bolum div[style*="background: #FFFFFF"]:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(20,24,27,.08);border-color:#BFE8D3!important}
+#hizmetler > div:nth-of-type(2) > div:hover,.dl-card:hover{box-shadow:inset 0 3px 0 #1FA86D}
+/* A1 Plus giriş alanı: Türkçe (#ust) ve EN/AR/FA (.dl-hero) */
+#ust{max-width:none!important;padding:0 max(24px,calc((100% - 1200px)/2))!important;background:#121517!important;position:relative;overflow:hidden}
+#ust > div{border-top:0!important}
+#ust > div > div{position:relative;z-index:1;padding:56px 0 56px!important}
+#ust p,#ust h1{color:#E6E9E7!important}#ust p[style*="font-size: 19px"]{color:#AEB5B9!important;max-width:560px!important}
+#ust p[style*="border-left"]{border-color:#3DDC97!important;color:#3DDC97!important}
+#ust a{color:#3DDC97!important;text-decoration-color:#3DDC97!important}
+#ust span,#ust div[style*="color"]{color:#AEB5B9!important}
+#ust h1{max-width:700px;font-size:clamp(40px,4.6vw,64px)!important}
+.dl{overflow-x:clip}
+.dl-hero{position:relative;isolation:isolate;border-top:0!important;background:none!important;padding:60px 0 56px!important}
+.dl-hero::before{content:"";position:absolute;top:0;bottom:0;left:-100vmax;right:-100vmax;background:#121517;z-index:-2}
+.dl-hero .dl-ey{color:#3DDC97;border-color:#3DDC97}.dl-hero h1{color:#E6E9E7}.dl-hero .dl-lead,.dl-hero .dl-cta{color:#AEB5B9}.dl-hero .dl-lead a{color:#3DDC97!important}
+.dl-hero > :not(.hg){position:relative;z-index:1;max-width:min(640px,57%)}.dl-hero h1{max-width:min(16ch,57%)}
+.hg{position:absolute;inset-inline-end:max(0px,calc((100% - 1320px)/2));top:50%;transform:translateY(-50%);width:min(540px,40%);height:auto;aspect-ratio:640/420;z-index:0;
+ -webkit-mask-image:radial-gradient(ellipse 72% 72% at 55% 50%,#000 50%,transparent 100%);mask-image:radial-gradient(ellipse 72% 72% at 55% 50%,#000 50%,transparent 100%)}
+.dl-hero .hg{inset-inline-end:-24px;z-index:-1}
+/* iki bağlantı: Hesaplama Merkezi dolu yeşil, İletişim yeşil çerçeveli */
+.ui-cta{display:flex;flex-wrap:wrap;gap:12px!important;align-items:center}
+#ust a.ui-birinci,.dl-cta a.ui-birinci{background:#3DDC97!important;color:#0E2A1E!important;border:1.5px solid #3DDC97;border-radius:999px;padding:17px 28px!important;text-decoration:none!important;font-weight:600;font-size:16px;letter-spacing:.03em}
+#ust a.ui-cerceve,.dl-cta a.ui-cerceve{background:transparent!important;color:#E6E9E7!important;border:1.5px solid #3DDC97!important;border-radius:999px;padding:17px 28px!important;text-decoration:none!important;font-weight:600}
+#ust a.ui-cerceve:hover,.dl-cta a.ui-cerceve:hover{background:rgba(61,220,151,.12)!important}
+.ui-dil{font-weight:500;opacity:.8}
+/* A1 Plus animasyonu: hepsi bir kez, 5 sn altında */
+.a1-s{stroke-dasharray:1;stroke-dashoffset:1;animation:ciz 2.2s var(--g) cubic-bezier(.4,0,.2,1) forwards}
+.a1p-ana,.a1p-hale{stroke-dasharray:1;stroke-dashoffset:1;animation:ciz 2.4s .35s cubic-bezier(.4,0,.2,1) forwards}
+.a1-isik{stroke-dasharray:.05 1;stroke-dashoffset:.05;opacity:0;animation:isik 2.2s 2.5s ease-in-out 1 forwards}
+.a1p-isik{opacity:0;transform:translateX(-260px);animation:zemin 3.6s .2s ease-out forwards}
+@keyframes ciz{to{stroke-dashoffset:0}}
+@keyframes isik{0%{opacity:0;stroke-dashoffset:.05}10%{opacity:.9}90%{opacity:.9}100%{opacity:0;stroke-dashoffset:-1}}
+@keyframes zemin{0%{opacity:0;transform:translateX(-260px)}35%{opacity:1}100%{opacity:.55;transform:translateX(40px)}}
+/* tablet ve mobil: görsel metnin arkasında değil, bağlantıların altında; daha düşük parlaklık (R04/3) */
+@media (max-width:1100px){
+#ust{display:flex;flex-direction:column}#ust > .hg{order:2}
+.dl-hero{display:flex;flex-direction:column}.dl-hero > :not(.hg){max-width:none}.dl-hero h1{max-width:none}
+.hg{position:static;transform:none;order:9;width:100%;height:150px;aspect-ratio:auto;margin:4px 0 20px;opacity:.55;
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
+.dl-hero .hg{margin:24px 0 -20px}}
+@media (max-width:600px){
+#ust > div > div{padding:36px 0 22px!important}
+#ust p[style*="border-left"]{font-size:11.5px!important;letter-spacing:.18em!important}
+#ust h1{margin-top:16px!important;font-size:clamp(32px,9vw,38px)!important;line-height:1.08!important}
+#ust p[style*="font-size: 19px"]{margin-top:16px!important;font-size:16px!important;line-height:1.6!important}
+.ui-cta{margin-top:22px!important;gap:10px!important}
+.ui-cta a,.dl-cta a,#ust a.ui-birinci,#ust a.ui-cerceve,.dl-cta a.ui-birinci,.dl-cta a.ui-cerceve{box-sizing:border-box;flex:1 1 calc(50% - 5px);min-width:0;text-align:center;padding:14px 6px!important;font-size:14.5px!important;letter-spacing:0!important}
+.ui-dil{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.ui-cta span,.dl-cta span{flex:1 1 100%;font-size:14px!important}
+.dl-hero{padding:40px 0 22px!important}.dl-cta{gap:10px!important}}
+/* hedef pazar haritası */
+.hb{margin:40px 0 0;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px;align-items:center;background:#171B1E;border-radius:16px;padding:22px;color:#C9CDD0}
+.hb-sv{min-width:0;direction:ltr}.harita{display:block;width:100%;height:auto}
+.hd{fill:none;stroke-linecap:round;stroke-width:5}.hd-kara{stroke:#30373B;stroke-width:4.2}.hd-pazar{stroke:#1FA86D}.hd-merkez{stroke:#3DDC97}
+.hy{fill:none;stroke:#3DDC97;stroke-width:1.3;stroke-linecap:round;stroke-opacity:.75}
+.hs circle{fill:#3DDC97}.hs-merkez circle{fill:#FFFFFF}.hs .hs-n{fill:none;stroke:#3DDC97;stroke-opacity:.5;stroke-width:1.5}
+.hs text{font:600 13px Manrope,system-ui,sans-serif;fill:#E6E9E7;paint-order:stroke;stroke:#171B1E;stroke-width:4px}
+[dir=rtl] .hs text{font-family:'Noto Naskh Arabic',Manrope,sans-serif;font-size:14px}
+.hs-merkez text{font-weight:700;fill:#FFFFFF}
+a.hs-a text{fill:#3DDC97;text-decoration:underline}a.hs-a:focus{outline:none}a.hs-a:focus-visible text{stroke:#3DDC97;stroke-width:1px;fill:#FFFFFF}
+.hb figcaption b{display:block;color:#3DDC97;font-size:12px;letter-spacing:.12em;text-transform:uppercase}[dir=rtl] .hb figcaption b{letter-spacing:0;font-size:14px}
+.hb-alt{display:block;color:#E6E9E7;font:400 20px/1.3 Fraunces,serif;margin:6px 0 14px}[dir=rtl] .hb-alt{font-family:'Noto Naskh Arabic',serif;font-weight:600}
+.hb-l{margin:0 0 14px;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.hb-l li{font-size:14px;color:#E6E9E7;border:1px solid #2F363A;border-radius:999px;padding:5px 11px}
+.hb-l a{color:#3DDC97}.hb small{display:block;color:#959CA1;font-size:13px;line-height:1.55}
+.hb-hareket .hy{stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s ease}
+.hb-hareket .hy:nth-child(3n+2){transition-delay:.25s}.hb-hareket .hy:nth-child(3n){transition-delay:.5s}
+.hb-hareket.gor .hy{stroke-dashoffset:0}.hb-hareket.gor .hs-merkez .hs-n{animation:nabiz 2.4s ease-out 2}
+@keyframes nabiz{from{r:6;stroke-opacity:.7}to{r:22;stroke-opacity:0}}
+@media (max-width:800px){.hb{grid-template-columns:1fr;padding:14px}.hs text{display:none}.hs-merkez text{display:inline;font-size:26px}}
+/* logo açılışı (yalnız ana sayfa, oturumda bir kez): şekil ve renk aynı */
+.lg-ilk .fb + header > a svg rect,.lg-ilk .dl-logo svg rect{transform-box:fill-box;animation:lgY .45s cubic-bezier(.2,.7,.2,1) both}
+.lg-ilk .fb + header > a svg rect:nth-child(2n),.lg-ilk .dl-logo svg rect:nth-child(2n){animation-name:lgD}
+.lg-ilk header svg rect:nth-child(1){transform-origin:left;animation-delay:.05s}.lg-ilk header svg rect:nth-child(2){transform-origin:top;animation-delay:.2s}
+.lg-ilk header svg rect:nth-child(3){transform-origin:left;animation-delay:.35s}.lg-ilk header svg rect:nth-child(4){transform-origin:top;animation-delay:.5s}.lg-ilk header svg rect:nth-child(5){transform-origin:right;animation-delay:.65s}
+@keyframes lgY{from{transform:scaleX(0)}to{transform:none}}@keyframes lgD{from{transform:scaleY(0)}to{transform:none}}
+/* hareketi azalt: yalnız bu katmanın hareketleri kapanır */
+@media (prefers-reduced-motion:reduce){
+.fb-akis,[dir=rtl] .fb-akis{animation:none!important}.fb-pen{overflow-x:auto;scrollbar-width:none}.fb-seri[aria-hidden]{display:none}.fb-dur,.sg-d{display:none}
+.sg-pen li{transition:none}.ui-cta a,.dl-cta a,.dl-card,.fb + header a,#canli > div > section,#yazilar > div:nth-of-type(2) > *{transition:none}
+.a1-s,.a1p-ana,.a1p-hale{animation:none;stroke-dashoffset:0}.a1-isik{animation:none;opacity:0}.a1p-isik{animation:none;opacity:.55;transform:translateX(40px)}
+.hb-hareket .hy{transition:none;stroke-dashoffset:0}.hs-n{animation:none!important}.lg-ilk header svg rect{animation:none!important}
+.fb + header nav a::after,.mm-btn::after,.dl-menu a::after{transition:none}}
+</style>
 </head>
 <body>
 <a class="atla" href="#icerik">İçeriğe geç</a>
@@ -248,19 +416,7 @@ details.hm-acilir{margin-top:14px}details.hm-acilir summary{cursor:pointer;font-
 </style>
 <div class="sayfa" id="hesap-zaman-degeri">
 <div style="background: #F4F4F2; color: #2B2F33; font-family: Manrope, sans-serif; min-height: 100vh">
-<div class="kurdis" role="region" aria-label="TCMB döviz kurları ve pariteler" style="background: #2B2F33; color: #C9CDD0; font-family: Manrope, sans-serif; font-size: 14px">
-<div class="kurbant" style="max-width: 1248px; margin: 0 auto; padding: 10px 24px; display: flex; gap: 8px 28px; align-items: center">
-<span style="color: #3DDC97; font-weight: 600; letter-spacing: 0.04em" data-kurbant="1">TCMB döviz alış</span>
-<span data-kod="USD">USD <strong style="color: #FFFFFF; font-weight: 600">50,8084</strong></span>
-<span data-kod="EUR">EUR <strong style="color: #FFFFFF; font-weight: 600">54,8849</strong></span>
-<span data-kod="GBP">GBP <strong style="color: #FFFFFF; font-weight: 600">65,6076</strong></span>
-<span data-kod="QAR">QAR <strong style="color: #FFFFFF; font-weight: 600">13,8573</strong></span>
-<span data-kod="AED">AED <strong style="color: #FFFFFF; font-weight: 600">13,7560</strong></span>
-<span data-kod="SAR">SAR <strong style="color: #FFFFFF; font-weight: 600">13,5365</strong></span>
-<span class="kur-parite" style="margin-left:auto;display:flex;gap:18px;flex-wrap:nowrap;white-space:nowrap;color:#C9CDD0" title="Çapraz kurlar (TCMB)"><span style="color:#3DDC97;font-weight:600;letter-spacing:.04em">Parite</span><span>EUR/USD <strong style="color:#FFFFFF;font-weight:600">1,0802</strong></span><span>GBP/USD <strong style="color:#FFFFFF;font-weight:600">1,2935</strong></span><span>EUR/GBP <strong style="color:#FFFFFF;font-weight:600">0,8351</strong></span><span>USD/QAR <strong style="color:#FFFFFF;font-weight:600">3,6460</strong></span></span>
-<span style="margin-left: 0; color: #B9BEC2" class="kur-tarih">TCMB · 04.12.2026</span>
-</div>
-</div>
+<div class="fb fb-hareket" role="region" aria-label="TCMB döviz kurları ve pariteler" data-dil="tr" data-tarih="04.12.2026" data-kiyas="önceki iş günü" data-yuk="yükseliş" data-dus="düşüş" data-sabit="değişmedi" data-eski="güncel değil"><div class="fb-ic"><span class="fb-et">TCMB<span class="fb-et-u"> döviz alış</span> <time>· 04.12.2026</time></span><div class="fb-pen" tabindex="0"><div class="fb-akis"><ul class="fb-seri"><li>USD<b>50,8084</b></li><li>EUR<b>54,8849</b></li><li>GBP<b>65,6076</b></li><li>CHF<b>59,4017</b></li><li>QAR<b>13,8573</b></li><li>AED<b>13,7560</b></li><li>SAR<b>13,5365</b></li><li>CNY<b>7,5746</b></li><li>EUR/USD<b>1,0802</b></li><li>GBP/USD<b>1,2935</b></li><li>EUR/GBP<b>0,8351</b></li><li>USD/QAR<b>3,6460</b></li></ul><ul class="fb-seri" aria-hidden="true"><li>USD<b>50,8084</b></li><li>EUR<b>54,8849</b></li><li>GBP<b>65,6076</b></li><li>CHF<b>59,4017</b></li><li>QAR<b>13,8573</b></li><li>AED<b>13,7560</b></li><li>SAR<b>13,5365</b></li><li>CNY<b>7,5746</b></li><li>EUR/USD<b>1,0802</b></li><li>GBP/USD<b>1,2935</b></li><li>EUR/GBP<b>0,8351</b></li><li>USD/QAR<b>3,6460</b></li></ul></div></div><button class="fb-dur" type="button" aria-pressed="false" data-dur="Kur bandını durdur" data-bas="Kur bandını oynat" aria-label="Kur bandını durdur"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-dur" d="M5 3h2v10H5zM9 3h2v10H9z"/><path class="i-bas" d="M5 3l8 5-8 5z"/></svg></button></div></div>
 <header style="max-width: 1248px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between">
 <a href="/" style="display: flex; align-items: center; gap: 16px; text-decoration: none; color: #2B2F33">
 <svg aria-hidden="true" height="40" style="flex: none" viewbox="8 10 80 76" width="40"><rect fill="#1FA86D" height="10" width="80" x="8" y="10"></rect><rect fill="#1FA86D" height="38" width="10" x="8" y="10"></rect><rect fill="#2B2F33" height="10" width="80" x="8" y="43"></rect><rect fill="#1FA86D" height="38" width="10" x="78" y="48"></rect><rect fill="#1FA86D" height="10" width="80" x="8" y="76"></rect></svg><span style="display: flex; flex-direction: column; gap: 4px"><span style="font-family: Fraunces, serif; font-size: 22px; color: #2B2F33">SNS Danışmanlık</span><span style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #4A5056">Serdar Saraç · Serbest Muhasebeci Mali Müşavir</span></span>
@@ -276,7 +432,7 @@ details.hm-acilir{margin-top:14px}details.hm-acilir summary{cursor:pointer;font-
 <span style="display: flex; gap: 12px; color: #666C72"><b style="color: #2B2F33; font-weight: 600" aria-current="true">TR</b><a href="/en/" lang="en" hreflang="en" style="color: #666C72; text-decoration: none" aria-label="EN – English">EN</a><a href="/ar/" lang="ar" hreflang="ar" style="color: #666C72; text-decoration: none" aria-label="AR – العربية">AR</a><a href="/fa/" lang="fa" hreflang="fa" style="color: #666C72; text-decoration: none" aria-label="FA – فارسی">FA</a></span>
 <a href="/iletisim/" style="border: 1px solid #1FA86D; color: #2B2F33; padding: 12px 22px; text-decoration: none">İletişim</a>
 </nav>
-</header>
+</header><nav class="sg" aria-label="SNS Gündem: son yazılar ve mevzuat duyuruları"><div class="sg-ic"><a class="sg-et" href="/gundem/">SNS Gündem</a><ul class="sg-pen"><li class="on" data-son="2027-04-05"><a href="/yazilar/libyaya-ihracatta-akreditif-ve-tahsilat/"><span class="sg-k">Ticaret</span>Libya&#x27;ya İhracatta Akreditif, Vesaik Mukabili Tahsilat ve İhracat Bedelinin Yurda Getirilmesi <time class="sg-t" datetime="2026-12-06">06.12.2026</time></a></li><li data-son="2027-01-03"><a href="/gundem/#gundem-turmob"><span class="sg-k">TÜRMOB</span>Vergi Dairelerince Takip ve Tahsil Edilen Amme Alacaklarına İlişkin Yeniden Yapılandırma Düzenlemesi Yapıldı <time class="sg-t" datetime="2026-12-04">04.12.2026</time></a></li><li data-son="2027-04-02"><a href="/yazilar/vergi-borclarina-72-ay-taksit-yuzde-18-tecil-faizi/">Vergi Borçlarına 72 Aya Kadar Taksit, Tecil Faizi %18: Tebliğ Yayımlandı <time class="sg-t" datetime="2026-12-03">03.12.2026</time></a></li><li data-son="2027-04-02"><a href="/yazilar/gecikme-zammi-yuzde-3-2-tecil-faizi-yuzde-29/">Gecikme Zammı Aylık %3,2&#x27;ye, Tecil Faizi %29&#x27;a İndi: Ne Değişti, Ne Yapmalı? <time class="sg-t" datetime="2026-12-03">03.12.2026</time></a></li><li data-son="2027-03-29"><a href="/yazilar/bilgi-fisi-kalkiyor-yazarkasadan-e-arsiv-fatura-2027/">Bilgi Fişi Dönemi Kapanıyor: 1 Ocak 2027&#x27;den İtibaren Yazarkasadan e-Arşiv Fatura <time class="sg-t" datetime="2026-11-29">29.11.2026</time></a></li><li data-son="2027-03-29"><a href="/yazilar/yil-sonu-yeniden-degerleme-2026/"><span class="sg-k">Vergi</span>Enflasyon Düzeltmesi Yok, Yeniden Değerleme Var: 2026 Yıl Sonunda %27,83 ile Amortisman Avantajı <time class="sg-t" datetime="2026-11-29">29.11.2026</time></a></li><li data-son="2027-03-26"><a href="/yazilar/yeniden-degerleme-orani-2026-ve-e-belge-degisiklikleri/"><span class="sg-k">Mevzuat</span>2026 Yeniden Değerleme Oranı %27,83 ve 1 Ocak 2027&#x27;den İtibaren e-Belgede Değişenler <time class="sg-t" datetime="2026-11-26">26.11.2026</time></a></li><li data-son="2026-12-13"><a href="/gundem/#gundem-ismmmo"><span class="sg-k">İSMMMO</span>E-İmzalı Faaliyet Belgesi Kolaylığı <time class="sg-t" datetime="2026-11-13">13.11.2026</time></a></li></ul><span class="sg-dg"><button type="button" class="sg-b" data-y="-1" aria-label="Önceki başlık"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button><button type="button" class="sg-b sg-d" aria-pressed="false" data-dur="Başlıkları durdur" data-bas="Başlıkları oynat" aria-label="Başlıkları durdur"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-dur" d="M5 3h2v10H5zM9 3h2v10H9z"/><path class="i-bas" d="M5 3l8 5-8 5z"/></svg></button><button type="button" class="sg-b" data-y="1" aria-label="Sonraki başlık"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button></span><a class="sg-tum" href="/yazilar/">Tümü →</a></div></nav>
 <span id="icerik" tabindex="-1"></span>
 <script>var HM=(function(){
  function sayi(v){if(v==null)return NaN;v=String(v).trim().replace(/\s/g,'');if(!v)return NaN;
@@ -612,5 +768,43 @@ if(/[?&]kur=1/.test(location.search)){B.hidden=false;ac()}})();</script>
 <script>(function(){var k="sns-sayma",m=/[?&]sayma=([01])/.exec(location.search);try{if(m){m[1]==="1"?localStorage.setItem(k,"1"):localStorage.removeItem(k)}if(localStorage.getItem(k)==="1")return}catch(e){}
 if(!/(^|\.)snsdanismanlik\.com\.tr$/.test(location.hostname)||navigator.webdriver)return;var s=document.createElement("script");s.defer=true;s.src="https://static.cloudflareinsights.com/beacon.min.js";s.setAttribute("data-cf-beacon",'{"token": "5aa168602cf0464588b7ead2a05a12a6"}');document.body.appendChild(s)})();</script>
 <script>(function(){if(!/(^|\.)snsdanismanlik\.com\.tr$/.test(location.hostname)||navigator.webdriver)return;try{if(localStorage.getItem("sns-sayma")==="1")return}catch(e){}var s=document.createElement("script");s.src="https://tracker.metricool.com/resources/be.js";s.async=true;s.onload=function(){try{beTracker.t({hash:"de2276775d9301ec198b5cbb857b9904"})}catch(e){}};document.head.appendChild(s)})();</script>
+<script>
+(function(){
+ function dug(b,d){b.setAttribute('aria-pressed',d?'true':'false');b.setAttribute('aria-label',d?b.dataset.bas:b.dataset.dur)}
+ var mb=document.querySelector('.dl-mbtn');if(mb){var mh=mb.closest('header');mb.addEventListener('click',function(){var a=!mh.classList.contains('acik');mh.classList.toggle('acik',a);mb.setAttribute('aria-expanded',a?'true':'false')});document.addEventListener('keydown',function(x){if(x.key==='Escape'&&mh.classList.contains('acik')){mh.classList.remove('acik');mb.setAttribute('aria-expanded','false');mb.focus()}})}
+ var bugun=new Date(),iso=bugun.getFullYear()+'-'+('0'+(bugun.getMonth()+1)).slice(-2)+'-'+('0'+bugun.getDate()).slice(-2);
+ var fb=document.querySelector('.fb');
+ if(fb){var fd=fb.querySelector('.fb-dur');if(fd)fd.addEventListener('click',function(){var d=!fb.classList.contains('durdu');fb.classList.toggle('durdu',d);dug(fd,d)});
+  var dil=fb.dataset.dil;
+  function sy(v,d){var s=(+v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});return dil==='tr'?s.replace(/,/g,'X').replace(/\./g,',').replace(/X/g,'.'):s}
+  function yz(x){return dil==='tr'?'%'+sy(Math.abs(x),2):sy(Math.abs(x),2)+'%'}
+  function gn(s){var m=/(\d+)\.(\d+)\.(\d+)/.exec(s||'');return m?new Date(+m[3],m[2]-1,+m[1]):null}
+  function kli(k,v,o){var x=(o>0)?(v-o)/o*100:null,b='<li>'+k+'<b>'+sy(v,4)+'</b>';if(x===null||!isFinite(x))return b+'</li>';
+   var c=Math.abs(x)<0.005?['s','●',fb.dataset.sabit]:x>0?['y','▲',fb.dataset.yuk]:['a','▼',fb.dataset.dus];
+   return b+'<span class="fb-d '+c[0]+'"><span aria-hidden="true">'+c[1]+'</span><span class="sr">'+fb.dataset.kiyas+': '+c[2]+'</span> '+yz(x)+'</span></li>'}
+  fetch('/kurlar.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(K){
+   if(!K||!K.kurlar||!K.kurlar.USD)return;var O=K.onceki||{},bt=gn(K.tarih),ot=gn(O.tarih);if(!(bt&&ot&&ot<bt))O={};
+   var h='';['USD','EUR','GBP','CHF','QAR','AED','SAR','CNY'].forEach(function(k){if(K.kurlar[k])h+=kli(k,+K.kurlar[k],O.kurlar?+O.kurlar[k]:0)});
+   ['EUR/USD','GBP/USD','EUR/GBP','USD/QAR'].forEach(function(k){if(K.parite&&K.parite[k])h+=kli(k,+K.parite[k],O.parite?+O.parite[k]:0)});
+   var s=fb.querySelectorAll('.fb-seri');s[0].innerHTML=h;if(s[1])s[1].innerHTML=h;
+   var t=fb.querySelector('.fb-et time');if(t)t.textContent='· '+K.tarih;
+   var n=fb.querySelector('.fb-not');if(n)n.style.display=O.tarih?'':'none';
+   if(bt&&(bugun-bt)/864e5>6){var e=fb.querySelector('.fb-et');e.classList.add('eski');t.textContent='· '+K.tarih+' ('+fb.dataset.eski+')'}
+  }).catch(function(){});}
+ var sg=document.querySelector('.sg');if(sg){
+  [].slice.call(sg.querySelectorAll('.sg-pen li')).forEach(function(l){if(l.dataset.son&&l.dataset.son<iso)l.remove()});
+  var li=[].slice.call(sg.querySelectorAll('.sg-pen li'));
+  if(!li.length){sg.querySelector('.sg-dg').style.display='none'}
+  else{if(!sg.querySelector('.sg-pen li.on'))li[0].classList.add('on');
+   var i=li.indexOf(sg.querySelector('.sg-pen li.on')),durdu=false,t=null,az=matchMedia('(prefers-reduced-motion: reduce)').matches;
+   function goster(n){li[i].classList.remove('on');i=(n+li.length)%li.length;li[i].classList.add('on')}
+   function kur(){clearInterval(t);if(!durdu&&!az&&li.length>1)t=setInterval(function(){goster(i+1)},6500)}
+   sg.querySelectorAll('[data-y]').forEach(function(b){b.addEventListener('click',function(){goster(i+(+b.dataset.y));kur()})});
+   var sd=sg.querySelector('.sg-d');sd.addEventListener('click',function(){durdu=!durdu;dug(sd,durdu);kur()});
+   sg.addEventListener('mouseenter',function(){clearInterval(t)});sg.addEventListener('mouseleave',kur);
+   sg.addEventListener('focusin',function(){clearInterval(t)});sg.addEventListener('focusout',kur);kur()}}
+ var hb=document.querySelector('.hb-hareket');if(hb&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(x){if(x[0].isIntersecting){hb.classList.add('gor');io.disconnect()}},{threshold:.35});io.observe(hb)}else if(hb)hb.classList.add('gor');
+})();
+</script>
 </body>
 </html>
