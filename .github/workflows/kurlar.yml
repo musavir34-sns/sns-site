@@ -1,22 +1,49 @@
 name: TCMB kurlarini guncelle
+# SNS-MASTER-R04 madde 2 (11.12.2026): yeni TCMB bülteninde sayfalar da yeniden üretilir; böylece
+# JavaScript çalıştırmayan arama motorları ve yapay zekâ sistemleri de güncel kuru HTML'de okur.
+# - Bülten değişmediyse (hafta sonu, resmî tatil) hiçbir dosya değişmez; sitede son geçerli bülten tarihi kalır.
+# - TCMB'ye ulaşılamazsa kurlar.py hata verir ve mevcut doğru veri korunur.
+# - Yeniden üretim yalnız kur/gündem bandını değiştirebilir (araclar/kur_derleme_denetimi.py).
+#   Denetim geçmezse sayfalar geri alınır, yalnız kurlar.json kaydedilir.
+# - sitemap lastmod ve Article dateModified git geçmişinden / yazı bilgisinden gelir; kur güncellemesi bunlara dokunmaz.
 on:
   schedule:
     - cron: "50 12 * * 1-5"   # 15:50 Istanbul, TCMB kurlari aciklandiktan sonra
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: kur-botu
+  cancel-in-progress: false
 jobs:
   kur:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 araclar/kurlar.py
-      - name: Degisiklik varsa kaydet
+        with:
+          fetch-depth: 0   # sitemap lastmod git geçmişinden okunur; sığ kopya tarihleri bozardı
+      - name: TCMB bültenini al
+        run: python3 araclar/kurlar.py
+      - name: Yeni bülten varsa sayfaları yeniden üret, denetle ve kaydet
         run: |
-          if ! git diff --quiet kurlar.json; then
-            git config user.name "kur-botu"
-            git config user.email "kur-botu@users.noreply.github.com"
-            git add kurlar.json
-            git commit -m "TCMB kurlari"
-            git push
+          if git diff --quiet kurlar.json; then
+            echo "Yeni bülten yok; dosyalar değişmedi."
+            exit 0
           fi
+          git config user.name "kur-botu"
+          git config user.email "kur-botu@users.noreply.github.com"
+          if python3 araclar/sayfala.py > /tmp/derleme.log 2>&1 && git checkout -- _belgeler && python3 araclar/kur_derleme_denetimi.py; then
+            git add -- kurlar.json '*.html'
+            MESAJ="TCMB kurlari ve sayfa kur bandi"
+          else
+            tail -n 20 /tmp/derleme.log || true
+            echo "::warning::Sayfa yeniden üretimi ya da denetimi başarısız; yalnız kurlar.json kaydediliyor."
+            git checkout -- . ':!kurlar.json'
+            git clean -fdq -- '*.html' || true
+            git add kurlar.json
+            MESAJ="TCMB kurlari"
+          fi
+          git checkout -- . 2>/dev/null || true
+          git commit -m "$MESAJ"
+          git pull --rebase -q origin main
+          git push
