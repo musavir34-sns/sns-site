@@ -1,30 +1,161 @@
 {
-  "aciklama": "TR/EN/AR/FA sayı biçimi test vektörleri (plan 18, D007-15/16, iş 3). 'kasit' kullanıcının kastettiği değer; 'beklenen_2_0' yeni ayrıştırıcının davranışı: sayı, 'hata' veya 'belirsiz' (onay sorulur). Bugünkü HM.sayi sonucu testte ölçülür, kilitlenmez.",
-  "vektorler": [
-    {"dil": "tr", "girdi": "1.500", "kasit": 1500, "beklenen_2_0": 1500},
-    {"dil": "tr", "girdi": "1.500,50", "kasit": 1500.5, "beklenen_2_0": 1500.5},
-    {"dil": "tr", "girdi": "1500,5", "kasit": 1500.5, "beklenen_2_0": 1500.5},
-    {"dil": "tr", "girdi": "1 500,50", "kasit": 1500.5, "beklenen_2_0": 1500.5},
-    {"dil": "tr", "girdi": "0,5", "kasit": 0.5, "beklenen_2_0": 0.5},
-    {"dil": "tr", "girdi": "1.5", "kasit": null, "beklenen_2_0": "belirsiz"},
-    {"dil": "tr", "girdi": "1,500", "kasit": 1.5, "beklenen_2_0": 1.5},
-    {"dil": "tr", "girdi": "1.500.000", "kasit": 1500000, "beklenen_2_0": 1500000},
-    {"dil": "tr", "girdi": "1.50.0", "kasit": null, "beklenen_2_0": "hata"},
-    {"dil": "tr", "girdi": "1000abc", "kasit": null, "beklenen_2_0": "hata"},
-    {"dil": "tr", "girdi": "-1.000", "kasit": -1000, "beklenen_2_0": "hata (negatif tutar)"},
-    {"dil": "tr", "girdi": "%18", "kasit": 18, "beklenen_2_0": 18},
-    {"dil": "tr", "girdi": "₺1.250,00", "kasit": 1250, "beklenen_2_0": 1250},
-    {"dil": "en", "girdi": "1,500", "kasit": 1500, "beklenen_2_0": 1500},
-    {"dil": "en", "girdi": "1,500.50", "kasit": 1500.5, "beklenen_2_0": 1500.5},
-    {"dil": "en", "girdi": "1500.5", "kasit": 1500.5, "beklenen_2_0": 1500.5},
-    {"dil": "en", "girdi": "1.500", "kasit": null, "beklenen_2_0": "belirsiz"},
-    {"dil": "en", "girdi": "$1,250.00", "kasit": 1250, "beklenen_2_0": 1250},
-    {"dil": "ar", "girdi": "١٬٥٠٠٫٥٠", "kasit": 1500.5, "beklenen_2_0": 1500.5, "not": "Arap-Hint rakamları, U+066C binlik, U+066B ondalık"},
-    {"dil": "ar", "girdi": "١٥٠٠", "kasit": 1500, "beklenen_2_0": 1500},
-    {"dil": "ar", "girdi": "1,500.50", "kasit": 1500.5, "beklenen_2_0": 1500.5, "not": "Libya/Mağrip: Latin rakam, İngilizce ayırıcı"},
-    {"dil": "ar", "girdi": "١٥٠٠,٥", "kasit": 1500.5, "beklenen_2_0": "belirsiz", "not": "Arap rakamı + Latin virgül karışık"},
-    {"dil": "fa", "girdi": "۱٬۵۰۰٫۵۰", "kasit": 1500.5, "beklenen_2_0": 1500.5, "not": "Farsça rakamlar (U+06F0–U+06F9)"},
-    {"dil": "fa", "girdi": "۱۵۰۰", "kasit": 1500, "beklenen_2_0": 1500},
-    {"dil": "fa", "girdi": "۱,۵۰۰", "kasit": 1500, "beklenen_2_0": "belirsiz", "not": "Farsça rakam + Latin virgül"}
-  ]
+ "aciklama": "TR/EN/AR/FA sayı biçimi test vektörleri (plan 18, D007-15/16, iş 3). 'kasit' kullanıcının kastettiği değer; 'beklenen_2_0' yeni ayrıştırıcının davranışı: sayı, 'hata' veya 'belirsiz' (onay sorulur). Bugünkü HM.sayi sonucu testte ölçülür, kilitlenmez. D007-35 (12.12.2026, öneri; ChatGPT/Serdar Bey onayına): dile özgü kural — sayfa dilinin binlik biçimi kesin okunur (TR '1.500' = 1500, EN '1,500' = 1500); diğer dilin binlik biçimine benzeyen tek ayırıcı + tam üç hane belirsizdir ve onay sorulur (TR '1,500', EN '1.500'). 'belirsiz' beklenen vektörlerde kasıt null'dur.",
+ "vektorler": [
+  {
+   "dil": "tr",
+   "girdi": "1.500",
+   "kasit": 1500,
+   "beklenen_2_0": 1500
+  },
+  {
+   "dil": "tr",
+   "girdi": "1.500,50",
+   "kasit": 1500.5,
+   "beklenen_2_0": 1500.5
+  },
+  {
+   "dil": "tr",
+   "girdi": "1500,5",
+   "kasit": 1500.5,
+   "beklenen_2_0": 1500.5
+  },
+  {
+   "dil": "tr",
+   "girdi": "1 500,50",
+   "kasit": 1500.5,
+   "beklenen_2_0": 1500.5
+  },
+  {
+   "dil": "tr",
+   "girdi": "0,5",
+   "kasit": 0.5,
+   "beklenen_2_0": 0.5
+  },
+  {
+   "dil": "tr",
+   "girdi": "1.5",
+   "kasit": null,
+   "beklenen_2_0": "belirsiz"
+  },
+  {
+   "dil": "tr",
+   "girdi": "1,500",
+   "kasit": null,
+   "beklenen_2_0": "belirsiz",
+   "not": "D007-35: TR'de virgülden sonra tam üç hane İngilizce binlik alışkanlığıyla karışır; N-04 ile uyumlu"
+  },
+  {
+   "dil": "tr",
+   "girdi": "1.500.000",
+   "kasit": 1500000,
+   "beklenen_2_0": 1500000
+  },
+  {
+   "dil": "tr",
+   "girdi": "1.50.0",
+   "kasit": null,
+   "beklenen_2_0": "hata"
+  },
+  {
+   "dil": "tr",
+   "girdi": "1000abc",
+   "kasit": null,
+   "beklenen_2_0": "hata"
+  },
+  {
+   "dil": "tr",
+   "girdi": "-1.000",
+   "kasit": -1000,
+   "beklenen_2_0": "hata (negatif tutar)"
+  },
+  {
+   "dil": "tr",
+   "girdi": "%18",
+   "kasit": 18,
+   "beklenen_2_0": 18
+  },
+  {
+   "dil": "tr",
+   "girdi": "₺1.250,00",
+   "kasit": 1250,
+   "beklenen_2_0": 1250
+  },
+  {
+   "dil": "en",
+   "girdi": "1,500",
+   "kasit": 1500,
+   "beklenen_2_0": 1500
+  },
+  {
+   "dil": "en",
+   "girdi": "1,500.50",
+   "kasit": 1500.5,
+   "beklenen_2_0": 1500.5
+  },
+  {
+   "dil": "en",
+   "girdi": "1500.5",
+   "kasit": 1500.5,
+   "beklenen_2_0": 1500.5
+  },
+  {
+   "dil": "en",
+   "girdi": "1.500",
+   "kasit": null,
+   "beklenen_2_0": "belirsiz"
+  },
+  {
+   "dil": "en",
+   "girdi": "$1,250.00",
+   "kasit": 1250,
+   "beklenen_2_0": 1250
+  },
+  {
+   "dil": "ar",
+   "girdi": "١٬٥٠٠٫٥٠",
+   "kasit": 1500.5,
+   "beklenen_2_0": 1500.5,
+   "not": "Arap-Hint rakamları, U+066C binlik, U+066B ondalık"
+  },
+  {
+   "dil": "ar",
+   "girdi": "١٥٠٠",
+   "kasit": 1500,
+   "beklenen_2_0": 1500
+  },
+  {
+   "dil": "ar",
+   "girdi": "1,500.50",
+   "kasit": 1500.5,
+   "beklenen_2_0": 1500.5,
+   "not": "Libya/Mağrip: Latin rakam, İngilizce ayırıcı"
+  },
+  {
+   "dil": "ar",
+   "girdi": "١٥٠٠,٥",
+   "kasit": null,
+   "beklenen_2_0": "belirsiz",
+   "not": "Arap rakamı + Latin virgül karışık; D007-35: belirsiz girişte kasıt bilinemez (null)"
+  },
+  {
+   "dil": "fa",
+   "girdi": "۱٬۵۰۰٫۵۰",
+   "kasit": 1500.5,
+   "beklenen_2_0": 1500.5,
+   "not": "Farsça rakamlar (U+06F0–U+06F9)"
+  },
+  {
+   "dil": "fa",
+   "girdi": "۱۵۰۰",
+   "kasit": 1500,
+   "beklenen_2_0": 1500
+  },
+  {
+   "dil": "fa",
+   "girdi": "۱,۵۰۰",
+   "kasit": null,
+   "beklenen_2_0": "belirsiz",
+   "not": "Farsça rakam + Latin virgül; D007-35: belirsiz girişte kasıt bilinemez (null)"
+  }
+ ]
 }

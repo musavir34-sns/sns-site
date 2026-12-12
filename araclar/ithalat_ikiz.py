@@ -20,10 +20,16 @@ def sayi(v):
         return math.nan
     if "," in v:
         v = v.replace(".", "").replace(",", ".", 1)
-    elif re.fullmatch(r"-?\d{1,3}(\.\d{3})+", v):
+    elif re.fullmatch(r"-?\d{1,3}(\.\d{3})+", v, re.ASCII):
         v = v.replace(".", "")
-    m = re.match(r"[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?", v)  # parseFloat: baştaki sayıyı alır
-    return float(m.group(0)) if m else math.nan
+    # parseFloat: baştaki sayıyı alır. JavaScript'te \d yalnız 0–9'dur ve parseFloat Arapça-Hint (U+0660–0669) ve
+    # Farsça (U+06F0–06F9) rakamları okuyamaz; Python'un Unicode \d'si ve float() okur. İkiz canlı motorla birebir
+    # aynı sonucu vermek için ASCII kipinde çalışır (D007-35, 12.12.2026).
+    m = re.match(r"[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?", v, re.ASCII)
+    if not m:
+        s = re.match(r"([+-]?)Infinity", v)  # parseFloat("Infinity") = Infinity
+        return (-math.inf if s.group(1) == "-" else math.inf) if s else math.nan
+    return float(m.group(0))
 
 
 def z(v):
