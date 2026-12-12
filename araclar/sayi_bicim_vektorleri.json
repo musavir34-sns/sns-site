@@ -1,5 +1,5 @@
 {
- "aciklama": "TR/EN/AR/FA sayı biçimi test vektörleri (plan 18, D007-15/16, iş 3). 'kasit' kullanıcının kastettiği değer; 'beklenen_2_0' yeni ayrıştırıcının davranışı: sayı, 'hata' veya 'belirsiz' (onay sorulur). Bugünkü HM.sayi sonucu testte ölçülür, kilitlenmez. D007-35 (12.12.2026, öneri; ChatGPT/Serdar Bey onayına): dile özgü kural — sayfa dilinin binlik biçimi kesin okunur (TR '1.500' = 1500, EN '1,500' = 1500); diğer dilin binlik biçimine benzeyen tek ayırıcı + tam üç hane belirsizdir ve onay sorulur (TR '1,500', EN '1.500'). 'belirsiz' beklenen vektörlerde kasıt null'dur.",
+ "aciklama": "TR/EN/AR/FA sayı biçimi test vektörleri (plan 18, D007-15/16, iş 3). 'kasit' kullanıcının kastettiği değer; 'beklenen_2_0' yeni ayrıştırıcının davranışı: sayı, 'hata' veya 'belirsiz' (onay sorulur). Bugünkü HM.sayi sonucu testte ölçülür, kilitlenmez. D007-35 (12.12.2026, öneri; ChatGPT/Serdar Bey onayına): dile özgü kural — sayfa dilinin binlik biçimi kesin okunur (TR '1.500' = 1500, EN '1,500' = 1500); diğer dilin binlik biçimine benzeyen tek ayırıcı + tam üç hane belirsizdir ve onay sorulur (TR '1,500', EN '1.500'). 'belirsiz' beklenen vektörlerde kasıt null'dur. Alan kuralları (D007-35 ek şart, 12.12.2026, öneri; ChatGPT/Serdar Bey onayına): 'alan' yoksa 'tutar'. tutar: ≥ 0, en çok 2 ondalık, para simgesi (₺ $ €) kabul; kur: > 0, en çok 6 ondalık (TCMB 4); yuzde: 0–100, en çok 4 ondalık, '%' kabul; miktar: > 0, en çok 3 ondalık, 'adet' biriminde tam sayı. Kural dışı girdi hiçbir alanda sessizce sayıya çevrilmez ('hata'); belirsiz girdi kullanıcının açık onayıyla okunur.",
  "vektorler": [
   {
    "dil": "tr",
@@ -156,6 +156,101 @@
    "kasit": null,
    "beklenen_2_0": "belirsiz",
    "not": "Farsça rakam + Latin virgül; D007-35: belirsiz girişte kasıt bilinemez (null)"
+  },
+  {
+   "dil": "tr",
+   "alan": "tutar",
+   "girdi": "1.250,555",
+   "kasit": null,
+   "beklenen_2_0": "hata (en çok 2 ondalık)"
+  },
+  {
+   "dil": "tr",
+   "alan": "tutar",
+   "girdi": "0",
+   "kasit": 0,
+   "beklenen_2_0": 0,
+   "not": "mal bedeli 0 geçerli (R-05)"
+  },
+  {
+   "dil": "tr",
+   "alan": "kur",
+   "girdi": "51,0188",
+   "kasit": 51.0188,
+   "beklenen_2_0": 51.0188
+  },
+  {
+   "dil": "tr",
+   "alan": "kur",
+   "girdi": "51,018845",
+   "kasit": 51.018845,
+   "beklenen_2_0": 51.018845,
+   "not": "çapraz kur; 6 ondalık"
+  },
+  {
+   "dil": "tr",
+   "alan": "kur",
+   "girdi": "51.0188",
+   "kasit": null,
+   "beklenen_2_0": "belirsiz",
+   "not": "TR'de nokta yalnız üçlü binlik grubunda; kaynaktan kopyalanmış İngilizce ondalık olabilir → onay"
+  },
+  {
+   "dil": "tr",
+   "alan": "kur",
+   "girdi": "0",
+   "kasit": null,
+   "beklenen_2_0": "hata (kur sıfır olamaz)"
+  },
+  {
+   "dil": "tr",
+   "alan": "yuzde",
+   "girdi": "%18",
+   "kasit": 18,
+   "beklenen_2_0": 18
+  },
+  {
+   "dil": "tr",
+   "alan": "yuzde",
+   "girdi": "18,5",
+   "kasit": 18.5,
+   "beklenen_2_0": 18.5
+  },
+  {
+   "dil": "tr",
+   "alan": "yuzde",
+   "girdi": "120",
+   "kasit": null,
+   "beklenen_2_0": "hata (0–100)"
+  },
+  {
+   "dil": "tr",
+   "alan": "yuzde",
+   "girdi": "-5",
+   "kasit": null,
+   "beklenen_2_0": "hata (negatif oran)"
+  },
+  {
+   "dil": "tr",
+   "alan": "miktar",
+   "girdi": "1.250,5",
+   "kasit": 1250.5,
+   "beklenen_2_0": 1250.5
+  },
+  {
+   "dil": "tr",
+   "alan": "miktar",
+   "girdi": "1,2345",
+   "kasit": null,
+   "beklenen_2_0": "hata (en çok 3 ondalık)"
+  },
+  {
+   "dil": "tr",
+   "alan": "miktar",
+   "birim": "adet",
+   "girdi": "2,5",
+   "kasit": null,
+   "beklenen_2_0": "hata (adet tam sayı)"
   }
  ]
 }

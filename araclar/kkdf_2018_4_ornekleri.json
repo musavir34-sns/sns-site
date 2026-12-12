@@ -1,0 +1,25 @@
+{
+ "aciklama": "2018/4 sayılı Genelge (Transfer Bildirim Formlarının Elektronik Ortama Aktarılması-KKDF; 2017/20 sayılı Genelgeyi değiştirir) Ek-1 Örnek 1 ve Örnek 2 — resmî regresyon testleri (D007-37, 12.12.2026). Kaynak: https://ticaret.gov.tr/data/5d48407e13b8762b40ceaef9/1b1bc92be977cc7c2d3a2e3b4c1555fe.pdf. Kurallar (Genelge Ç bölümü): ödeme şekilleri toplam içindeki oranlarına göre kalemlere dağıtılır; Bedelsiz ve Özel Takas toplamdan ayrı değerlendirilir; KKDF yalnız vadeli ödeme şekillerinin tutarı üzerinden hesaplanır; Özel Takas için KKDF müstakil beyan edilir; muafiyet/istisna kalemlerinde KKDF beyanı yapılmaz. Peşin ödemeler grubu: 2 Peşin, 3 Vesaik Mukabili, 12 Akreditif. Oran 0,06 örnekteki değerdir (test parametresi; güncel oran ayrı parametre dosyasından). Genelge tablosunda peşin/vesaik payları bir ondalıkla ve tutarsız yuvarlamayla yazılmıştır (K2 26,6/13,4; K5 66,7/33,3): KKDF tutarları 0,01 TL, peşin/vesaik payları 0,1 TL toleransla karşılaştırılır. Mevzuat statüsü açık (takip 1): transfer süresi kuralı bu testlere dahil değildir.",
+ "pesin_grubu": ["Peşin", "Vesaik Mukabili", "Akreditif"],
+ "ayri_degerlendirilen": ["Bedelsiz", "Özel Takas"],
+ "ornekler": [
+  {"ad": "2018/4 Ek-1 Örnek 1 (tamamı vadeli)", "oran": 0.06,
+   "odemeler": {"Mal Mukabili": 600},
+   "kalemler": [
+    {"no": 1, "tutar": 100, "istisna": false, "beklenen": {"Mal Mukabili": 100, "kkdf_matrah": 100, "kkdf": 6}},
+    {"no": 2, "tutar": 200, "istisna": false, "beklenen": {"Mal Mukabili": 200, "kkdf_matrah": 200, "kkdf": 12}},
+    {"no": 3, "tutar": 300, "istisna": true, "beklenen": {"Mal Mukabili": 300, "kkdf_matrah": null, "kkdf": null}}
+   ]},
+  {"ad": "2018/4 Ek-1 Örnek 2 (kısmen vadeli; bedelsiz ve özel takas ayrı)", "oran": 0.06,
+   "odemeler": {"Peşin": 200, "Vesaik Mukabili": 100, "Mal Mukabili": 300, "Özel Takas": 250, "Bedelsiz": 150},
+   "kalemler": [
+    {"no": 1, "tutar": 60, "istisna": false, "beklenen": {"Mal Mukabili": 30, "Peşin": 20, "Vesaik Mukabili": 10, "kkdf_matrah": 30, "kkdf": 1.8}},
+    {"no": 2, "tutar": 80, "istisna": true, "beklenen": {"Mal Mukabili": 40, "Peşin": 26.6, "Vesaik Mukabili": 13.4, "kkdf_matrah": null, "kkdf": null}},
+    {"no": 3, "tutar": 100, "istisna": true, "beklenen": {"Mal Mukabili": 50, "Peşin": 33.3, "Vesaik Mukabili": 16.7, "kkdf_matrah": null, "kkdf": null}},
+    {"no": 4, "tutar": 160, "istisna": false, "beklenen": {"Mal Mukabili": 80, "Peşin": 53.3, "Vesaik Mukabili": 26.7, "kkdf_matrah": 80, "kkdf": 4.8}},
+    {"no": 5, "tutar": 200, "istisna": false, "beklenen": {"Mal Mukabili": 100, "Peşin": 66.7, "Vesaik Mukabili": 33.3, "kkdf_matrah": 100, "kkdf": 6}},
+    {"no": 6, "tutar": 150, "istisna": false, "ozel": "Bedelsiz", "beklenen": {"Bedelsiz": 150, "kkdf_matrah": null, "kkdf": null}},
+    {"no": 7, "tutar": 250, "istisna": false, "ozel": "Özel Takas", "beklenen": {"Özel Takas": 250, "kkdf_matrah": 250, "kkdf": 15, "musstakil_beyan": true}}
+   ]}
+ ]
+}

@@ -35,8 +35,8 @@ def _py(x):
 def main():
     js = json.loads(subprocess.run(["node", "-e", JS], cwd=KOK, capture_output=True, text=True, check=True).stdout)
     ayri = 0; kasit_d = 0; hedef_d = 0
-    print("| Dil | Girdi | JS | Python | Eşlik | Kasıt | Bugün kasıta göre | 2.0 beklenen | Bugün 2.0 hedefine göre |")
-    print("|---|---|---|---|---|---|---|---|---|")
+    print("| Dil | Alan | Girdi | JS | Python | Eşlik | Kasıt | Bugün kasıta göre | 2.0 beklenen | Bugün 2.0 hedefine göre |")
+    print("|---|---|---|---|---|---|---|---|---|---|")
     for t, j in zip(V, js):
         p = _py(t["girdi"])
         es = (p == j) or (isinstance(p, float) and isinstance(j, (int, float)) and p == j)
@@ -45,7 +45,7 @@ def main():
         h = t["beklenen_2_0"]
         h_ok = isinstance(h, (int, float)) and j == h
         kasit_d += k_ok; hedef_d += h_ok
-        print(f"| {t['dil']} | `{t['girdi']}` | {j} | {p} | {'✓' if es else '**AYRI**'} | {'belirsiz/hatalı' if t['kasit'] is None else t['kasit']} | "
+        print(f"| {t['dil']} | {t.get('alan', 'tutar')}{' (' + t['birim'] + ')' if t.get('birim') else ''} | `{t['girdi']}` | {j} | {p} | {'✓' if es else '**AYRI**'} | {'belirsiz/hatalı' if t['kasit'] is None else t['kasit']} | "
               f"{'doğru' if k_ok else 'yanlış'} | {h} | {'uygun' if h_ok else 'uygun değil'} |")
     print(f"\nEşlik: {len(V) - ayri}/{len(V)} vektörde JS = Python · Bugün kasıta göre {kasit_d} doğru, {len(V) - kasit_d} yanlış · "
           f"2.0 hedefine göre {hedef_d} uygun, {len(V) - hedef_d} uygun değil")
