@@ -5,6 +5,7 @@
 > Revizyon: **R02 + R03 birleşik güncelleme, 06.12.2026** (ChatGPT "SNS-D003 + SNS-D007-R02" ve "-R03"). R02 bulguları D007-23…28 ve R02 mevzuat sonuçları (§3, §10) işlendi; D007-29…31, VUK/TMS 2 tablosu (§13), HM.sayi envanteri (§14), TR/EN/AR/FA sayı testleri (§15), birleşik bulgu tablosu (§2), 15 takip kalemli açık mevzuat listesi (§10), URL'den tutarların kaldırılması ilk geliştirme aşamasında (§11). Değişiklik özeti §16.
 > **R04 (12.12.2026):** ChatGPT "SNS-D007-R04 · Bağımsız denetim, birinci aşama" — Python ikizi çalıştırıldı, R-01…R-05 tamam. Yeni bulgular D007-32…35 işlendi (§2, §9.2, §10, §13, §15, §16.2). VUK md. 262 metni birincil kaynaktan (GİB) okundu. Canlı hesap motoru değişmedi.
 > **R04 ikinci aşama (12.12.2026):** D007-32…35 prensip olarak kabul edildi; ek şartlar işlendi. Yeni bulgular D007-36…38 (KKDF ödeme koşulları, kalem bazlı karma ödeme, KKDF kuru). 2018/4 Genelgesi Ek-1 Örnek 1 ve 2 resmî regresyon testi olarak `taslak/ithalat-2.0-regresyon` dalına eklendi (3b61a76). Açık mevzuat maddeleri kapatılmadı; canlı motor ve `HM.sayi` değişmedi.
+> **R04 üçüncü aşama (12.12.2026):** D007-39 (KKDF transfer zamanlaması), D007-40 (finansman giderlerinde tarih sınırları, özel hesap dönemi) ve D007-41 (alan bazlı ekonomik doğrulama) işlendi. Regresyon taslağı `9e10efc`: transfer senaryoları 17/17, finansman senaryoları 15/15 (taslak referans); eşlik ve mevzuata uygun sonuç ayrı raporlanıyor. Açık mevzuat maddeleri kapatılmadı; canlı motor ve `HM.sayi` değişmedi.
 > R02 metni 06.12.2026 01:50'de ulaştı; önceki sürümdeki yer tutucular dolduruldu.
 > İşaretler: ✅ **Kabul** · ⚖️ **Kabul, kapsam notuyla** · ❌ **İtiraz** · 🔎 **Açık araştırma**
 
@@ -13,7 +14,7 @@
 | Grup | Bulgu | ✅ | ⚖️ | ❌ | 🔎 | ⏳ |
 |---|---|---|---|---|---|---|
 | A. Matematik | 1 | 1 | – | – | – | – |
-| B. Kod, test ve mevzuat (D007-13…38) | 26 | 24 | 2 | – | – | – |
+| B. Kod, test ve mevzuat (D007-13…41) | 29 | 27 | 2 | – | – | – |
 | C. Mevzuat (C-1…C-8, C-4a) | 9 | 7 | 1 | – | 1 | – |
 | D. Mimari | 12 | 11 | 1 | – | – | – |
 | E. Dört sonuç ekranı | 1 | – | 1 | – | – | – |
@@ -29,7 +30,7 @@
 |---|---|---|---|
 | A-1 | S1–S4 kuruşu kuruşuna doğru; S5 sınır kontrolü kodda var | ✅ | Claude 06.12.2026'da S1'i yerel kopyada yeniden çalıştırdı. Sonuç değişmedi: vergiler 2.123.865,52 TL, maliyet 6.251.842,53 TL, birim maliyet 6.251,84 TL. Aritmetik onayı mevzuat onayı değildir |
 
-## 2. Birleşik bulgu tablosu D007-13…38
+## 2. Birleşik bulgu tablosu D007-13…41
 
 **Test yöntemi:**
 - R01 bulguları mevcut aracın depodaki kopyasında, `localhost`'ta test edildi (Playwright, 06.12.2026). Canlı site kullanılmadı.
@@ -64,6 +65,9 @@
 | D007-36 | R04-2 | KKDF ödeme koşulları ayrı değerlendirilmeli; transfer süresi kuralı genelge ilişkisi kesinleşmeden sabitlenmemeli | Plan C-2/C-3 ve takip 1'de transfer süresi tek kural gibi geçiyordu | ✅ | Ayrı girdiler: ödeme şekli (beyanname kodu), tescil tarihi, ödeme tarihi, transfer tarihi, tevsik belgesi (fatura veya proforma tarih/numara, sözleşme/sipariş), Transfer Bildirim Formu (TBF) bilgisi. Transfer süresine bağlı KKDF kararı 2011/16, 2017/20 ve 2018/4 genelgelerinin güncel ilişkisi doğrulanana kadar **otomatik verilmez**; araç "mevzuat doğrulaması bekliyor" gösterir. Takip 1 açık kalır. N-32 |
 | D007-37 | R04-2 | 2018/4 Genelgesi: kalem bazlı karma ödeme dağıtımı, istisnalar, bedelsiz ve özel takas ayrı; Ek-1 Örnek 1 ve 2 resmî regresyon | Plan N-15 "yalnız vadeli kısım için tahmin" diyordu; kalem dağıtımı tanımsızdı | ✅ | Genelge Ç bölümü: ödeme şekilleri toplam içindeki oranlarıyla kalemlere dağıtılır; bedelsiz ve özel takas toplamdan ayrı; KKDF yalnız vadeli ödeme şekillerinden; özel takas KKDF'si müstakil beyan; muafiyet/istisna kaleminde beyan yok (dayanak 44 numaralı haneye). Peşin ödemeler grubu: 2 Peşin, 3 Vesaik Mukabili, 12 Akreditif. Resmî testler R-K1 ve R-K2 (`araclar/kkdf_2018_4_ornekleri.json`, `kkdf_ornek_testi.py`; taslak referans dağıtımla tamam: 18,00 ve 27,60 TL). N-15 güncellendi, N-33 |
 | D007-38 | R04-2 | KKDF kuru: döviz alış kuru ve 991 kodu doğrulandı; kurun kesin tarihi ve sonraki düzenlemeler açık | Plan C-3 ve takip 2 ile uyumlu | ✅ | Ticaret Bakanlığı 17.10.2014 açıklaması: döviz alış kuru, 991 tahsilat kodu ✅. KKDF kurunun hangi tarihin kuru olduğu (tescil mi, ödeme mi) ve 2014 sonrası düzenlemeler 🔎; kur türü parametresi D-4'te ayrı (KKDF kuru), tarih kuralı doğrulanana kadar araç kur tarihini kullanıcıya sorar ve raporda yazar. Takip 2 🟡 kalır |
+| D007-39 | R04-3 | KKDF transfer zamanlaması: 2018/4'ün 2017/20'yi kısmen değiştirdiği resmî duyuruyla doğrulandı; 2011/16'daki tescil tarihine kadar ödeme, iki iş günü içinde transfer ve valör istisnası ayrı senaryolar olmalı | D007-36 kuralı sabitlememişti; senaryo yoktu | ✅ | Ticaret Bakanlığı duyurusu (05.03.2018): 2017/20'yi değiştiren 19.02.2018 tarihli 2018/4 Genelgesi yayımlandı ✅. 2011/16 birincil metinden okundu: bedel tescil tarihine kadar (tescil günü dahil) bankaya yatırılır; banka en geç iki iş günü içinde transfer eder; işlem günü sayılmaz, son gün resmî tatilse izleyen ilk iş günü; tescilden önce veya tescil günü transfer edilmişse süre aşımı KKDF doğurmaz. Genelge hafta sonunu ayrıca anmıyor → cumartesi yorumu 🔎 (senaryo T-10 'belirsiz'). Regresyon T-01…T-17 (`kkdf_transfer_senaryolari.json`): normal, tescil günü ödeme, tescil günü transfer, ödeme tescilden sonra, gecikmiş transfer, valör istisnası, resmî tatil (arada ve son gün), hafta sonu (üç yorum), transfer tarihi yok, vadeli şekiller, vesaik mukabili. 2.0 her senaryoda '2011/16 ön değerlendirme' gösterir, kesinlik 'kesin değil'; yürürlük zinciri tamamlanmadan kesin karar yok. Takip 1 açık. N-34 |
+| D007-40 | R04-3 | Finansman giderlerinde VUK 262/c tarih sınırları; özel hesap dönemi | Plan M-11/M-12a yalnız emtia sınırını yazıyordu; dönem sonu varsayımı tanımsızdı | ✅ | Emtiada stoklara giriş tarihine kadar, diğer iktisadi kıymetlerde envantere alındığı hesap döneminin sonuna kadar kredi faizi ve kur farkı zorunlu maliyet; sonrası seçim (VUK 262/c, birincil metin ✅). Hesap dönemi parametresi (D-14): takvim yılı veya özel hesap dönemi başlangıcı; 31 Aralık sabitlenmez. Regresyon F-01…F-15 (`finansman_donem_senaryolari.json`); iki senaryoda 31 Aralık sabitlemesi yanlış sonuç verirdi (F-08, F-10). Sınır günü 'kadar' ifadesiyle dahil sayıldı (öneri). Satıcı vade farkı açık (takip 17). N-35 |
+| D007-41 | R04-3 | Alan bazlı ekonomik doğrulama: vergi oranında genel %100 sınırı olmasın, ödeme payında olsun; miktar ölçü birimine göre; eşlik ve doğru sonuç ayrı raporlansın | §15.1 'yüzde 0–100' tek kuraldı; miktar tek kurala bağlıydı; eşlik 38/38 doğruluk gibi okunabiliyordu | ✅ | §15.1 yeniden yazıldı: vergi oranı (≥ 0, üst sınır yok; tarifeye uygunluk ayrı denetlenir) ve ödeme payı (0–100; paylar toplamı ≤ 100) ayrı alan; miktar kuralı ölçü biriminden gelir (adet, çift, takım tam sayı; kg, m, m², m³, l kesirli; birim seçilmeden miktar okunmaz). Vektör 48 (yeni 10). Raporlar iki bölüm: eşlik 48/48 · doğru sonuç 17/48 (bugünkü motor, 2.0 hedefine göre); `regresyon_ozeti.py` iki ölçüyü ayrı sütunlarda verir. N-36 |
 
 ## 3. Mevzuat bulguları (C)
 
@@ -96,6 +100,7 @@
 | D-11 | Farklı ölçü birimleri doğrudan toplanmaz | ✅ (Claude hatası) | Miktar oranında dağıtım yalnız tüm kalemlerin birimi aynıysa açılır; değilse ağırlık veya kıymet zorunlu |
 | D-12 | "En büyük kaleme ekleme" ile "en büyük kalan" karıştırılmamalı | ⚖️ (Claude hatası) | **Seçim: en büyük kalan (Hamilton).** D007-26 ile kesinleşti: paylar kuruşa aşağı yuvarlanır, eksik kuruşlar atılan kesri en büyük kalemlerden başlayarak birer birer dağıtılır; eşitlikte kalem sırası. Beyannamedeki uygulamayla uyumu takip kalemi 13'te |
 | D-13 | Tahmini ve gerçekleşen maliyet modları (D007-33 ek şartı, R04-2) | ✅ | **Tahmini mod** (sipariş/teklif aşaması): tescil ve stoklara giriş tarihleri öngörüdür; boş olabilir, hesabı engellemez; tarihe bağlı sınıflandırmalar (262/c, 262/ç) kullanıcının öngördüğü tarih veya "girişe kadar" varsayımıyla yapılır ve sonuçlar "tahmini" etiketlidir. **Gerçekleşen mod** (gümrüklenmiş ithalat): tescil ve stoklara giriş tarihleri zorunlu; eksikse ilgili kalemler sınıflandırılmaz, uyarı. Rapor her sayfada modu yazar. |
+| D-14 | Hesap dönemi parametresi (D007-40, R04-3) | ✅ | Diğer iktisadi kıymetlerde 262/c sınırı 'envantere alındığı hesap döneminin sonu'dur. Araç hesap dönemini sorar: takvim yılı (öntanımlı seçili ve görünür) veya özel hesap dönemi başlangıcı (gün-ay). Dönem sonu bu parametreden hesaplanır; kodda 31 Aralık sabiti yoktur. Diğer kıymette dönem girilmemişse sınıflandırma yapılmaz (F-15). Özel hesap döneminin dayanağı VUK md. 174; bu turda birincil metinden yeniden okunmadı. |
 
 ## 5. Kur ve bedel modeli (D-4, D-5, D007-17)
 
@@ -204,16 +209,19 @@ Amaç: bugünkü motorun **doğru olduğu bağımsız olarak doğrulanmış** da
 | N-31 | D007-35 | Sayı ayrıştırıcı eşliği: JS ve Python ikizi bütün vektörlerde aynı sonuç (38/38); 2.0 ayrıştırıcısı her vektörde `beklenen_2_0` ile aynı (sayı, hata, belirsiz); belirsizde değer ancak açık onaydan sonra kullanılır |
 | N-32 | D007-36 | KKDF ödeme koşulları: ödeme şekli, tescil, ödeme ve transfer tarihleri, tevsik ve TBF ayrı girdiler; transfer süresine bağlı karar genelge ilişkisi doğrulanana kadar "mevzuat doğrulaması bekliyor" (otomatik %0 veya tahsil yok) |
 | N-33 | D007-37 | **Resmî regresyon R-K1 / R-K2:** 2018/4 Ek-1 Örnek 1 (3 kalem, tamamı mal mukabili; KKDF 6 + 12 TL, 3. kalem istisna) ve Örnek 2 (7 kalem; peşin 200, vesaik 100, mal mukabili 300, özel takas 250, bedelsiz 150; KKDF 1,8 + 4,8 + 6 + 15 = 27,60 TL). KKDF 0,01 TL, peşin/vesaik payları 0,1 TL toleransla (genelge tablosu bir ondalık) |
+| N-34 | D007-39 | KKDF transfer zamanlaması T-01…T-17 (`kkdf_transfer_testi.py`): her senaryoda 2011/16 ön değerlendirmesi beklenenle aynı ve kesinlik 'kesin değil'; cumartesi yorumu girilmemişse sonucu cumartesiye bağlı senaryo 'belirsiz'; transfer tarihi yoksa 'belirsiz' |
+| N-35 | D007-40 | Finansman tarih sınırları F-01…F-15 (`finansman_donem_testi.py`): emtia stoklara giriş, diğer kıymet hesap dönemi sonu (takvim yılı ve iki özel dönem), sınır günleri, 31 Aralık sabitleme tuzağı (F-08, F-10), satıcı vade farkı sınıflandırılmaz, tahmini/gerçekleşen mod, dönem girilmemiş → hata |
+| N-36 | D007-41 | Alan kuralları: vergi oranı `120` ve `%220` kabul, `-5` hata; ödeme payı `120` ve `100,01` hata; miktar kg `0,005`, m `12,75`, l `0,5` kabul; adet `2,5`, çift `0,5` hata; birim yoksa hata. Rapor eşliği ve doğru sonucu ayrı verir |
 
 Her senaryo JS motoru, Python ikizi ve (F-2) Excel'de aynı sonucu vermeli.
 
-## 10. Açık mevzuat başlıkları · 15 takip kalemi (R02 §5; 17 numaralı paketin §15 başlıklarının tamamı korunur)
+## 10. Açık mevzuat başlıkları · 17 takip kalemi (R02 §5; 17 numaralı paketin §15 başlıklarının tamamı korunur)
 
 Statüler ayrı tutulur: ✅ **doğrulanmış** (birincil veya resmî kaynakla) · 🟡 **kısmen doğrulanmış** (bir kısmı doğrulandı ya da yalnız ikincil kaynak var) · 🔎 **açık araştırma**. Bir alt başlık kapanmadan kalem kapanmaz ve hiçbir başlık silinmez.
 
 | # | Takip kalemi | Statü | Doğrulanan kısım (kaynak) | Açık kalan kısım | Paket §15 / önceki kod |
 |---|---|---|---|---|---|
-| 1 | KKDF ödeme şekilleri ve güncel genelge | 🔎 | 2015/7511 BKK listesindeki mallarda %0 (C-1) ✅. Peşin ödemede yükümlülük başlamadan transfer ve tevsik varsa KKDF yok (GİB özelgeleri) 🟡. 2009/110 sayılı Genelge mülga, 2011/5 ile kaldırıldı (Ticaret Bakanlığı listesi) ✅ | Güncel genelge zinciri: 2011/5 → 2011/16 → 2017/20 ve sonrası; vesaik mukabilinin güncel durumu; 2015/7511 listesinin güncel GTİP karşılığı | §15/1; 🔎-1, 2c, 2d; C-2 · **R04-2:** 2018/4 Genelgesi (2017/20'yi değiştirir) Ç bölümü okundu: ödeme şekillerinin kalemlere dağıtımı, bedelsiz/özel takas, peşin grubu (Peşin, Vesaik Mukabili, Akreditif) ✅ (D007-37). Transfer süresi kuralı ve 2011/16–2017/20–2018/4 ilişkisi 🔎 (D007-36); kural sabitlenmez |
+| 1 | KKDF ödeme şekilleri ve güncel genelge | 🔎 | 2015/7511 BKK listesindeki mallarda %0 (C-1) ✅. Peşin ödemede yükümlülük başlamadan transfer ve tevsik varsa KKDF yok (GİB özelgeleri) 🟡. 2009/110 sayılı Genelge mülga, 2011/5 ile kaldırıldı (Ticaret Bakanlığı listesi) ✅ | Güncel genelge zinciri: 2011/5 → 2011/16 → 2017/20 ve sonrası; vesaik mukabilinin güncel durumu; 2015/7511 listesinin güncel GTİP karşılığı | §15/1; 🔎-1, 2c, 2d; C-2 · **R04-2:** 2018/4 Genelgesi (2017/20'yi değiştirir) Ç bölümü okundu: ödeme şekillerinin kalemlere dağıtımı, bedelsiz/özel takas, peşin grubu (Peşin, Vesaik Mukabili, Akreditif) ✅ (D007-37). Transfer süresi kuralı ve 2011/16–2017/20–2018/4 ilişkisi 🔎 (D007-36); kural sabitlenmez · **R04-3 (D007-39):** 2018/4'ün 2017/20'yi kısmen değiştirdiği Bakanlık duyurusuyla (05.03.2018) ✅; 2011/16'nın ödeme/transfer/valör kuralları okundu ve senaryolara bağlandı (T-01…T-17). Açık: 2011/16 kurallarının 2017/20 ve 2018/4 sonrası güncel yürürlüğü, cumartesinin iş günü sayılması, yarım gün arifeler. Kesin KKDF kararı verilmez |
 | 2 | KKDF matrahı ve kur tarihi | 🟡 | Gümrükte 991 kodu ile tahsil; beyannamede döviz alış kuru (Ticaret Bakanlığı, 17.10.2014) ✅. Gözetimli malda KKDF CIF bedeli üzerinden; tevsik edilemeyen gözetim farkı üzerinden KKDF oluşmaz (GİB özelgesi E-39044742-130[Özelge]-220245, 16.02.2026; gib.gov.tr/mevzuat/kanun/436/ozelge/39032), **yalnız o somut olay için** 🟡. KKDF'nin KDV matrahına girişi (aynı özelge) 🟡 | Genel KKDF matrahı (fatura bedeli mi, CIF mi); kurun esas alınacağı tarih; maliyet mi finansman gideri mi (takip 15) | §15/1; 🔎-2a, 2b; C-3 · **R04-2 (D007-38):** döviz alış kuru ve 991 kodu ChatGPT tarafından da doğrulandı ✅; kurun kesin tarihi ve sonraki düzenlemeler 🔎 |
 | 3 | Damga vergisinin KDV matrahına girmesi | ✅ | KDV GUT (GİB 2026 derlemesi s. 212, ChatGPT R02); GİB özelgesi 11.11.2016 | Alt kalem 3a 🟡: 2026 tutarı 1.605,80 TL, DVK (1) sayılı tablodaki yeri ve beyanname mi nüsha mı esası. Alt kalem 3b 🔎: pişmanlık zammı (araç kapsamı dışı, yalnız not) | §15/2; 🔎-3, 3a, 8; C-4, C-4a |
 | 4 | Gümrük kuru ve yönetmelik dayanağı | 🟡 | GK md. 30: yükümlülüğün başladığı tarihte yürürlükte TCMB döviz satış kuru ✅ | GY md. 57 dayanağı; ilan ve yürürlük tarihi ayrımı; hafta sonu ve tatil kuralı (D007-27) | §15/3; 🔎-4; C-5 |
@@ -229,7 +237,7 @@ Statüler ayrı tutulur: ✅ **doğrulanmış** (birincil veya resmî kaynakla) 
 | 14 | Gümrük kıymeti düzeltmeleri | 🔎 | — | GK md. 27–28 ve Gümrük Yönetmeliği'ndeki güncel madde numaraları; eklenecek ve indirilecek unsurlar | §15/13 |
 | 15 | VUK ve TMS 2 maliyet ayrımı | 🟡 | §13 tablosu; VUK 262 (7338 sonrası) metni birincil kaynaktan okundu (GİB, 12.12.2026) ✅; c, ç bentleri ve emtia istisnası D007-32…34 ile işlendi | §13'teki 🔎 ve 🟡 satırlar: KKDF, satıcı borcu kur farkı, akreditif masrafları, tescil sonrası depolama, damga | §15 dışı (R01 E/D007-29); 🔎-6, 11 |
 | 16 | Emtia ithalinde ÖTV, indirilemeyen KDV, BSMV ve KKDF'nin VUK sınıflandırması (D007-34) | 🔎 | VUK 262 son fıkralardan biri: seçim hakkı "(emtia hariç)" diğer iktisadi kıymetlere tanınmış (GİB, md. 262) ✅ | Emtiada her vergi için ayrı dayanak: genel maliyet ilkesi (262 ana fıkra) mı, ayrı hüküm veya GİB görüşü mü; KKDF'de §13 M-9 tartışması; BSMV'de ithalat finansmanı ile ilişki | Yeni (R04) |
-| 17 | Satıcı vade farkının VUK 262/c kapsamı (D007-32 ek şartı) | 🔎 | — | 262/c "kredilere ait faiz giderleri" lafzı satıcı vade farkını kapsar mı; mal bedeli mi finansman gideri mi (GİB görüşleri) | Yeni (R04-2) |
+| 17 | Satıcı vade farkının VUK 262/c kapsamı (D007-32 ek şartı) | 🔎 | — | 262/c "kredilere ait faiz giderleri" lafzı satıcı vade farkını kapsar mı; mal bedeli mi finansman gideri mi (GİB görüşleri) | Yeni (R04-2) · R04-3: D007-40'ta da açık bırakıldı (F-12) |
 
 **Statüye göre:**
 - ✅ Doğrulanmış (1): 3.
@@ -319,8 +327,8 @@ F-2 (JS = Python = Excel) için Excel ayağı, 2.0 motoru yazılırken eklenecek
 | M-9 | KKDF | Duran varlıkta maliyet veya gider seçimi (262 son fıkra). Emtiada seçim yok; 🔎 ithalata bağlı fon olarak maliyet görüşü ile vadeli ithalatın finansman maliyeti görüşü birlikte var (takip 16) | 🔎 Geri alınamayan ithalat yükü (maliyet) mi, finansman unsuru (par. 18, gider) mi | Kıymet türüne göre; emtiada "doğrulama bekliyor" | 🔎-11, 🔎-16 |
 | M-10 | Kur farkı, stoklara girişe kadar (kredi kaynaklı) | Maliyet (262/c, zorunlu): emtiada stoklara girdiği tarihe kadar, diğer kıymetlerde envantere alındığı hesap döneminin sonuna kadar | Kâr veya zarar (TMS 21) | VUK'ta stok, TMS 2'de dönem; fark satırı | ✅ |
 | M-10a | Kur farkı, satıcıya olan döviz borcundan (kredi değil) | 🔎 262/c lafzı "kredilere ait"; 7338 öncesi GİB görüşü stoktaki emtiaya ilişkin kur farkının gider veya maliyet yazılabileceği yönünde (2012 özelgesi) | Kâr veya zarar | Seçimle; varsayılan yok | 🔎-11 |
-| M-11 | Kur farkı ve faiz, stoklara girişten sonra | **Maliyet veya gider, mükellef seçimi** (262/c parantez içi hüküm; D007-32) | Kâr veya zarar | Seçim raporda yazar, varsayılan yok; "gider" seçilirse dönem gideri ve ekonomik maliyette (4) görünür | ✅ seçim |
-| M-12a | Banka kredisi faizi (ithalat finansmanı) | Stoklara girişe kadar maliyet (262/c, zorunlu); sonrası **maliyet veya gider seçimi** (D007-32) | Faiz gideri (par. 18) | VUK–TMS fark satırı; seçim raporda | ✅ seçim |
+| M-11 | Kur farkı ve faiz, stoklara girişten sonra (diğer kıymette envantere alındığı hesap döneminin sonundan sonra; D007-40) | **Maliyet veya gider, mükellef seçimi** (262/c parantez içi hüküm; D007-32) | Kâr veya zarar | Seçim raporda yazar, varsayılan yok; "gider" seçilirse dönem gideri ve ekonomik maliyette (4) görünür | ✅ seçim |
+| M-12a | Banka kredisi faizi (ithalat finansmanı) | Emtiada stoklara girişe, diğer kıymette envantere alındığı hesap döneminin sonuna kadar maliyet (262/c, zorunlu; dönem D-14, 31 Aralık sabit değil); sonrası **maliyet veya gider seçimi** (D007-32) | Faiz gideri (par. 18) | VUK–TMS fark satırı; seçim raporda | ✅ seçim |
 | M-12b | Satıcı vade farkı (vadeli satış bedeline eklenen) | 🔎 262/c "kredilere ait faiz giderleri" lafzının satıcı vade farkını kapsayıp kapsamadığı ayrıca doğrulanacak (R04-2 ek şartı); mal bedelinin parçası mı, finansman gideri mi | Finansman unsuru ise faiz gideri (par. 18); değilse maliyet | Kredi faiziyle aynı sınıfa **otomatik konmaz**; ayrı alan, "mevzuat doğrulaması bekliyor" | 🔎-17 |
 | M-13 | Akreditif açılış, teyit ve banka komisyonları | 🟡 Komisyon niteliğindekiler maliyet (262/b); faiz ve iskonto niteliğindekiler gider | Doğrudan işlem maliyeti → maliyet; finansman niteliği → gider | Masraf türüne göre iki ayrı alan | 🔎-11 |
 | M-14 | Gümrükleme sonrası depoya nakliye | Maliyet (262/a nakliye) | Maliyet (mevcut konuma getirme) | Stok maliyeti | ✅ |
@@ -384,10 +392,13 @@ F-2 (JS = Python = Excel) için Excel ayağı, 2.0 motoru yazılırken eklenecek
 |---|---|---|---|
 | Tutar | ≥ 0; en çok 2 ondalık; ₺ $ € simgesi kabul | `₺1.250,00` → 1250 · `0` → 0 | `1.250,555` hata · `-1.000` hata (negatif tutar) |
 | Kur | > 0; en çok 6 ondalık (TCMB 4) | `51,0188` → 51,0188 · `51,018845` → 51,018845 | `0` hata · `51.0188` belirsiz, onay |
-| Yüzde | 0–100; en çok 4 ondalık; `%` kabul | `%18` → 18 · `18,5` → 18,5 | `120` hata · `-5` hata |
-| Miktar | > 0; en çok 3 ondalık; `adet` biriminde tam sayı | `1.250,5` → 1250,5 | `1,2345` hata · `2,5` (adet) hata |
+| Vergi oranı (D007-41) | ≥ 0; en çok 4 ondalık; `%` kabul; **genel %100 üst sınırı yok** (oranın tarifeye uygunluğu ayrı denetlenir) | `%18` → 18 · `120` → 120 · `%220` → 220 | `-5` hata |
+| Ödeme payı (D007-41) | 0–100; en çok 4 ondalık; `%` kabul; paylar toplamı ≤ 100 | `%33,3` → 33,3 | `120` hata · `100,01` hata |
+| Miktar (D007-41) | > 0; kural ölçü biriminden: adet, çift, takım → tam sayı; kg, m, m², m³, l → kesirli, en çok 3 ondalık; birim seçilmeden okunmaz | kg `0,005` · m `12,75` · l `0,5` · adet `1.250` | kg `1,2345` hata · adet `2,5` hata · çift `0,5` hata · birimsiz `12,5` hata |
 
-Ortak ilkeler: belirsiz girdide okunan değer gösterilir ve kullanıcı açıkça onaylamadan hesapta kullanılmaz; Arapça-Hint (U+0660–0669) ve Farsça (U+06F0–06F9) rakamlar ile ٬ ٫ ayırıcıları yeni motorda okunur; kural dışı girdi hiçbir alanda sessizce sayıya çevrilmez. Vektörler: `sayi_bicim_vektorleri.json` (13 alan vektörü, `alan`/`birim` alanlarıyla; 38/38 eşlik, 3b61a76). Bugünkü motor bu 13 vektörün 7'sini sessizce sayıya çeviriyor (ör. `1.250,555`, `120`, `-5`, adet `2,5`, kur `0`).
+Ortak ilkeler: belirsiz girdide okunan değer gösterilir ve kullanıcı açıkça onaylamadan hesapta kullanılmaz; Arapça-Hint (U+0660–0669) ve Farsça (U+06F0–06F9) rakamlar ile ٬ ٫ ayırıcıları yeni motorda okunur; kural dışı girdi hiçbir alanda sessizce sayıya çevrilmez. Vektörler: `sayi_bicim_vektorleri.json` (48 vektör; 23'ü alan vektörü, `alan`/`birim` alanlarıyla; 9e10efc). Bugünkü motor alan kuralı gereken girdileri sessizce sayıya çeviriyor (ör. `1.250,555`, ödeme payı `120`, `-5`, adet `2,5`, kur `0`).
+
+Raporlama (D007-41): **eşlik** (canlı JavaScript = Python ikizi) ile **doğru sonuç** (resmî örnek, kanun kuralı veya onaylı 2.0 hedefi) ayrı sayılır; eşlik doğruluk yerine kullanılmaz. Bugün: eşlik 48/48, doğru sonuç 17/48 (bugünkü motor, 2.0 hedefine göre). Özet tablo: `python3 araclar/regresyon_ozeti.py`.
 
 | Dil | Girdi | Kasıt | Bugün `HM.sayi` | 2.0 beklenen |
 |---|---|---|---|---|
@@ -476,4 +487,14 @@ Canlı hesap motoru, ortak `HM.sayi` ve site sayfaları değişmedi. Diğer mevz
 | D007-38 | KKDF kuru: döviz alış kuru ve 991 ✅; tarih 🔎; araç kur tarihini sorar | §2, §10/2 |
 
 Açık mevzuat maddeleri kapatılmadı (takip 1, 2, 16, 17 dahil). Canlı hesap motoru ve ortak `HM.sayi` değişmedi.
+
+### 16.4 R04 üçüncü aşama özeti (12.12.2026)
+
+| Madde | Yapılan | Yer |
+|---|---|---|
+| D007-39 | 2018/4 → 2017/20 değişikliği Bakanlık duyurusuyla ✅; 2011/16 ödeme/transfer/valör kuralları 17 senaryo (T-01…T-17), kesin karar 0; cumartesi yorumu 🔎 | §2, §9.2 N-34, §10/1, 9e10efc |
+| D007-40 | 262/c tarih sınırları emtia / diğer kıymet ayrımıyla; hesap dönemi parametresi D-14 (özel dönem, 31 Aralık sabit değil); 15 senaryo (F-01…F-15) | §2, §4, §9.2 N-35, §13 M-11/M-12a, 9e10efc |
+| D007-41 | Vergi oranı ile ödeme payı ayrı alan; miktar ölçü birimine göre; eşlik ve doğru sonuç ayrı rapor (48/48 · 17/48) | §2, §9.2 N-36, §15.1, 9e10efc |
+
+Takip: ✅1 / 🟡8 / 🔎10 (değişmedi). Açık mevzuat maddeleri kapatılmadı (1, 2, 16, 17 dahil). Canlı hesap motoru ve ortak `HM.sayi` değişmedi.
 
