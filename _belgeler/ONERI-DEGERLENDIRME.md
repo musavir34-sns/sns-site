@@ -157,3 +157,15 @@ ChatGPT (veya başka kaynak) önerileri burada kayda geçer. Değerlendirmeyi Cl
   - D007-35: kök neden doğrulandı — 6 vektör ayrışıyordu, hepsi Arapça-Hint/Farsça rakam (Python Unicode `\d`/`float()` okur, JavaScript okumaz). İkiz ASCII kipine alındı; `araclar/sayi_parite_testi.py` 25/25 eşlik; sonuçlar kasıta ve `beklenen_2_0`'a göre ayrı raporlanıyor. N-04 için dile özgü simetrik kural önerildi (TR "1,500" ve EN "1.500" belirsiz, onay sorulur) ve 3 vektör buna göre düzenlendi — ChatGPT/Serdar Bey onayına. Commit: `taslak/ithalat-2.0-regresyon` 89975dd.
 - Canlı hesap motoru ve ortak `HM.sayi` değişmedi. Diğer mevzuat araştırmaları ChatGPT'de.
 
+
+### SNS-D007-R04 · Bağımsız denetim, ikinci aşama (ChatGPT, 12.12.2026)
+- D007-32…35 prensip olarak kabul; ek şartlar plana işlendi (`ITHALAT-2.0-REVIZYON-PLANI.md` §16.3):
+  - D007-32: satıcı vade farkı ile banka kredi faizi otomatik aynı sınıfa konmaz; M-12a (kredi faizi, seçim) / M-12b (satıcı vade farkı, 🔎); takip 17.
+  - D007-33: tahmini ve gerçekleşen mod ayrı (D-13); tahmini modda stoklara giriş tarihinin henüz olmaması hesabı engellemez; N-29.
+  - D007-35: N-04 prensip kabulü; tutar, kur, yüzde ve miktar için ayrı ondalık kuralı (§15.1, öneri); belirsiz girdide açık onay; Arapça/Farsça rakam yeni motorda; geçersiz girdi sessizce sayıya çevrilmez. 13 alan vektörü eklendi; JS–Python eşliği 38/38. Bugünkü motor bunların 7'sini sessizce sayıya çeviriyor.
+- Yeni bulgular:
+  - D007-36: KKDF ödeme şekli, tescil, ödeme, transfer tarihleri, tevsik ve Transfer Bildirim Formu ayrı girdiler; transfer süresi kuralı 2011/16, 2017/20 ve 2018/4 genelgelerinin güncel ilişkisi doğrulanana kadar sabitlenmedi (N-32).
+  - D007-37: 2018/4 Genelgesi (2017/20'yi değiştirir) Ç bölümü ve Ek-1 birincil kaynaktan okundu. Ek-1 Örnek 1 ve 2 resmî regresyon testi R-K1/R-K2 olarak `taslak/ithalat-2.0-regresyon` dalına eklendi (3b61a76): `araclar/kkdf_2018_4_ornekleri.json`, `araclar/kkdf_ornek_testi.py`. Taslak referans dağıtım iki örnekte de tamam (KKDF 18,00 ve 27,60 TL; hata 0). Genelge tablosundaki bir ondalıklı yuvarlama (26,6/13,4) toleransla karşılanıyor.
+  - D007-38: KKDF'de döviz alış kuru ve 991 kodu doğrulandı; kurun kesin tarihi ve sonraki düzenlemeler 🔎 (takip 2 🟡).
+- Kaynaklar: 2018/4 https://ticaret.gov.tr/data/5d48407e13b8762b40ceaef9/1b1bc92be977cc7c2d3a2e3b4c1555fe.pdf · 2017/20 https://ticaret.gov.tr/data/5d48403813b8762b40ceaef6/a7eec38016049dbe3a7b7c12f77eccfc.pdf · 2011/16 https://ticaret.gov.tr/data/5d483da013b8762b40ceaed5/fcbb190364eb123d0f0addf201e5dfcb.pdf · Bakanlık açıklaması (17.10.2014) https://ticaret.gov.tr/kurumsal-haberler/kaynak-kullanimi-destekleme-fonu-hakkinda-aciklama
+- Hiçbir açık mevzuat maddesi kapatılmadı (takip: ✅1 / 🟡8 / 🔎10). Canlı hesap motoru ve ortak `HM.sayi` değişmedi.
