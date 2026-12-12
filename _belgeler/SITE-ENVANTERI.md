@@ -8,13 +8,13 @@
 | --- | ---: |
 | Hesaplama Merkezi | 55 |
 | Yazılar | 23 |
-| Bölüm sayfaları | 13 |
+| Bölüm sayfaları | 14 |
 | AR | 8 |
 | EN | 8 |
 | FA | 8 |
 | Bülten | 3 |
 | Ana sayfa | 1 |
-| **Toplam** | **119** |
+| **Toplam** | **120** |
 
 ## Kontrol bulguları
 
@@ -78,6 +78,7 @@
 | `/hesaplama-merkezi/yurt-disi-proje-teklifi/` | açıklama uzun (222 karakter; arama sonucunda kesilebilir) |
 | `/kvkk-ve-cerezler/` | H1 sayısı 0 (1 olmalı) |
 | `/sirket-islemleri-rehberi/` | açıklama uzun (202 karakter; arama sonucunda kesilebilir) |
+| `/uluslararasi-ticaret/libya/` | açıklama uzun (235 karakter; arama sonucunda kesilebilir) |
 | `/yazilar/bilgi-fisi-kalkiyor-yazarkasadan-e-arsiv-fatura-2027/` | açıklama uzun (329 karakter; arama sonucunda kesilebilir) |
 | `/yazilar/e-ticaret-yeni-gumruk-kurallari/` | açıklama uzun (184 karakter; arama sonucunda kesilebilir) |
 | `/yazilar/emeklilik-prim-gunu-mu-kazanc-mi/` | açıklama uzun (173 karakter; arama sonucunda kesilebilir) |
@@ -120,6 +121,7 @@
 | `/pratik-bilgiler/` | tr | Hesaplama araçları ve 2026 oranları · SNS Danışmanlık | 153 | ar en fa | – |
 | `/sirket-islemleri-rehberi/` | tr | Şirket İşlemleri Rehberi: Genel Kurul, Yönetim Kurulu ve Ortaklık Değişiklikleri · SNS Dan | 202 | ar en fa | – |
 | `/uluslararasi-ticaret/` | tr | Uluslararası ticaret ve yabancı sermayeli şirketler · SNS Danışmanlık | 130 | ar en fa tr | FAQPage |
+| `/uluslararasi-ticaret/libya/` | tr | Libya Ülke Rehberi: İhracatta Ödeme, İthalat Şartları ve Türkiye Tarafındaki Yükümlülükler | 235 | ar en fa | – |
 | `/yat-tekne/` | tr | Yat ve tekne işletmeleri · SNS Danışmanlık | 85 | – | – |
 | `/bulten/` | tr | Aylık bülten: vergi takvimi ve mevzuat özeti · SNS Danışmanlık | 138 | ar en fa | – |
 | `/bulten/2026-11/` | tr | Kasım 2026 aylık bülteni: vergi takvimi ve önemli gelişmeler · SNS Danışmanlık | 187 | ar en fa | – |
