@@ -1,4 +1,4 @@
-"""Finansman giderlerinde VUK 262/c tarih sınırları ve özel hesap dönemi senaryoları (D007-40, 12.12.2026).
+"""Finansman giderlerinde VUK 262/c tarih sınırları; normal, özel ve kıst hesap dönemi; emtiada dört vergi (D007-40, D007-34; R04-3/R04-4).
 
 `siniflandir()` İthalat 2.0 için taslak referanstır; canlı motorda bu sınıflandırma yoktur.
 Kurallar: araclar/finansman_donem_senaryolari.json "aciklama".
@@ -22,10 +22,15 @@ def donem_sonu(tarih, baslangic):
     return dt.date(bas.year + 1, ay, gun) - dt.timedelta(days=1)
 
 
+VERGILER = {"otv", "indirilemeyen_kdv", "bsmv", "kkdf"}  # D007-34: VUK 262 son fıkra, "(emtia hariç)"
+
+
 def siniflandir(s, baslangic_ustune=None):
     d = lambda k: dt.date.fromisoformat(s[k]) if s.get(k) else None
     if s["kalem"] == "satici_vade_farki":
         return "sınıflandırılmaz"
+    if s["kalem"] in VERGILER:
+        return "seçim sunulmaz; nihai sınıflandırma bekliyor" if s["kiymet"] == "emtia" else "seçim (nihai değil)"
     tarih = d("tarih")
     if s["kiymet"] == "emtia":
         sinir = d("stok_giris")
@@ -35,7 +40,12 @@ def siniflandir(s, baslangic_ustune=None):
         bas = baslangic_ustune or s.get("donem_baslangic")
         if not bas:
             return "hata (hesap dönemi girilmeli)"
-        sinir = donem_sonu(d("envanter"), bas)
+        env, basla, birak = d("envanter"), d("ise_baslama"), d("isi_birakma")
+        if (basla and env < basla) or (birak and env > birak):
+            return "hata (tarih tutarsız)"
+        sinir = donem_sonu(env, bas)
+        if birak and not baslangic_ustune and birak < sinir:  # kıst dönem: işi bırakma (R04-4)
+            sinir = birak
     return "zorunlu maliyet" if tarih <= sinir else "seçim (maliyet veya gider)"
 
 

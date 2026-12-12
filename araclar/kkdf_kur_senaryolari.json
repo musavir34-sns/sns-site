@@ -1,0 +1,19 @@
+{
+ "aciklama": "KKDF kur önerisi senaryoları (D007-38, R04-4, 12.12.2026). Dayanak: 2014/6852 sayılı BKK md. 1/1 (RG 16.10.2014/29147; yürürlük md. 2: yayımı takip eden yedinci gün → 23.10.2014): fon kesintisi gümrük beyannamesinin tescil edildiği tarihteki gösterge niteliğindeki TCMB döviz alış kuru esas alınarak hesaplanır. Ticaret Bakanlığı 17.10.2014 açıklaması: döviz alış kuru, 991 tahsilat kodu. Statü: kısmen doğrulanmış (Resmî Gazete asıl nüshası ve sonraki değişiklik zinciri tamamlanmadı; takip 2 🟡). Kurallar (2.0 taslak): kur tarihi serbest seçilmez; tescil tarihine bağlı TCMB döviz alış kuru ÖNERİLİR. Her kur kaydı 'yayim' (bülten tarihi) ve 'gecerli' (uygulandığı gün) alanlarını ayrı taşır; seçim 'gecerli' alanına göre yapılır. Bültenin yayım günü ile geçerlilik günü arasındaki ilişki bu dosyada veri olarak verilir, bir kural olarak varsayılmaz (🔎). Tescil günü için geçerli kayıt yoksa (hafta sonu, resmî tatil, veri eksik) önceki/sonraki güne otomatik geçilmez: 'kur bulunamadı — araştırma açık' (🔎). Döviz alış yoksa efektif veya satış kuru kullanılmaz. TCMB dışı kaynaktan gelen kur TCMB verisi olarak gösterilmez. Kullanıcı farklı kur girebilir; o zaman öneri ve fark raporda yazılır, sonuç 'kesin değil'. Tutar örnekleri gerçek bülten değeri değildir (test verisi).",
+ "kurlar": [
+  {"yayim": "2026-12-08", "gecerli": "2026-12-09", "para": "USD", "doviz_alis": 42.5000, "kaynak": "TCMB"},
+  {"yayim": "2026-12-09", "gecerli": "2026-12-10", "para": "USD", "doviz_alis": 42.6000, "kaynak": "TCMB"},
+  {"yayim": "2026-12-10", "gecerli": "2026-12-11", "para": "USD", "efektif_alis": 42.5500, "kaynak": "TCMB"},
+  {"yayim": "2026-12-10", "gecerli": "2026-12-11", "para": "EUR", "doviz_alis": 49.9000, "kaynak": "Banka"}
+ ],
+ "senaryolar": [
+  {"kod": "K-01", "ad": "Tescil günü için geçerli TCMB döviz alış kaydı var", "tescil": "2026-12-09", "para": "USD", "beklenen": {"durum": "öneri", "kur": 42.5, "yayim": "2026-12-08", "gecerli": "2026-12-09"}},
+  {"kod": "K-02", "ad": "Yayım ve geçerlilik farklı: seçim geçerlilik tarihine göre (yayım tarihine göre değil)", "tescil": "2026-12-10", "para": "USD", "beklenen": {"durum": "öneri", "kur": 42.6, "yayim": "2026-12-09", "gecerli": "2026-12-10"}},
+  {"kod": "K-03", "ad": "Tescil cumartesi; geçerli kayıt yok, otomatik geçiş yok", "tescil": "2026-12-12", "para": "USD", "beklenen": {"durum": "kur bulunamadı"}},
+  {"kod": "K-04", "ad": "Tescil resmî tatil (1 Ocak); geçerli kayıt yok", "tescil": "2027-01-01", "para": "USD", "beklenen": {"durum": "kur bulunamadı"}},
+  {"kod": "K-05", "ad": "Kayıtta döviz alış yok, yalnız efektif alış var; efektif kullanılmaz", "tescil": "2026-12-11", "para": "USD", "beklenen": {"durum": "kur bulunamadı"}},
+  {"kod": "K-06", "ad": "TCMB dışı kaynak; TCMB verisi olarak gösterilmez", "tescil": "2026-12-11", "para": "EUR", "beklenen": {"durum": "kur bulunamadı"}},
+  {"kod": "K-07", "ad": "Kullanıcı farklı kur girdi", "tescil": "2026-12-09", "para": "USD", "kullanici_kur": 42.8, "beklenen": {"durum": "kullanıcı kuru", "kur": 42.8, "oneri": 42.5}},
+  {"kod": "K-08", "ad": "Tescil tarihi yok (tahmini mod)", "tescil": null, "para": "USD", "beklenen": {"durum": "tahmini: tescil tarihi bekleniyor"}}
+ ]
+}
