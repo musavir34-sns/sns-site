@@ -178,3 +178,13 @@ ChatGPT (veya başka kaynak) önerileri burada kayda geçer. Değerlendirmeyi Cl
 - Regresyon dalı `taslak/ithalat-2.0-regresyon` 9e10efc: `kkdf_transfer_testi.py` 17/17, `finansman_donem_testi.py` 15/15, `kkdf_ornek_testi.py` 2/2, ikiz R-01…R-05 5/5; `regresyon_ozeti.py` iki ölçüyü ayrı sütunlarda veriyor.
 - Kaynaklar: https://ticaret.gov.tr/duyurular/transfer-bildirim-formlarinin-elektronik-ortama-aktarilmasi-kkdf · 2011/16 https://ticaret.gov.tr/data/5d483da013b8762b40ceaed5/fcbb190364eb123d0f0addf201e5dfcb.pdf · VUK 262 https://gib.gov.tr/mevzuat/kanun/434/madde/7159
 - Açık mevzuat maddeleri kapatılmadı (✅1 / 🟡8 / 🔎10). Canlı hesap motoru ve ortak `HM.sayi` değişmedi.
+
+### SNS-D007-R04 · Bağımsız denetim, dördüncü aşama (ChatGPT, 12.12.2026)
+- dbff991 ve 9e10efc kayda alındı; canlı motoru değiştirmeme kararı korunuyor. Dört madde, hepsi kabul (`ITHALAT-2.0-REVIZYON-PLANI.md` §16.5):
+  - D007-38: 2014/6852 BKK md. 1/1 (RG 16.10.2014/29147, yürürlük 23.10.2014): KKDF, tescil tarihindeki gösterge niteliğindeki TCMB döviz alış kuruyla hesaplanır. Claude hükmü ikincil kaynaktan (Lexpera) da okudu; Bakanlığın 17.10.2014 açıklaması döviz alış kurunu söylüyor, tarihi söylemiyor. Araç kur tarihini serbest seçtirmez, tescil tarihine bağlı kur önerir (D-15); yayım ve geçerlilik ayrı; tatil ve kur yokluğunda otomatik geçiş yok. K-01…K-08. Takip 2 🟡 kalır.
+  - D007-40 ek şartı: VUK 174 (ChatGPT doğruladı); kıst hesap dönemi eklendi; sınır günü dahil sayımı uygulama yorumu olarak kabul. F-16…F-21.
+  - D007-34: 262 ve 274 birlikte; emtiada dört vergide seçim sunulmuyor; nihai sınıflandırma özel hükümler doğrulanınca. F-22…F-26. Takip 16 🔎.
+  - D007-42 (yeni): 2014/22 (27.10.2014) md. 4 Bakanlık PDF'inden okundu. Transfer iptali/gerçekleşmemede ilk ve sonraki ödeme durumu ayrı; "KKDF yeniden değerlendirme gerekli" uyarısı; gecikme ve ceza hesaplanmıyor. I-01…I-08.
+- Regresyon dalı a23e673: kur 8/8, finansman 26/26, iptal 8/8, transfer 17/17, 2018/4 örnekleri 2/2, ikiz 5/5; sayı ayrıştırıcı eşlik 48/48 · doğru sonuç 17/48.
+- Kaynaklar: https://www.lexpera.com.tr/resmi-gazete/metin/vadeli-ithalatta-kaynak-kullanimini-destekleme-fonu-kesintilerinin-takip-ve-tahsili-hakkinda-karar · https://ticaret.gov.tr/kurumsal-haberler/kaynak-kullanimi-destekleme-fonu-hakkinda-aciklama · 2014/22 https://ticaret.gov.tr/data/5d483f0813b8762b40ceaee6/68ef42f5c39dc5a5f18530f237424ded.pdf · VUK https://gib.gov.tr/mevzuat/kanun/434/madde/7159 · https://istanbul.gib.gov.tr/mevzuat/kanun/434
+- Takip kodları korundu (✅1 / 🟡8 / 🔎10); açık maddeler kapatılmadı; canlı hesap motoru ve `HM.sayi` değişmedi.
