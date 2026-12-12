@@ -1,5 +1,5 @@
 {
- "aciklama": "TR/EN/AR/FA sayı biçimi test vektörleri (plan 18, D007-15/16, iş 3). 'kasit' kullanıcının kastettiği değer; 'beklenen_2_0' yeni ayrıştırıcının davranışı: sayı, 'hata' veya 'belirsiz' (onay sorulur). Bugünkü HM.sayi sonucu testte ölçülür, kilitlenmez. D007-35 (12.12.2026, öneri; ChatGPT/Serdar Bey onayına): dile özgü kural — sayfa dilinin binlik biçimi kesin okunur (TR '1.500' = 1500, EN '1,500' = 1500); diğer dilin binlik biçimine benzeyen tek ayırıcı + tam üç hane belirsizdir ve onay sorulur (TR '1,500', EN '1.500'). 'belirsiz' beklenen vektörlerde kasıt null'dur. Alan kuralları (D007-35 ek şart, 12.12.2026, öneri; ChatGPT/Serdar Bey onayına): 'alan' yoksa 'tutar'. tutar: ≥ 0, en çok 2 ondalık, para simgesi (₺ $ €) kabul; kur: > 0, en çok 6 ondalık (TCMB 4); yuzde: 0–100, en çok 4 ondalık, '%' kabul; miktar: > 0, en çok 3 ondalık, 'adet' biriminde tam sayı. Kural dışı girdi hiçbir alanda sessizce sayıya çevrilmez ('hata'); belirsiz girdi kullanıcının açık onayıyla okunur.",
+ "aciklama": "TR/EN/AR/FA sayı biçimi test vektörleri (plan 18, D007-15/16, iş 3). 'kasit' kullanıcının kastettiği değer; 'beklenen_2_0' yeni ayrıştırıcının davranışı: sayı, 'hata' veya 'belirsiz' (onay sorulur). Bugünkü HM.sayi sonucu testte ölçülür, kilitlenmez. D007-35 (12.12.2026, öneri; ChatGPT/Serdar Bey onayına): dile özgü kural — sayfa dilinin binlik biçimi kesin okunur (TR '1.500' = 1500, EN '1,500' = 1500); diğer dilin binlik biçimine benzeyen tek ayırıcı + tam üç hane belirsizdir ve onay sorulur (TR '1,500', EN '1.500'). 'belirsiz' beklenen vektörlerde kasıt null'dur. Alan kuralları (D007-35 ek şartı ve D007-41, 12.12.2026; öneri, ChatGPT/Serdar Bey onayına): 'alan' yoksa 'tutar'. tutar: ≥ 0, en çok 2 ondalık, para simgesi (₺ $ €) kabul; kur: > 0, en çok 6 ondalık (TCMB 4); vergi_orani: ≥ 0, en çok 4 ondalık, '%' kabul, genel %100 üst sınırı YOK (ör. ÖTV oranları %100'ü aşabilir; oranın tarifeye uygunluğu ayrı denetlenir); odeme_payi: 0–100, en çok 4 ondalık, '%' kabul (paylar toplamı da 100'ü aşamaz); miktar: > 0, kural ölçü birimine göre ('birim' alanı): adet, çift, takım → tam sayı; kg, m, m2, m3, l → kesirli, en çok 3 ondalık; birim yoksa 'hata (ölçü birimi seçilmeli)'. Kural dışı girdi hiçbir alanda sessizce sayıya çevrilmez ('hata'); belirsiz girdi kullanıcının açık onayıyla okunur.",
  "vektorler": [
   {
    "dil": "tr",
@@ -204,28 +204,28 @@
   },
   {
    "dil": "tr",
-   "alan": "yuzde",
+   "alan": "vergi_orani",
    "girdi": "%18",
    "kasit": 18,
    "beklenen_2_0": 18
   },
   {
    "dil": "tr",
-   "alan": "yuzde",
+   "alan": "vergi_orani",
    "girdi": "18,5",
    "kasit": 18.5,
    "beklenen_2_0": 18.5
   },
   {
    "dil": "tr",
-   "alan": "yuzde",
+   "alan": "odeme_payi",
    "girdi": "120",
    "kasit": null,
    "beklenen_2_0": "hata (0–100)"
   },
   {
    "dil": "tr",
-   "alan": "yuzde",
+   "alan": "vergi_orani",
    "girdi": "-5",
    "kasit": null,
    "beklenen_2_0": "hata (negatif oran)"
@@ -235,14 +235,16 @@
    "alan": "miktar",
    "girdi": "1.250,5",
    "kasit": 1250.5,
-   "beklenen_2_0": 1250.5
+   "beklenen_2_0": 1250.5,
+   "birim": "kg"
   },
   {
    "dil": "tr",
    "alan": "miktar",
    "girdi": "1,2345",
    "kasit": null,
-   "beklenen_2_0": "hata (en çok 3 ondalık)"
+   "beklenen_2_0": "hata (en çok 3 ondalık)",
+   "birim": "kg"
   },
   {
    "dil": "tr",
@@ -251,6 +253,83 @@
    "girdi": "2,5",
    "kasit": null,
    "beklenen_2_0": "hata (adet tam sayı)"
+  },
+  {
+   "dil": "tr",
+   "alan": "vergi_orani",
+   "girdi": "120",
+   "kasit": 120,
+   "beklenen_2_0": 120,
+   "not": "D007-41: vergi oranında genel %100 sınırı yok"
+  },
+  {
+   "dil": "tr",
+   "alan": "vergi_orani",
+   "girdi": "%220",
+   "kasit": 220,
+   "beklenen_2_0": 220,
+   "not": "D007-41"
+  },
+  {
+   "dil": "tr",
+   "alan": "odeme_payi",
+   "girdi": "%33,3",
+   "kasit": 33.3,
+   "beklenen_2_0": 33.3
+  },
+  {
+   "dil": "tr",
+   "alan": "odeme_payi",
+   "girdi": "100,01",
+   "kasit": null,
+   "beklenen_2_0": "hata (0–100)"
+  },
+  {
+   "dil": "tr",
+   "alan": "miktar",
+   "birim": "kg",
+   "girdi": "0,005",
+   "kasit": 0.005,
+   "beklenen_2_0": 0.005
+  },
+  {
+   "dil": "tr",
+   "alan": "miktar",
+   "birim": "m",
+   "girdi": "12,75",
+   "kasit": 12.75,
+   "beklenen_2_0": 12.75
+  },
+  {
+   "dil": "tr",
+   "alan": "miktar",
+   "birim": "l",
+   "girdi": "0,5",
+   "kasit": 0.5,
+   "beklenen_2_0": 0.5
+  },
+  {
+   "dil": "tr",
+   "alan": "miktar",
+   "birim": "adet",
+   "girdi": "1.250",
+   "kasit": 1250,
+   "beklenen_2_0": 1250
+  },
+  {
+   "dil": "tr",
+   "alan": "miktar",
+   "birim": "çift",
+   "girdi": "0,5",
+   "kasit": null,
+   "beklenen_2_0": "hata (çift tam sayı)"
+  },
+  {
+   "dil": "tr",
+   "alan": "miktar",
+   "girdi": "12,5",
+   "kasit": null,
+   "beklenen_2_0": "hata (ölçü birimi seçilmeli)"
   }
  ]
 }

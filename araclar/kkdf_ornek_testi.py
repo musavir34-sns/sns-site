@@ -35,10 +35,12 @@ def dagit(odemeler, kalemler, oran):
     return sonuc
 
 
-def main():
-    hata = 0
+def calistir(yaz=True):
+    """(doğru örnek, toplam örnek). Bir örnek, bütün kalem alanları tutarsa doğru sayılır."""
+    dogru = 0
     for o in V["ornekler"]:
         s = dagit(o["odemeler"], o["kalemler"], o["oran"])
+        hata = 0
         for k, r in zip(o["kalemler"], s):
             for alan, b in k["beklenen"].items():
                 if alan == "musstakil_beyan":
@@ -47,12 +49,18 @@ def main():
                 tol = 0.1 if alan in ("Peşin", "Vesaik Mukabili") else 0.01
                 ok = (b is None and g is None) or (b is not None and g is not None and abs(g - b) <= tol)
                 hata += not ok
-                if not ok:
+                if not ok and yaz:
                     print("HATA  %s · kalem %s · %s: beklenen %s, bulunan %s" % (o["ad"], k["no"], alan, b, g))
-        toplam = sum(r["kkdf"] or 0 for r in s)
-        print("TAMAM %s · toplam KKDF %.2f TL" % (o["ad"], toplam) if not hata else "      %s" % o["ad"])
-    print("HATA SAYISI %d" % hata)
-    sys.exit(1 if hata else 0)
+        dogru += not hata
+        if yaz:
+            print("%s %s · toplam KKDF %.2f TL" % ("TAMAM" if not hata else "HATA ", o["ad"], sum(r["kkdf"] or 0 for r in s)))
+    return dogru, len(V["ornekler"])
+
+
+def main():
+    d, n = calistir()
+    print("Mevzuata uygun sonuç (2018/4 Ek-1): %d/%d" % (d, n))
+    sys.exit(0 if d == n else 1)
 
 
 if __name__ == "__main__":
