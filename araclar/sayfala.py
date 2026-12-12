@@ -664,7 +664,7 @@ if bultenler:
 DILLER = {
     "en": {"ad": "English", "kisa": "EN", "dir": "ltr", "locale": "en_US",
            "unvan": "Certified Public Accountant",
-           "menu": [("Services", "/en/services/"), ("International", "/en/international/"), ("About", "/en/about/")],
+           "menu": [("Services", "/en/services/"), ("International", "/en/international/"), ("About", "/en/about/"), ("Calculators <span class=\"dl-tr\">(Turkish)</span>", "/hesaplama-merkezi/")],
            "iletisim": ("Contact", "/en/contact/"), "menu_ad": "Main menu", "atla": "Skip to content",
            "yaz_meta": "Serdar Saraç, Certified Public Accountant · Last updated: %s", "kisaca": "In brief",
            "dayanak": "Legal basis", "yazi_not": "This article is for general information only. Legislation may change; specific cases should be assessed under the legislation in force at the time.",
@@ -678,7 +678,7 @@ DILLER = {
                         ("LinkedIn", "https://www.linkedin.com/in/serdar-sara%C3%A7-3660466a/"), ("X", "https://x.com/SerdarSaracSMMM"), ("Instagram", "https://www.instagram.com/serdar.sarac2026/"), ("Facebook", "https://www.facebook.com/serdarsaracsmmm")]},
     "ar": {"ad": "العربية", "kisa": "AR", "dir": "rtl", "locale": "ar_AR",
            "unvan": "محاسب قانوني معتمد",
-           "menu": [("الخدمات", "/ar/services/"), ("التجارة الدولية", "/ar/international/"), ("من نحن", "/ar/about/")],
+           "menu": [("الخدمات", "/ar/services/"), ("التجارة الدولية", "/ar/international/"), ("من نحن", "/ar/about/"), ("مركز الحسابات <span class=\"dl-tr\">(بالتركية)</span>", "/hesaplama-merkezi/")],
            "iletisim": ("اتصل بنا", "/ar/contact/"), "menu_ad": "القائمة الرئيسية", "atla": "انتقل إلى المحتوى",
            "yaz_meta": "سردار سراج، محاسب قانوني معتمد · آخر تحديث: %s", "kisaca": "باختصار",
            "dayanak": "السند القانوني", "yazi_not": "هذا المقال لأغراض المعلومات العامة فقط. قد تتغير التشريعات، لذا يجب تقييم كل حالة بعينها وفق التشريعات السارية وقت التقييم.",
@@ -692,7 +692,7 @@ DILLER = {
                         ("LinkedIn", "https://www.linkedin.com/in/serdar-sara%C3%A7-3660466a/"), ("X", "https://x.com/SerdarSaracSMMM"), ("Instagram", "https://www.instagram.com/serdar.sarac2026/"), ("Facebook", "https://www.facebook.com/serdarsaracsmmm")]},
     "fa": {"ad": "فارسی", "kisa": "FA", "dir": "rtl", "locale": "fa_IR",
            "unvan": "حسابدار رسمی و مشاور مالی",
-           "menu": [("خدمات", "/fa/services/"), ("تجارت بین‌المللی", "/fa/international/"), ("درباره ما", "/fa/about/")],
+           "menu": [("خدمات", "/fa/services/"), ("تجارت بین‌المللی", "/fa/international/"), ("درباره ما", "/fa/about/"), ("مرکز محاسبات <span class=\"dl-tr\">(به ترکی)</span>", "/hesaplama-merkezi/")],
            "iletisim": ("تماس با ما", "/fa/contact/"), "menu_ad": "منوی اصلی", "atla": "رفتن به محتوا",
            "yaz_meta": "سردار ساراچ، حسابدار رسمی و مشاور مالی · آخرین به‌روزرسانی: %s", "kisaca": "به طور خلاصه",
            "dayanak": "مبنای قانونی", "yazi_not": "این مطلب صرفاً جنبه اطلاع‌رسانی عمومی دارد. مقررات ممکن است تغییر کند؛ بنابراین هر مورد مشخص باید بر اساس مقررات جاری بررسی شود.",
@@ -709,7 +709,7 @@ DIL_CSS = (".dl{background:#F4F4F2;color:#2B2F33;font-family:Manrope,sans-serif;
            ".dl-ust{max-width:1248px;margin:0 auto;padding:28px 24px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}"
            ".dl-logo{display:flex;align-items:center;gap:16px;text-decoration:none;color:#2B2F33}"
            ".dl-logo b{display:block;font:400 22px/1.2 Fraunces,serif}.dl-logo small{display:block;margin-top:4px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#4A5056}"
-           ".dl-menu{display:flex;flex-wrap:wrap;align-items:center;gap:12px 30px;font-size:14px;letter-spacing:.08em;text-transform:uppercase}"
+           ".dl-menu{display:flex;flex-wrap:wrap;align-items:center;gap:12px 30px;font-size:14px;letter-spacing:.08em;text-transform:uppercase}.dl-tr{text-transform:none;letter-spacing:0;font-size:.86em;color:#666C72}"
            ".dl-menu a{color:#2F3437;text-decoration:none}.dl-menu a[aria-current]{color:#2B2F33;border-bottom:1px solid #1FA86D;padding-bottom:3px}"
            ".dl-menu a.dl-ilet{border:1px solid #1FA86D;padding:12px 22px;color:#2B2F33}"
            ".dl-dil{display:flex;gap:10px;color:#666C72}.dl-dil a{color:#666C72}.dl-dil b{color:#2B2F33;font-weight:600}"
@@ -771,7 +771,7 @@ def hreflang(tr_yol, diller):
 for meta in dil_sayfalar:
     dil, D, yol = meta["dil"], DILLER[meta["dil"]], meta["yol"]
     tr_yol = meta.get("tr") or "/"
-    menu = "".join('<a href="%s"%s>%s</a>' % (y, ' aria-current="page"' if yol.startswith(y) else "", ad) for ad, y in D["menu"])
+    menu = "".join('<a href="%s"%s>%s</a>' % (y, (' hreflang="tr"' if y.startswith("/hesaplama-merkezi/") else "") + (' aria-current="page"' if yol.startswith(y) else ""), ad) for ad, y in D["menu"])
     karsilik = DIL_ESLES.get(tr_yol, {}) if meta.get("tr") else {}
     secici = '<a href="%s" lang="tr" hreflang="tr" aria-label="TR – Türkçe">TR</a>' % tr_yol + "".join(
         ('<b aria-current="true" lang="%s">%s</b>' % (d, DILLER[d]["kisa"])) if d == dil else
@@ -948,7 +948,7 @@ def _baslik_aciklama(y):
     b = re.search(r"<title>(.*?)</title>", t, re.S).group(1)
     a = re.search(r'<meta name="description" content="(.*?)">', t, re.S).group(1)
     return html.unescape(b).split(" · SNS")[0], html.unescape(a)
-_gruplar = [("Ana sayfalar", lambda y: not y.startswith(("/yazilar/", "/hesaplama-merkezi/", "/en/", "/ar/")) or y == "/yazilar/"),
+_gruplar = [("Ana sayfalar", lambda y: not y.startswith(("/yazilar/", "/hesaplama-merkezi/", "/en/", "/ar/", "/fa/")) or y == "/yazilar/"),
             ("English pages", lambda y: y.startswith("/en/")),
             ("صفحات باللغة العربية (Arabic pages)", lambda y: y.startswith("/ar/")),
             ("صفحات به زبان فارسی (Persian pages)", lambda y: y.startswith("/fa/")),

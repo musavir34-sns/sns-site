@@ -259,7 +259,7 @@ Tablo, anlaşmalarda kâr payı, faiz ve gayrimaddi hak için öngörülen en y�
 **Beş yıl şartı** alış tarihinden itibaren beş yıl dolmadan yapılan satış vergilendirilir; miras ve bağışla edinilenlerde değer artışı kazancı doğmaz
 **Endeksleme** `artış = satıştan önceki ayın Yİ-ÜFE'si ÷ alıştan önceki ayın Yİ-ÜFE'si − 1`; artış %10 veya üzerindeyse `endekslenmiş maliyet = (alış bedeli + alış giderleri) × endeks oranı`
 **Kazanç** `= satış bedeli − endekslenmiş maliyet − satışta üstlenilen giderler`
-**Matrah** `= kazanç − istisna` (2026 satışlarında 150.000 TL; 2025'te 120.000 TL; 2027 tutarı henüz ilan edilmedi, araç tahmini 190.000 TL kullanır)
+**Matrah** `= kazanç − istisna` (2026 satışlarında 150.000 TL; 2025'te 120.000 TL; 2027 tutarı ve tarifesi henüz ilan edilmedi; araç 2027 satışlarını resmî değerler açıklanana kadar hesaplamaz)
 **Vergi** `= tarife(matrah + diğer gelirler) − tarife(diğer gelirler)`; 2026 tarifesi `190.000'e kadar %15 · 400.000'e kadar %20 · 1.000.000'a kadar %27 · 5.300.000'e kadar %35 · fazlası %40`
 
 ### Uyarılar ve sınırlar
@@ -270,7 +270,7 @@ Satış bedeli olarak tapuda beyan edilen gerçek bedel esas alınır; emlak ver
 
 - 193 sayılı Gelir Vergisi Kanunu mükerrer md. 80/6 (iktisap tarihinden itibaren beş yıl içinde elden çıkarılan gayrimenkuller; bedelsiz edinilenler hariç), mükerrer md. 81 (safi kazanç ve Yİ-ÜFE ile endeksleme), md. 103 (tarife)
 - 213 sayılı Vergi Usul Kanunu md. 262: maliyet bedeli alış bedeli ile alışa bağlı giderlerin toplamıdır
-- Değer artışı kazancı istisnası: 2025 için 120.000 TL, 2026 için 150.000 TL; 2027 tutarı yıl sonunda Gelir Vergisi Genel Tebliğiyle ilan edilecek; %27,83 yeniden değerleme oranı uygulanırsa 191.745 TL, GVK md. 123/2 gereği %5'i aşmayan kesirler atılınca tahminen 190.000 TL
+- Değer artışı kazancı istisnası: 2025 için 120.000 TL, 2026 için 150.000 TL; 2027 tutarı Gelir Vergisi Genel Tebliğiyle ilan edilecek; açıklanana kadar araç 2027 satışlarını hesaplamaz
 - Yİ-ÜFE (2003=100): TÜİK; endeks tablosu Kasım 2026 dahil
 
 

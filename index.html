@@ -58,8 +58,8 @@
 .sg-ic{max-width:1248px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:14px;min-height:40px}
 .sg-et{flex:none;background:#2B2F33;color:#3DDC97!important;font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:6px 10px;border-radius:4px}
 [dir=rtl] .sg-et{text-transform:none;letter-spacing:0}
-.sg-pen{flex:1;min-width:0;display:grid;min-height:22px;margin:0;padding:0;list-style:none}
-.sg-pen li{grid-area:1/1;opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .45s ease;visibility:hidden}
+.sg-pen{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);min-height:22px;margin:0;padding:0;list-style:none}
+.sg-pen li{grid-area:1/1;min-width:0;opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .45s ease;visibility:hidden}
 .sg-pen li.on{opacity:1;transform:none;visibility:visible}
 .sg a{color:#2B2F33;text-decoration:none}
 .sg-pen a{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -397,7 +397,7 @@ html,body{overflow-x:clip}
 </div>
 <p style="margin: 0; max-width: 460px; font-size: 17px; line-height: 1.7; color: #4A5056">Büronun faaliyet gösterdiği hizmet alanları.</p>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1px; background: #E1E4DE; border: 1px solid #E1E4DE">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 1px; background: #E1E4DE; border: 1px solid #E1E4DE">
 <div style="background: #FFFFFF; padding: 30px 28px">
 <p style="margin: 0; font-family: Fraunces,'SNS Fraunces Yedek','SNS Fraunces Yedek 2', serif; font-size: 18px; color: #2B2F33">I.</p>
 <h3 style="margin: 10px 0 14px; font-family: Fraunces,'SNS Fraunces Yedek','SNS Fraunces Yedek 2', serif; font-weight: 500; font-size: 24px">Müşavirlik</h3>
@@ -500,7 +500,7 @@ html,body{overflow-x:clip}
 <ol style="margin: 32px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px">
 <li style="border-top: 2px solid #1FA86D; padding-top: 12px"><span style="font-family: 'JetBrains Mono','SNS JetBrains Yedek', monospace; font-size: 13px; color: #2B2F33">2024 –</span><br/><span style="font-size: 15px; line-height: 1.5">SNS Danışmanlık</span></li>
 <li style="border-top: 1px solid #E1E4DE; padding-top: 12px"><span style="font-family: 'JetBrains Mono','SNS JetBrains Yedek', monospace; font-size: 13px; color: #2B2F33">2009–2024</span><br/><span style="font-size: 15px; line-height: 1.5">TVS Group</span></li>
-<li style="border-top: 1px solid #E1E4DE; padding-top: 12px"><span style="font-family: 'JetBrains Mono','SNS JetBrains Yedek', monospace; font-size: 13px; color: #2B2F33">2008–2009</span><br/><span style="font-size: 15px; line-height: 1.5">Altıoklar Film</span></li>
+<li style="border-top: 1px solid #E1E4DE; padding-top: 12px"><span style="font-family: 'JetBrains Mono','SNS JetBrains Yedek', monospace; font-size: 13px; color: #2B2F33">2008</span><br/><span style="font-size: 15px; line-height: 1.5">Altıoklar Film</span></li>
 <li style="border-top: 1px solid #E1E4DE; padding-top: 12px"><span style="font-family: 'JetBrains Mono','SNS JetBrains Yedek', monospace; font-size: 13px; color: #2B2F33">2007</span><br/><span style="font-size: 15px; line-height: 1.5">MV Holding</span></li>
 <li style="border-top: 1px solid #E1E4DE; padding-top: 12px"><span style="font-family: 'JetBrains Mono','SNS JetBrains Yedek', monospace; font-size: 13px; color: #2B2F33">2000–2006</span><br/><span style="font-size: 15px; line-height: 1.5">AFM Sinemaları</span></li>
 </ol>

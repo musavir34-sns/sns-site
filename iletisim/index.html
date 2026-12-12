@@ -56,8 +56,8 @@
 .sg-ic{max-width:1248px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:14px;min-height:40px}
 .sg-et{flex:none;background:#2B2F33;color:#3DDC97!important;font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:6px 10px;border-radius:4px}
 [dir=rtl] .sg-et{text-transform:none;letter-spacing:0}
-.sg-pen{flex:1;min-width:0;display:grid;min-height:22px;margin:0;padding:0;list-style:none}
-.sg-pen li{grid-area:1/1;opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .45s ease;visibility:hidden}
+.sg-pen{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);min-height:22px;margin:0;padding:0;list-style:none}
+.sg-pen li{grid-area:1/1;min-width:0;opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .45s ease;visibility:hidden}
 .sg-pen li.on{opacity:1;transform:none;visibility:visible}
 .sg a{color:#2B2F33;text-decoration:none}
 .sg-pen a{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -351,7 +351,7 @@ html,body{overflow-x:clip}
 <div><p style="margin: 0; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #666C72">Adres</p><p style="margin: 6px 0 0; font-size: 18px; line-height: 1.6">Hamidiye Mah., Girne Cad.<br/>Çelik Özer İş Merkezi No: 49/1 İç Kapı No: 2<br/>34408 Kâğıthane / İstanbul</p>
 <p style="margin: 10px 0 0"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=41.092933,28.975068" style="font-size: 15px">Yol tarifi →</a></p></div>
 <div><p style="margin: 0; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #666C72">Telefon</p><p style="margin: 6px 0 0; font-size: 18px; line-height: 1.6"><a href="tel:+905326249933" style="color: #2B2F33; text-decoration: none">+90 532 624 99 33</a> <span style="font-size: 14px; color: #5F656B">· WhatsApp</span><br/><a href="tel:+902124448887" style="color: #2B2F33; text-decoration: none">0212 444 88 87</a></p></div>
-<div><p style="margin: 0; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #666C72">E-posta</p><p style="margin: 6px 0 0; font-size: 18px; line-height: 1.6"><a href="mailto:serdar.sarac@snsdanismanlik.com.tr">serdar.sarac@snsdanismanlik.com.tr</a><br/><a href="mailto:info@snsdanismanlik.com.tr">info@snsdanismanlik.com.tr</a></p></div>
+<div><p style="margin: 0; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #666C72">E-posta</p><p style="margin: 6px 0 0; font-size: 18px; line-height: 1.6; overflow-wrap: break-word"><a href="mailto:serdar.sarac@snsdanismanlik.com.tr">serdar.sarac@snsdanismanlik.com.tr</a><br/><a href="mailto:info@snsdanismanlik.com.tr">info@snsdanismanlik.com.tr</a></p></div>
 <div><p style="margin: 0; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #666C72">Görüşme dilleri</p><p style="margin: 6px 0 0; font-size: 18px; line-height: 1.6">Türkçe · English</p></div>
 </div>
 <div style="flex: 1 1 320px; min-width: 0; background: #FFFFFF; padding: 40px 36px">

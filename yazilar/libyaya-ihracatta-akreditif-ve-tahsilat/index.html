@@ -52,8 +52,8 @@
 .sg-ic{max-width:1248px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:14px;min-height:40px}
 .sg-et{flex:none;background:#2B2F33;color:#3DDC97!important;font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:6px 10px;border-radius:4px}
 [dir=rtl] .sg-et{text-transform:none;letter-spacing:0}
-.sg-pen{flex:1;min-width:0;display:grid;min-height:22px;margin:0;padding:0;list-style:none}
-.sg-pen li{grid-area:1/1;opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .45s ease;visibility:hidden}
+.sg-pen{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);min-height:22px;margin:0;padding:0;list-style:none}
+.sg-pen li{grid-area:1/1;min-width:0;opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .45s ease;visibility:hidden}
 .sg-pen li.on{opacity:1;transform:none;visibility:visible}
 .sg a{color:#2B2F33;text-decoration:none}
 .sg-pen a{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
