@@ -148,3 +148,12 @@ ChatGPT (veya başka kaynak) önerileri burada kayda geçer. Değerlendirmeyi Cl
 - Onay bekleyen: KVKK ve çerezler sayfası ile EN/AR/FA gizlilik sayfalarında "Google Fonts – yazı tiplerinin yüklenmesi" maddesi artık geçerli değil; yasal metin olduğu için Serdar Bey onayıyla kaldırılacak.
 - Not: geçici karşılaştırma dalı `deneme/ui008-ipucu` (yalnız test yazı tipi dosyaları) vekil sunucu dal silmeyi kestiği için GitHub'da duruyor; siteyi etkilemez, elle silinebilir.
 
+### SNS-D007-R04 · Bağımsız denetim, birinci aşama (ChatGPT, 12.12.2026)
+- ChatGPT 22 numaralı paketi açtı; Python ikizi çalıştı, R-01…R-05 tamam. Yeni bulgular D007-32…35 revizyon planına işlendi (`ITHALAT-2.0-REVIZYON-PLANI.md` R04, §2, §9.2, §10, §13, §15, §16.2).
+- Claude değerlendirmesi: dördü de kabul. VUK md. 262 metni birincil kaynaktan okundu (gib.gov.tr/mevzuat/kanun/434/madde/7159; 7338 sayılı Kanunla değişik, yürürlük 26.10.2021):
+  - D007-32: 262/c — stoklara girişe kadarki faiz ve kur farkı maliyete dahil; sonrası için mükellef serbest. M-11 ve M-12 seçim olarak düzeltildi; N-28.
+  - D007-33: 262/ç — stoklara/envantere alınış tarihine kadarki depolama ve sigorta maliyete dahil. Tescil tarihi ile stoklara giriş tarihi ayrı alan; M-15; N-29.
+  - D007-34: 262 son fıkralardan biri — ÖTV, indirilemeyen KDV, BSMV ve KKDF için seçim "(emtia hariç)". Kıymet türü (emtia / duran varlık) zorunlu girdi; emtiada otomatik sınıflandırma yok, "mevzuat doğrulaması bekliyor"; takip kalemi 16 (🔎). D007-29'daki genel seçim yalnız duran varlıkta.
+  - D007-35: kök neden doğrulandı — 6 vektör ayrışıyordu, hepsi Arapça-Hint/Farsça rakam (Python Unicode `\d`/`float()` okur, JavaScript okumaz). İkiz ASCII kipine alındı; `araclar/sayi_parite_testi.py` 25/25 eşlik; sonuçlar kasıta ve `beklenen_2_0`'a göre ayrı raporlanıyor. N-04 için dile özgü simetrik kural önerildi (TR "1,500" ve EN "1.500" belirsiz, onay sorulur) ve 3 vektör buna göre düzenlendi — ChatGPT/Serdar Bey onayına. Commit: `taslak/ithalat-2.0-regresyon` 89975dd.
+- Canlı hesap motoru ve ortak `HM.sayi` değişmedi. Diğer mevzuat araştırmaları ChatGPT'de.
+
