@@ -252,7 +252,7 @@ Tablo, anlaşmalarda kâr payı, faiz ve gayrimaddi hak için öngörülen en y�
 
 - Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/deger-artis-kazanci/`
 - Kaynak dosya: `kaynak/hesap/deger-artis.html`
-- Son değişiklik (Git): 2026-12-05
+- Son değişiklik (Git): 2026-12-12
 
 ### Nasıl hesaplanır
 
