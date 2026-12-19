@@ -80,7 +80,16 @@
     Object.keys(L).forEach(function (id) { var h = document.getElementById(id); if (h) io.observe(h); });
   }
 
-  function hazir() { dizin(); anaArama(); atlas(); icindekiler(); }
+  // ---------- 4) Yatay kayan sonuç tabloları klavyeyle odaklanabilsin ----------
+  function tablolar() {
+    if (!('ResizeObserver' in window)) return;
+    document.querySelectorAll('.hm-tablo-kap').forEach(function (k) {
+      function bak() { if (k.scrollWidth > k.clientWidth) k.setAttribute('tabindex', '0'); else k.removeAttribute('tabindex'); }
+      var ro = new ResizeObserver(bak); ro.observe(k); if (k.firstElementChild) ro.observe(k.firstElementChild);
+    });
+  }
+
+  function hazir() { dizin(); anaArama(); atlas(); icindekiler(); tablolar(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hazir); else hazir();
   // menü betiği mega menüyü sayfa sonunda kurar; ertelenmiş (defer) bu betik ondan sonra çalışır. Yine de geç kurulursa:
   setTimeout(dizin, 0);

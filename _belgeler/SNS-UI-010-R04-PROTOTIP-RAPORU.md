@@ -61,3 +61,58 @@ Testler ayrıntılı olarak önizleme panosunda ve `SNS-UI-010-R03-PROTOTIP-RAPO
 2. **Giriş geometrisi:** Logo soyutlaması mevcut hâliyle mi kalsın, daha az belirgin mi olsun?
 3. **Yazı görselleri:** Temsili geometrik işaretler mi kalsın? İzinli gerçek fotoğraf varsa (ör. kendi çekiminiz) yazı görseli olarak eklenebilir.
 4. **Telefon numarası:** Açık metin kalsın mı (şu an), yoksa R04'teki gibi yalnız WhatsApp mı olsun?
+
+## 5. Tamamlama turu (20.12.2026)
+
+> Bu bölüm §3'teki "durduruldu / ölçülmedi" satırlarının yerine geçer. Ana dal (`19aa258`) taslağa çakışmasız alındı. Birleştirme ve yayın yapılmadı.
+
+**Bulunan ve düzeltilen kusurlar**
+
+| Kusur | Düzeltme |
+|---|---|
+| TR ana sayfada "İletişim bilgileri" başlığı koyu zeminde okunmuyordu | Beyaz başlık, açık yeşil üst etiket |
+| EN/AR/FA giriş alanı siyah kalıyordu (A1 Plus'ın `::before` katmanı örtüyordu) | Dört dilde orman yeşili |
+| Girişteki WhatsApp bağlantısı 1440 px'te krem alana taşıyordu | Bağlantı satırı metin sütunuyla sınırlandı |
+| EN/AR/FA altbilgisi ortalanmış siyah kutuydu | Türkçe sayfayla aynı açık altbilgi |
+| Üç sektör sayfasında koyu zemindeki üst etiket 1,97:1 kontrasttaydı | Açık yeşil etiket |
+| Mobilde kayan sonuç tablosuna klavyeyle ulaşılamıyordu | Taşan tablo odaklanabilir |
+| Girişteki bazı bağlantıların dokunma alanı 24 px'in altındaydı | En az 28 px |
+| Başlık yazı tipi yüklenince mobil sayfa 38 px kayıyordu (CLS 0,056) | Kalınlığa özel yedek yazı tipi (tekrarında 0,009–0,013) |
+
+**Sonuçlar (son derleme)**
+
+| Test | Sonuç |
+|---|---|
+| Regresyon | 120 sayfa, 55 hesap sayfası, 951 kontrol, 0 hata |
+| 54 araç dökümü | A1 Plus ile birebir (2410 satır, fark 0). 3 araçta "örnek veri" düğmesi yok: çifte vergilendirme, Incoterms, kur dönüşümü; bunlarda döküm hesap sonucu içermez, hesap kodları regresyonda birebir |
+| Etkileşim (4 dil, 360–1920 px) | 341 kontrol, 0 hata |
+| İletişim | 849 kontrol, 0 hata |
+| axe WCAG 2.2 AA | 119 sayfa × 2 görünüm, 0 bulgu |
+| LCP / CLS | CLS bütün sayfalarda ≤ 0,1. **Mobil LCP açık konu**, aşağıda |
+
+**Performans (yerel; ortanca, 5 tekrar; mobil 1,6 Mbps, 150 ms, 4× CPU)**
+
+| Profil | Sayfa | LCP A1 (sn) | LCP R04 (sn) | CLS A1 | CLS R04 | CLS kaydırma A1 | CLS kaydırma R04 | KB A1 | KB R04 |
+|---|---|---|---|---|---|---|---|---|---|
+| mobil | / | 2.00 | 2.52 | 0.000 | 0.013 | 0.000 | 0.013 | 321 | 342 |
+| mobil | /en/ | 1.69 | 2.38 | 0.000 | 0.000 | 0.000 | 0.000 | 240 | 251 |
+| mobil | /ar/ | 2.08 | 2.67 | 0.000 | 0.000 | 0.000 | 0.000 | 306 | 316 |
+| mobil | /fa/ | 1.84 | 2.62 | 0.000 | 0.000 | 0.000 | 0.000 | 306 | 316 |
+| mobil | /hesaplama-merkezi/ | 1.34 | 1.97 | 0.000 | 0.009 | 0.000 | 0.009 | 243 | 319 |
+| mobil | /hesaplama-merkezi/ithalat-maliyeti/ | 1.74 | 1.90 | 0.017 | 0.009 | 0.017 | 0.009 | 223 | 301 |
+| mobil | /yazilar/hizmet-ihracati-yuzde-100-kazanc-indirimi/ | 1.59 | 1.86 | 0.000 | 0.009 | 0.000 | 0.009 | 198 | 277 |
+| masaüstü | / | 0.62 | 0.65 | 0.001 | 0.002 | 0.001 | 0.002 | 321 | 405 |
+| masaüstü | /en/ | 0.51 | 0.52 | 0.000 | 0.001 | 0.000 | 0.001 | 240 | 314 |
+| masaüstü | /ar/ | 0.52 | 0.54 | 0.004 | 0.002 | 0.004 | 0.002 | 306 | 379 |
+| masaüstü | /fa/ | 0.50 | 0.53 | 0.004 | 0.002 | 0.004 | 0.002 | 306 | 379 |
+| masaüstü | /hesaplama-merkezi/ | 0.48 | 0.49 | 0.001 | 0.002 | 0.001 | 0.002 | 243 | 319 |
+| masaüstü | /hesaplama-merkezi/ithalat-maliyeti/ | 0.51 | 0.53 | 0.090 | 0.091 | 0.090 | 0.091 | 223 | 301 |
+| masaüstü | /yazilar/hizmet-ihracati-yuzde-100-kazanc-indirimi/ | 0.48 | 0.51 | 0.001 | 0.002 | 0.001 | 0.002 | 198 | 277 |
+
+- TR, AR ve FA ana sayfalarında mobil LCP 2,5 sn sınırını az farkla aştı (2,52 / 2,67 / 2,62 sn).
+- Ölçümün bir kısmı ekran görüntüsü alımıyla aynı anda çalıştı; mutlak değerler kesin sayılmamalı. Önceki, çakışmasız ölçümde bu sayfalar 1,55 / 2,28 / 2,18 sn idi (sıkıştırmasız sunucu, yedek yazı tipi düzeltmesinden önce).
+- İki ölçümde de EN/AR/FA mobilde A1 Plus'tan 0,4–0,8 sn yavaş. Yayın öncesinde yeniden ölçülmeli ve satır içi stil azaltılmalı.
+
+**Test betiklerinde düzeltilenler:** `ui010_regresyon.py` Windows'ta hesap sayfası denetimlerini sessizce atlıyordu. `ui010_etkilesim_testi.js` Enter sonrası geçişi beklemiyor, geometri çubuklarını tek yerde sayıyordu. Yeni: `ui010_performans.js`, `ui010_sunucu.js`.
+
+**Not:** EN/AR/FA sayfalarında numara görünür metin olarak yok; WhatsApp bağlantısı ve yapılandırılmış veride var. Canlı A1 Plus'ta da böyle; değiştirilmedi.

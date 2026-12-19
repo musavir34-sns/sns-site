@@ -1,6 +1,6 @@
 # SNS ana proje durum tablosu
 
-> Son güncelleme: 19.12.2026 · Ana takip sürümü: **SNS-MASTER-R11** (19.12.2026) · R11 raporu: `SNS-MASTER-R11-RAPORU.md` · Önceki: R10 (19.12.2026), R09 (19.12.2026, `SNS-MASTER-R09-RAPORU.md`), R08 (12.12.2026 kontrol noktası, 19.12.2026 haftalık rapor `SNS-MASTER-R08-DURUM-RAPORU.md`) · Toplu denetim: `SNS-MASTER-R07-DENETIM-RAPORU.md` · R10 raporu: `SNS-MASTER-R10-RAPORU.md`
+> Son güncelleme: 20.12.2026 · Nerede kalındı: `DEVAM.md` · Ana takip sürümü: **SNS-MASTER-R11** (19.12.2026) · R11 raporu: `SNS-MASTER-R11-RAPORU.md` · Önceki: R10 (19.12.2026), R09 (19.12.2026, `SNS-MASTER-R09-RAPORU.md`), R08 (12.12.2026 kontrol noktası, 19.12.2026 haftalık rapor `SNS-MASTER-R08-DURUM-RAPORU.md`) · Toplu denetim: `SNS-MASTER-R07-DENETIM-RAPORU.md` · R10 raporu: `SNS-MASTER-R10-RAPORU.md`
 > Bu dosya herkese açık depodadır: müşteri adı, özel LinkedIn istatistikleri, erişim bilgisi ve kişisel bilgi içermez.
 > Ayrıntılı karar kaydı: `ONERI-DEGERLENDIRME.md` · Yol haritası: `YOL-HARITASI.md` · Değişiklikler: `DEGISIKLIK-GECMISI.md` · SEO: `SEO-GEO-DURUMU.md`
 
@@ -28,6 +28,7 @@
 | SNS-YZ-BAE | Türkiye–BAE (Dubai) ÇVÖA yazısı (TR/EN/AR/FA) | 🕓 ChatGPT metni bekleniyor; mevzuat ön kontrolü başladı (RG 27.12.1994/22154; md. 10; GVK mük. 20/D) | — | 19.12.2026 | Metin gelince ayrı taslak dal, 4 dil önizleme, denetim paketi; onaysız yayın yok |
 | SNS-ILETISIM-001 | Kurumsal iletişim hattı: eski cep numarası kaldırıldı, WhatsApp Business bağlantıları | ✅ **Yayında (19.12.2026)**: eski numara 4 dilde bütün aktif kaynaklardan (HTML, şablon, schema, llms.txt, bülten PDF'leri) kaldırıldı; yeni numara açık metin değil, yalnız wa.me bağlantısı; sağ altta sabit WhatsApp düğmesi (harici hizmet/çerez yok, 4 dilde hazır mesaj ve erişilebilirlik etiketi); schema `telephone` → `contactPoint`; 0212 444 88 87 sabit hat korundu | Geri dönüş `geri-donus/iletisim-001-oncesi` (`b26745e`); yayın `179fead`; `araclar/iletisim_testi.js` 897 kontrol, 0 hata (16 sayfa × 3 görünüm); 54 araç dökümü ana dalla birebir; 154 JSON-LD geçerli; 4.687 iç bağlantı, 0 kırık; axe 50534082723 ✅ (119 sayfa × 2 görünüm); Pages 50534832226 ✅; canlı kontrol 14 adres, eski numara 0 | 19.12.2026 | Google İşletme Profili ve sosyal medya profillerindeki numaranın Serdar Bey tarafından güncellenmesi |
 | SNS-ILETISIM-002 | Tek numara 0538 515 44 54: hem yazılı (tel:) hem WhatsApp | ✅ **Yayında (19.12.2026)**: Serdar Bey kararı ("sadece 538 kalsın", numara yazılı mı WhatsApp mı sorusuna "ikisi de"). 0212 444 88 87 tüm sayfalardan ve KVKK metninden kaldırıldı; numara yazılı ve tel:+905385154454, WhatsApp düğmesi aynı hatta. Bu karar SNS-ILETISIM-001'deki "açık metin yok" kuralının ve yayına alınmamış `taslak/iletisim-001b` dalının (numarayı gizleyen) yerine geçer; o dal birleştirilmemeli. Bülten PDF'leri o daldan alındı (0212 444 yok, WhatsApp bağlantılı; numara yazısı yok), sonraki PDF üretiminde `sayfala.py` altbilgisindeki 0538 de PDF'e girer. |
+| SNS-UI-010 | SNS Signature tasarımı (R04 bütünleşik prototip) | 🕓 **Taslak dalda, yayın onayı bekliyor**; ana dal birleştirilmedi, canlı site A1 Plus | Dal `taslak/ui010-signature-r04`; regresyon 951/0, 54 araç fark 0, etkileşim 341/0, iletişim 849/0, axe 119 sayfa × 2 görünüm 0 bulgu; mobil LCP açık (TR/AR/FA 2,5–2,7 sn, kesin değil); `SNS-UI-010-R04-PROTOTIP-RAPORU.md` §5 | 20.12.2026 | Serdar Bey görsel incelemesi → mobil LCP → açık "yayınla" talimatı |
 | SNS-UI-005 | Kur bandı güncelliği | ✅ Yayında (19.12.2026) | `dec232b`; Pages 50478067665 | 19.12.2026 | 21–23.12 bot çalışmaları izlenecek (R09 madde 9) |
 | SNS-UI-001 / kur | Kur botu güncel HTML üretir | ✅ 14–18.12 bültenleri işlendi; yedek zamanlamalar eklendi | `029d751`; `bc7e674`, `6ec4585`, `0863b22`, `7e8228a` | 18.12.2026 | 21–23.12: mükerrer commit ve yanlış "güncel değil" uyarısı olmamalı |
 | SNS-UI-009 | Hakkımızda profil fotoğrafı kadrajı | 🕓 Orijinal yüksek çözünürlüklü fotoğraf bekleniyor | Sitedeki görsel 360×360, zaten sıkı kırpılmış | 19.12.2026 | Fotoğraf gelince önce/sonra onaya |
@@ -83,7 +84,7 @@
 | `yedek/2026-12-06-yayin-oncesi` | `01f5fa6` | R05 öncesi |
 | `yedek/2026-12-06-ui001-oncesi` | `557be4b` | SNS-UI-001 başlangıcı öncesi |
 
-Taslak dallar (canlıda değil): `taslak/d011-parametre-deposu`, `taslak/duyuru-botu-ismmmo`, `taslak/gecikme-zammi-oranlari`, `taslak/kurumlar-vergisi-metin`, `taslak/libya-rehberi`, `taslak/ithalat-2.0-regresyon`. Eski deneme dalı `deneme/ui008-ipucu` korunuyor.
+Taslak dallar (canlıda değil): `taslak/ui010-signature-r03`, `taslak/ui010-signature-r04`, `taslak/d011-parametre-deposu`, `taslak/duyuru-botu-ismmmo`, `taslak/gecikme-zammi-oranlari`, `taslak/kurumlar-vergisi-metin`, `taslak/libya-rehberi`, `taslak/ithalat-2.0-regresyon`. Eski deneme dalı `deneme/ui008-ipucu` korunuyor.
 
 ## 6. Sürüm geçmişi (özet)
 

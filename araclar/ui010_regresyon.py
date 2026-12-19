@@ -27,8 +27,9 @@ def ok(kosul, mesaj):
 
 
 def sayfalar(k):
-    return sorted(os.path.relpath(p, k) for p in glob.glob(os.path.join(k, "**/index.html"), recursive=True)
-                  if "/kaynak/" not in p and "/node_modules/" not in p and not os.path.relpath(p, k).startswith(("kaynak", "araclar")))
+    # Windows'ta ayırıcı "\\" olur; "/" biçimine çevrilmezse hesap sayfası denetimleri sessizce atlanır
+    yollar = (os.path.relpath(p, k).replace(os.sep, "/") for p in glob.glob(os.path.join(k, "**/index.html"), recursive=True))
+    return sorted(y for y in yollar if "node_modules/" not in y and not y.startswith(("kaynak/", "araclar/")))
 
 
 SA, SS = sayfalar(A), sayfalar(S)
@@ -80,6 +81,7 @@ d = subprocess.run(["git", "-C", S, "diff", "--stat", "origin/main", "HEAD", "--
                     "araclar/kurlar.py", "araclar/hesap_testleri.js", ".github"], capture_output=True, text=True).stdout.strip()
 ok(d == "", "hesap/bot kaynaklarında fark: " + d)
 
+ok(hm_say > 0, "hiç hesap sayfası denetlenmedi")
 print("Sayfa: %d (A1 Plus) / %d (Signature) · hesap sayfası: %d · kontrol: %d · hata: %d" % (len(SA), len(SS), hm_say, kontrol, len(hata)))
 for h in hata[:40]:
     print("HATA", h)

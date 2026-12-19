@@ -294,8 +294,6 @@ html.sig .yz-araclar{border-radius:0!important}
 
 /* ---------- Altbilgi ---------- */
 html.sig footer{border-top:1px solid var(--ss-koyu)}
-html.sig .dl-alt{background:var(--ss-zemin)!important;color:var(--ss-k-ikincil)!important}
-html.sig .dl-alt a{color:var(--ss-k-metin)!important}
 
 /* ---------- WhatsApp düğmesi (SNS-ILETISIM-001 davranışı korunur, yalnız biçim) ---------- */
 html.sig .sns-wa{border-radius:0;background:var(--ss-zemin);border-color:var(--ss-yesil)}
@@ -449,3 +447,21 @@ html.sig #iletisim > div{background:var(--ss-zemin)!important}
   #yazilar article .ss-yz-g{grid-row:1 / span 2;aspect-ratio:1;margin:0}#yazilar article .ss-yz-g .ss-ik{width:46%}
   html.sig #yazilar article h3{font-size:19px!important}}
 @media (max-width:900px){html.sig .ss-hero > .ss-geo{width:64%!important;height:170px!important;margin-inline-start:auto}html.sig .ss-hero > .ss-geo svg{height:170px}}
+/* R04 tamamlama (20.12.2026): dört dilde aynı giriş zemini, okunur iletişim başlığı, taşmayan giriş bağlantıları */
+html.sig .ss-hero::before{content:none!important}
+html.sig #ust.ss-hero p:not(.ss-kim):not(.ss-hz):not(.ss-deneyim){color:#D3E3DA!important}
+html.sig #ust.ss-hero p:first-child,html.sig #ust.ss-hero .ss-kim span{color:#C6E3D3!important}
+html.sig #ust.ss-hero .ss-hz,html.sig #ust.ss-hero .ss-hz span,html.sig #ust.ss-hero a{color:#fff!important}
+html.sig .ss-hero .ui-cta > a[href*="wa.me"],html.sig .ss-hero .dl-cta span a,html.sig .ss-hero a[href*="uluslararasi"],.ss-deneyim a{display:inline-flex!important;align-items:center;min-height:28px}
+@media (min-width:901px){.ss-geo{opacity:1}
+  html.sig .ss-hero :is(.ui-cta,.dl-cta,.ss-deneyim){max-width:calc(max(48vw,100vw - 760px) - max(24px,50vw - 624px) - 24px)}}
+html.sig #iletisim > div > div h2{color:#fff!important}
+html.sig #iletisim > div > div > p:first-child{color:#C6E3D3!important}
+html.sig .dl-bilgi{border-radius:0!important}
+/* koyu bölümlerdeki üst etiket (şablonda #3DDC97): açık zemin rengi 1,97:1 kalıyordu */
+html.sig p[style*="letter-spacing: 0.26em"][style*="#3DDC97"]{color:#C6E3D3!important}
+/* Kalınlığa özel yedekler: ortak yedek 400'e göre ayarlı; 300/600 başlıklar Fraunces gelince bir satır uzayıp sayfayı 38 px kaydırıyordu.
+   Oranlar 390 px'te gerçek başlıklarda ölçüldü (Fraunces / yedek genişliği, ortanca). */
+@font-face{font-family:'SNS Fraunces Yedek';font-weight:300;src:local('Times New Roman'),local('TimesNewRomanPSMT'),local('Liberation Serif'),local('Tinos'),local('Times');size-adjust:109.2%;ascent-override:89.6%;descent-override:23.4%;line-gap-override:0%;unicode-range:U+20-24F,U+1E00-1EFF,U+2000-22FF}
+@font-face{font-family:'SNS Fraunces Yedek';font-weight:600;src:local('Times New Roman'),local('TimesNewRomanPSMT'),local('Liberation Serif'),local('Tinos'),local('Times');size-adjust:114.5%;ascent-override:85.4%;descent-override:22.3%;line-gap-override:0%;unicode-range:U+20-24F,U+1E00-1EFF,U+2000-22FF}
+@font-face{font-family:'SNS Fraunces Yedek 2';font-weight:600;src:local('Noto Serif'),local('Georgia');size-adjust:105.5%;ascent-override:92.7%;descent-override:24.2%;line-gap-override:0%;unicode-range:U+20-24F,U+1E00-1EFF,U+2000-22FF}

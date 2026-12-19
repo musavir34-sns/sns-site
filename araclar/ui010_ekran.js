@@ -49,7 +49,7 @@ const EKRANLAR = [
       const dosya = `${CIKTI}/${ad}-${w}.jpg`;
             // gerçek yatay kaydırma denetimi (RTL'de scrollWidth kırpılmış kur bandını da sayar; kullanıcı kaydırabiliyor mu ona bakılır)
       const tasma = await p.evaluate(() => { const e = document.scrollingElement; const once = e.scrollLeft; e.scrollLeft = 99999; const a = e.scrollLeft; e.scrollLeft = -99999; const b = e.scrollLeft; e.scrollLeft = once; return Math.abs(a - b); });
-      if (s.tam) { const h = await p.evaluate(() => document.documentElement.scrollHeight); await p.setViewportSize({ width: w, height: Math.min(h, 16000) }); await p.waitForTimeout(250); }
+      if (s.tam) { const h = await p.evaluate(() => document.documentElement.scrollHeight); await p.setViewportSize({ width: w, height: Math.min(h, 16000) }); await p.waitForFunction(() => [...document.querySelectorAll('[data-atlas]')].every(h => h.firstChild), null, { timeout: 5000 }).catch(() => console.log('ATLAS YÜKLENMEDİ', ad, w)); await p.waitForTimeout(250); }
       await p.screenshot({ path: dosya, type: 'jpeg', quality: 80 });
       if (tasma > 0) console.log('TAŞMA', ad, w, tasma + 'px');
       await ctx.close();

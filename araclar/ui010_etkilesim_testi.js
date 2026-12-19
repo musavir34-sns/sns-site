@@ -55,7 +55,7 @@ const kaydir = p => p.evaluate(() => { const e = document.scrollingElement, o = 
     ok(await btn.getAttribute('aria-expanded') === 'false', 'Escape menüyü kapatmadı');
     ok(await p.evaluate(() => document.activeElement && document.activeElement.classList.contains('mm-btn')), 'Escape sonrası odak düğmeye dönmedi');
     await btn.focus(); await p.keyboard.press('Enter'); await p.waitForTimeout(150);
-    await ara.fill('ithalat maliyet'); await p.keyboard.press('Enter'); await p.waitForLoadState('load'); await p.waitForTimeout(300);
+    await ara.fill('ithalat maliyet'); await p.keyboard.press('Enter'); await p.waitForURL(/ithalat-maliyeti/, { timeout: 10000 }).catch(() => {});
     ok(/ithalat-maliyeti/.test(p.url()), 'Enter ilk sonuca gitmedi: ' + p.url());
     await c.close();
   }
@@ -77,12 +77,32 @@ const kaydir = p => p.evaluate(() => { const e = document.scrollingElement, o = 
     ok(kucuk.length === 0, 'dokunma alanı 24 px altında: ' + kucuk.join(' | '));
     await c.close();
   }
+  // 2c) dört dilde giriş alanı ve altbilgi aynı; bağlantılar geometrinin krem alanına taşmıyor; iletişim başlığı okunur
+  {
+    for (const w of [1024, 1280, 1440, 1920]) {
+      const c = await b.newContext({ viewport: { width: w, height: 900 }, reducedMotion: 'reduce' }); const p = await c.newPage();
+      for (const y of ['/', '/en/', '/ar/', '/fa/']) {
+        await p.goto(K + y); await p.evaluate(() => document.fonts.ready);
+        const v = await p.evaluate(() => {
+          const h = document.querySelector('.ss-hero'), g = h.querySelector('.ss-geo').getBoundingClientRect(), rtl = document.dir === 'rtl' || getComputedStyle(h).direction === 'rtl';
+          const tas = [], yur = document.createTreeWalker(h, NodeFilter.SHOW_TEXT); // blok kutusu değil, yalnız metnin kendisi ölçülür
+          for (let n; (n = yur.nextNode());) { if (!n.data.trim()) continue; const r = document.createRange(); r.selectNodeContents(n); if ([...r.getClientRects()].some(q => rtl ? q.left < g.right : q.right > g.left)) tas.push(n.data.trim().slice(0, 30)); }
+          return { zemin: getComputedStyle(h).backgroundColor, once: getComputedStyle(h, '::before').content, tas, alt: getComputedStyle(document.querySelector('footer')).backgroundColor };
+        });
+        ok(v.zemin === 'rgb(14, 75, 54)' && v.once === 'none', `${w} ${y}: giriş zemini orman yeşili değil (${v.zemin}, ::before ${v.once})`);
+        ok(v.tas.length === 0, `${w} ${y}: giriş metni geometriye taşıyor: ${v.tas.join(' | ')}`);
+        ok(v.alt === 'rgba(0, 0, 0, 0)', `${w} ${y}: altbilgi zemini diğer dillerden farklı (${v.alt})`);
+        if (y === '/') ok(await p.evaluate(() => getComputedStyle(document.querySelector('#iletisim h2')).color === 'rgb(255, 255, 255)'), `${w}: iletişim başlığı koyu zeminde okunmuyor`);
+      }
+      await c.close();
+    }
+  }
   // 3) hareket azaltma: geometri animasyonsuz, metin görünür
   {
     const c = await b.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' }); const p = await c.newPage();
     await p.goto(K + '/'); await p.waitForTimeout(50);
     const an = await p.evaluate(() => [...document.querySelectorAll('.ss-geo .ss-c')].map(e => getComputedStyle(e).animationName));
-    ok(an.length === 5 && an.every(x => x === 'none'), 'hareket azaltmada geometri animasyonu çalışıyor: ' + an.join(','));
+    ok(an.length >= 5 && an.length % 5 === 0 && an.every(x => x === 'none'), 'hareket azaltmada geometri animasyonu çalışıyor: ' + an.join(','));
     ok(await p.evaluate(() => { const h = document.querySelector('.ss-hero h1'); const s = getComputedStyle(h); return s.opacity === '1' && s.visibility === 'visible'; }), 'H1 ilk anda görünür değil');
     await c.close();
     const c2 = await b.newContext({ viewport: { width: 1440, height: 900 } }); const p2 = await c2.newPage();
