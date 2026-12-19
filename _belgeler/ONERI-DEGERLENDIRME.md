@@ -271,3 +271,10 @@ ChatGPT (veya başka kaynak) önerileri burada kayda geçer. Değerlendirmeyi Cl
 - Talimat: ChatGPT'nin hazırladığı yazı dört dilde (TR/EN/AR/FA), A1 Plus yazı tasarımıyla, şema/canonical/hreflang/sitemap/llms.txt, iç bağlantılar ve hedef pazarlar haritası BAE bağlantısı; sosyal taslaklar; reklam ifadesi yok; motorlara dokunulmaz; ayrı taslak dal; onaysız yayın yok.
 - Durum: ChatGPT metni mesaja eklenmemişti; Serdar Bey'den istendi. Mevzuat ön kontrolü başladı.
 
+### SNS-ILETISIM-001 · Kurumsal iletişim hattı değişikliği (Serdar Bey, 19.12.2026)
+- Talimat: eski cep numarasını 4 dilde bütün aktif kaynaklardan kaldır; yeni kurumsal hat yalnız WhatsApp bağlantısı olarak (açık metin yok); sağ altta sabit WhatsApp düğmesi (harici widget, takip, çerez yok); 4 dilde hazır mesaj; testler başarılıysa doğrudan yayın.
+- Uygulama: `araclar/iletisim_wa.py` (tek kaynak: numara, mesajlar, düğme, CSS); `kaynak/tek-sayfa.html`, `kaynak/{en,ar,fa}/{index,international,contact}.html`, `araclar/sayfala.py` (schema, altbilgiler, bülten baskı altbilgisi, llms.txt); bülten PDF'leri yeniden üretildi (WhatsApp tıklanabilir bağlantı).
+- Tasarım kararları: düğme 50 px daire (koyu #2B2F33, yeşil simge #3DDC97); 1520 px ve üstünde "WhatsApp" etiketiyle; 1520 px altında içerik sütununa taşmaması için yalnız simge; mobilde altbilgiye 72 px boşluk; Hesaplama Merkezi "ana ekrana ekle" bandı açıkken bandın üstüne çıkar; mobil menü açıkken gizlenir; baskıda görünmez. EN/AR/FA giriş alanındaki WhatsApp bağlantısı koyu zeminde okunur olması için yeşil yapıldı (A1 Plus CSS'ine dokunulmadı).
+- Testler: iletişim testi 897/0; 54 araç dökümü birebir; JSON-LD 154/0 bozuk; iç bağlantı 4.687/0 kırık; axe başarılı; canlı kontrol 14 adres.
+- Site dışı: Google İşletme Profili, LinkedIn, Facebook, Instagram, X profillerindeki numara Serdar Bey tarafından güncellenmeli (depo dışı).
+
