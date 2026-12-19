@@ -313,3 +313,11 @@ html.sig .dl-hero.ss-hero{margin-inline-start:calc(50% - 50vw)!important;margin-
 @media (max-width:900px){html.sig .ss-hero > .ss-geo{position:relative!important}}
 @media (max-width:600px){html.sig :is(#ust,.dl-cta,.ss-hero) a.ui-birinci,html.sig :is(#ust,.dl-cta,.ss-hero) a.ui-cerceve{flex:1 1 100%}
   html.sig .ss-hero .ui-cta > a[href*="wa.me"],html.sig .ss-hero .dl-cta > span{flex:1 1 100%;text-align:start}}
+/* portre: daire yerine keskin kenarlı kadraj (görsel kırpılmaz, yalnız köşe biçimi) */
+html.sig img[alt="Serdar Saraç"]{border-radius:0!important}
+html.sig div[aria-hidden="true"][style*="border-radius: 50%"]{border-radius:0!important;inset:-8px!important;border-color:var(--ss-orman)!important}
+/* 901–1180 px: metin ve geometri çakışmasın */
+@media (min-width:901px) and (max-width:1180px){
+  html.sig #ust.ss-hero > div:not(.ss-geo) > div,html.sig .dl-hero.ss-hero > .ss-ic > *{max-width:54%}
+  html.sig .ss-hero > .ss-geo{width:40%}
+}
