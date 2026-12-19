@@ -2,9 +2,15 @@
 
 Kaynaklardan biri okunamazsa o kaynağın önceki kayıtları korunur.
 İSMMMO (R09/3, 19.12.2026): ana sayfadaki bağlantıların çoğu yazısız görsel olduğu için yalnız
-1 kayıt okunuyordu. Artık ana sayfadaki "YYYY Mevzuat Sirkülerleri" sayfası bulunur (en yeni yıl)
-ve oradaki sirküler listesi okunur; ana sayfadaki yazılı duyurular da eklenir.
-Test için: python3 duyurular.py --yerel turmob.html ismmmo.html [ismmmo-sirkuler.html]
+1 kayıt okunuyordu. Artık ana sayfadaki "YYYY Mevzuat Sirkülerleri" sayfası bulunur ve oradaki
+sirküler listesi okunur; ana sayfadaki yazılı duyurular da eklenir.
+R10/2 (19.12.2026):
+  - Sirküler sayfası okunamazsa, boş gelirse ya da hiç geçerli kayıt vermezse daha önce alınmış
+    geçerli sirkülerler korunur (kaybolmaz).
+  - Takvimde olmayan veya bozuk tarihli kayıtlar atlanır (tüm okumayı düşürmez).
+  - Yıl geçişi: en yeni yıl sayfası az kayıt verirse bir önceki yılın sayfası da okunur.
+  - Mükerrer kayıt: aynı adres veya aynı (tarih, sirküler no) bir kez.
+Test için: python3 duyurular.py --yerel turmob.html ismmmo.html [ismmmo-sirkuler.html ...]
 """
 import html, json, re, sys, urllib.request
 from datetime import datetime, timezone, timedelta
@@ -13,6 +19,7 @@ TURMOB = "https://www.turmob.org.tr/Sirkuler"
 ISMMMO = "https://www.ismmmo.org.tr/"
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36"
 ADET = 12
+SIRKULER_KONU = "Mevzuat sirküleri"
 
 
 def indir(url):
@@ -29,6 +36,19 @@ def baglantilar(s):
     return re.findall(r"<a[^>]+href=[\"']?([^\"' >]+)[^>]*>(.*?)</a>", s, re.S)
 
 
+def tarih_al(t):
+    """'GG.AA.YYYY' -> datetime; takvimde olmayan veya bozuk tarihte None."""
+    try:
+        d = datetime.strptime(t, "%d.%m.%Y")
+    except (TypeError, ValueError):
+        return None
+    return d if 2000 <= d.year <= 2100 else None
+
+
+def tam_adres(href, kok):
+    return href if href.startswith("http") else kok + href
+
+
 def turmob_oku(s):
     """'Vergi / 10.11.2026/123 Başlık' biçimindeki sirküler satırları."""
     sonuc, gorulen = [], set()
@@ -37,12 +57,12 @@ def turmob_oku(s):
             continue
         t = temiz(metin)
         m = re.match(r"(.+?)\s*/\s*(\d{2}\.\d{2}\.\d{4})\s*/\s*(\d+)\s+(.+)", t)
-        if not m or href in gorulen:
+        if not m or href in gorulen or not tarih_al(m.group(2)):
             continue
         gorulen.add(href)
         kategori, tarih, no, baslik = m.groups()
-        url = href if href.startswith("http") else "https://www.turmob.org.tr" + href
-        sonuc.append({"tarih": tarih, "no": no, "konu": kategori.strip(), "baslik": baslik.strip(), "url": url})
+        sonuc.append({"tarih": tarih, "no": no, "konu": kategori.strip(), "baslik": baslik.strip(),
+                      "url": tam_adres(href, "https://www.turmob.org.tr")})
     return sonuc[:ADET]
 
 
@@ -54,81 +74,125 @@ def ismmmo_oku(s):
         if not m:
             continue
         baslik = temiz(metin)
-        if len(baslik) < 15 or href in gorulen:
+        tur, g, a, y = m.groups()
+        tarih = f"{g}.{a}.{y}"
+        if len(baslik) < 15 or href in gorulen or not tarih_al(tarih):
             continue
         gorulen.add(href)
-        tur, g, a, y = m.groups()
         baslik = re.sub(r"^(DUYURU|Duyuru)\s*:\s*", "", baslik)
-        url = href if href.startswith("http") else "https://www.ismmmo.org.tr" + href
-        sonuc.append({"tarih": f"{g}.{a}.{y}", "konu": "Mevzuat" if tur == "Mevzuat" else "Duyuru", "baslik": baslik, "url": url})
-    sonuc.sort(key=lambda x: datetime.strptime(x["tarih"], "%d.%m.%Y"), reverse=True)
+        sonuc.append({"tarih": tarih, "konu": "Mevzuat" if tur == "Mevzuat" else "Duyuru", "baslik": baslik,
+                      "url": tam_adres(href, "https://www.ismmmo.org.tr")})
+    sonuc.sort(key=lambda x: tarih_al(x["tarih"]), reverse=True)
     return sonuc[:ADET]
 
 
-def ismmmo_yil_sayfasi(ana):
-    """Ana sayfadaki /Yayin/YYYY-Mevzuat-Sirkulerleri--NNN bağlantılarından en yeni yılınki."""
+def ismmmo_yil_sayfalari(ana):
+    """Ana sayfadaki /Yayin/YYYY-Mevzuat-Sirkulerleri--NNN bağlantıları, yeni yıldan eskiye [(yıl, adres)]."""
     adaylar = {}
     for href, _ in baglantilar(ana):
         m = re.search(r"/Yayin/(\d{4})-Mevzuat-Sirkulerleri--\d+", href)
         if m:
-            adaylar[int(m.group(1))] = href if href.startswith("http") else "https://www.ismmmo.org.tr" + href
-    return adaylar[max(adaylar)] if adaylar else None
+            adaylar[int(m.group(1))] = tam_adres(href, "https://www.ismmmo.org.tr")
+    return sorted(adaylar.items(), reverse=True)
+
+
+def ismmmo_yil_sayfasi(ana):
+    """Geriye uyum: en yeni yıl sayfası ya da None."""
+    s = ismmmo_yil_sayfalari(ana)
+    return s[0][1] if s else None
 
 
 def ismmmo_sirkuler_oku(s):
-    """'GG.AA.YYYY/NN-1 -- BAŞLIK' biçimindeki mevzuat sirkülerleri."""
+    """'GG.AA.YYYY/NN-1 -- BAŞLIK' biçimindeki mevzuat sirkülerleri; bozuk tarihliler atlanır."""
     sonuc, gorulen = [], set()
     for href, metin in baglantilar(s):
         if "/MevzuatSirkulerleri/" not in href or href in gorulen:
             continue
         m = re.match(r"(\d{2}\.\d{2}\.\d{4})\s*/\s*([\d-]+)\s*-+\s*(.+)", temiz(metin))
-        if not m:
+        if not m or not tarih_al(m.group(1)) or not m.group(3).strip():
             continue
         gorulen.add(href)
         tarih, no, baslik = m.groups()
-        url = href if href.startswith("http") else "https://www.ismmmo.org.tr" + href
-        sonuc.append({"tarih": tarih, "no": no, "konu": "Mevzuat sirküleri", "baslik": baslik.strip(), "url": url})
+        sonuc.append({"tarih": tarih, "no": no, "konu": SIRKULER_KONU, "baslik": baslik.strip(),
+                      "url": tam_adres(href, "https://www.ismmmo.org.tr")})
     return sonuc
 
 
-def ismmmo_birlestir(sirkuler, duyurular):
-    """Tarihe göre (yeniden eskiye) tek liste; aynı adres bir kez."""
-    gorulen, out = set(), []
-    for x in sirkuler + duyurular:
-        if x["url"] in gorulen:
-            continue
-        gorulen.add(x["url"])
-        out.append(x)
-    out.sort(key=lambda x: datetime.strptime(x["tarih"], "%d.%m.%Y"), reverse=True)
+def birlestir(*listeler):
+    """Tarihe göre (yeniden eskiye) tek liste; aynı adres veya aynı (tarih, no) bir kez; bozuk tarih atlanır."""
+    adres, anahtar, out = set(), set(), []
+    for liste in listeler:
+        for x in liste or []:
+            if not isinstance(x, dict) or not tarih_al(x.get("tarih")) or not x.get("url") or not x.get("baslik"):
+                continue
+            k = (x["tarih"], x.get("no")) if x.get("no") else None
+            if x["url"] in adres or (k and k in anahtar):
+                continue
+            adres.add(x["url"])
+            if k:
+                anahtar.add(k)
+            out.append(x)
+    out.sort(key=lambda x: tarih_al(x["tarih"]), reverse=True)
     return out[:ADET]
 
 
-def ismmmo_hepsi(yerel):
-    ana = open(sys.argv[3], encoding="utf-8", errors="replace").read() if yerel else indir(ISMMMO)
+def ismmmo_hepsi(getir, eski_ismmmo=None):
+    """getir(url) -> html. Ana sayfa okunamazsa hata yükselir (çağıran önceki kayıtları korur)."""
+    ana = getir(ISMMMO)
     duyurular = ismmmo_oku(ana)
-    sirkuler = []
+    sirkuler, sorun = [], None
     try:
-        if yerel:
-            if len(sys.argv) > 4:
-                sirkuler = ismmmo_sirkuler_oku(open(sys.argv[4], encoding="utf-8", errors="replace").read())
-        else:
-            yil = ismmmo_yil_sayfasi(ana)
-            if not yil:
-                raise ValueError("ana sayfada YYYY Mevzuat Sirkülerleri bağlantısı yok")
-            sirkuler = ismmmo_sirkuler_oku(indir(yil))
+        sayfalar = ismmmo_yil_sayfalari(ana)
+        if not sayfalar:
+            raise ValueError("ana sayfada YYYY Mevzuat Sirkülerleri bağlantısı yok")
+        for yil, adres in sayfalar[:2]:
+            try:
+                okunan = ismmmo_sirkuler_oku(getir(adres))
+            except Exception as e:  # bir yıl sayfası düşerse diğeri denenir
+                sorun = "%d sayfası okunamadı: %s" % (yil, e)
+                okunan = []
+            sirkuler += okunan
+            if len(sirkuler) >= ADET:
+                break
+        if not sirkuler:
+            raise ValueError(sorun or "sirküler sayfasında geçerli kayıt yok")
         print("ismmmo sirküler", len(sirkuler), "· ana sayfa duyuru", len(duyurular))
     except Exception as e:
-        print("::warning::İSMMMO sirküler sayfası okunamadı, yalnız ana sayfa kullanılıyor:", e)
-    return ismmmo_birlestir(sirkuler, duyurular)
+        onceki = [x for x in (eski_ismmmo or []) if x.get("konu") == SIRKULER_KONU]
+        print("::warning::İSMMMO sirküler sayfası kullanılamadı (%s); önceki %d sirküler korunuyor" % (e, len(onceki)))
+        sirkuler = onceki
+    if not sirkuler and not duyurular:
+        raise ValueError("İSMMMO'dan geçerli kayıt yok")
+    return birlestir(sirkuler, duyurular)
 
 
 def tazelik_uyarisi(ad, kayitlar, gun=21):
-    if not kayitlar:
+    tarihler = [tarih_al(x.get("tarih")) for x in kayitlar or []]
+    tarihler = [t for t in tarihler if t]
+    if not tarihler:
         return
-    en_yeni = max(datetime.strptime(x["tarih"], "%d.%m.%Y") for x in kayitlar)
+    en_yeni = max(tarihler)
     fark = (datetime.now() - en_yeni).days
     if fark > gun:
         print("::warning::%s en yeni kayıt %d gün önce (%s); kaynak sayfa yapısı değişmiş olabilir" % (ad, fark, en_yeni.strftime("%d.%m.%Y")))
+
+
+def yerel_getirici(argv):
+    """--yerel turmob.html ismmmo.html [sirkuler-1.html sirkuler-2.html]: yıl sayfaları sırayla dosyalardan."""
+    dosyalar = argv[argv.index("--yerel") + 1:]
+    oku = lambda p: open(p, encoding="utf-8", errors="replace").read()
+    sirasi = iter(dosyalar[2:])
+
+    def getir(url):
+        if url == TURMOB:
+            return oku(dosyalar[0])
+        if url == ISMMMO:
+            return oku(dosyalar[1])
+        try:
+            return oku(next(sirasi))
+        except StopIteration:
+            raise OSError("yerel sirküler dosyası verilmedi")
+    return getir
 
 
 def main():
@@ -136,15 +200,14 @@ def main():
         eski = json.load(open("duyurular.json", encoding="utf-8"))
     except Exception:
         eski = {"turmob": [], "ismmmo": []}
-    yerel = "--yerel" in sys.argv
+    getir = yerel_getirici(sys.argv) if "--yerel" in sys.argv else indir
     yeni = {}
     for anahtar in ("turmob", "ismmmo"):
         try:
             if anahtar == "turmob":
-                s = open(sys.argv[2], encoding="utf-8", errors="replace").read() if yerel else indir(TURMOB)
-                kayitlar = turmob_oku(s)
+                kayitlar = turmob_oku(getir(TURMOB))
             else:
-                kayitlar = ismmmo_hepsi(yerel)
+                kayitlar = ismmmo_hepsi(getir, eski.get("ismmmo", []))
             if not kayitlar:
                 raise ValueError("kayıt bulunamadı")
             yeni[anahtar] = kayitlar
