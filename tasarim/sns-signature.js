@@ -20,21 +20,28 @@
         var s = a.querySelector('svg'); if (k && s) s.outerHTML = ikon(k);
       });
       var g = o.querySelector('.mm-giris'); if (!g || !ARACLAR.length) return;
-      var id = 'ss-ara-' + Math.random().toString(36).slice(2, 7);
-      var kut = document.createElement('div'); kut.className = 'ss-ara'; kut.setAttribute('role', 'search');
-      kut.innerHTML = '<label for="' + id + '">Araç ara</label><input id="' + id + '" type="search" autocomplete="off" placeholder="Örn. ithalat, kıdem, KDV" aria-describedby="' + id + '-d" aria-controls="' + id + '-s">' +
-        '<ul class="ss-ara-s" id="' + id + '-s"></ul><p class="ss-ara-d" id="' + id + '-d" aria-live="polite"></p>';
-      var p = g.querySelector('p'); if (p) p.after(kut); else g.prepend(kut);
-      var gir = kut.querySelector('input'), ul = kut.querySelector('ul'), d = kut.querySelector('.ss-ara-d');
-      gir.addEventListener('input', function () {
-        var q = norm(gir.value).trim(); ul.innerHTML = ''; if (!q) { d.textContent = ''; return; }
-        var t = q.split(/\s+/), bul = ARACLAR.filter(function (x) { var h = norm(x[0] + ' ' + x[2]); return t.every(function (z) { return h.indexOf(z) >= 0; }); });
-        bul.slice(0, 8).forEach(function (x) { var li = document.createElement('li'); li.innerHTML = '<a href="' + x[1] + '"></a>'; li.firstChild.textContent = x[0]; var sm = document.createElement('small'); sm.textContent = x[2]; li.firstChild.appendChild(sm); ul.appendChild(li); });
-        d.textContent = bul.length ? (bul.length + ' sonuç' + (bul.length > 8 ? ', ilk 8 gösteriliyor' : '')) : 'Sonuç yok. Tüm araçlar için “Tümüne git”.';
-      });
-      gir.addEventListener('keydown', function (e) { if (e.key === 'Enter') { var a = ul.querySelector('a'); if (a) { e.preventDefault(); location.href = a.href; } } });
+      var kut = aramaKutusu(); var p = g.querySelector('p'); if (p) p.after(kut); else g.prepend(kut);
     });
   }
+  // Gerçek araç araması (menü ve ana sayfa Finansal Dizin bölümü aynı bileşeni kullanır)
+  function aramaKutusu(kut) {
+    kut = kut || document.createElement('div');
+    var id = 'ss-ara-' + Math.random().toString(36).slice(2, 7);
+    kut.className = 'ss-ara'; kut.setAttribute('role', 'search');
+    kut.innerHTML = '<label for="' + id + '">Araç ara</label><input id="' + id + '" type="search" autocomplete="off" placeholder="Örn. ithalat, kıdem, KDV" aria-describedby="' + id + '-d" aria-controls="' + id + '-s">' +
+      '<ul class="ss-ara-s" id="' + id + '-s"></ul><p class="ss-ara-d" id="' + id + '-d" aria-live="polite"></p>';
+    var gir = kut.querySelector('input'), ul = kut.querySelector('ul'), d = kut.querySelector('.ss-ara-d');
+    gir.addEventListener('input', function () {
+      var q = norm(gir.value).trim(); ul.innerHTML = ''; if (!q) { d.textContent = ''; return; }
+      var t = q.split(/\s+/), bul = ARACLAR.filter(function (x) { var h = norm(x[0] + ' ' + x[2]); return t.every(function (z) { return h.indexOf(z) >= 0; }); });
+      bul.slice(0, 8).forEach(function (x) { var li = document.createElement('li'); li.innerHTML = '<a href="' + x[1] + '"></a>'; li.firstChild.textContent = x[0]; var sm = document.createElement('small'); sm.textContent = x[2]; li.firstChild.appendChild(sm); ul.appendChild(li); });
+      d.textContent = bul.length ? (bul.length + ' sonuç' + (bul.length > 8 ? ', ilk 8 gösteriliyor' : '')) : 'Sonuç yok. Tüm araçlar için “Tümüne git”.';
+    });
+    gir.addEventListener('keydown', function (e) { if (e.key === 'Enter') { var a = ul.querySelector('a'); if (a) { e.preventDefault(); location.href = a.href; } } });
+    return kut;
+  }
+  function anaArama() { document.querySelectorAll('[data-ss-ara]').forEach(function (k) { if (!k.dataset.ss && ARACLAR.length) { k.dataset.ss = '1'; aramaKutusu(k); } }); }
+
   // Fare menüden çıkınca açık arama kutusu kapanmasın: odak paneldeyken mouseleave yakalanır
   document.addEventListener('mouseleave', function (e) {
     var o = e.target; if (!(o instanceof Element) || !o.classList.contains('mm-item')) return;
@@ -73,7 +80,7 @@
     Object.keys(L).forEach(function (id) { var h = document.getElementById(id); if (h) io.observe(h); });
   }
 
-  function hazir() { dizin(); atlas(); icindekiler(); }
+  function hazir() { dizin(); anaArama(); atlas(); icindekiler(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hazir); else hazir();
   // menü betiği mega menüyü sayfa sonunda kurar; ertelenmiş (defer) bu betik ondan sonra çalışır. Yine de geç kurulursa:
   setTimeout(dizin, 0);

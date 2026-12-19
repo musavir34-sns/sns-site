@@ -59,6 +59,24 @@ const kaydir = p => p.evaluate(() => { const e = document.scrollingElement, o = 
     ok(/ithalat-maliyeti/.test(p.url()), 'Enter ilk sonuca gitmedi: ' + p.url());
     await c.close();
   }
+  // 2b) R04 ana sayfa: Finansal Dizin bölümü, arama, 9 kategori, deneyim bandı, bölüm sırası
+  {
+    const c = await b.newContext({ viewport: { width: 1440, height: 900 } }); const p = await c.newPage();
+    await p.goto(K + '/'); await p.waitForTimeout(400);
+    ok(await p.locator('#ss-hm .ss-kart').count() === 9, 'ana sayfa Finansal Dizin 9 kategori değil');
+    ok(await p.locator('#ss-hm .ss-kart .ss-ik').count() === 9, 'ana sayfa dizin ikonları eksik');
+    const gi = p.locator('#ss-hm .ss-ara input'); ok(await gi.count() === 1, 'ana sayfa araç araması yok');
+    await gi.fill('kur farkı'); await p.waitForTimeout(150);
+    ok((await p.locator('#ss-hm .ss-ara-s a').allTextContents()).some(t => /Kur farkı/i.test(t)), 'ana sayfa araması "kur farkı" bulmadı');
+    const sira = await p.evaluate(() => ['ust', 'canli', 'hizmetler', 'ss-hm', 'ulus-bolum', 'yazilar', 'hakkimizda', 'iletisim', 'erisim-bolum'].map(i => { const e = document.getElementById(i); return e ? e.getBoundingClientRect().top + scrollY : -1; }));
+    ok(sira.every((v, i) => v >= 0 && (i === 0 || v > sira[i - 1])), 'R04 bölüm sırası bozuk: ' + sira.join(','));
+    ok(await p.locator('.ss-bant a[href="/hakkimizda/#hak-deneyim"]').count() === 1, 'Serdar Saraç, SMMM bandı / deneyim bağlantısı yok');
+    ok(await p.locator('#ust a[href="/hakkimizda/#hak-deneyim"]').count() >= 1, 'giriş alanında mesleki deneyim bağlantısı yok');
+    ok(await p.evaluate(() => [...document.querySelectorAll('#yazilar article .ss-yz-g')].length === 3), 'yazı dizininde temsili işaretler eksik');
+    const kucuk = await p.evaluate(() => [...document.querySelectorAll('#ust a, #ss-hm a, .ss-bant a')].filter(a => { const r = a.getBoundingClientRect(); return r.width && r.height < 24; }).map(a => a.textContent.trim().slice(0, 30)));
+    ok(kucuk.length === 0, 'dokunma alanı 24 px altında: ' + kucuk.join(' | '));
+    await c.close();
+  }
   // 3) hareket azaltma: geometri animasyonsuz, metin görünür
   {
     const c = await b.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' }); const p = await c.newPage();

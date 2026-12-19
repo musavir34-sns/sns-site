@@ -322,3 +322,130 @@ html.sig div[aria-hidden="true"][style*="border-radius: 50%"]{border-radius:0!im
   html.sig .ss-hero > .ss-geo{width:40%}
 }
 @media (min-width:901px){html.sig .mm-vurgu .mm-sik li a{padding:4px 0;font-size:13.5px}}
+
+/* =====================================================================
+   SNS-UI-010-R04 · birleşik ana sayfa görsel kararları (R03 teknik kuralları geçerli)
+   ===================================================================== */
+:root{--ss-h2:600 clamp(34px,3.4vw,48px)/1.08 var(--ss-serif)}
+/* Bölüm başlığı: kalın serif + kısa yeşil çizgi */
+html.sig :is(#canli,#hizmetler,#yazilar,#ulus-bolum,#iletisim,.ss-hm-bol) h2,
+html.sig h2[style*="clamp(34px"],html.sig .dl-sec > h2{font:var(--ss-h2)!important;letter-spacing:-.012em!important;color:var(--ss-metin)}
+html.sig :is(#canli,#hizmetler,#yazilar,#ulus-bolum) h2::after,html.sig h2[style*="clamp(34px"]::after,html.sig .dl-sec > h2::after,.ss-atlas-b::after{
+  content:"";display:block;width:56px;height:4px;background:var(--ss-yesil);margin-top:16px}
+html.sig p[style*="letter-spacing: 0.26em"]{border-left:0!important;padding-left:0!important;color:var(--ss-ikincil)!important;font-size:12px!important;font-weight:600}
+html.sig .dl-ey{border:0!important;padding:0!important}
+[dir=rtl] .dl-sec > h2{font-family:var(--ss-ar)!important}
+
+/* Giriş alanı R04: orman yeşili zemin, krem diyagonal üzerinde siyah-yeşil S */
+html.sig :is(#ust,.dl-hero).ss-hero{background:var(--ss-orman)!important}
+html.sig .ss-hero h1{font-weight:600!important;font-size:clamp(40px,4.8vw,68px)!important;line-height:1.04!important;letter-spacing:-.02em!important}
+html.sig .ss-hero p:first-child,html.sig .ss-hero .dl-ey{color:#C6E3D3!important;border-inline-start:0!important;padding-inline-start:0!important}
+.ss-kim{font:400 clamp(24px,2.4vw,34px)/1.2 var(--ss-serif)!important;color:#fff;margin-top:14px!important}
+.ss-kim span{color:#C6E3D3!important;margin-top:8px!important}
+.ss-hz{margin:20px 0 0!important;display:flex;flex-wrap:wrap;gap:4px 0;font:500 16.5px/1.5 var(--ss-sans)!important;color:#fff!important}
+.ss-hz span+span::before{content:"·";margin:0 12px;color:var(--ss-yesil-k)}
+html.sig .ss-hero p:not(:first-child):not(.ss-kim):not(.ss-deneyim):not(.ss-hz),html.sig .ss-hero .dl-lead{color:#D3E3DA!important;font-size:16.5px!important}
+html.sig .ss-hero a[href*="uluslararasi"],html.sig .ss-hero .dl-lead a,html.sig .ss-hero a[href*="/international/"]{color:#fff!important;text-decoration-color:var(--ss-yesil-k)!important}
+/* bağlantılar: altı çizili metin bağlantısı (dokunma alanı 44 px) */
+html.sig :is(#ust,.dl-cta,.ss-hero) a.ui-birinci,html.sig :is(#ust,.dl-cta,.ss-hero) a.ui-cerceve,html.sig .ss-hero a.ss-bag{
+  background:transparent!important;border:0!important;border-bottom:2px solid var(--ss-yesil-k)!important;color:#fff!important;padding:0 2px!important;min-height:44px;
+  font:600 16.5px/1.2 var(--ss-sans)!important;display:inline-flex!important;align-items:center}
+html.sig :is(#ust,.dl-cta,.ss-hero) a.ui-birinci::after,html.sig :is(#ust,.dl-cta,.ss-hero) a.ui-cerceve::after{content:none}
+html.sig :is(#ust,.dl-cta,.ss-hero) a.ui-birinci:hover,html.sig :is(#ust,.dl-cta,.ss-hero) a.ui-cerceve:hover,html.sig .ss-hero a.ss-bag:hover{background:rgba(255,255,255,.08)!important;border-bottom-color:#fff!important}
+html.sig .ss-hero .ui-cta,html.sig .ss-hero .dl-cta{gap:8px 28px!important}
+html.sig .ss-hero .ui-cta > a[href*="wa.me"],html.sig .ss-hero .dl-cta span a{color:#C6E3D3!important;font-weight:500!important;font-size:15px!important}
+.ss-deneyim{border-top-color:rgba(255,255,255,.22)!important}.ss-deneyim b{color:#C6E3D3!important}.ss-deneyim a{border-bottom-color:rgba(255,255,255,.35)!important}.ss-deneyim i{color:#7FB59A!important}
+.ss-geo{width:min(52%,760px)}
+@media (max-width:600px){html.sig :is(#ust,.dl-cta,.ss-hero) a.ui-birinci,html.sig :is(#ust,.dl-cta,.ss-hero) a.ui-cerceve{flex:0 0 auto!important;justify-content:flex-start}
+  .ss-hz{font-size:15px!important}}
+
+/* SNS Gündem (#canli): kutusuz, dikey çizgilerle ayrılan finans yayını sütunları */
+html.sig #canli{padding-top:72px!important}
+html.sig #canli > div{gap:0!important;border-top:1px solid var(--ss-koyu);border-bottom:1px solid var(--ss-cizgi)}
+html.sig #canli > div > section{border:0!important;border-radius:0!important;border-inline-start:1px solid var(--ss-cizgi)!important;padding:26px 26px 22px!important;background:transparent!important}
+html.sig #canli > div > section:first-child{border-inline-start:0!important;padding-inline-start:0!important}
+html.sig #canli h3{font:600 24px/1.2 var(--ss-serif)!important}
+html.sig #canli [data-duyuru] p,html.sig #canli [data-takvim] li{border-top-color:var(--ss-cizgi)!important}
+@media (max-width:900px){html.sig #canli > div > section{border-inline-start:0!important;border-top:1px solid var(--ss-cizgi)!important;padding:22px 0!important}
+  html.sig #canli > div > section:first-child{border-top:0!important}}
+
+/* Hizmetler: keskin ayırıcılı tipografik dizin */
+html.sig #hizmetler > div:nth-of-type(2){background:transparent!important;border:0!important;border-top:1px solid var(--ss-koyu)!important;gap:0!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important}
+html.sig #hizmetler > div:nth-of-type(2) > div{background:transparent!important;padding:26px 26px 26px!important;border-inline-start:1px solid var(--ss-cizgi);border-bottom:1px solid var(--ss-cizgi)}
+html.sig #hizmetler > div:nth-of-type(2) > div:nth-child(3n+1){border-inline-start:0;padding-inline-start:0!important}
+html.sig #hizmetler h3{font:600 25px/1.2 var(--ss-serif)!important;margin:6px 0 10px!important}
+html.sig #hizmetler > div:nth-of-type(2) > div > p:first-child{font:600 12px var(--ss-mono)!important;color:var(--ss-yesil-m)!important}
+@media (max-width:900px){html.sig #hizmetler > div:nth-of-type(2){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  html.sig #hizmetler > div:nth-of-type(2) > div{padding:20px 16px!important;border-inline-start:1px solid var(--ss-cizgi)}
+  html.sig #hizmetler > div:nth-of-type(2) > div:nth-child(2n+1){border-inline-start:0;padding-inline-start:0!important}
+  html.sig #hizmetler h3{font-size:21px!important}html.sig #hizmetler > div:nth-of-type(2) > div > p:last-child{font-size:15px!important;line-height:1.7!important}}
+@media (max-width:370px){html.sig #hizmetler > div:nth-of-type(2){grid-template-columns:1fr!important}html.sig #hizmetler > div:nth-of-type(2) > div{border-inline-start:0!important;padding-inline-start:0!important}}
+
+/* Ana sayfa Finansal Dizin bölümü (hesap sayfasıyla aynı bileşen) */
+.ss-hm-bol{max-width:var(--ss-gen);margin:104px auto 0;padding:0 var(--ss-bosluk)}
+html.sig .ss-dizin-ana{margin:0}
+.ss-dizin-ana .ss-dizin-p h2{color:#fff!important;font:600 clamp(36px,3.6vw,50px)/1.04 var(--ss-serif)!important;margin:0 0 12px}
+.ss-dizin-ana .ss-dizin-p > p{color:#D3E3DA;font-size:15px;line-height:1.6;margin:0 0 16px}
+.ss-tum{margin:8px 0 0;border-top:1px solid rgba(255,255,255,.28)}.ss-tum a{display:flex;align-items:center;min-height:46px;color:#fff;font-weight:600;text-decoration:none}
+.ss-sik{border-top:1px solid rgba(255,255,255,.28);padding-top:10px}.ss-sik h3{margin:0 0 4px;font:600 12px var(--ss-sans);letter-spacing:.14em;text-transform:uppercase;color:#C2D8CC}
+.ss-sik ul{list-style:none;margin:0;padding:0}.ss-sik a{display:block;padding:7px 0;color:#fff;text-decoration:none;font-size:14.5px;border-bottom:1px solid rgba(255,255,255,.14)}.ss-sik a:hover{color:var(--ss-yesil-k)}
+.ss-kat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:start;border-inline-start:1px solid var(--ss-cizgi)}
+.ss-kart{position:relative;display:flex;flex-direction:column;gap:4px;padding:26px 24px 22px;border-bottom:1px solid var(--ss-cizgi);border-inline-end:1px solid var(--ss-cizgi);color:var(--ss-metin);text-decoration:none;min-height:190px}
+.ss-kart:nth-child(3n){border-inline-end:0}.ss-kart:nth-last-child(-n+3){border-bottom:0}
+.ss-kart .ss-ik{width:44px;height:44px;margin-bottom:14px}
+.ss-kart b{font:600 18px/1.25 var(--ss-serif)}.ss-kart span{color:var(--ss-ikincil);font-size:14px;line-height:1.45}
+.ss-kart em{position:absolute;top:22px;inset-inline-end:22px;font:600 11.5px var(--ss-mono);font-style:normal;color:var(--ss-yesil-m)}
+.ss-kart:hover,.ss-kart:focus-visible{background:#E7F1EB;box-shadow:inset 3px 0 0 var(--ss-yesil)}
+@media (max-width:1000px){.ss-hm-bol .ss-dizin{grid-template-columns:1fr!important}.ss-kat{grid-template-columns:repeat(2,minmax(0,1fr));border-inline-start:0}
+  .ss-kart:nth-child(n){border-inline-end:1px solid var(--ss-cizgi);border-bottom:1px solid var(--ss-cizgi)}.ss-kart:nth-child(2n){border-inline-end:0}
+  .ss-sik{display:none}}
+@media (max-width:600px){.ss-hm-bol{margin-top:64px;padding:0 16px}.ss-kart{padding:16px 12px 14px;min-height:0}.ss-kart .ss-ik{width:30px;height:30px;margin-bottom:8px}
+  .ss-kart b{font-size:16px}.ss-kart span{font-size:13px}.ss-kart em{top:14px;inset-inline-end:12px;font-size:10.5px}.ss-dizin-ana .ss-dizin-p{padding:22px 18px 16px!important}}
+@media (max-width:370px){.ss-kat{grid-template-columns:1fr}.ss-kart:nth-child(n){border-inline-end:0}}
+
+/* Uluslararası: kartlar düz liste, Atlas başlığı büyük serif, hedef ülkeler hafif yeşil */
+html.sig #ulus-bolum > div > div:last-child{gap:0!important;background:transparent!important;border:0!important;border-top:1px solid var(--ss-koyu)!important}
+html.sig #ulus-bolum > div > div:last-child > div{background:transparent!important;border:0!important;border-bottom:1px solid var(--ss-cizgi)!important;padding:16px 0 14px!important}
+.ss-atlas-b{font:600 clamp(28px,2.8vw,40px)/1.08 var(--ss-serif)!important}
+.at-p{fill:#D9EBDF;stroke:#0E4B36;stroke-width:.8}
+.ss-atlas figcaption .ss-ust-e{display:none}
+.ss-atlas li{font-size:19px}
+
+/* Analizler ve görüşler: editoryal dizin + temsili geometrik işaret (fotoğraf değil) */
+html.sig #yazilar > div:nth-of-type(2){gap:0!important}
+html.sig #yazilar article{border:0!important;border-top:3px solid var(--ss-koyu)!important;border-radius:0!important;padding:0 24px 22px 0!important;background:transparent!important;box-shadow:none!important}
+.ss-yz-g{display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;background:var(--ss-orman);margin:0 0 16px;--i1:#F6F4EF;--i2:#8FD3B3;--i3:#1FA86D;--i0:#0E4B36}
+#yazilar article:nth-child(2) .ss-yz-g{background:var(--ss-zemin);--i0:#171B1A}
+#yazilar article:nth-child(3) .ss-yz-g{background:#DCD5C4;--i1:#171B1A;--i2:#0E4B36;--i3:#1FA86D;--i0:#DCD5C4}
+.ss-yz-g .ss-ik{width:30%;height:auto;aspect-ratio:1}
+html.sig #yazilar article h3{font:600 23px/1.25 var(--ss-serif)!important}
+
+/* Serdar Saraç, SMMM bandı */
+.ss-bant{position:relative;overflow:hidden;background:var(--ss-zemin);color:#fff;margin:104px 0 0;isolation:isolate}
+.ss-bant-ic{position:relative;z-index:1;max-width:var(--ss-gen);margin:0 auto;padding:56px var(--ss-bosluk)}
+.ss-bant-ic > *{max-width:600px}
+.ss-bant h2{margin:0;font:600 clamp(32px,3.4vw,46px)/1.08 var(--ss-serif);color:#fff}
+.ss-bant-u{margin:10px 0 0;font:500 13px var(--ss-sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ss-k-ikincil)}
+.ss-bant p{color:#D3DAD6;font-size:16.5px;line-height:1.7;margin:16px 0 0}
+.ss-bant a{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-weight:600;border-bottom:2px solid var(--ss-yesil);text-decoration:none}
+.ss-bant .ss-geo-k{position:absolute;inset-block:0;inset-inline-end:0;width:min(44%,600px);height:100%;opacity:1}
+.ss-bant .ss-geo-k polygon{fill:var(--ss-orman)}
+@media (max-width:900px){.ss-bant .ss-geo-k{position:absolute!important;width:46%;opacity:.35}.ss-bant-ic{padding:40px 16px}}
+
+/* WhatsApp: SNS yeşili düğme */
+html.sig .sns-wa{background:var(--ss-yesil);border-color:var(--ss-yesil);color:#0B1F16}
+html.sig .sns-wa svg{fill:#0B1F16}
+html.sig .sns-wa:hover{background:#26BF7D;color:#0B1F16}
+html.sig .sns-wa:focus-visible{outline-color:var(--ss-zemin)}
+html.sig #hakkimizda div:has(> img[alt="Serdar Saraç"]){border-radius:0!important}
+html.sig #hakkimizda h3{font:600 clamp(28px,2.6vw,36px)/1.1 var(--ss-serif)!important}
+html.sig #hakkimizda article{border-radius:0!important}
+html.sig #iletisim > div{background:var(--ss-zemin)!important}
+/* R04 mobil düzeltmeleri */
+.ss-hz span+span::before{content:none}.ss-hz span:not(:last-child)::after{content:"·";margin:0 12px;color:var(--ss-yesil-k)}
+@media (max-width:600px){html.sig .ss-hero a.ss-bag{flex:0 0 auto!important}
+  #yazilar article{display:grid!important;grid-template-columns:104px minmax(0,1fr);column-gap:16px;align-items:start;padding:16px 0!important}
+  #yazilar article .ss-yz-g{grid-row:1 / span 2;aspect-ratio:1;margin:0}#yazilar article .ss-yz-g .ss-ik{width:46%}
+  html.sig #yazilar article h3{font-size:19px!important}}
+@media (max-width:900px){html.sig .ss-hero > .ss-geo{width:64%!important;height:170px!important;margin-inline-start:auto}html.sig .ss-hero > .ss-geo svg{height:170px}}
