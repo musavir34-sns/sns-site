@@ -879,6 +879,8 @@ RH_CSS = (".rh-bant{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;
           ".rh-n{color:#8A9096}.rh-3{font-weight:600}@media (max-width:640px){.rh-n,.rh-2{display:none}.rh-3{margin-left:6px}.rh-bant{padding:7px 12px}}")
 import ui_a1plus
 import yazi_tipleri
+import ui_signature
+ui_signature.varliklari_yaz()
 for h, y, n in uretilen:
     t = open(h, encoding="utf-8").read()
     t2 = menu_etiket(kur_bandi(t))
@@ -938,6 +940,8 @@ for h, y, n in uretilen:
     t2 = yazi_tipleri.uygula(t2)
     # SNS-ILETISIM-001 · sağ altta sabit WhatsApp düğmesi (harici hizmet, takip kodu ve çerez yok)
     t2 = iletisim_wa.uygula(t2, h)
+    # SNS-UI-010-R03 · Signature tasarım katmanı (PROTOTİP; yalnız taslak/ui010-signature-r03 dalında)
+    t2 = ui_signature.uygula(t2, h)
     if t2 != t:
         open(h, "w", encoding="utf-8").write(t2)
 
