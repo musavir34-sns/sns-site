@@ -1,5 +1,6 @@
 # SNS-KV-001 devamı · Metricool çerez araştırması ve KVKK metni hazırlığı (R09 madde 6)
 
+> ⚠ **Bu taslağın yerini `KVKK-HAZIRLIK-R10.md` aldı (R10).** Buradaki "IP adresini yalnızca ülke tespiti… için işler" önerisi de eksikti: sağlayıcı koşulları IP'nin en çok 36 saat tanımlanabilir tutulduğunu yazıyor.
 > Tarih: 19.12.2026 · Durum: **taslak, onay bekliyor.** Yayındaki hukuki metinler değiştirilmedi.
 > Kapsam: O-1, O-2, O-3 (R07 raporu) ve Metricool çerez araştırması. Metinler `kvkk-ve-cerezler` (TR) ve `en/ar/fa/privacy` sayfaları için.
 

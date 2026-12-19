@@ -238,3 +238,14 @@ ChatGPT (veya başka kaynak) önerileri burada kayda geçer. Değerlendirmeyi Cl
 - Madde 7: `PROJE-DURUMU.md` (R09, son işlem sütunu, D001/D005/D006) ve `SEO-GEO-DURUMU.md` güncellendi.
 - Madde 4 ve 9: 21.12.2026 15:17 analitik karşılaştırması ve 23.12.2026 21:47 kur botu izlemesi bu oturuma zamanlandı.
 - Rapor: `SNS-MASTER-R09-RAPORU.md`. Canlıya çıkan kod yok; tasarım, logo, renk paleti, canlı motorlar, `HM.sayi` ve geri dönüş dalları değişmedi.
+
+### SNS-MASTER-R10 · ChatGPT'nin R09 paketi denetimi sonrası iş emri (Serdar Bey, 19.12.2026)
+- ChatGPT P-15 CSV testini, 150/150 Python-JS eşliğini ve beş tarife hesabını bağımsız doğruladı. Ana takip sürümü **SNS-MASTER-R10**.
+- Madde 1: P-16'ya 2018–2019'daki üç oran eklendi (CK 62, 1266, 1592); tüm P-16 kayıtları karar no + RG ile resmi. Sınır günü testleri (27), takvim doğrulaması, Arapça/Farsça rakam eşliği, geçersiz matrah reddi, teyit durumu (resmi 13 / teyit_bekliyor 14). Dal `taslak/d011-parametre-deposu` `6065ec5`; 338 kontrol, 0 hata; **birleştirilmedi**.
+- Madde 1 (canlı araç): gecikme-zammi aracında aynı üç dönem eksik; 05.09.2018–29.12.2019 arasında %1,4 uygulanıyor (örnek: 250.000 TL, 05.09.2018–30.12.2019: araç 55.416,67 TL, doğru 82.958,33 TL). Düzeltme `taslak/gecikme-zammi-oranlari` `e86a901`; oran testi 33/33 (yayındaki sürüm 14 hata); axe 50498397855 başarılı; onay bekliyor.
+- Madde 2: duyuru botu `d13c076` — önceki geçerli sirkülerler korunuyor; boş sayfa, bağlantı hatası, bozuk tarih, yıl geçişi, mükerrer kayıt senaryoları 19 kontrolde 0 hata; yayından önce onaya.
+- Madde 3: P-17 aracı denetlendi (`P17-TECIL-DENETIMI.md`); %18 korunuyor; 7 metin önerisi; faiz formülü ay esaslı yaklaşık, gün esası teyit bekliyor; değişiklik yok.
+- Madde 4: kurumlar-vergisi 32/8 metni 7582 s. K. md. 8 ve 14/c'ye göre hazırlandı (`taslak/kurumlar-vergisi-metin` `2690c6e`); formül değişmedi, 54 araç dökümü birebir.
+- Madde 5: KVKK dört dil revize taslak (`KVKK-HAZIRLIK-R10.md`); Metricool sağlayıcı koşullarına göre IP en çok 36 saat tanımlanabilir (yayındaki "IP adresini saklamaz" ifadesi yanlış); depolama anahtarları koddan yeniden doğrulandı.
+- Madde 6: SNS-D006 = navlun formüllerinin bağımsız denetimi; kaydedildi, başlanmadı.
+- Madde 7: 21.12 ve 23.12 zamanlı kontroller duruyor; Libya ve İthalat 2.0 onay bekliyor.
