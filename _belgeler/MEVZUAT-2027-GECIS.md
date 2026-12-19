@@ -1,6 +1,7 @@
 # SNS-D011 · 2027 mevzuat geçişi: parametre envanteri ve mimari öneri
 
-> Açılış: 12.12.2026 (SNS-MASTER-R07 madde 2). Durum: **envanter tamam, uygulama yok.** Kod değişikliği yapılmadı.
+> Açılış: 12.12.2026 (SNS-MASTER-R07 madde 2). Durum: **envanter tamam; O-4 (`deger-artis` 2027 tahmini) 12.12.2026'da uygulandı; mimari ertelendi.**
+> 19.12.2026 kontrolü: resmî ilan edilen tek 2027 girdisi 2026 yeniden değerleme oranı %27,83 (599 Sıra No.lu VUK Genel Tebliği, RG 24.11.2026/33440). Gelir vergisi tarifesi, asgari ücret, SGK sınırları, harç/damga/MTV tutarları ve diğer yıllık hadler ilan edilmedi (ayrıntı `SNS-MASTER-R08-DURUM-RAPORU.md` §6).
 > Kural: henüz açıklanmamış 2027 değerleri tahmin edilerek yayımlanmaz. 2027 değeri resmî kaynakta (Resmî Gazete, GİB/SGK duyurusu, tebliğ) yayımlanınca ilgili satır güncellenir.
 > Makine tarafından okunabilir liste: `_belgeler/mevzuat-2027-parametre-envanteri.csv` (bu dosyayla aynı P kodları).
 > Yöntem: 54 aracın `kaynak/hesap/*.html` dosyalarındaki sabitler (`var …=` satırları, varsayılan değerler, seçim listeleri), formül ve not metinleri ve kaynak listeleri tek tek okundu; `kaynak/bulten/_tablolar-2026.html`, `kaynak/tek-sayfa.html` (Pratik bilgiler) ve yazılar tarandı.
@@ -21,7 +22,7 @@
 | Aynı değerin birden çok dosyada elle yazıldığı parametre | 19 (en çok: kurumlar vergisi oranı → 15 araç; KDV oranları → 12; kâr payı stopajı %15 → 7; ücret dışı tarife → 6) |
 | 2027 geçişinde güncellenecek TR/EN/AR/FA yazı ve sayfa | 15 (§4) |
 
-**Öncelikli bulgu (onaya):** `deger-artis` aracı 2027 satışları için **tahmini 190.000 TL istisna** kullanıyor ve 2027 tarifesi yokken 2026 tarifesine düşüyor (`IST={…2027:190000}/* 2027: tahmini */`, `TR[yil]||TR[2026]`). Araç sonucu "tahmini" diye etiketliyor; yine de R07 kuralına ("henüz açıklanmamış 2027 değerlerini tahmin ederek yayımlama") aykırı. Öneri: 2027 tutarı ilan edilene kadar 2027 satışlarında istisna ve tarife alanı "ilan edilmedi" uyarısıyla kullanıcı girdisi olsun ya da hesap yapılmasın. **Değişiklik yapılmadı, onay bekliyor.**
+**Öncelikli bulgu (onaya):** `deger-artis` aracı 2027 satışları için **tahmini 190.000 TL istisna** kullanıyor ve 2027 tarifesi yokken 2026 tarifesine düşüyor (`IST={…2027:190000}/* 2027: tahmini */`, `TR[yil]||TR[2026]`). Araç sonucu "tahmini" diye etiketliyor; yine de R07 kuralına ("henüz açıklanmamış 2027 değerlerini tahmin ederek yayımlama") aykırı. Öneri: 2027 tutarı ilan edilene kadar 2027 satışlarında istisna ve tarife alanı "ilan edilmedi" uyarısıyla kullanıcı girdisi olsun ya da hesap yapılmasın. **Değişiklik yapılmadı, onay bekliyor.** → *Güncelleme 19.12.2026: O-4 olarak 12.12.2026'da uygulandı (`7e20431`); 2027 satışı "Hesaplanamıyor", tarifesi bulunmayan yılda 2026 tarifesi kullanıldığı açıkça belirtiliyor.*
 
 ## 2. Parametre envanteri
 
@@ -36,7 +37,7 @@ Durum sütunu: **Y** = her yıl ilan edilir (2027 değeri beklenecek) · **S** =
 | P-05 | SGK işçi payı %15 (%14 + %1 işsizlik) | 5510 / 4447 | `huzur-hakki` SGK; `para-cekme` 0.15 | huzur-hakki, para-cekme | S | — |
 | P-06 | SGK işveren oranı: teşviksiz %23,75; imalat dışı 2 puan %21,75; imalat 5 puan %18,75 | 5510 md. 81 ve teşvik düzenlemesi | `para-cekme` `p-sr` varsayılanı ve not; `sahis-limited` `s-sgk` listesi; `is-kurma-maliyeti` `k-sgk` listesi (yalnız 21,75 ve 23,75) | para-cekme, sahis-limited, is-kurma-maliyeti | Y | Teşvik puanı yıl başında kontrol edilecek; `is-kurma-maliyeti` listesinde %18,75 seçeneği yok (tutarlılık notu) |
 | P-07 | Binek otomobil: kira 46.000 TL/ay; ÖTV+KDV 1.200.000; amortisman 1.380.000 / 2.600.000; %70 kuralı | GVK md. 40/5, 68; KVK md. 11; 332 Seri No.lu GV Genel Tebliği (RG 31.12.2025) | `amortisman` SIN; `arac-al-kirala` KIRA, OKG, AL1, AL2, KS; `binek-arac` aynı sabitler; `_tablolar-2026`; `tek-sayfa` | amortisman, arac-al-kirala, binek-arac | Y | Yıl sonu GV genel tebliği; iktisap/kiralama yılına göre değer seçilmeli (geçmiş yıl araçları) |
-| P-08 | Değer artışı kazancı istisnası: 2025 120.000; 2026 150.000; **2027 "tahmini" 190.000** | GVK mük. md. 80, 81; md. 123/2 | `deger-artis` IST | deger-artis | Y | ⚠ Tahmin yayında (§1) |
+| P-08 | Değer artışı kazancı istisnası: 2025 120.000; 2026 150.000 (2027 tahmini 12.12.2026'da kaldırıldı, O-4 `7e20431`; 2027 satışı ilan edilene kadar "Hesaplanamıyor") | GVK mük. md. 80, 81; md. 123/2 | `deger-artis` IST | deger-artis | Y | 2027 tutarı GV Genel Tebliği ile ilan edilince eklenecek |
 | P-09 | Yİ-ÜFE aylık endeks tablosu (2019–Kasım 2026) | TÜİK; GVK mük. md. 81 | `deger-artis` U | deger-artis | A | Her ay TÜİK bülteniyle bir satır eklenir; yıl geçişi ayrıca etkilemez |
 | P-10 | Beyan sınırı (kâr payı / tevkifatlı gelir) 400.000 TL | GVK md. 86/1-c | `kar-dagitimi` BS; `kira-geliri` BS; `para-cekme` BS; `sahis-limited` BS | kar-dagitimi, kira-geliri, para-cekme, sahis-limited | Y | Yıllık genel tebliğ |
 | P-11 | Konut kira geliri istisnası 58.000 TL | GVK md. 21 | `kira-geliri` IST | kira-geliri | Y | Yıllık genel tebliğ |
