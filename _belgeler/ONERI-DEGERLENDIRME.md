@@ -255,3 +255,19 @@ ChatGPT (veya başka kaynak) önerileri burada kayda geçer. Değerlendirmeyi Cl
 - Durum: Metricool markasında yalnız web ve Facebook bağlı, LinkedIn bağlı değil (bağlantı kullanıcının tarayıcısında yapılmalı). Son Facebook gönderisi 05.12.2026, son LinkedIn 07.12.2026; bekleyen zamanlanmış gönderi yok.
 - Takvim ve taslaklar özel taslak belgede (Claude Docs); 3 taslak + 8 satırlık takvim onay bekliyor. Bekleyen 2027 kalemleri için rakam verilmedi.
 - Ders: 29.11.2026 Facebook gönderisinde fatura sınırı için tahmini tutar yer almıştı; yeni kuralla tahmini rakam paylaşılmayacak.
+
+### SNS-MASTER-R11 · ChatGPT'nin R10 paketi denetimi sonrası iş emri (Serdar Bey, 19.12.2026)
+- ChatGPT 26 numaralı paketi inceledi. Ana takip sürümü **SNS-MASTER-R11**.
+- Madde 1: gecikme zammı Seri A/1 yöntemiyle yeniden yazıldı (tam ay dönem başı oranı; kesir günlük oran, 6 hane yukarı yuvarlama; vade hariç, ödeme dahil). Örnek 9 = 20,28 TL birebir; 51 kontrol, 0 hata (`taslak/gecikme-zammi-oranlari` `2efdd12`). Geçici uyarı `taslak/gecikme-zammi-uyari` `73ae02a`. Yayın onaya bağlı.
+- Madde 2: tecil faizi gün esaslı motor (`taslak/tecil-faizi-gun-esasli` `e31cf84`); Seri A/1 Örnek 1 = 601,34 TL birebir; 13 kontrol, 0 hata; %18 korunuyor; B/21 md. 10–11 ayrıca değerlendirildi, araç yalnız yeni başvuru içindir.
+- Madde 3: Libya 750.000 USD eşiği kaynağı kaydedildi (dtybs 35849, ChatGPT teyidi; Claude içeriği açamadı); yazı ve adres korunuyor.
+- Madde 4: duyuru botu yıl bazında koruma + resmî alan adı sınırı; 29 kontrol, 0 hata; GitHub deneme okuması TÜRMOB 9 · İSMMMO 97 sirküler · 12 duyuru (`0c0d6bf`); yayın onayına sunuldu.
+- Madde 5: kurumlar vergisi 2026/2027 farkı kutusu (`7a69b59`); axe başarılı; yayın onayına sunuldu.
+- Madde 6: KVKK yurt dışı aktarım belgesi (`KVKK-YURTDISI-AKTARIM-R11.md`); ihracat belgeleri isteğe bağlı taslak saklama ve temizleme (`12006ce`, 13 kontrol, 0 hata).
+- Madde 7: haftada iki paylaşım; üç taslak ve takvim R11 paketinde; zamanlama LinkedIn bağlantısı ve onaydan sonra.
+- 54 araç dökümü: her dalda yalnız değişen araç bölümü farklı. Rapor: `SNS-MASTER-R11-RAPORU.md`. Canlıya çıkan kod yok.
+
+### SNS-YZ-BAE · Türkiye–BAE ÇVÖA yazısı (Serdar Bey, 19.12.2026)
+- Talimat: ChatGPT'nin hazırladığı yazı dört dilde (TR/EN/AR/FA), A1 Plus yazı tasarımıyla, şema/canonical/hreflang/sitemap/llms.txt, iç bağlantılar ve hedef pazarlar haritası BAE bağlantısı; sosyal taslaklar; reklam ifadesi yok; motorlara dokunulmaz; ayrı taslak dal; onaysız yayın yok.
+- Durum: ChatGPT metni mesaja eklenmemişti; Serdar Bey'den istendi. Mevzuat ön kontrolü başladı.
+
