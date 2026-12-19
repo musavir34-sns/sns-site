@@ -10,16 +10,32 @@ R10/2 (19.12.2026):
   - Takvimde olmayan veya bozuk tarihli kayıtlar atlanır (tüm okumayı düşürmez).
   - Yıl geçişi: en yeni yıl sayfası az kayıt verirse bir önceki yılın sayfası da okunur.
   - Mükerrer kayıt: aynı adres veya aynı (tarih, sirküler no) bir kez.
+R11/4 (19.12.2026):
+  - Bir yıl sayfası okunamaz ama diğeri okunursa, okunamayan yıla ait önceki sirkülerler korunur.
+  - Kaynak adresleri resmî alan adlarıyla sınırlı: turmob.org.tr ve ismmmo.org.tr (https); başka alan
+    adına giden bağlantı, yıl sayfası ve önceki kayıt kullanılmaz.
 Test için: python3 duyurular.py --yerel turmob.html ismmmo.html [ismmmo-sirkuler.html ...]
 """
 import html, json, re, sys, urllib.request
 from datetime import datetime, timezone, timedelta
+from urllib.parse import urlsplit
 
 TURMOB = "https://www.turmob.org.tr/Sirkuler"
 ISMMMO = "https://www.ismmmo.org.tr/"
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36"
 ADET = 12
 SIRKULER_KONU = "Mevzuat sirküleri"
+IZINLI_ALAN = {"turmob": ("turmob.org.tr",), "ismmmo": ("ismmmo.org.tr",)}
+
+
+def resmi_mi(url, kaynak):
+    """Adres https ve ilgili kurumun resmî alan adında (veya alt alan adında) mı?"""
+    try:
+        p = urlsplit(url)
+    except ValueError:
+        return False
+    host = (p.hostname or "").lower()
+    return p.scheme == "https" and any(host == a or host.endswith("." + a) for a in IZINLI_ALAN[kaynak])
 
 
 def indir(url):
@@ -46,7 +62,9 @@ def tarih_al(t):
 
 
 def tam_adres(href, kok):
-    return href if href.startswith("http") else kok + href
+    if href.startswith("//"):
+        return "https:" + href
+    return href if href.startswith("http") else kok + ("" if href.startswith("/") else "/") + href
 
 
 def turmob_oku(s):
@@ -59,10 +77,12 @@ def turmob_oku(s):
         m = re.match(r"(.+?)\s*/\s*(\d{2}\.\d{2}\.\d{4})\s*/\s*(\d+)\s+(.+)", t)
         if not m or href in gorulen or not tarih_al(m.group(2)):
             continue
+        url = tam_adres(href, "https://www.turmob.org.tr")
+        if not resmi_mi(url, "turmob"):
+            continue
         gorulen.add(href)
         kategori, tarih, no, baslik = m.groups()
-        sonuc.append({"tarih": tarih, "no": no, "konu": kategori.strip(), "baslik": baslik.strip(),
-                      "url": tam_adres(href, "https://www.turmob.org.tr")})
+        sonuc.append({"tarih": tarih, "no": no, "konu": kategori.strip(), "baslik": baslik.strip(), "url": url})
     return sonuc[:ADET]
 
 
@@ -78,10 +98,12 @@ def ismmmo_oku(s):
         tarih = f"{g}.{a}.{y}"
         if len(baslik) < 15 or href in gorulen or not tarih_al(tarih):
             continue
+        url = tam_adres(href, "https://www.ismmmo.org.tr")
+        if not resmi_mi(url, "ismmmo"):
+            continue
         gorulen.add(href)
         baslik = re.sub(r"^(DUYURU|Duyuru)\s*:\s*", "", baslik)
-        sonuc.append({"tarih": tarih, "konu": "Mevzuat" if tur == "Mevzuat" else "Duyuru", "baslik": baslik,
-                      "url": tam_adres(href, "https://www.ismmmo.org.tr")})
+        sonuc.append({"tarih": tarih, "konu": "Mevzuat" if tur == "Mevzuat" else "Duyuru", "baslik": baslik, "url": url})
     sonuc.sort(key=lambda x: tarih_al(x["tarih"]), reverse=True)
     return sonuc[:ADET]
 
@@ -91,8 +113,9 @@ def ismmmo_yil_sayfalari(ana):
     adaylar = {}
     for href, _ in baglantilar(ana):
         m = re.search(r"/Yayin/(\d{4})-Mevzuat-Sirkulerleri--\d+", href)
-        if m:
-            adaylar[int(m.group(1))] = tam_adres(href, "https://www.ismmmo.org.tr")
+        u = tam_adres(href, "https://www.ismmmo.org.tr")
+        if m and resmi_mi(u, "ismmmo"):
+            adaylar[int(m.group(1))] = u
     return sorted(adaylar.items(), reverse=True)
 
 
@@ -111,19 +134,24 @@ def ismmmo_sirkuler_oku(s):
         m = re.match(r"(\d{2}\.\d{2}\.\d{4})\s*/\s*([\d-]+)\s*-+\s*(.+)", temiz(metin))
         if not m or not tarih_al(m.group(1)) or not m.group(3).strip():
             continue
+        url = tam_adres(href, "https://www.ismmmo.org.tr")
+        if not resmi_mi(url, "ismmmo"):
+            continue
         gorulen.add(href)
         tarih, no, baslik = m.groups()
-        sonuc.append({"tarih": tarih, "no": no, "konu": SIRKULER_KONU, "baslik": baslik.strip(),
-                      "url": tam_adres(href, "https://www.ismmmo.org.tr")})
+        sonuc.append({"tarih": tarih, "no": no, "konu": SIRKULER_KONU, "baslik": baslik.strip(), "url": url})
     return sonuc
 
 
-def birlestir(*listeler):
-    """Tarihe göre (yeniden eskiye) tek liste; aynı adres veya aynı (tarih, no) bir kez; bozuk tarih atlanır."""
+def birlestir(*listeler, kaynak="ismmmo"):
+    """Tarihe göre (yeniden eskiye) tek liste; aynı adres veya aynı (tarih, no) bir kez; bozuk tarih ve resmî
+    alan adı dışındaki adres atlanır."""
     adres, anahtar, out = set(), set(), []
     for liste in listeler:
         for x in liste or []:
             if not isinstance(x, dict) or not tarih_al(x.get("tarih")) or not x.get("url") or not x.get("baslik"):
+                continue
+            if not resmi_mi(x["url"], kaynak):
                 continue
             k = (x["tarih"], x.get("no")) if x.get("no") else None
             if x["url"] in adres or (k and k in anahtar):
@@ -140,7 +168,8 @@ def ismmmo_hepsi(getir, eski_ismmmo=None):
     """getir(url) -> html. Ana sayfa okunamazsa hata yükselir (çağıran önceki kayıtları korur)."""
     ana = getir(ISMMMO)
     duyurular = ismmmo_oku(ana)
-    sirkuler, sorun = [], None
+    onceki = [x for x in (eski_ismmmo or []) if isinstance(x, dict) and x.get("konu") == SIRKULER_KONU]
+    sirkuler, sorun, basarisiz = [], None, set()
     try:
         sayfalar = ismmmo_yil_sayfalari(ana)
         if not sayfalar:
@@ -148,17 +177,23 @@ def ismmmo_hepsi(getir, eski_ismmmo=None):
         for yil, adres in sayfalar[:2]:
             try:
                 okunan = ismmmo_sirkuler_oku(getir(adres))
-            except Exception as e:  # bir yıl sayfası düşerse diğeri denenir
+                if not okunan:
+                    raise ValueError("geçerli kayıt yok")
+            except Exception as e:  # bir yıl sayfası düşerse diğeri denenir; o yılın önceki kayıtları korunur
                 sorun = "%d sayfası okunamadı: %s" % (yil, e)
+                basarisiz.add(yil)
                 okunan = []
             sirkuler += okunan
-            if len(sirkuler) >= ADET:
+            if len(sirkuler) >= ADET and not basarisiz:
                 break
         if not sirkuler:
             raise ValueError(sorun or "sirküler sayfasında geçerli kayıt yok")
+        if basarisiz:
+            korunan = [x for x in onceki if tarih_al(x.get("tarih")) and tarih_al(x["tarih"]).year in basarisiz]
+            print("::warning::İSMMMO %s okunamadı; bu yıla ait önceki %d sirküler korunuyor" % (sorun, len(korunan)))
+            sirkuler += korunan
         print("ismmmo sirküler", len(sirkuler), "· ana sayfa duyuru", len(duyurular))
     except Exception as e:
-        onceki = [x for x in (eski_ismmmo or []) if x.get("konu") == SIRKULER_KONU]
         print("::warning::İSMMMO sirküler sayfası kullanılamadı (%s); önceki %d sirküler korunuyor" % (e, len(onceki)))
         sirkuler = onceki
     if not sirkuler and not duyurular:
@@ -205,7 +240,7 @@ def main():
     for anahtar in ("turmob", "ismmmo"):
         try:
             if anahtar == "turmob":
-                kayitlar = turmob_oku(getir(TURMOB))
+                kayitlar = birlestir(turmob_oku(getir(TURMOB)), kaynak="turmob")
             else:
                 kayitlar = ismmmo_hepsi(getir, eski.get("ismmmo", []))
             if not kayitlar:

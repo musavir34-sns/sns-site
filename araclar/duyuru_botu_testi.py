@@ -115,6 +115,32 @@ eski_bozuk = ESKI + [{"tarih": "30.02.2026", "no": "x", "konu": D.SIRKULER_KONU,
 r, _ = sessiz(D.ismmmo_hepsi, getirici({D.ISMMMO: ANA, U26: OSError("x")}), [x for x in eski_bozuk if isinstance(x, dict)])
 ok(not any(x["url"] in ("u1", "u2") for x in r), "Bozuk önceki kayıt korundu")
 
+# 9b. R11: bir yıl sayfası okunamaz, diğeri okunursa o yılın önceki kayıtları korunur
+ESKI27 = D.birlestir(D.ismmmo_sirkuler_oku(S27), D.ismmmo_sirkuler_oku(S26))
+for hata_turu in (OSError("zaman aşımı"), "<html></html>"):
+    r, log = sessiz(D.ismmmo_hepsi, getirici({D.ISMMMO: ANA_2YIL, U27: hata_turu, U26: S26}), ESKI27)
+    ok(any(x.get("no") == "02-1" for x in r) and any(x.get("no") == "01-1" for x in r) and any(x.get("no") == "97-1" for x in r),
+       "Yıl sayfası (%s) okunamadı: 2027'ye ait önceki kayıtlar kayboldu" % type(hata_turu).__name__)
+    ok("korunuyor" in log, "Yıl sayfası okunamadı: uyarı yok")
+# 2026 okunamaz, 2027 okunur (yeni yıl az kayıtlı): 2026'nın önceki kayıtları korunur
+r, _ = sessiz(D.ismmmo_hepsi, getirici({D.ISMMMO: ANA_2YIL, U27: S27, U26: OSError("x")}), ESKI27)
+ok(r[0].get("no") == "02-1" and any(x.get("no") == "97-1" for x in r) and len(r) == 12, "2026 okunamadı: önceki 2026 kayıtları kayboldu")
+
+# 9c. R11: resmî alan adı sınırı
+yabanci = ('<a href="https://evil.example/MevzuatSirkulerleri/x.pdf"><p> 18.12.2026/99-1 -- YABANCI ALAN ADI </p></a>'
+           '<a href="http://www.ismmmo.org.tr/MevzuatSirkulerleri/h.pdf"><p> 18.12.2026/98-1 -- HTTP </p></a>'
+           '<a href="https://ismmmo.org.tr.evil.com/MevzuatSirkulerleri/y.pdf"><p> 18.12.2026/100-1 -- SAHTE ALT ALAN </p></a>'
+           '<a href="//www.ismmmo.org.tr/MevzuatSirkulerleri/z.pdf"><p> 17.12.2026/101-1 -- PROTOKOLSÜZ RESMİ </p></a>')
+r, _ = sessiz(D.ismmmo_hepsi, getirici({D.ISMMMO: ANA, U26: yabanci + S26}), [])
+ok(not any(x.get("no") in ("99-1", "98-1", "100-1") for x in r), "Resmî olmayan adres listede: %r" % [x["url"] for x in r if x.get("no") in ("99-1", "98-1", "100-1")])
+ok(any(x.get("no") == "101-1" and x["url"].startswith("https://www.ismmmo.org.tr/") for x in r), "Protokolsüz resmî adres https'e çevrilmedi")
+ana_yab = ANA.replace('href="/Yayin/2026-Mevzuat-Sirkulerleri--17144"', 'href="https://evil.example/Yayin/2027-Mevzuat-Sirkulerleri--1"', 1)
+ok(D.ismmmo_yil_sayfasi(ana_yab) == U26, "Yabancı alan adındaki yıl sayfası seçildi")
+r, _ = sessiz(D.ismmmo_hepsi, getirici({D.ISMMMO: ANA, U26: OSError("x")}), ESKI + [{"tarih": "18.12.2026", "no": "z", "konu": D.SIRKULER_KONU, "baslik": "Yabancı", "url": "https://evil.example/a.pdf"}])
+ok(not any("evil" in x["url"] for x in r), "Önceki kayıtlardaki yabancı adres korundu")
+t_yab = '<a href="https://turmob.org.tr.evil.com/sirkuler/detailPdf/x/y"> Vergi / 18.12.2026/140 Sahte </a>' + oku("turmob-sirkuler.html")
+ok([x["no"] for x in D.turmob_oku(t_yab)] == ["137", "136", "135"], "TÜRMOB sahte alan adı alındı")
+
 # 10. Uçtan uca: önceki duyurular.json'daki sirkülerler, sirküler dosyası verilmediğinde kaybolmaz;
 #     ana sayfa dosyası yoksa ismmmo tamamen korunur
 def calis(eski, *dosyalar):
