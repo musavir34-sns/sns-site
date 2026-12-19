@@ -966,7 +966,7 @@ Değerleme, bilanço esasına göre defter tutanlar için dönem sonlarında zor
 
 - Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/kurumlar-vergisi/`
 - Kaynak dosya: `kaynak/hesap/kurumlar-vergisi.html`
-- Son değişiklik (Git): 2026-12-05
+- Son değişiklik (Git): 2026-12-19
 
 ### Nasıl hesaplanır
 
@@ -979,11 +979,11 @@ Değerleme, bilanço esasına göre defter tutanlar için dönem sonlarında zor
 
 ### Uyarılar ve sınırlar
 
-Asgari vergi matrahından yalnızca Kanunun 32/C maddesinde sayılan istisnalar düşülebilir (iştirak kazançları, emisyon primi, teknoloji geliştirme ve serbest bölge, Ar-Ge ve tasarım, korumalı işyeri, transit ticaret, nitelikli hizmet merkezi, İstanbul Finans Merkezi finansal hizmet ihracı gibi); hizmet ihracatı indirimi (10/1-ğ), sponsorluk, bağış ve yatırım indirimi düşülemez. 7577 ve 7582 sayılı Kanunlarla listeye eklenen kalemler 1.7.2026'dan sonra verilecek beyannamelerde, 2026 kazançlarına uygulanır. Geçmiş yıl zararlarının asgari vergi matrahından düşülemeyeceğine ilişkin tebliğ hükmü Danıştay kararıyla iptal edilmiştir; karar kesinleşmemiş olabileceğinden iki seçenek de sunulmuştur. Yeni kurulan şirketler ilk üç hesap döneminde asgari vergi hesaplamaz. Üretim kazancına 1 puan indirim 2026'da sürer; 2027 ve sonraki dönemler için nitelikli üretim kazançlarına %12,5 oranı öngörülmüştür. Teşvik belgeli yatırımlarda indirimli kurumlar vergisi, yurt dışında ödenen vergilerin mahsubu ve bankacılık sektörü özel hükümleri bu hesabın dışındadır. Araç bilgilendirme amaçlıdır.
+Asgari vergi matrahından yalnızca Kanunun 32/C maddesinde sayılan istisnalar düşülebilir (iştirak kazançları, emisyon primi, teknoloji geliştirme ve serbest bölge, Ar-Ge ve tasarım, korumalı işyeri, transit ticaret, nitelikli hizmet merkezi, İstanbul Finans Merkezi finansal hizmet ihracı gibi); hizmet ihracatı indirimi (10/1-ğ), sponsorluk, bağış ve yatırım indirimi düşülemez. 7577 ve 7582 sayılı Kanunlarla listeye eklenen kalemler 1.7.2026'dan sonra verilecek beyannamelerde, 2026 kazançlarına uygulanır. Geçmiş yıl zararlarının asgari vergi matrahından düşülemeyeceğine ilişkin tebliğ hükmü Danıştay kararıyla iptal edilmiştir; karar kesinleşmemiş olabileceğinden iki seçenek de sunulmuştur. Yeni kurulan şirketler ilk üç hesap döneminde asgari vergi hesaplamaz. Araç 2026 hesap dönemi kurallarıyla hesaplar: sanayi sicil belgesine sahip ve fiilen üretim faaliyetiyle uğraşan kurumların münhasıran üretimden elde ettikleri kazanca 1 puan indirim uygulanır. 7582 sayılı Kanunun 8 inci maddesiyle değişen KVK 32/8'e göre 2027 ve izleyen vergilendirme dönemlerinde elde edilen kazançlarda (özel hesap döneminde 2027 takvim yılında başlayan hesap döneminden itibaren; 7582 sayılı Kanun md. 14/c) bu kazançlara ve zirai üretim faaliyetiyle uğraşan kurumların münhasıran bu faaliyetten elde ettikleri kazançlara kurumlar vergisi %12,5 uygulanır; bu kazançlar için 32/7 kapsamındaki ihracat indirimi ayrıca uygulanmaz. 2027 dönemi hesabı araca henüz eklenmemiştir. Teşvik belgeli yatırımlarda indirimli kurumlar vergisi, yurt dışında ödenen vergilerin mahsubu ve bankacılık sektörü özel hükümleri bu hesabın dışındadır. Araç bilgilendirme amaçlıdır.
 
 ### Kaynaklar
 
-- 5520 sayılı Kurumlar Vergisi Kanunu md. 6 (safi kurum kazancı), 9 (zarar mahsubu), 10 (diğer indirimler), 11 (kanunen kabul edilmeyen giderler), 32/1 (%25, finans kuruluşları %30), 32/7 (ihracat kazancına 5 puan), 32/8 (sanayi sicil belgeli üretim kazancına 1 puan), 32/C (yurt içi asgari kurumlar vergisi %10), 34 (mahsup)
+- 5520 sayılı Kurumlar Vergisi Kanunu md. 6 (safi kurum kazancı), 9 (zarar mahsubu), 10 (diğer indirimler), 11 (kanunen kabul edilmeyen giderler), 32/1 (%25, finans kuruluşları %30), 32/7 (ihracat kazancına 5 puan), 32/8 (2026: sanayi sicil belgeli üretim kazancına 1 puan; 2027 ve izleyen dönemler: 7582 sayılı Kanun md. 8 ile sanayi sicil belgeli üretim ve zirai üretim kazançlarına %12,5, aynı kazançta 32/7 indirimi uygulanmaz; RG 04.06.2026 / 33270), 32/C (yurt içi asgari kurumlar vergisi %10), 34 (mahsup)
 - Kurumlar Vergisi Genel Tebliği Seri No: 23, 25 ve 26 (7577 ve 7582 sayılı Kanunlarla asgari vergi listesine eklenen indirimler)
 - Danıştay kararı (25.11.2025, E.2024/5700, K.2025/4831): geçmiş yıl zararları
 
