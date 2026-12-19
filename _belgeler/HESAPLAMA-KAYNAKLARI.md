@@ -1417,15 +1417,16 @@ Araç, girdiğiniz tekliflere göre karşılaştırma yapar; fiyat önermez. Ör
 
 - Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/vergi-borcu-taksitlendirme/`
 - Kaynak dosya: `kaynak/hesap/vergi-borcu-taksit.html`
-- Son değişiklik (Git): 2026-12-04
+- Son değişiklik (Git): 2026-12-19
 
 ### Nasıl hesaplanır
 
 **Likidite oranı, bilanço esası** `= (dönen varlıklar − stoklar) ÷ kısa vadeli yabancı kaynaklar`
 **Likidite oranı, işletme hesabı esası** `= (kasa + banka + kısa vadeli alacaklar) ÷ kısa vadeli borçlar`
 **Taksit süresi** `oran ≥ 0,50 → 48 ay · 0,30 < oran < 0,50 → 60 ay · oran ≤ 0,30 → 72 ay`; defter tutmayanlar 60 ay; KDV en çok 36 ay
-**k'ıncı taksitin faizi** `= (borç ÷ taksit sayısı) × %18 × k ÷ 12`
-**Toplam faiz** `= borç × %18 × (taksit sayısı + 1) ÷ 24`
+**Taksit tutarı** `= borç ÷ taksit sayısı` (lira kesirleri ilk taksite)
+**Taksitin faizi** `= taksit tutarı × yıllık tecil faizi oranı × gün sayısı ÷ 36.000`
+**Gün sayısı** başvuru günü dahil, ödeme planındaki ayın son günü (erken ödemede fiilî ödeme günü) dahil
 
 ### Uyarılar ve sınırlar
 
