@@ -588,15 +588,28 @@ if(!/(^|\.)snsdanismanlik\.com\.tr$/.test(location.hostname)||navigator.webdrive
   function kli(k,v,o){var x=(o>0)?(v-o)/o*100:null,b='<li>'+k+'<b>'+sy(v,4)+'</b>';if(x===null||!isFinite(x))return b+'</li>';
    var c=Math.abs(x)<0.005?['s','●',fb.dataset.sabit]:x>0?['y','▲',fb.dataset.yuk]:['a','▼',fb.dataset.dus];
    return b+'<span class="fb-d '+c[0]+'"><span aria-hidden="true">'+c[1]+'</span><span class="sr">'+fb.dataset.kiyas+': '+c[2]+'</span> '+yz(x)+'</span></li>'}
-  fetch('/kurlar.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(K){
-   if(!K||!K.kurlar||!K.kurlar.USD)return;var O=K.onceki||{},bt=gn(K.tarih),ot=gn(O.tarih);if(!(bt&&ot&&ot<bt))O={};
+  /* SNS-UI-005 (19.12.2026): "güncel değil" yalnız kur tarihinden sonra, bugün hariç, en az 2 TCMB iş günü geçtiyse.
+     Hafta sonu ve resmî tatiller iş günü sayılmaz (liste vergi takvimiyle aynı; listede olmayan yılda yalnız hafta sonu). */
+  var TT={2026:'01-01 03-20 03-21 03-22 04-23 05-01 05-19 05-27 05-28 05-29 05-30 07-15 08-30 10-29',
+          2027:'01-01 03-09 03-10 03-11 04-23 05-01 05-16 05-17 05-18 05-19 07-15 08-30 10-29'};
+  function isg(d){var g=d.getDay();if(g===0||g===6)return false;var l=TT[d.getFullYear()],a=('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);return !(l&&l.indexOf(a)>=0)}
+  function eskimi(bt,simdi){if(!bt)return false;var g=new Date(simdi.getFullYear(),simdi.getMonth(),simdi.getDate()),d=new Date(bt.getTime()),n=0;
+   d.setDate(d.getDate()+1);while(d<g&&n<2){if(isg(d))n++;d.setDate(d.getDate()+1)}return n>=2}
+  function etiket(tarih){var t=fb.querySelector('.fb-et time'),e=fb.querySelector('.fb-et');if(!t||!e)return;var es=eskimi(gn(tarih),new Date());
+   e.classList.toggle('eski',es);t.textContent='· '+tarih+(es?' ('+fb.dataset.eski+')':'')}
+  var son=0;
+  function guncelle(){son=Date.now();fetch('/kurlar.json?t='+son,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(K){
+   if(!K||!K.kurlar||!K.kurlar.USD)throw 0;var O=K.onceki||{},bt=gn(K.tarih),ot=gn(O.tarih);if(!(bt&&ot&&ot<bt))O={};
    var h='';['USD','EUR','GBP','CHF','QAR','AED','SAR','CNY'].forEach(function(k){if(K.kurlar[k])h+=kli(k,+K.kurlar[k],O.kurlar?+O.kurlar[k]:0)});
    ['EUR/USD','GBP/USD','EUR/GBP','USD/QAR'].forEach(function(k){if(K.parite&&K.parite[k])h+=kli(k,+K.parite[k],O.parite?+O.parite[k]:0)});
    var s=fb.querySelectorAll('.fb-seri');s[0].innerHTML=h;if(s[1])s[1].innerHTML=h;
-   var t=fb.querySelector('.fb-et time');if(t)t.textContent='· '+K.tarih;
-   var n=fb.querySelector('.fb-not');if(n)n.style.display=O.tarih?'':'none';
-   if(bt&&(bugun-bt)/864e5>6){var e=fb.querySelector('.fb-et');e.classList.add('eski');t.textContent='· '+K.tarih+' ('+fb.dataset.eski+')'}
-  }).catch(function(){});}
+   var n=fb.querySelector('.fb-not');if(n){n.style.display=O.tarih?'':'none';if(O.tarih)n.textContent=n.textContent.replace(/\d{1,2}\.\d{1,2}\.\d{4}/,O.tarih)}
+   fb.dataset.tarih=K.tarih;etiket(K.tarih)
+  }).catch(function(){etiket(fb.dataset.tarih)})}
+  guncelle();
+  /* Geri/ileri önbellekten dönen ya da uzun süre arka planda kalan sekmede kur yeniden okunur */
+  addEventListener('pageshow',function(x){if(x.persisted)guncelle()});
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&Date.now()-son>18e5)guncelle()});}
  var sg=document.querySelector('.sg');if(sg){
   [].slice.call(sg.querySelectorAll('.sg-pen li')).forEach(function(l){if(l.dataset.son&&l.dataset.son<iso)l.remove()});
   var li=[].slice.call(sg.querySelectorAll('.sg-pen li'));

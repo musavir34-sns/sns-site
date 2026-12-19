@@ -9,6 +9,10 @@ name: TCMB kurlarini guncelle
 on:
   schedule:
     - cron: "50 12 * * 1-5"   # 15:50 Istanbul, TCMB kurlari aciklandiktan sonra
+    # SNS-UI-005 (19.12.2026): GitHub zamanlanmış çalışmaları saatlerce gecikebiliyor (15.12 bülteni 16.12 06:08'de alındı).
+    # Yedek denemeler: yeni bülten yoksa hiçbir dosya değişmez.
+    - cron: "20 15 * * 1-5"   # 18:20 Istanbul
+    - cron: "20 6 * * 2-6"    # 09:20 Istanbul, önceki iş gününün bülteni hâlâ alınmadıysa
   workflow_dispatch:
 permissions:
   contents: write

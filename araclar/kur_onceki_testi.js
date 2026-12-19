@@ -9,7 +9,7 @@ const K=JSON.parse(fs.readFileSync('kurlar.json','utf8'));
  ok('statik HTML: değişim okları var', (ham.match(/class="fb-d [ysa]"/g)||[]).length>0);
  const sen=async(ad,veri,beklenen)=>{const p=await b.newPage({viewport:{width:1366,height:900}});
   await p.route(/metricool|cloudflareinsights/,r=>r.abort());
-  await p.route('**/kurlar.json',r=>r.fulfill({contentType:'application/json',body:JSON.stringify(veri)}));
+  await p.route(/\/kurlar\.json/,r=>r.fulfill({contentType:'application/json',body:JSON.stringify(veri)}));
   await p.goto('http://localhost:8765/',{waitUntil:'networkidle'});await p.waitForTimeout(500);
   const r=await p.evaluate(()=>{const fb=document.querySelector('.fb');const li=fb.querySelector('.fb-seri li');
    return {d:fb.querySelectorAll('.fb-seri')[0].querySelectorAll('.fb-d').length,usd:li?li.textContent:'',
@@ -25,5 +25,5 @@ const K=JSON.parse(fs.readFileSync('kurlar.json','utf8'));
  const d=JSON.parse(JSON.stringify(K));d.onceki.kurlar.USD='';
  await sen('eksik kalem',d,r=>ok('JS: eksik kalemde yalnız o kalemin değişimi gizlenir',r.d===11,JSON.stringify(r)));
  const e=JSON.parse(JSON.stringify(K));e.tarih='01.12.2026';e.onceki.tarih='30.11.2026';
- await sen('eski veri',e,r=>ok('JS: 6 günden eski bültende "güncel değil" uyarısı',r.eski,r.t));
+ await sen('eski veri',e,r=>ok('JS: 2+ TCMB iş günü eski bültende "güncel değil" uyarısı (SNS-UI-005)',r.eski,r.t));
  await b.close();console.log('HATA SAYISI',hata);process.exit(hata?1:0)})();
