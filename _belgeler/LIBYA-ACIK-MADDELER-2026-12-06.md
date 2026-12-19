@@ -163,3 +163,10 @@ Yayın kuralı (R01): Güncelleme notu ve tarih eklenir. Libya kuralları için 
 | Libya kararlarının imzalı nüshaları | Yok; hukuk arşivi kayıtları ve Türk resmî açıklamaları kullanılıyor |
 | 449 madde numaraları | Doğrulanamadı |
 | PTS "önceki yıl" referans dönemi | Belirsiz; okuyucuya bildirildi |
+
+## R11 kaynak kaydı (19.12.2026)
+
+| Bilgi | Kaynak | Doğrulayan | Not |
+|---|---|---|---|
+| PTS (Karar 465/2026): 01.01.2027'den itibaren önceki yıl Libya işlemleri 1 milyon USD ve üzeri **veya havale/akreditif tutarı 750.000 USD'yi aşan** tedarikçiler için zorunlu kayıt | T.C. Ticaret Bakanlığı, Trablus Ticaret Müşavirliği açıklaması, 29.10.2026 — https://dtybs.ticaret.gov.tr/blog/post/35849/ | ChatGPT (R11) | Claude'un otomatik erişiminde adres blog dizinine açıldı, yazı içeriği görülemedi; kaynak ChatGPT doğrulamasıyla kaydedildi. Yayındaki Libya yazısındaki 750.000 USD ifadesi korunuyor |
+| PTS geçiş dönemi 31.12.2026; 31.03.2027'den itibaren yıllık 100.000 USD ve üzeri | Libya Herald (09.2026), Libya Economy Journal, TAP/Nessma (10.12.2026) | Claude (R09/R10) | Uzatma haberi yok (19.12.2026) |
