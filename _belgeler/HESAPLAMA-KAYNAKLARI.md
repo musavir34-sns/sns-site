@@ -439,6 +439,7 @@ Gecikme zammı, 6183 sayılı Kanun kapsamındaki vergi ve benzeri amme alacakla
 ### Kaynaklar
 
 - 6183 sayılı Amme Alacaklarının Tahsil Usulü Hakkında Kanun md. 51: gecikme zammı, ay kesirlerinin günlük hesaplanması
+- Tahsilat Genel Tebliği (Seri: A Sıra No: 1), gecikme zammının hesaplanması: aylık dönem içinde oran değişikliğinde eski oran, günlük esasta değişiklik günü dahil yeni oran, vade günü hariç ödeme günü dahil, günlük oranın 6 haneye yukarı tamamlanması (Örnek 9)
 - 213 sayılı Vergi Usul Kanunu md. 112/3 (gecikme faizi, ay kesirleri dikkate alınmaz) ve md. 371 (pişmanlık ve ıslah, "her ay ve kesri için" pişmanlık zammı)
 - Gecikme zammı oranları: %1,4 (19.10.2010), %2 (05.09.2018), %2,5 (01.07.2019), %2 (02.10.2019), %1,6 (30.12.2019), %2,5 (21.07.2022), %3,5 (14.11.2023), %4,5 (21.05.2024), %3,7 (13.11.2025), %3,2 (27.11.2026) Cumhurbaşkanı ve Bakanlar Kurulu kararları
 - Danıştay 4. Dairesi E.2013/5168: pişmanlık zammının ay kesirlerine isabet eden kısmının günlük hesaplanması
