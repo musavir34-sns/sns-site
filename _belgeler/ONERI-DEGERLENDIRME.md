@@ -249,3 +249,9 @@ ChatGPT (veya başka kaynak) önerileri burada kayda geçer. Değerlendirmeyi Cl
 - Madde 5: KVKK dört dil revize taslak (`KVKK-HAZIRLIK-R10.md`); Metricool sağlayıcı koşullarına göre IP en çok 36 saat tanımlanabilir (yayındaki "IP adresini saklamaz" ifadesi yanlış); depolama anahtarları koddan yeniden doğrulandı.
 - Madde 6: SNS-D006 = navlun formüllerinin bağımsız denetimi; kaydedildi, başlanmadı.
 - Madde 7: 21.12 ve 23.12 zamanlı kontroller duruyor; Libya ve İthalat 2.0 onay bekliyor.
+
+### SNS-SOSYAL-001 · Düzenli duyuru ve bilgilendirmenin yeniden başlatılması (Serdar Bey, 19.12.2026)
+- Talimat: web, LinkedIn ve Facebook için ortak haftalık içerik takvimi; ilk konular 2027 vergi parametreleri, %18 tecil faizi, Libya PTS geçişi; açıklanmamış rakam ve doğrulanmamış mevzuat yok; TÜRMOB kurallarına uygun; taslaklar onaya, onaysız yayın yok.
+- Durum: Metricool markasında yalnız web ve Facebook bağlı, LinkedIn bağlı değil (bağlantı kullanıcının tarayıcısında yapılmalı). Son Facebook gönderisi 05.12.2026, son LinkedIn 07.12.2026; bekleyen zamanlanmış gönderi yok.
+- Takvim ve taslaklar özel taslak belgede (Claude Docs); 3 taslak + 8 satırlık takvim onay bekliyor. Bekleyen 2027 kalemleri için rakam verilmedi.
+- Ders: 29.11.2026 Facebook gönderisinde fatura sınırı için tahmini tutar yer almıştı; yeni kuralla tahmini rakam paylaşılmayacak.
