@@ -22,6 +22,7 @@ KOK = Path(__file__).resolve().parent.parent
 ATLAS_SVG = (KOK / "kaynak/ui/atlas-r03.svg").read_text(encoding="utf-8")
 ATLAS = json.loads((KOK / "kaynak/ui/atlas-r03.json").read_text(encoding="utf-8"))
 SURUM = ""
+CSS = ""
 
 T = {
     "tr": {"ic": "İçindekiler", "deneyim": "Mesleki deneyim", "tr": "TÜRKİYE", "rehber": "rehber"},
@@ -47,7 +48,7 @@ def _araclar():
 
 
 def varliklari_yaz():
-    global SURUM
+    global SURUM, CSS
     css = (KOK / "kaynak/ui/sns-signature.css").read_text(encoding="utf-8")
     js = ((KOK / "kaynak/ui/sns-signature.js").read_text(encoding="utf-8")
           .replace("__ARACLAR__", json.dumps(_araclar(), ensure_ascii=False))
@@ -55,7 +56,9 @@ def varliklari_yaz():
     sp = IK.sprite()
     d = KOK / "tasarim"
     d.mkdir(exist_ok=True)
-    for ad, icerik in (("sns-signature.css", css), ("sns-signature.js", js), ("ikonlar.svg", sp)):
+    CSS = re.sub(r"\s*\n\s*", "", re.sub(r"/\*.*?\*/", "", css, flags=re.S))
+    # Stil satır içi verilir (ayrı dosya yavaş mobil ağda LCP'yi ~0,5 sn geciktiriyordu); tek kaynak kaynak/ui/sns-signature.css
+    for ad, icerik in (("sns-signature.js", js), ("ikonlar.svg", sp)):
         (d / ad).write_text(icerik, encoding="utf-8")
     SURUM = hashlib.sha1((css + js + sp).encode()).hexdigest()[:10]
     return SURUM
@@ -150,8 +153,11 @@ def atlas_blogu(dil):
         u = bag(k)
         icerik = ('<a href="%s" data-k="%s">%s</a><em>%s</em>' % (u, k, e(ad[k]), e(T[dil]["rehber"]))) if u else e(ad[k])
         li.append('<li data-k="%s"><span aria-hidden="true">%02d</span>%s</li>' % (k, n + 1, icerik))
-    return ('<figure class="ss-atlas"><div class="ss-atlas-h">%s</div><figcaption><p class="ss-ust-e">%s</p><p class="ss-atlas-b">%s</p>'
-            '<ol>%s</ol><small>%s</small></figcaption></figure>' % (svg, e(m["hb"]), e(m["hb_alt"]), "".join(li), e(m["hb_not"])))
+    # Harita SVG'si (~60 KB) sayfaya gömülmez: /tasarim/atlas-<dil>.svg dosyasına yazılır, bölüm görünür olunca betikle
+    # satır içine alınır (biçim ve vurgu etkileşimi için). Yer tutucu oranı sabit olduğu için sayfa kaymaz; liste her zaman HTML'de.
+    (KOK / "tasarim" / ("atlas-%s.svg" % dil)).write_text(svg, encoding="utf-8")
+    return ('<figure class="ss-atlas"><div class="ss-atlas-h" data-atlas="/tasarim/atlas-%s.svg?v=%s"></div><figcaption><p class="ss-ust-e">%s</p><p class="ss-atlas-b">%s</p>'
+            '<ol>%s</ol><small>%s</small></figcaption></figure>' % (dil, SURUM, e(m["hb"]), e(m["hb_alt"]), "".join(li), e(m["hb_not"])))
 
 
 # ---------------- Hesaplama Merkezi dizini ----------------
@@ -209,7 +215,7 @@ def uygula(t, yol):
         return t
     dil = ui_a1plus._dil(t)
     t = re.sub(r"<html([^>]*)>", lambda m: '<html class="sig"%s>' % m.group(1), t, count=1)
-    t = t.replace("</head>", '<link rel="stylesheet" href="/tasarim/sns-signature.css?v=%s">\n</head>' % SURUM, 1)
+    t = t.replace("</head>", '<style id="ss-sig">%s</style>\n</head>' % CSS, 1)
     t = t.replace("</body>", '<script src="/tasarim/sns-signature.js?v=%s" defer></script>\n</body>' % SURUM, 1)
     ana = ui_a1plus.ANA_SAYFA.get(yol) == dil
     if ana:

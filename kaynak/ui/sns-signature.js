@@ -7,7 +7,9 @@
   var ARACLAR = __ARACLAR__;           // [başlık, adres, kategori] — kaynak/hesap/index.html'den derlemede üretilir
   var IKON = __IKON__;                 // kategori kimliği → ikon anahtarı
   function norm(s) { return (s || '').toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i'); }
-  function ikon(k) { return '<svg class="ss-ik" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="/tasarim/ikonlar.svg#ss-' + k + '"/></svg>'; }
+  // ikon dosyası bu betikle aynı klasörde (önizleme kopyasında da doğru adres)
+  var IKB = ((document.currentScript && document.currentScript.src) || '/tasarim/sns-signature.js').replace(/sns-signature\.js.*$/, 'ikonlar.svg');
+  function ikon(k) { return '<svg class="ss-ik" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="' + IKB + '#ss-' + k + '"/></svg>'; }
 
   // ---------- 1) Finansal Dizin ----------
   function dizin() {
@@ -40,8 +42,17 @@
   }, true);
 
   // ---------- 2) SNS Atlas ----------
+  function atlasYukle(f, sonra) {
+    var h = f.querySelector('[data-atlas]'); if (!h || h.firstChild) { sonra(); return; }
+    var al = function () { fetch(h.getAttribute('data-atlas')).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
+      if (t.indexOf('<svg') === 0) h.innerHTML = t; sonra(); }).catch(function () {}); };
+    if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (x) { if (x[0].isIntersecting) { io.disconnect(); al(); } }, { rootMargin: '600px 0px' }); io.observe(h); } else al();
+  }
   function atlas() {
-    document.querySelectorAll('.ss-atlas').forEach(function (f) {
+    document.querySelectorAll('.ss-atlas').forEach(function (f) { atlasYukle(f, function () { atlasBagla(f); }); });
+  }
+  function atlasBagla(f) {
+    [f].forEach(function (f) {
       f.querySelectorAll('[data-k]').forEach(function (el) {
         if (el.tagName === 'path') return;
         var k = el.getAttribute('data-k');
