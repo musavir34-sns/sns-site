@@ -227,3 +227,14 @@ ChatGPT (veya başka kaynak) önerileri burada kayda geçer. Değerlendirmeyi Cl
 - Belge düzeltmeleri (kod değil): `MEVZUAT-2027-GECIS.md` ve CSV'de P-08 satırı hâlâ "2027 tahmini yayında" diyordu; O-4 (`7e20431`) sonrasına göre düzeltildi. İthalat 2.0 takip sayımı ana kalemlerle ✅1 · 🟡7 · 🔎9 = 17 (önceki kayıtlardaki "✅1/🟡8/🔎10" alt kalemleri de sayıyordu ve toplamı 19 ediyordu; eski satırlar tarihçe olarak bırakıldı).
 - Yeni riskler: duyuru akışı 10.12'den beri "değişiklik yok" (İSMMMO 1 kayıt; ayrıştırıcı şüphesi, doğrulanmadı); Apple İşletme oturumu kapalı; YouTube `@serdarsaracsmmm` şahsi kanala çözülüyor; Libya taslak tarihleri yaklaşıyor; Ocak 2027 parametre yoğunluğu.
 - Testler (19.12 yeniden): kur bandı 0 hata, `kur_onceki_testi` 0 hata, kur derleme denetimi geçti (bülten 18.12.2026), regresyon dalı `a23e673` özeti değişmedi (sayı eşliği 48/48, doğru sonuç 17/48; taslak senaryolar 66/66). `sayfala.py` sonrası derleme farkı 0.
+
+### SNS-MASTER-R09 · ChatGPT denetimi sonrası iş emri (Serdar Bey, 19.12.2026)
+- ChatGPT 24 numaralı paketi inceledi; R08 raporu açık bulgular saklı kalmak üzere kabul edildi. Ana takip sürümü **SNS-MASTER-R09**.
+- Madde 1: P-15 CSV sütun hatası düzeltildi (tırnaksız `;`, R08 belge düzeltmesinde girmişti); P-20 2027 %12,5 üretim kazancı oranı 7582 sayılı Kanun (RG 04.06.2026/33270) ile teyit edildi (`09c1b96`). 38 parametre envanter testi: 38/38 kod, 112 site kontrolü, 0 hata.
+- Madde 2: parametre deposu prototipi ayrı dalda (`taslak/d011-parametre-deposu` `9bcd5eb`); 270 kontrol, Python/JS 150/150, tahmin yasağı testle korunuyor; canlıya bağlı değil (derleme farkı 0).
+- Madde 3: TÜRMOB okuması güncel (kaynakta da en yeni 10.12.2026/137); İSMMMO ana sayfadan yalnız 1 kayıt okunuyordu, mevzuat sirküler listesi (en yeni 11.12.2026/97-1) hiç okunmuyordu. Düzeltme ayrı dalda (`taslak/duyuru-botu-ismmmo` `7071d32`), yerel test 0 hata.
+- Madde 5: Libya taslağındaki 31.12.2026, 31.01.2027, 31.03.2027 tarihleri değişmedi; yayımlanmadı.
+- Madde 6: Metricool canlı ölçümde 0 çerez, tarayıcı deposu yok (sağlayıcı beyanıyla uyumlu); "IP adresini saklamaz" ifadesi birincil kaynakla doğrulanamadı. KVKK taslakları `KVKK-HAZIRLIK-R09.md` (onay bekliyor).
+- Madde 7: `PROJE-DURUMU.md` (R09, son işlem sütunu, D001/D005/D006) ve `SEO-GEO-DURUMU.md` güncellendi.
+- Madde 4 ve 9: 21.12.2026 15:17 analitik karşılaştırması ve 23.12.2026 21:47 kur botu izlemesi bu oturuma zamanlandı.
+- Rapor: `SNS-MASTER-R09-RAPORU.md`. Canlıya çıkan kod yok; tasarım, logo, renk paleti, canlı motorlar, `HM.sayi` ve geri dönüş dalları değişmedi.

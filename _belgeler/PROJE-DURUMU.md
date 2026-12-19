@@ -1,59 +1,69 @@
 # SNS ana proje durum tablosu
 
-> Son güncelleme: 19.12.2026 · Ana takip sürümü: **SNS-MASTER-R08** (12.12.2026 kontrol noktası; 19.12.2026 haftalık durum raporu: `SNS-MASTER-R08-DURUM-RAPORU.md`) · Toplu denetim: `SNS-MASTER-R07-DENETIM-RAPORU.md`
+> Son güncelleme: 19.12.2026 · Ana takip sürümü: **SNS-MASTER-R09** (19.12.2026) · Önceki: R08 (12.12.2026 kontrol noktası, 19.12.2026 haftalık rapor `SNS-MASTER-R08-DURUM-RAPORU.md`) · Toplu denetim: `SNS-MASTER-R07-DENETIM-RAPORU.md` · R09 raporu: `SNS-MASTER-R09-RAPORU.md`
 > Bu dosya herkese açık depodadır: müşteri adı, özel LinkedIn istatistikleri, erişim bilgisi ve kişisel bilgi içermez.
-> Ayrıntılı karar kaydı: `ONERI-DEGERLENDIRME.md` · Yol haritası: `YOL-HARITASI.md` · Değişiklikler: `DEGISIKLIK-GECMISI.md`
+> Ayrıntılı karar kaydı: `ONERI-DEGERLENDIRME.md` · Yol haritası: `YOL-HARITASI.md` · Değişiklikler: `DEGISIKLIK-GECMISI.md` · SEO: `SEO-GEO-DURUMU.md`
+
+**R09 sabit kuralları:** A1 Plus tasarımı, logo ve renk paleti değişmez; yeni tasarım açılmaz. Geri dönüş dalları silinmez. Kod değişiklikleri ayrı dalda hazırlanır; test ve onay olmadan canlıya alınmaz. Canlı hesap motorları ve `HM.sayi` değişmez; resmen açıklanmamış değer tahmin edilmez.
 
 ## 1. Proje kalemleri
 
-| Kod | Konu | Durum | Kanıt (commit / CI / test) | Sıradaki adım |
-|---|---|---|---|---|
-| SNS-UI-001 | A1 Plus kurumsal tasarım | ✅ Tamamlandı ve yayında (11.12.2026; R05: yeni tasarım alternatifi istenmiyor) | Birleştirme `c264205`, yayın derlemesi `f4345dc`; Pages run 48848515966; axe run 48847183422 ve 48848522010 (119 sayfa × 2 görünüm, bulgu yok); davranış 130/130; önceki gün uyumu 12/12; SEO 122 sayfa aynı; kırık iç bağlantı 0; 54 araç birebir | Yayın sonrası LCP en çok 340 ms (yerel), canlı AR ilk ziyarette CLS 0,097 (yazı tipi yüklenmesi; <0,1); karanlık mod sonraki aşama |
-| SNS-UI-008 | Yazı tiplerinin yerel barındırılması | ✅ Yayında (11.12.2026) | 5acd1bd, 4c593c8; Pages 48871107048; axe 48869845180; AR ilk ziyaret CLS ≤ 0,016 (lab, boş önbellek, 5+ ölçüm), canlı 0,015; görsel aynılık %0,00; Google isteği 0 | KVKK/gizlilik metninden Google Fonts maddesinin çıkarılması (onay bekliyor) |
-| SNS-KV-001 | Gizlilik ve çerez açıklamaları (Google Fonts) | ✅ Yazı tipi düzeltmesi yayında (12.12.2026) · kapsamlı KVKK/tarayıcı depolama metni haftaya ertelendi | `48e6b3f`; 119 sayfada harici yazı tipi isteği 0; canlı kontrol | Haftaya: O-1…O-3 metinleri ve Metricool çerez araştırması |
-| SNS-D011 | 2027 mevzuat geçişi | 🔄 Kısmen: envanter tamam (12.12.2026), O-4 yayında (12.12.2026); mimari haftaya · 19.12: yalnız YDO %27,83 ilan edilmiş, diğer 2027 değerleri yok | `3bd594e` envanter; `7e20431` deger-artis 2027 tahmini kaldırıldı; 19.12 envanterde P-08 satırı O-4 sonrasına göre düzeltildi | Haftaya: O-5 parametre deposu mimarisi; 2027 değerleri ilan edildikçe P kodlarıyla güncelleme |
-| SNS-D008 | Libya ülke rehberi (TR) | ⏸ Ertelendi (haftaya) · taslak hazır, yayımlanmadı | Dal `taslak/libya-rehberi` `4e78f03` | Haftaya: Serdar Bey onayı → JSON-LD, harita bağlantısı, yayın |
-| SNS-UI-006 | Mobil ve dil denetimi | ✅ Denetim ve düzeltmeler yayında (12.12.2026) · Farsça unvan haftaya | Denetim 12.12; düzeltmeler `7e20431` (gündem 768 px, 360 px e-posta ve kartlar, Altıoklar 2008, EN/AR/FA telefon-WhatsApp, menüde Calculators/Hesaplama Merkezi); 100 kontrol taşma 0, JS hatası 0; axe 48962266257 | Haftaya: Farsça mesleki unvan; TR'de iki `tel:` biçimi (küçük) |
-| SNS-D004 | SEO, AEO ve GEO denetimi | 🔄 Kısmen: denetim tamam, llms.txt FA tekrarı düzeltildi (12.12.2026) | `7e20431` (llms.txt FA 16 → 8 satır); SEO alanları 119 sayfada değişmedi | Haftaya: başlık/açıklama optimizasyonu, datePublished, sameAs ve sosyal profil kontrolü |
-| SNS-R07-GS | R07 gün sonu düzeltmeleri (O-4, O-7, O-10, 360 px, llms.txt, telefon/WhatsApp, EN/AR/FA menü) | ✅ Yayında (12.12.2026) | `7e20431`; Pages 48963006297; axe 48962266257 (119 sayfa × 2 görünüm, temiz); 54 araç dökümü birebir; O-4 testi 8/8 (2025/2026 önceki sürümle aynı); gizlilik testi 0 hata; UI testleri 0 hata; kırık iç bağlantı 0; canlı Chrome kontrolü tamam; geri dönüş `yedek/2026-12-12-r07-gunsonu-oncesi` | — |
-| SNS-UI-005 | Kur bandı güncelliği (hafta sonu/tatil, eski sekme, bot gecikmesi) | ✅ Yayında (19.12.2026) | `dec232b`; Pages 50478067665; bant testleri 15/15, kur_onceki 12/12, 54 araç birebir; canlı 116/116 sayfa 18.12.2026; geri dönüş `yedek/2026-12-19-ui005-oncesi` | 21–23.12'de yedek zamanlamaların çalıştığını gözle |
-| SNS-UI-009 | Hakkımızda profil fotoğrafı kadrajı | 🕓 Orijinal yüksek çözünürlüklü fotoğraf bekleniyor | Sitedeki görsel 360×360, zaten sıkı kırpılmış; çalışma alanındaki kopyalar (600×600, 900×900) da aynı kırpım | Serdar Bey orijinali iletince önce/sonra onaya sunulacak |
-| SNS-UI-001 / kur | Kur botu güncel HTML üretir | ✅ Yayında (11.12.2026) · ilk gerçek yeniden üretim 14.12'de denetlendi | `dd7cb63`; 14.12 ilk çalıştırma yalnız `kurlar.json` (derleme tarihi uyuşmazlığı, denetim durdurdu) → `029d751`; 15–18.12 bültenleri `bc7e674`, `6ec4585`, `0863b22`, `7e8228a` sayfa bandıyla | SNS-UI-005 ile yedek zamanlamalar eklendi |
-| SNS-D007-28 | İthalat 2.0 adım 1: tutarlar URL'den kaldırıldı | ✅ Yayında (11.12.2026) | `32540c8`; gizlilik testi 28/28 (`araclar/aktarim_gizlilik_testi.js`); R-01…R-07 tamam; 54 araç birebir; axe run 48850673504; Pages run 48852197072 | Adım 2: açık mevzuat kalemleri (ChatGPT) |
-| SNS-D003 / D007 | İthalat Maliyeti 2.0 planı | 🕓 (19.12: takip kalemleri ana sayımla ✅1 · 🟡7 · 🔎9 = 17) ChatGPT araştırması: beş ana dosya (KKDF, ithalat KDV'si, muhasebe/maliyet, gümrük vergileri ve kıymet, matematik/yazılım denetimi); R04 dört aşama işlendi, beşinci aşamada yalnız denetim notu | `ITHALAT-2.0-REVIZYON-PLANI.md` R04 (12.12.2026); D007-13…42: 28 kabul, 2 kapsam notuyla kabul, itiraz yok; regresyon taslağı a23e673: KKDF örnekleri 2/2, transfer 17/17, iptal 8/8, kur 8/8, finansman 26/26 (hepsi kesin değil / taslak); sayı ayrıştırıcı eşlik 48/48 · doğru sonuç 17/48 | 17 takip kaleminin kapanması (açık: 2011/16 güncel yürürlüğü, cumartesi yorumu, KKDF kurunda yayım/geçerlilik ve tatil, iptal sonrası usul, emtiada dört vergi, satıcı vade farkı); yeni vergi motoru denetim bitmeden canlıya alınmaz |
-| SNS-D002 | Libya yazısı | ✅ Yayında (06.12.2026) | `34c7797` | Açık kalemler `LIBYA-ACIK-MADDELER-2026-12-06.md` |
-| Öneri 1 | Libya ülke merkezi (`/uluslararasi-ticaret/libya/`) | 🔄 TR taslak hazır (SNS-D008), onay bekliyor | `ULKE-REHBERI-MIMARISI.md`, `kaynak/ulke/_sablon.json`, `kaynak/ulke/libya.json` | ChatGPT kaynak denetimi → içerik → TR önizleme → onay |
-| Öneri 8 | Test trafiği ayrıştırması (ölçüm temizliği) | ✅ Uygulandı (05.12.2026) | `fff5498`; Metricool günlük sayfa görüntüleme 03–05.12: 1.416 / 3.141 / 2.430 → 06–09.12: 39 / 8 / 5 / 7 | 14.12 kontrolü: 10.12 (0) ve 11.12 (8/3/3) düzelmedi → "eksik veri" olarak işaretli |
-| SNS-LI-001 | LinkedIn kişisel profil | 🕓 Kapanış: mobil göz kontrolü | Ayrıntı depoda değil (kişisel) | 04.01.2027 ölçüm |
-| G-2026-01 | Libya LinkedIn duyurusu | ✅ Yayımlandı (07.12.2026) · 7 günlük ölçüm 14.12'de alındı | İstatistikler depo dışında, özel takip dosyasında | 06.01.2027 (30 gün) ölçümü |
+| Kod | Konu | Durum | Kanıt (commit / CI / test) | Son işlem | Sıradaki adım |
+|---|---|---|---|---|---|
+| SNS-D011 | 2027 parametre altyapısı (R09 önceliği) | 🔄 Envanter düzeltildi ve teyit edildi; 38 kod envanter testi ve parametre deposu prototipi **taslak dalda** | Main `09c1b96` (P-15 CSV sütun hatası; P-20 %12,5 teyidi: 7582 sayılı Kanun, RG 04.06.2026/33270); dal `taslak/d011-parametre-deposu` `9bcd5eb`: envanter testi 38/38 kod, 112 site kontrolü, 0 hata; depo testi 270 kontrol, Python/JS 150/150, 0 hata | 19.12.2026 | ChatGPT denetimi → onay → pilot araç (öneri: kira-geliri); 2027 değerleri ilan edildikçe depoya kayıt |
+| SNS-D001 | Search Console analizi ve içerik öncelikleri | 🕓 Dökümü bekleniyor; 21.12.2026 Search Console–Metricool–Cloudflare karşılaştırması planlı (R09 madde 4) | `LIBYA-YAZI-REVIZYON-ONERISI.md` §4 | 05.12.2026 | 21.12 raporu: sorgular, ülkeler, sayfalar, kaynaklar |
+| SNS-D002 | Libya yazısı | ✅ Yayında (06.12.2026) | `34c7797` | 06.12.2026 | Açık kalemler `LIBYA-ACIK-MADDELER-2026-12-06.md` |
+| SNS-D003 / D007 | İthalat Maliyeti 2.0 | 🕓 ChatGPT bağımsız mevzuat denetimi bekleniyor; regresyon dalı ve canlı motor korunuyor (R09 madde 8) | Plan R04 (`ad514ee`); dal `taslak/ithalat-2.0-regresyon` `a23e673` (66/66 taslak senaryo; sayı eşliği 48/48, doğru sonuç 17/48); takip ✅1 · 🟡7 · 🔎9 = 17 | 12.12.2026 | ChatGPT'nin beş araştırma dosyası ve toplu uygulama talimatı |
+| SNS-D005 | Yabancıların şirket kuruluşu (EN yazı) denetimi | 🕓 Açık; LinkedIn öne çıkanlarına eklenmesi bu denetime bağlı | LinkedIn planı madde 8 (özel dosya) | 05.12.2026 | ChatGPT denetimi |
+| SNS-D006 | (tanım teyidi bekleniyor) | ⚠ Depodaki kayıtlarda bu kodun tanımı bulunamadı; R09 talimatıyla tabloda korunuyor | — | 19.12.2026 | ChatGPT / Serdar Bey kodun konusunu bildirecek |
+| SNS-D004 | SEO, AEO ve GEO | 🔄 Denetim + llms.txt tamam; O-14, O-15 ertelendi; `SEO-GEO-DURUMU.md` 19.12'de güncellendi | `7e20431`; SEO alanları 119 sayfada değişmedi | 19.12.2026 | Onay sonrası başlık/açıklama, datePublished, sameAs |
+| SNS-D008 / Öneri 1 | Libya ülke rehberi (TR) | ⏸ Taslak, yayında değil; yürürlük tarihleri 19.12'de yeniden kontrol edildi (değişiklik yok) | Dal `taslak/libya-rehberi` `4e78f03` | 19.12.2026 | ChatGPT denetimi olmadan yayımlanmaz; 31.12.2026 / 31.01.2027 / 31.03.2027 tarihleri izleniyor |
+| SNS-KV-001 | Gizlilik ve çerez açıklamaları | 🔄 Google Fonts düzeltmesi yayında (12.12); Metricool çerez araştırması tamam (0 çerez); O-1…O-3 ve O-4a metin taslakları hazır, **onay bekliyor** | `48e6b3f`; `KVKK-HAZIRLIK-R09.md` | 19.12.2026 | ChatGPT hukuki ifade denetimi → Serdar Bey onayı → ayrı dalda 4 dil |
+| SNS-BOT-DUY | TÜRMOB/İSMMMO duyuru botu | 🔄 TÜRMOB okuması güncel (137 = kaynak); İSMMMO yalnız ana sayfadan 1 kayıt okuyordu → düzeltme **taslak dalda** | Dal `taslak/duyuru-botu-ismmmo` `7071d32`; yerel test 0 hata (İSMMMO 12 kayıt, en yeni 11.12.2026/97-1) | 19.12.2026 | Onay → birleştirme → ilk canlı çalışma kontrolü |
+| SNS-UI-005 | Kur bandı güncelliği | ✅ Yayında (19.12.2026) | `dec232b`; Pages 50478067665 | 19.12.2026 | 21–23.12 bot çalışmaları izlenecek (R09 madde 9) |
+| SNS-UI-001 / kur | Kur botu güncel HTML üretir | ✅ 14–18.12 bültenleri işlendi; yedek zamanlamalar eklendi | `029d751`; `bc7e674`, `6ec4585`, `0863b22`, `7e8228a` | 18.12.2026 | 21–23.12: mükerrer commit ve yanlış "güncel değil" uyarısı olmamalı |
+| SNS-UI-009 | Hakkımızda profil fotoğrafı kadrajı | 🕓 Orijinal yüksek çözünürlüklü fotoğraf bekleniyor | Sitedeki görsel 360×360, zaten sıkı kırpılmış | 19.12.2026 | Fotoğraf gelince önce/sonra onaya |
+| SNS-UI-001 | A1 Plus kurumsal tasarım | ✅ Yayında (11.12.2026); R09: tasarım, logo, renk paleti değişmez | `c264205`, `f4345dc`; axe temiz | 11.12.2026 | — |
+| SNS-UI-008 | Yazı tiplerinin yerel barındırılması | ✅ Yayında (11.12.2026); gizlilik metni düzeltmesi 12.12'de yapıldı | `5acd1bd`, `4c593c8`; `48e6b3f` | 12.12.2026 | — |
+| SNS-UI-006 | Mobil ve dil denetimi | ✅ Düzeltmeler yayında (12.12.2026) · Farsça unvan ve TR `tel:` biçimi ertelendi | `7e20431`; axe 48962266257 | 12.12.2026 | Onay bekleyen küçük kalemler |
+| SNS-R07-GS | R07 gün sonu düzeltmeleri | ✅ Yayında (12.12.2026) | `7e20431`; Pages 48963006297 | 12.12.2026 | — |
+| SNS-D007-28 | İthalat 2.0 adım 1: tutarlar URL'den kaldırıldı | ✅ Yayında (11.12.2026) | `32540c8`; gizlilik testi 28/28 | 11.12.2026 | — |
+| Öneri 8 | Test trafiği ayrıştırması | ✅ Uygulandı (05.12.2026); 10–11.12 Metricool günleri eksik veri | `fff5498` | 14.12.2026 | — |
+| SNS-LI-001 | LinkedIn kişisel profil | 🕓 Mobil göz kontrolü (Serdar Bey) | Ayrıntı depoda değil | 05.12.2026 | 04.01.2027 ölçüm |
+| G-2026-01 | Libya LinkedIn duyurusu | ✅ Yayımlandı (07.12.2026); 7 günlük ölçüm alındı | Özel takip dosyası | 14.12.2026 | 06.01.2027 (30 gün) |
 
 ## 2. Analitik dönemi
 
-- **Yeni analitik başlangıç dönemi: 07.12.2026.** Test trafiği filtresi 05.12.2026'da yayımlandı (`fff5498`); 06.12 geçiş günü sayılır.
-- 07.12 öncesi veriler silinmez; yalnız dönem karşılaştırmalarında ve oran hesaplarında kullanılmaz (otomasyon ve yerel test ziyaretleri içerir).
-- 14.12 kontrolü: Metricool'da 10.12.2026 sıfır ziyaret ve 11.12.2026 düşük veri düzelmedi; bu iki gün karşılaştırmalarda "eksik veri" sayılır.
+- **Analitik başlangıç dönemi: 07.12.2026.** Test trafiği filtresi 05.12.2026'da yayımlandı (`fff5498`); 06.12 geçiş günü sayılır.
+- 07.12 öncesi veriler silinmez; dönem karşılaştırmalarında ve oran hesaplarında kullanılmaz.
+- Metricool'da 10.12.2026 (0) ve 11.12.2026 (düşük) "eksik veri" sayılır (14.12 kontrolünde düzelmedi).
+- Ölçüm araçları: Cloudflare Web Analytics ve Metricool; 19.12.2026 canlı ölçümde sitede 0 çerez.
 
-## 3. Kur verisi ilkeleri (SNS-MASTER-R04 madde 2)
+## 3. Kur verisi ilkeleri (SNS-MASTER-R04 madde 2, SNS-UI-005 ile güncel)
 
-- Sitede gösterilen tarih **TCMB bülten tarihidir**; hafta sonu ve resmî tatilde son geçerli bülten kalır (bülten değişmezse bot dosya değiştirmez).
-- Kur güncellemesi makale `dateModified`, sitemap `lastmod` ve canonical yapısını değiştirmez; bunlar içerik değişikliğine bağlıdır (denetim betiği zorunlu kılar).
+- Sitede gösterilen tarih **TCMB bülten tarihidir**; hafta sonu ve resmî tatilde son geçerli bülten kalır.
+- "Güncel değil" uyarısı yalnız bülten en az 2 TCMB iş günü eskiyse gösterilir (hafta sonu ve resmî tatiller sayılmaz).
+- Kur güncellemesi `dateModified`, sitemap `lastmod` ve canonical yapısını değiştirmez (denetim betiği zorunlu kılar).
 - TCMB'ye ulaşılamazsa mevcut veri korunur; sayfa üretimi ya da denetim başarısızsa yalnız `kurlar.json` kaydedilir.
-- Farklı kaynaklardan gelen kurlar TCMB verisi olarak gösterilmez; Libya resmî kuru ile paralel piyasa kuru ayrı tutulur (Döviz Merkezi ve ülke rehberi için de geçerli).
+- Farklı kaynaklardan gelen kurlar TCMB verisi olarak gösterilmez; Libya resmî kuru ile paralel piyasa kuru ayrı tutulur.
 
 ## 4. Bekleyen kararlar ve beklenen çalışmalar
 
 **Serdar Bey:**
-- Farsça H1 önerisi ("دفتر حسابداری رسمی" → "دفتر حسابدار رسمی"); karar verilene kadar değişmez.
-- LinkedIn mobil göz kontrolü (SNS-LI-001 kapanışı).
-- Libya yazısı için Search Console URL denetimi.
-- Git geri dönüş etiketi: bu oturumdan etiket gönderilemiyor (vekil sunucu 403); geri dönüş noktası dal olarak tutuluyor (`yedek/2026-12-11-a1plus-oncesi` = `e9a06b4`). İstenirse elle etiket.
+- Taslak dalların birleştirilmesi: `taslak/d011-parametre-deposu` (prototip, canlıya bağlı değil), `taslak/duyuru-botu-ismmmo` (duyuru botu düzeltmesi).
+- KVKK metin taslakları (O-1, O-2, O-3, O-4a) — `KVKK-HAZIRLIK-R09.md`.
+- SNS-UI-009 için orijinal fotoğraf; YouTube kanal adı/kullanıcı adı değişikliği; Apple İşletme girişi.
+- Farsça H1 / mesleki unvan önerisi; LinkedIn mobil göz kontrolü; Libya yazısı için Search Console URL denetimi.
 
 **ChatGPT:**
-- İthalat 2.0 §10: 8 açık (🔎) ve 8 kısmen doğrulanmış (🟡) kalemin kaynaklı sonuçları.
-- Libya birincil kaynak listesi; TCMB İhracat Genelgesi md. 8 (30.07.2026 sürümü) teyidi; PTS kayıt rehberi (23.11.2026); gözetim kuruluşu CoI duyurusu (31.08.2026).
-- Ülke rehberi mimarisinin (`ULKE-REHBERI-MIMARISI.md`) denetimi.
+- İthalat 2.0 §10: 9 açık (🔎) ve 7 kısmen doğrulanmış (🟡) kalemin kaynaklı sonuçları ve beş araştırma dosyası.
+- Parametre deposu prototipi ve `arac_kaydi` teyitli değerlerin bağımsız denetimi.
+- Libya rehberi taslağının kaynak denetimi; KVKK metin taslaklarının hukuki ifade denetimi.
+- SNS-D005 denetimi; SNS-D006 kodunun tanımı.
 
-## 5. Geri dönüş noktaları
+**Planlı kontroller:** 21.12.2026 analitik karşılaştırması (Search Console, Metricool, Cloudflare); 21–23.12.2026 kur botu izlemesi; 22.12.2026 haftalık mevzuat taraması; 28.12 ve 05–11.01 uzlaşma hatırlatmaları; 01.01.2027 bülten; 04.01 ve 06.01.2027 LinkedIn ölçümleri; 06.01.2027 Ocak rakam kontrolü; 22.01.2027 alan adı transferi.
+
+## 5. Geri dönüş noktaları (silinmez)
 
 | Dal | Commit | Anlamı |
 |---|---|---|
@@ -65,59 +75,15 @@
 | `yedek/2026-12-06-yayin-oncesi` | `01f5fa6` | R05 öncesi |
 | `yedek/2026-12-06-ui001-oncesi` | `557be4b` | SNS-UI-001 başlangıcı öncesi |
 
-## 6. SNS-MASTER-R08 kontrol noktası (12.12.2026 gün sonu)
+Taslak dallar (canlıda değil): `taslak/d011-parametre-deposu`, `taslak/duyuru-botu-ismmmo`, `taslak/libya-rehberi`, `taslak/ithalat-2.0-regresyon`. Eski deneme dalı `deneme/ui008-ipucu` korunuyor.
 
-Bugünkü son düzeltmelerden sonra yeni geliştirme başlatılmadı; çalışma haftaya kaldığı yerden devam eder.
+## 6. Sürüm geçmişi (özet)
 
-### 6.1 Tamamlanan
-
-| Tarih | İş | Kanıt |
+| Sürüm | Tarih | Özet |
 |---|---|---|
-| 11.12.2026 | SNS-UI-001 A1 Plus yayını; SNS-UI-008 yerel yazı tipleri; kur botu HTML; SNS-D007-28 tutarların URL'den kaldırılması | §1 tablosu |
-| 12.12.2026 | SNS-D007-R04 bağımsız denetim aşamaları 1–5 plana ve regresyon taslağına işlendi (canlı motor değişmedi) | `ab9f60d`, `c8c78e1`, `dbff991`, `184d3c3`, `ad514ee`; regresyon dalı `a23e673` (66/66 taslak senaryo, sayı eşliği 48/48) |
-| 12.12.2026 | SNS-KV-001 Google Fonts satırı (4 dil) | `48e6b3f` |
-| 12.12.2026 | SNS-D011 envanteri (54 araç, 38 parametre) | `3bd594e` |
-| 12.12.2026 | SNS-UI-006 ve SNS-D004 denetimleri; R07 toplu raporu ve 23 numaralı paket | `c70bccb` |
-| 12.12.2026 | R07 gün sonu düzeltmeleri: O-4, O-7, O-10, 360 px taşmalar, llms.txt, EN/AR/FA telefon-WhatsApp, EN/AR/FA menüde Hesaplama Merkezi | `7e20431` |
+| R09 | 19.12.2026 | D011 önceliği; P-15/P-20; envanter testi ve parametre deposu prototipi; duyuru botu araştırması; Libya tarih kontrolü; Metricool çerez araştırması ve KVKK taslakları; belge temizliği |
+| R08 | 12.12 / 19.12.2026 | Kontrol noktası (R07 gün sonu sonrası) ve haftalık durum raporu; SNS-UI-005 |
+| R07 | 12.12.2026 | KV-001, D011 envanteri, D008 taslağı, UI-006 ve D004 denetimleri; gün sonu düzeltmeleri |
+| R04–R06 | 05–11.12.2026 | A1 Plus, yerel yazı tipleri, kur botu HTML, İthalat 2.0 R04 aşamaları |
 
-### 6.2 Kısmen tamamlanan
-
-| İş | Tamamlanan | Kalan |
-|---|---|---|
-| SNS-D011 2027 geçişi | Envanter (12.12), deger-artis tahmininin kaldırılması (12.12) | Parametre deposu mimarisi; 2027 değerleri ilan edildikçe güncelleme |
-| SNS-D004 SEO | Denetim, llms.txt düzeltmesi (12.12) | Başlık/açıklama, datePublished, sameAs |
-| SNS-KV-001 | Google Fonts düzeltmesi (12.12) | Kapsamlı KVKK ve tarayıcı depolama açıklamaları; Metricool çerez araştırması |
-| SNS-UI-006 | Taşmalar, iletişim bağlantıları, menü, Altıoklar tarihi (12.12) | Farsça mesleki unvan; TR `tel:` biçim birliği |
-
-### 6.3 Bekleyen (dış girdiye bağlı)
-
-| İş | Beklenen | Tarih |
-|---|---|---|
-| İthalat Maliyeti 2.0 (SNS-D003/D007) | ChatGPT'nin beş ana araştırma dosyası ve toplu uygulama talimatı | ChatGPT'ye bağlı |
-| Kur botu ilk gerçek HTML yeniden üretimi ve Metricool 10–11.12 verisi | ✅ Yapıldı (bkz. §1) | 14.12.2026 |
-| LinkedIn G-2026-01 7 günlük ölçüm | ✅ Yapıldı (özel dosya) | 14.12.2026 |
-| Apple İşletme konum incelemesi | ⚠ Tetiklendi ama oturum kapalıydı; sonuç bilinmiyor, Serdar Bey girişi gerekli | 16.12.2026 |
-| LinkedIn profil ölçümü / G-2026-01 30 günlük ölçüm | Planlı kontrol | 04.01.2027 / 06.01.2027 |
-| Libya yazısı Search Console URL denetimi; LinkedIn mobil göz kontrolü | Serdar Bey | — |
-
-### 6.4 Ertelenen (haftaya, 12.12.2026 kararı)
-
-İthalat Maliyeti 2.0 · `HM.sayi` · Libya ülke rehberi (SNS-D008) · kapsamlı KVKK ve tarayıcı depolama açıklamaları · Metricool çerez araştırması · 2027 parametre mimarisi · Farsça mesleki unvan · SEO başlık ve açıklama optimizasyonu · datePublished · sosyal medya profil bağlantılarının kapsamlı kontrolü · yeni özellikler ve tasarım değişiklikleri.
-
-## 7. SNS-MASTER-R08 haftalık durum (19.12.2026)
-
-Ayrıntı: `SNS-MASTER-R08-DURUM-RAPORU.md` (11 başlık). Özet:
-
-| Kod | Durum | Son işlem |
-|---|---|---|
-| SNS-UI-005 | ✅ Yayında (`dec232b`) | 19.12.2026 |
-| SNS-UI-009 | 🕓 Orijinal fotoğraf bekleniyor | 19.12.2026 |
-| SNS-UI-001 / kur | ✅ 14–18.12 bültenleri işlendi | 18.12.2026 |
-| SNS-D011 | 🔄 Yalnız YDO %27,83 ilan edilmiş; envanter belgesi düzeltildi | 19.12.2026 |
-| SNS-D003 / D007 | 🕓 ChatGPT araştırması | 12.12.2026 |
-| SNS-D008 | ⏸ Taslak, yayında değil | 12.12.2026 |
-| SNS-KV-001 / SNS-D004 / SNS-UI-006 kalanları | ⏸ Ertelendi (O-1…O-3, O-5, O-14, O-15, Farsça unvan, TR `tel:`) | 12.12.2026 |
-| G-2026-01 | 7 günlük ölçüm alındı | 14.12.2026 |
-| Apple İşletme | ⚠ Oturum kapalı, sonuç bilinmiyor | 16.12.2026 |
-
-Yeni riskler: duyuru akışı 10.12'den beri değişmedi (İSMMMO 1 kayıt), GitHub zamanlama gecikmesi (yedek zamanlama eklendi), Libya taslağındaki tarihlerin yaklaşması, Ocak 2027 parametre yoğunluğu, YouTube kullanıcı adının şahsi kanala çözülmesi.
+12.12.2026 ertelenenler listesi (İthalat 2.0, `HM.sayi`, Libya rehberi, kapsamlı KVKK, Metricool çerez araştırması, 2027 parametre mimarisi, Farsça unvan, SEO başlık/açıklama, datePublished, sosyal profil kontrolü, yeni özellikler ve tasarım) R09 ile şu şekilde güncellendi: Metricool araştırması tamamlandı; KVKK ve parametre mimarisi taslak olarak hazırlandı (onay bekliyor); diğerleri ertelenmiş durumda.
