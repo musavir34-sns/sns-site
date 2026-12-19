@@ -1,0 +1,170 @@
+{
+  "surum": "prototip-1",
+  "olusturma": "2026-12-19",
+  "aciklama": "SNS-D011 merkezî parametre deposu prototipi (SNS-MASTER-R09 madde 2). Canlı araçlara bağlı değildir. Bir yılın değeri silinmez; yeni dönem yeni kayıt olarak eklenir. Resmen ilan edilmemiş dönem 'ilan_edilmedi' kaydıyla tutulur ve değer alanı boş kalır (tahmin girilemez; test engeller).",
+  "kurallar": {
+    "durum": ["yururlukte", "ilan_edilmedi"],
+    "kaynak_teyidi": {
+      "resmi": "Dayanak resmî metinle (RG / tebliğ / kanun) eşleştirildi",
+      "arac_kaydi": "Değer sitedeki araçta mevcut ve aracın kaynak listesinde dayanağı yazılı; ChatGPT denetiminde ayrıca teyit edilecek"
+    },
+    "tarih": "gecerlilik_baslangic dahil, gecerlilik_bitis dahil (YYYY-AA-GG); bitis null ise yeni kayıt gelene kadar süresiz"
+  },
+  "parametreler": {
+    "P-01": {
+      "ad": "Gelir vergisi tarifesi, ücret dışı gelirler",
+      "birim": "dilim listesi [üst sınır TL (null = sınırsız), oran]",
+      "kayitlar": [
+        {"gecerlilik_baslangic": "2025-01-01", "gecerlilik_bitis": "2025-12-31", "durum": "yururlukte",
+         "deger": [[158000, 0.15], [330000, 0.20], [800000, 0.27], [4300000, 0.35], [null, 0.40]],
+         "dayanak": "GVK md. 103 (2025 tarifesi)", "kaynak_teyidi": "arac_kaydi", "kaynak_arac": "deger-artis TR[2025]"},
+        {"gecerlilik_baslangic": "2026-01-01", "gecerlilik_bitis": "2026-12-31", "durum": "yururlukte",
+         "deger": [[190000, 0.15], [400000, 0.20], [1000000, 0.27], [5300000, 0.35], [null, 0.40]],
+         "dayanak": "GVK md. 103; 332 Seri No.lu GV Genel Tebliği (RG 31.12.2025)", "kaynak_teyidi": "arac_kaydi", "kaynak_arac": "deger-artis TR[2026], kar-dagitimi, kira-geliri, hizmet-ihracati, para-cekme, sahis-limited"},
+        {"gecerlilik_baslangic": "2027-01-01", "gecerlilik_bitis": "2027-12-31", "durum": "ilan_edilmedi", "deger": null,
+         "dayanak": "GV Genel Tebliği bekleniyor", "kontrol_tarihi": "2026-12-19"}
+      ]
+    },
+    "P-02": {
+      "ad": "Gelir vergisi tarifesi, ücret gelirleri",
+      "birim": "dilim listesi [üst sınır TL (null = sınırsız), oran]",
+      "kayitlar": [
+        {"gecerlilik_baslangic": "2026-01-01", "gecerlilik_bitis": "2026-12-31", "durum": "yururlukte",
+         "deger": [[190000, 0.15], [400000, 0.20], [1500000, 0.27], [5300000, 0.35], [null, 0.40]],
+         "dayanak": "GVK md. 103; 332 Seri No.lu GV Genel Tebliği (RG 31.12.2025)", "kaynak_teyidi": "arac_kaydi", "kaynak_arac": "huzur-hakki D, para-cekme DU, sahis-limited DU"},
+        {"gecerlilik_baslangic": "2027-01-01", "gecerlilik_bitis": "2027-12-31", "durum": "ilan_edilmedi", "deger": null,
+         "dayanak": "GV Genel Tebliği bekleniyor", "kontrol_tarihi": "2026-12-19"}
+      ]
+    },
+    "P-03": {
+      "ad": "Brüt asgari ücret (aylık)",
+      "birim": "TL",
+      "kayitlar": [
+        {"gecerlilik_baslangic": "2026-01-01", "gecerlilik_bitis": "2026-12-31", "durum": "yururlukte", "deger": 33030,
+         "dayanak": "Asgari Ücret Tespit Komisyonu kararı (2026)", "kaynak_teyidi": "arac_kaydi", "kaynak_arac": "huzur-hakki, issizlik-maasi, para-cekme, sahis-limited ASG; is-kurma-maliyeti k-ucr"},
+        {"gecerlilik_baslangic": "2027-01-01", "gecerlilik_bitis": "2027-12-31", "durum": "ilan_edilmedi", "deger": null,
+         "dayanak": "Komisyon 9 ve 15.12.2026'da toplandı, karar yok", "kontrol_tarihi": "2026-12-19"}
+      ]
+    },
+    "P-04": {
+      "ad": "SGK prime esas kazanç üst sınırı (aylık)",
+      "birim": "TL",
+      "kayitlar": [
+        {"gecerlilik_baslangic": "2026-01-01", "gecerlilik_bitis": "2026-12-31", "durum": "yururlukte", "deger": 297270,
+         "dayanak": "5510 sayılı Kanun md. 82 (asgari ücretin 9 katı)", "kaynak_teyidi": "arac_kaydi", "kaynak_arac": "huzur-hakki TAVAN, issizlik-maasi PEK, para-cekme TAV/12"},
+        {"gecerlilik_baslangic": "2027-01-01", "gecerlilik_bitis": "2027-12-31", "durum": "ilan_edilmedi", "deger": null,
+         "dayanak": "Asgari ücrete bağlı", "kontrol_tarihi": "2026-12-19"}
+      ]
+    },
+    "P-07": {
+      "ad": "Binek otomobil gider ve amortisman sınırları",
+      "birim": "nesne (TL ve oran)",
+      "kayitlar": [
+        {"gecerlilik_baslangic": "2026-01-01", "gecerlilik_bitis": "2026-12-31", "durum": "yururlukte",
+         "deger": {"kira_aylik": 46000, "otv_kdv_gider": 1200000, "amortisman_otv_kdv_haric": 1380000, "amortisman_otv_kdv_dahil": 2600000, "gider_orani": 0.70},
+         "dayanak": "GVK md. 40/5, 68; KVK md. 11; 332 Seri No.lu GV Genel Tebliği (RG 31.12.2025)", "kaynak_teyidi": "arac_kaydi", "kaynak_arac": "arac-al-kirala KIRA/OKG/AL1/AL2/KS, amortisman SIN"},
+        {"gecerlilik_baslangic": "2027-01-01", "gecerlilik_bitis": "2027-12-31", "durum": "ilan_edilmedi", "deger": null,
+         "dayanak": "GV Genel Tebliği bekleniyor", "kontrol_tarihi": "2026-12-19"}
+      ]
+    },
+    "P-08": {
+      "ad": "Değer artışı kazancı istisnası",
+      "birim": "TL",
+      "kayitlar": [
+        {"gecerlilik_baslangic": "2025-01-01", "gecerlilik_bitis": "2025-12-31", "durum": "yururlukte", "deger": 120000,
+         "dayanak": "GVK mük. md. 80; md. 123/2", "kaynak_teyidi": "arac_kaydi", "kaynak_arac": "deger-artis IST[2025]"},
+        {"gecerlilik_baslangic": "2026-01-01", "gecerlilik_bitis": "2026-12-31", "durum": "yururlukte", "deger": 150000,
+         "dayanak": "GVK mük. md. 80; md. 123/2", "kaynak_teyidi": "arac_kaydi", "kaynak_arac": "deger-artis IST[2026]"},
+        {"gecerlilik_baslangic": "2027-01-01", "gecerlilik_bitis": "2027-12-31", "durum": "ilan_edilmedi", "deger": null,
+         "dayanak": "GV Genel Tebliği bekleniyor", "kontrol_tarihi": "2026-12-19"}
+      ]
+    },
+    "P-10": {
+      "ad": "Tevkifatlı gelirlerde beyan sınırı",
+      "birim": "TL",
+      "kayitlar": [
+        {"gecerlilik_baslangic": "2026-01-01", "gecerlilik_bitis": "2026-12-31", "durum": "yururlukte", "deger": 400000,
+         "dayanak": "GVK md. 86/1-c (ücret tarifesi 2. dilim)", "kaynak_teyidi": "arac_kaydi", "kaynak_arac": "kar-dagitimi, kira-geliri, para-cekme, sahis-limited BS"},
+        {"gecerlilik_baslangic": "2027-01-01", "gecerlilik_bitis": "2027-12-31", "durum": "ilan_edilmedi", "deger": null,
+         "dayanak": "GV tarifesine bağlı", "kontrol_tarihi": "2026-12-19"}
+      ]
+    },
+    "P-11": {
+      "ad": "Konut kira geliri istisnası",
+      "birim": "TL",
+      "kayitlar": [
+        {"gecerlilik_baslangic": "2026-01-01", "gecerlilik_bitis": "2026-12-31", "durum": "yururlukte", "deger": 58000,
+         "dayanak": "GVK md. 21", "kaynak_teyidi": "arac_kaydi", "kaynak_arac": "kira-geliri IST"},
+        {"gecerlilik_baslangic": "2027-01-01", "gecerlilik_bitis": "2027-12-31", "durum": "ilan_edilmedi", "deger": null,
+         "dayanak": "GV Genel Tebliği bekleniyor", "kontrol_tarihi": "2026-12-19"}
+      ]
+    },
+    "P-12": {
+      "ad": "Tevkifatsız gelirlerde beyan sınırı",
+      "birim": "TL",
+      "kayitlar": [
+        {"gecerlilik_baslangic": "2026-01-01", "gecerlilik_bitis": "2026-12-31", "durum": "yururlukte", "deger": 22000,
+         "dayanak": "GVK md. 86", "kaynak_teyidi": "arac_kaydi", "kaynak_arac": "kira-geliri BS0"},
+        {"gecerlilik_baslangic": "2027-01-01", "gecerlilik_bitis": "2027-12-31", "durum": "ilan_edilmedi", "deger": null,
+         "dayanak": "GV Genel Tebliği bekleniyor", "kontrol_tarihi": "2026-12-19"}
+      ]
+    },
+    "P-14": {
+      "ad": "Fatura düzenleme / KDV tevkifatı uygulama sınırı",
+      "birim": "TL (KDV dahil)",
+      "kayitlar": [
+        {"gecerlilik_baslangic": "2026-01-01", "gecerlilik_bitis": "2026-12-31", "durum": "yururlukte", "deger": 12000,
+         "dayanak": "VUK md. 232; 588 Sıra No.lu VUK Genel Tebliği; KDV GUT I/C-2.1.3.4.1", "kaynak_teyidi": "arac_kaydi", "kaynak_arac": "kdv-tevkifat t-sinir"},
+        {"gecerlilik_baslangic": "2027-01-01", "gecerlilik_bitis": "2027-12-31", "durum": "ilan_edilmedi", "deger": null,
+         "dayanak": "VUK genel tebliği bekleniyor", "kontrol_tarihi": "2026-12-19"}
+      ]
+    },
+    "P-15": {
+      "ad": "Yeniden değerleme oranı (değerleme yılı)",
+      "birim": "oran",
+      "not": "Kayıt, oranın ait olduğu değerleme yılına göre tutulur; 2026 oranı 2027'de uygulanacak maktu had, ceza ve harçlara esastır.",
+      "kayitlar": [
+        {"gecerlilik_baslangic": "2025-01-01", "gecerlilik_bitis": "2025-12-31", "durum": "yururlukte", "deger": 0.2549,
+         "dayanak": "585 Sıra No.lu VUK Genel Tebliği (RG 27.11.2025)", "kaynak_teyidi": "resmi"},
+        {"gecerlilik_baslangic": "2026-01-01", "gecerlilik_bitis": "2026-12-31", "durum": "yururlukte", "deger": 0.2783,
+         "dayanak": "599 Sıra No.lu VUK Genel Tebliği (RG 24.11.2026 / 33440)", "kaynak_teyidi": "resmi", "kaynak_arac": "yeniden-degerleme r-oran"},
+        {"gecerlilik_baslangic": "2027-01-01", "gecerlilik_bitis": "2027-12-31", "durum": "ilan_edilmedi", "deger": null,
+         "dayanak": "Kasım 2027'de ilan edilecek", "kontrol_tarihi": "2026-12-19"}
+      ]
+    },
+    "P-16": {
+      "ad": "Gecikme zammı oranı (aylık)",
+      "birim": "yüzde / ay",
+      "not": "Süresiz: yeni karar yürürlüğe girene kadar geçerli. Eski oranlar geçmiş dönem hesapları için korunur.",
+      "kayitlar": [
+        {"gecerlilik_baslangic": "2010-10-19", "gecerlilik_bitis": "2019-12-29", "durum": "yururlukte", "deger": 1.4, "dayanak": "BKK", "kaynak_teyidi": "arac_kaydi", "kaynak_arac": "gecikme-zammi R"},
+        {"gecerlilik_baslangic": "2019-12-30", "gecerlilik_bitis": "2022-07-20", "durum": "yururlukte", "deger": 1.6, "dayanak": "CBK", "kaynak_teyidi": "arac_kaydi", "kaynak_arac": "gecikme-zammi R"},
+        {"gecerlilik_baslangic": "2022-07-21", "gecerlilik_bitis": "2023-11-13", "durum": "yururlukte", "deger": 2.5, "dayanak": "CBK", "kaynak_teyidi": "arac_kaydi", "kaynak_arac": "gecikme-zammi R"},
+        {"gecerlilik_baslangic": "2023-11-14", "gecerlilik_bitis": "2024-05-20", "durum": "yururlukte", "deger": 3.5, "dayanak": "CBK", "kaynak_teyidi": "arac_kaydi", "kaynak_arac": "gecikme-zammi R"},
+        {"gecerlilik_baslangic": "2024-05-21", "gecerlilik_bitis": "2025-11-12", "durum": "yururlukte", "deger": 4.5, "dayanak": "CBK", "kaynak_teyidi": "arac_kaydi", "kaynak_arac": "gecikme-zammi R"},
+        {"gecerlilik_baslangic": "2025-11-13", "gecerlilik_bitis": "2026-11-26", "durum": "yururlukte", "deger": 3.7, "dayanak": "CBK", "kaynak_teyidi": "arac_kaydi", "kaynak_arac": "gecikme-zammi R"},
+        {"gecerlilik_baslangic": "2026-11-27", "gecerlilik_bitis": null, "durum": "yururlukte", "deger": 3.2, "dayanak": "CBK", "kaynak_teyidi": "arac_kaydi", "kaynak_arac": "gecikme-zammi R"}
+      ]
+    },
+    "P-20u": {
+      "ad": "Kurumlar vergisi oranı, sanayi sicil belgeli üretim kazancı",
+      "birim": "oran",
+      "kayitlar": [
+        {"gecerlilik_baslangic": "2026-01-01", "gecerlilik_bitis": "2026-12-31", "durum": "yururlukte", "deger": 0.24,
+         "dayanak": "KVK md. 32/8 (değişiklik öncesi: genel orana 1 puan indirim)", "kaynak_teyidi": "arac_kaydi", "kaynak_arac": "kurumlar-vergisi not metni"},
+        {"gecerlilik_baslangic": "2027-01-01", "gecerlilik_bitis": null, "durum": "yururlukte", "deger": 0.125,
+         "dayanak": "KVK md. 32/8; 7582 sayılı Kanun (RG 04.06.2026 / 33270): 2027 ve izleyen dönem kazançları", "kaynak_teyidi": "resmi",
+         "not": "Takvim yılı kazancına göre; özel hesap döneminde 2027'de başlayan dönemden itibaren. Bu kazançlara 32/7 kapsamında ayrıca indirim uygulanmaz."}
+      ]
+    },
+    "P-25": {
+      "ad": "Ücret damga vergisi oranı",
+      "birim": "oran",
+      "kayitlar": [
+        {"gecerlilik_baslangic": "2026-01-01", "gecerlilik_bitis": null, "durum": "yururlukte", "deger": 0.00759,
+         "dayanak": "488 sayılı DVK (1) sayılı tablo IV-1", "kaynak_teyidi": "arac_kaydi", "kaynak_arac": "huzur-hakki, issizlik-maasi, para-cekme, sahis-limited DV",
+         "not": "Başlangıç tarihi bu deponun ilk kaydıdır, oranın yasal yürürlük tarihi değildir."}
+      ]
+    }
+  }
+}
