@@ -271,6 +271,12 @@ ChatGPT (veya başka kaynak) önerileri burada kayda geçer. Değerlendirmeyi Cl
 - Talimat: ChatGPT'nin hazırladığı yazı dört dilde (TR/EN/AR/FA), A1 Plus yazı tasarımıyla, şema/canonical/hreflang/sitemap/llms.txt, iç bağlantılar ve hedef pazarlar haritası BAE bağlantısı; sosyal taslaklar; reklam ifadesi yok; motorlara dokunulmaz; ayrı taslak dal; onaysız yayın yok.
 - Durum: ChatGPT metni mesaja eklenmemişti; Serdar Bey'den istendi. Mevzuat ön kontrolü başladı.
 
+### SNS-ILETISIM-002 · Tek numara: 0538 515 44 54 (Serdar Bey, 19.12.2026 23:18)
+- Talimat: "sadece 538 kalsın"; "0212 444 88 87 tamamen kalksın, yerine 0538 515 44 54 gelsin ve WhatsApp düğmesi bu numaranın sohbetini açsın" sorusuna "doğru".
+- Bu karar SNS-ILETISIM-001'deki "yeni hat açık metin yazılmaz" kuralının yerine geçer: 0538 515 44 54 artık telefon numarası olarak da görünür ve tel: bağlantısı verir.
+- Uygulama: `kaynak/tek-sayfa.html` (ana sayfa giriş alanı, iletişim kartı, 12 altbilgi, KVKK veri sorumlusu satırı), `kaynak/sayfalar/erisilebilirlik.html`, `araclar/sayfala.py` (schema telephone, bülten baskı altbilgisi), `araclar/iletisim_testi.js` (0212 444 88 87 yasak; tel: yalnız +905385154454).
+- Açık: bülten PDF'leri (Kasım, Aralık 2026) bu ortamda tarayıcı kurulamadığı için yeniden üretilmedi; içlerinde hâlâ 0212 444 88 87 var. `node araclar/bulten_pdf.js` ile yeniden üretilmeli.
+
 ### SNS-ILETISIM-001 · Kurumsal iletişim hattı değişikliği (Serdar Bey, 19.12.2026)
 - Talimat: eski cep numarasını 4 dilde bütün aktif kaynaklardan kaldır; yeni kurumsal hat yalnız WhatsApp bağlantısı olarak (açık metin yok); sağ altta sabit WhatsApp düğmesi (harici widget, takip, çerez yok); 4 dilde hazır mesaj; testler başarılıysa doğrudan yayın.
 - Uygulama: `araclar/iletisim_wa.py` (tek kaynak: numara, mesajlar, düğme, CSS); `kaynak/tek-sayfa.html`, `kaynak/{en,ar,fa}/{index,international,contact}.html`, `araclar/sayfala.py` (schema, altbilgiler, bülten baskı altbilgisi, llms.txt); bülten PDF'leri yeniden üretildi (WhatsApp tıklanabilir bağlantı).
