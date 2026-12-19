@@ -103,7 +103,7 @@
 | `/ar/about/` | ar | من نحن · سردار سراج، محاسب قانوني معتمد · SNS Danışmanlık | 143 | ar en fa tr | AccountingService, Person |
 | `/ar/articles/how-foreigners-set-up-a-company-in-turkiye/` | ar | كيف يؤسس الأجنبي شركة في تركيا؟ دليل خطوة بخطوة (2026) · SNS Danışmanlık | 211 | ar en fa tr | Person, Article |
 | `/ar/articles/tax-incentives-for-exporters/` | ar | ما الحوافز الضريبية المتاحة للمنشآت المصدِّرة في تركيا؟ · SNS Danışmanlık | 211 | ar en fa tr | Person, Article |
-| `/ar/contact/` | ar | اتصل بنا · SNS Danışmanlık | 150 | ar en fa tr | AccountingService, Person |
+| `/ar/contact/` | ar | اتصل بنا · SNS Danışmanlık | 142 | ar en fa tr | AccountingService, Person |
 | `/ar/international/` | ar | التجارة الدولية والشركات ذات رأس المال الأجنبي · SNS Danışmanlık | 141 | ar en fa tr | FAQPage |
 | `/ar/privacy/` | ar | إشعار الخصوصية وسياسة ملفات تعريف الارتباط · SNS Danışmanlık | 125 | ar en fa tr | – |
 | `/ar/services/` | ar | الخدمات · SNS Danışmanlık | 176 | ar en fa tr | – |
@@ -128,7 +128,7 @@
 | `/en/about/` | en | About · Serdar Saraç, Certified Public Accountant · SNS Danışmanlık | 138 | ar en fa tr | AccountingService, Person |
 | `/en/articles/how-foreigners-set-up-a-company-in-turkiye/` | en | How Can a Foreigner Set Up a Company in Türkiye? A Step-by-Step Guide (2026) · SNS Danışma | 227 | ar en fa tr | Person, Article |
 | `/en/articles/tax-incentives-for-exporters/` | en | What Tax Incentives Are Available to an Exporting Business in Türkiye? · SNS Danışmanlık | 224 | ar en fa tr | Person, Article |
-| `/en/contact/` | en | Contact · SNS Danışmanlık | 149 | ar en fa tr | AccountingService, Person |
+| `/en/contact/` | en | Contact · SNS Danışmanlık | 138 | ar en fa tr | AccountingService, Person |
 | `/en/international/` | en | International trade and foreign-owned companies · SNS Danışmanlık | 169 | ar en fa tr | FAQPage |
 | `/en/privacy/` | en | Privacy notice and cookie policy · SNS Danışmanlık | 119 | ar en fa tr | – |
 | `/en/services/` | en | Services · SNS Danışmanlık | 168 | ar en fa tr | – |
@@ -136,7 +136,7 @@
 | `/fa/about/` | fa | درباره ما · سردار ساراچ، حسابدار رسمی · SNS Danışmanlık | 138 | ar en fa tr | AccountingService, Person |
 | `/fa/articles/how-foreigners-set-up-a-company-in-turkiye/` | fa | اتباع خارجی چگونه در ترکیه شرکت ثبت می‌کنند؟ راهنمای گام‌به‌گام (2026) · SNS Danışmanlık | 178 | ar en fa tr | Person, Article |
 | `/fa/articles/tax-incentives-for-exporters/` | fa | کسب‌وکار صادرکننده در ترکیه از چه مشوق‌های مالیاتی بهره‌مند می‌شود؟ · SNS Danışmanlık | 210 | ar en fa tr | Person, Article |
-| `/fa/contact/` | fa | تماس با ما · SNS Danışmanlık | 136 | ar en fa tr | AccountingService, Person |
+| `/fa/contact/` | fa | تماس با ما · SNS Danışmanlık | 130 | ar en fa tr | AccountingService, Person |
 | `/fa/international/` | fa | تجارت بین‌المللی و شرکت‌های با سرمایه خارجی · SNS Danışmanlık | 169 | ar en fa tr | FAQPage |
 | `/fa/privacy/` | fa | اطلاعیه حریم خصوصی و سیاست کوکی · SNS Danışmanlık | 114 | ar en fa tr | – |
 | `/fa/services/` | fa | خدمات · SNS Danışmanlık | 166 | ar en fa tr | – |
