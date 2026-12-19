@@ -422,7 +422,7 @@ Finansman giderine faiz, komisyon, vade farkı, kâr payı, kur farkı ve benzer
 
 - Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/gecikme-zammi-faizi/`
 - Kaynak dosya: `kaynak/hesap/gecikme-zammi.html`
-- Son değişiklik (Git): 2026-12-05
+- Son değişiklik (Git): 2026-12-19
 
 ### Nasıl hesaplanır
 
