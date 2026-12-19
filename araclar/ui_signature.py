@@ -16,6 +16,7 @@ from pathlib import Path
 
 import ui_a1plus
 import ui_signature_ikon as IK
+import ui_signature_r05
 
 e = html.escape
 KOK = Path(__file__).resolve().parent.parent
@@ -313,4 +314,4 @@ def uygula(t, yol):
         t = _hm_dizin(t)
     if '<article class="yz"' in t:
         t = _icindekiler(t, dil)
-    return t
+    return ui_signature_r05.uygula(t, yol)  # R05: yalnız TR ana sayfa ve Hesaplama Merkezi dizini
