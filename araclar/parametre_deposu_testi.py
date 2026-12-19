@@ -9,6 +9,11 @@
 5. Eşlik: depodaki 2025/2026 değerleri canlı araç kaynaklarındaki sabitlerle birebir
 6. Sorgu davranışı: önceki yıla düşmeme, ilan edilmemiş yıl, süresiz kayıt, dönem sınırları
 7. Python = JS (node) aynı sorgularda aynı sonuç; tarife hesabı elle doğrulanmış örneklerle
+R10 eklemeleri:
+8. P-16 her oran değişikliği için önceki gün / değişiklik günü / sonraki gün (Python ve JS)
+9. Takvimde olmayan tarihlerin reddi; Arapça ve Farsça rakamlar iki motorda aynı sonuç
+10. Negatif, sayı olmayan, sonsuz matrahın reddi (sessiz 0 yok) — iki motorda
+11. Teyit durumu: her kayıtta resmi / teyit_bekliyor; resmi kayıtta numaralı dayanak
 Çıkış kodu: hata yoksa 0.
 """
 import csv, io, json, os, re, subprocess, sys
@@ -62,7 +67,9 @@ def main():
             onceki_bitis = bit
             if k["durum"] == "yururlukte":
                 ok(k.get("deger") is not None and k.get("dayanak"), "%s %s: değer/dayanak boş" % (kod, k["gecerlilik_baslangic"]))
-                ok(k.get("kaynak_teyidi") in ("resmi", "arac_kaydi"), "%s %s: kaynak_teyidi" % (kod, k["gecerlilik_baslangic"]))
+                ok(k.get("kaynak_teyidi") in ("resmi", "teyit_bekliyor"), "%s %s: kaynak_teyidi" % (kod, k["gecerlilik_baslangic"]))
+                if k.get("kaynak_teyidi") == "resmi":
+                    ok(re.search(r"\bRG\b|sayılı|Sıra No", k["dayanak"]) is not None, "%s %s: resmi kayıtta numaralı dayanak yok" % (kod, k["gecerlilik_baslangic"]))
                 if k["gecerlilik_baslangic"] >= "2027-01-01":
                     ok(k.get("kaynak_teyidi") == "resmi" and re.search(r"\bRG\b", k["dayanak"]),
                        "%s: 2027+ değer resmî dayanaksız (tahmin yasağı)" % kod)
@@ -112,7 +119,14 @@ def main():
     ok(float(sabit(arac("yeniden-degerleme"), r'id="r-oran"[^>]*value="([\d,]+)"').replace(",", ".")) / 100 == PD.al(depo, "P-15", 2026)["deger"], "P-15 ≠ yeniden-degerleme")
     r = js_dizi(sabit(arac("gecikme-zammi"), r"var R=(\[.*?\]\]);"))
     depo_r = [[k["gecerlilik_baslangic"], k["deger"]] for k in P["P-16"]["kayitlar"]]
-    ok(r == depo_r, "P-16 ≠ gecikme-zammi R listesi")
+    # R10: canlı araçta 2018–2019'daki üç dönem eksik (düzeltme ayrı dalda). Fark tam olarak bu üç kayıt olmalı
+    # ya da (araç düzeltildiğinde) hiç olmamalı.
+    BILINEN_EKSIK = [["2018-09-05", 2.0], ["2019-07-01", 2.5], ["2019-10-02", 2.0]]
+    fark = [x for x in depo_r if x not in r]
+    fazla = [x for x in r if x not in depo_r]
+    ok(not fazla, "gecikme-zammi aracında depoda olmayan oran: %r" % fazla)
+    ok(fark in (BILINEN_EKSIK, []), "P-16 ile araç farkı beklenmedik: %r" % fark)
+    sayac["p16_arac_eksik"] = len(fark)
 
     # 6. Sorgu davranışı
     beklenen = [
@@ -161,8 +175,73 @@ def main():
     ok(json.loads(subprocess.run(["node", "-e", js2], capture_output=True, text=True, check=True).stdout) == list(elle.values()),
        "Tarife JS ≠ elle hesap")
 
-    print("Parametre deposu: %d kod, %d kayıt · %d kontrol · Python/JS eşliği %d/%d" % (
-        len(P), sum(len(p["kayitlar"]) for p in P.values()), sayac["kontrol"], esit, len(sorgular)))
+    # 8. P-16 sınır günleri
+    import datetime as _dt
+    p16 = P["P-16"]["kayitlar"]
+    sinir = []
+    for i in range(1, len(p16)):
+        g = _dt.date.fromisoformat(p16[i]["gecerlilik_baslangic"])
+        for gun, bek in ((g - _dt.timedelta(days=1), p16[i - 1]["deger"]), (g, p16[i]["deger"]), (g + _dt.timedelta(days=1), p16[i]["deger"])):
+            sinir.append([gun.isoformat(), bek])
+            s_ = PD.al(depo, "P-16", gun.isoformat())
+            ok(s_["durum"] == "yururlukte" and s_["deger"] == bek, "P-16 sınır %s: %s beklenen %s" % (gun, s_["deger"], bek))
+    js3 = ("const D=require(%r),A=require(%r);process.stdout.write(JSON.stringify(%s.map(q=>A.al(D,'P-16',q[0]).deger)))") % (
+        os.path.join(KOK, "kaynak", "parametreler", "vergi-parametreleri.json"), os.path.join(KOK, "araclar", "parametre_deposu.js"), json.dumps(sinir))
+    js_sinir = json.loads(subprocess.run(["node", "-e", js3], capture_output=True, text=True, check=True).stdout)
+    ok(js_sinir == [b for _, b in sinir], "P-16 sınır günleri JS ≠ beklenen")
+    sayac["sinir"] = len(sinir)
+
+    # 9–10. Geçersiz girdiler: iki motor da reddetmeli; Arapça/Farsça rakamlar aynı sonuç
+    gecersiz_tarih = ["2026-02-30", "2026-02-29", "2025-13-01", "2026-00-10", "2026-04-31", "0000-01-01", "2026-2-3",
+                      "31.12.2026", "", "abcd", "٢٠٢٦-٠٢-٣٠", "۲۰۲۶-۰۴-۳۱", "2026-11-27T00:00"]
+    gecerli_tarih = [["2024-02-29", "P-16", None], ["٢٠٢٦-١١-٢٧", "P-16", 3.2], ["۲۰۲۶-۱۱-۲۶", "P-16", 3.7],
+                     ["٢٠٢٧", "P-03", None], ["۲۰۲۶", "P-03", 33030], [" 2026-06-15 ", "P-03", 33030]]
+    py_red = []
+    for t in gecersiz_tarih + [None, 2026.5, True]:
+        try:
+            PD.al(depo, "P-03", t); py_red.append(False)
+        except ValueError:
+            py_red.append(True)
+    ok(all(py_red), "Python geçersiz tarihi kabul etti: %r" % [t for t, r_ in zip(gecersiz_tarih + [None, 2026.5, True], py_red) if not r_])
+    py_gec = [PD.al(depo, k, t)["deger"] for t, k, _ in gecerli_tarih]
+    beklenen_gec = [PD.al(depo, "P-16", "2024-02-29")["deger"], 3.2, 3.7, None, 33030, 33030]
+    ok(py_gec == beklenen_gec, "Python geçerli/rakam tarihleri: %r" % py_gec)
+    matrah_red = [-1, -0.01, float("nan"), float("inf"), "1000", None, True]
+    py_m = []
+    for m in matrah_red:
+        try:
+            PD.tarife_vergi(t26, m); py_m.append(False)
+        except ValueError:
+            py_m.append(True)
+    ok(all(py_m), "Python geçersiz matrahı kabul etti")
+    ok(PD.tarife_vergi(t26, 0) == 0, "Sıfır matrah 0 vermeli")
+    js4 = """const D=require(%r),A=require(%r);
+const red=(f)=>{try{f();return false}catch(e){return true}};
+const T=%s.concat([null,2026.5,true]);
+const M=[-1,-0.01,NaN,Infinity,'1000',null,true];
+process.stdout.write(JSON.stringify({tr:T.map(t=>red(()=>A.al(D,'P-03',t))),
+ gec:%s.map(q=>A.al(D,q[1],q[0]).deger), mr:M.map(m=>red(()=>A.tarifeVergi(%s,m))), sifir:A.tarifeVergi(%s,0)}))""" % (
+        os.path.join(KOK, "kaynak", "parametreler", "vergi-parametreleri.json"), os.path.join(KOK, "araclar", "parametre_deposu.js"),
+        json.dumps(gecersiz_tarih, ensure_ascii=False), json.dumps(gecerli_tarih, ensure_ascii=False), json.dumps(t26), json.dumps(t26))
+    j = json.loads(subprocess.run(["node", "-e", js4], capture_output=True, text=True, check=True).stdout)
+    ok(all(j["tr"]), "JS geçersiz tarihi kabul etti: %r" % [t for t, r_ in zip(gecersiz_tarih + [None, 2026.5, True], j["tr"]) if not r_])
+    ok(j["gec"] == py_gec, "JS ≠ Python (geçerli/rakam tarihleri): %r / %r" % (j["gec"], py_gec))
+    ok(all(j["mr"]) and j["sifir"] == 0, "JS geçersiz matrahı kabul etti veya sıfırda hata")
+    sayac["gecersiz"] = len(gecersiz_tarih) + 3 + len(matrah_red)
+
+    # 11. Teyit durumu özeti
+    tey = {}
+    for kod, p in P.items():
+        for k in p["kayitlar"]:
+            if k["durum"] == "yururlukte":
+                tey.setdefault(k["kaynak_teyidi"], []).append("%s@%s" % (kod, k["gecerlilik_baslangic"][:4]))
+    ok(PD.al(depo, "P-16", "2026-12-01")["teyit"] == "resmi" and PD.al(depo, "P-03", 2026)["teyit"] == "teyit_bekliyor", "teyit alanı sorgu sonucunda yok")
+
+    print("Parametre deposu: %d kod, %d kayıt · %d kontrol · Python/JS eşliği %d/%d · P-16 sınır günü %d · geçersiz girdi %d" % (
+        len(P), sum(len(p["kayitlar"]) for p in P.values()), sayac["kontrol"], esit, len(sorgular), sayac["sinir"], sayac["gecersiz"]))
+    print("Teyit: resmi %d · teyit_bekliyor %d" % (len(tey.get("resmi", [])), len(tey.get("teyit_bekliyor", []))))
+    print("  teyit_bekliyor: " + ", ".join(tey.get("teyit_bekliyor", [])))
+    print("Canlı gecikme-zammi aracında eksik dönem: %d (düzeltme taslak dalda)" % sayac["p16_arac_eksik"])
     for h in hata:
         print("HATA", h)
     print("HATA SAYISI", len(hata))

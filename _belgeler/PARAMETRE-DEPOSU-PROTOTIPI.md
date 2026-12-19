@@ -1,6 +1,6 @@
 # SNS-D011 · Merkezî parametre deposu prototipi
 
-> Dal: `taslak/d011-parametre-deposu` · Tarih: 19.12.2026 · Talimat: SNS-MASTER-R09 madde 1–2
+> Dal: `taslak/d011-parametre-deposu` · Tarih: 19.12.2026 · Talimat: SNS-MASTER-R09 madde 1–2, **R10 madde 1** · **Ana dala birleştirilmeyecek (R10).**
 > **Canlıya bağlı değil.** Hiçbir hesaplama aracı bu depoyu okumuyor; `sayfala.py` çıktısı değişmedi (derleme farkı 0). Canlı motorlar, `HM.sayi`, A1 Plus tasarımı aynı.
 
 ## 1. Ne var
@@ -40,6 +40,19 @@ Kayıt türleri: yıllık (`gecerlilik_bitis` = 31 Aralık) ve süresiz (`gecerl
 - `parametre_deposu_testi.py`: 270 kontrol, **0 hata**. Python/JS sorgu eşliği 150/150. 2026 tarifesiyle elle hesaplanan 5 örnek (190.000 → 28.500; 400.000 → 70.500; 1.000.000 → 232.500; 5.300.000 → 1.737.500; 6.300.000 → 2.137.500) iki dilde de birebir.
 - Eşlik: depodaki 2025/2026 değerleri 14 canlı aracın sabitleriyle birebir (deger-artis TR/IST, kar-dagitimi, kira-geliri, hizmet-ihracati, para-cekme, sahis-limited, huzur-hakki, issizlik-maasi, arac-al-kirala, amortisman, kdv-tevkifat, yeniden-degerleme, gecikme-zammi).
 - `mevzuat_envanter_testi.py`: 38 kod, 112 site kontrolü, 2 tahmin yasağı kuralı, **0 hata**. Bozma denemeleri (asgari ücret, SGK tavanı, deger-artis'e 2027 tahmini) testi düşürdü.
+
+## 5a. R10 düzeltmeleri (19.12.2026)
+
+| Bulgu (ChatGPT R10) | Düzeltme | Test |
+|---|---|---|
+| P-16'da 2018–2019'daki üç oran değişikliği eksik | 05.09.2018 %2 (CK 62), 01.07.2019 %2,5 (CK 1266, RG 29.06.2019/30816), 02.10.2019 %2 (CK 1592, RG 02.10.2019/30906) eklendi; tüm P-16 kayıtları karar numarası ve RG ile `resmi` | Her değişiklik için önceki gün / değişiklik günü / sonraki gün: 9 değişiklik × 3 = 27 sınır günü, Python ve JS |
+| Canlı gecikme-zammi aracında aynı eksik | Araç 05.09.2018–29.12.2019 arasında %1,4 uyguluyor (düşük hesap). Düzeltme ayrı dalda: `taslak/gecikme-zammi-oranlari` | Test, araç ile depo arasındaki farkın tam olarak bu üç kayıt olduğunu doğruluyor |
+| 30.02.2026 gibi tarihler kabul ediliyordu | Gerçek takvim doğrulaması (Python `datetime.date`, JS `Date.UTC` geri dönüş kontrolü) | 13 geçersiz tarih + `None`/`null`, 2026.5, `True` iki motorda da reddediliyor |
+| Arapça / Farsça rakamlar | İki motorda da ٠-٩ ve ۰-۹ önce ASCII'ye çevriliyor, sonra doğrulanıyor | `٢٠٢٦-١١-٢٧` → %3,2; `۲۰۲۶-۱۱-۲۶` → %3,7; `٢٠٢٦-٠٢-٣٠` reddediliyor; iki motor aynı |
+| Negatif / geçersiz matrah sessizce 0 vergi | `tarife_vergi` / `tarifeVergi` negatif, NaN, sonsuz, metin, `null`, `true` için hata veriyor; 0 matrah 0 | 7 geçersiz matrah iki motorda reddediliyor (eski motor −5 için 0 dönüyordu) |
+| Resmî teyidi olmayan kayıtlar | `arac_kaydi` → `teyit_bekliyor`; sorgu sonucunda `teyit` alanı dönüyor; `resmi` kayıtta numaralı dayanak (RG / sayılı / Sıra No) zorunlu | Özet: resmi 13 · teyit_bekliyor 14 |
+
+Test özeti (R10): 338 kontrol, 0 hata; Python/JS 150/150; envanter testi 0 hata.
 
 ## 6. Sonraki adımlar (her biri ayrı onay)
 
