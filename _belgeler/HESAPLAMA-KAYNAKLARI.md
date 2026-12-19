@@ -535,7 +535,7 @@ Huzur hakkı ödenebilmesi için anonim şirkette genel kurul kararı, limited �
 
 - Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/ihracat-belgeleri/`
 - Kaynak dosya: `kaynak/hesap/ihracat-belgeleri.html`
-- Son değişiklik (Git): 2026-12-05
+- Son değişiklik (Git): 2026-12-19
 
 ### Nasıl hesaplanır
 

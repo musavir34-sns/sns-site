@@ -160,6 +160,8 @@
 
 <div class="ib-sekme" role="group" aria-label="Önizleme"><button type="button" data-g="ikisi" aria-pressed="true">İkisi birlikte</button><button type="button" data-g="fatura" aria-pressed="false">Yalnız fatura</button><button type="button" data-g="paket" aria-pressed="false">Yalnız packing list</button></div>
 <div class="hm-dugmeler" style="margin-top:0;margin-bottom:16px"><button type="button" class="hm-btn ana" id="ib-pdf">PDF olarak kaydet</button><button type="button" class="hm-btn ana" id="ib-excel">Excel olarak indir</button></div>
+<div class="hm-dugmeler" style="margin-top:0;margin-bottom:8px;align-items:center"><label style="display:inline-flex;align-items:center;gap:8px;font-weight:600"><input type="checkbox" id="ib-sakla"> Taslağı bu cihazda sakla</label><button type="button" class="hm-btn" id="ib-temizle">Tüm taslağı temizle</button></div>
+<p class="hm-not" id="ib-sakla-not" style="margin:0 0 16px" aria-live="polite"></p>
 <p class="hm-not" style="margin:-6px 0 16px">Excel dosyasında logo ayrı bir görsel olarak yer alır; silip kendi logonuzu yapıştırabilir, tutarlar ve toplamlar formüllerle güncellenir.</p>
 <div class="ib-onizleme" id="ib-onizleme" role="region" aria-label="Belge önizlemesi"></div>
 <h2>Nasıl hesaplanır?</h2>
@@ -240,7 +242,11 @@
   '<div class="pl-ozet"><div><small>Total '+esc(kind)+'</small><b>'+f2(H.T.pk,0)+'</b></div><div><small>Gross Weight</small><b>'+f2(H.T.gw,0)+' kg</b></div><div><small>Net Weight</small><b>'+f2(H.T.nw,0)+' kg</b></div><div><small>Volume</small><b>'+f2(H.T.m3,3)+' m³</b></div><div><small>Shipment</small><b>'+esc(I.cont||I.mode||'')+'</b></div></div>'+
   imza('Received by (Consignee)')+ayak('Packing List')+'</div>';
   el('ib-onizleme').innerHTML=f+p;if(!pro)mbKontrol(H);var v=D.view;el('doc-fatura').hidden=v==='paket';el('doc-paket').hidden=v==='fatura';return H}
- function kaydet(){try{localStorage.setItem(ANAHTAR,JSON.stringify(D))}catch(e){}}
+ /* R11: taslak saklama isteğe bağlı. Kapalıyken hiçbir şey kaydedilmez; açıkken taslak yalnız bu tarayıcıda (localStorage) tutulur.
+    "Tüm taslağı temizle" iki adımlıdır (tarayıcı onay penceresi açılmaz). */
+ var sakla=false,BOS=JSON.stringify(D);
+ function kaydet(){if(!sakla)return;try{localStorage.setItem(ANAHTAR,JSON.stringify(D))}catch(e){}}
+ function saklaNot(m){el('ib-sakla-not').textContent=m||(sakla?'Taslak (firma, alıcı, fatura ve paket bilgileri, logo, kaşe ve imza görselleri) yalnızca bu cihazdaki tarayıcıda saklanır; sunucuya gönderilmez. Ortak kullanılan bilgisayarda işiniz bitince taslağı temizleyin.':'Taslak saklanmıyor: girdikleriniz sayfayı kapattığınızda silinir. Sonra devam etmek isterseniz kutuyu işaretleyin; taslak yalnızca bu cihazda tutulur.')}
  var zz;function degisti(){oku();cizim();clearTimeout(zz);zz=setTimeout(kaydet,400)}
  document.querySelector('.hm').addEventListener('input',function(e){if(e.target.type!=='file')degisti()});
  document.querySelector('.hm').addEventListener('change',function(e){if(e.target.type!=='file')degisti()});
@@ -322,7 +328,16 @@
   wb.xlsx.writeBuffer().then(function(buf){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));a.download=(pro?'Proforma_':'Invoice_')+'PackingList_'+((I.no||'taslak').replace(/[^\w.-]+/g,'_'))+'.xlsx';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},3000)})}
  document.querySelectorAll('.ib-tur button').forEach(function(b){b.addEventListener('click',function(){var sel=document.querySelector('[data-b="inv.type"]');sel.value=b.getAttribute('data-t');degisti()})});
  // başlangıç
- try{var k=localStorage.getItem(ANAHTAR);if(k)D=Object.assign(D,JSON.parse(k))}catch(e){}
+ try{var k=localStorage.getItem(ANAHTAR);if(k){D=Object.assign(D,JSON.parse(k));sakla=true}}catch(e){}
+ el('ib-sakla').checked=sakla;saklaNot();
+ el('ib-sakla').addEventListener('change',function(){sakla=this.checked;if(sakla)kaydet();else{try{localStorage.removeItem(ANAHTAR)}catch(e){}}saklaNot()});
+ var tz;el('ib-temizle').addEventListener('click',function(){var b=this;
+  if(!b.dataset.onay){b.dataset.onay='1';b.textContent='Emin misiniz? Silmek için tekrar basın';clearTimeout(tz);tz=setTimeout(function(){delete b.dataset.onay;b.textContent='Tüm taslağı temizle'},6000);return}
+  clearTimeout(tz);delete b.dataset.onay;b.textContent='Tüm taslağı temizle';
+  try{localStorage.removeItem(ANAHTAR)}catch(e){}
+  D=JSON.parse(BOS);D.inv.date=new Date().toISOString().slice(0,10);D.inv.origin='Türkiye';
+  ['ib-logo','ib-imza'].forEach(function(i){var x=el(i);if(x)x.value=''});
+  yaz();cizim();saklaNot('Taslak temizlendi'+(sakla?'; saklama açık, yeni girdikleriniz bu cihazda saklanacak.':'.'))});
  if(!D.inv.date)D.inv.date=new Date().toISOString().slice(0,10);if(location.hash==='#proforma')D.inv.type='proforma';else if(location.hash==='#commercial')D.inv.type='commercial';if(!D.inv.origin)D.inv.origin='Türkiye';
  yaz();document.querySelectorAll('.ib-sekme button').forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-g')===D.view?'true':'false')});cizim();
 })();
