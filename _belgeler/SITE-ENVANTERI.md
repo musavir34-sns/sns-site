@@ -113,7 +113,7 @@
 | `/gundem/` | tr | Gündem: TÜRMOB ve İSMMMO güncel mevzuat · SNS Danışmanlık | 102 | ar en fa | – |
 | `/hakkimizda/` | tr | Serdar Saraç, SMMM · Hakkımızda · SNS Danışmanlık | 113 | ar en fa tr | AccountingService, Person |
 | `/hizmetler/` | tr | Hizmetler · SNS Danışmanlık | 152 | ar en fa tr | – |
-| `/iletisim/` | tr | İletişim · SNS Danışmanlık | 146 | ar en fa tr | AccountingService, Person |
+| `/iletisim/` | tr | İletişim · SNS Danışmanlık | 137 | ar en fa tr | AccountingService, Person |
 | `/kvkk-ve-cerezler/` | tr | KVKK Aydınlatma Metni ve Çerez Politikası · SNS Danışmanlık | 75 | ar en fa tr | – |
 | `/medya-film-dizi/` | tr | Medya, film ve dizi sektörü · SNS Danışmanlık | 114 | – | – |
 | `/okuyucu-sorulari/` | tr | Okuyucu soruları · SNS Danışmanlık | 127 | ar en fa | – |
