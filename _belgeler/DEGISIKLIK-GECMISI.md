@@ -5,6 +5,11 @@
 
 Kayıt biçimi: `## YYYY-AA-GG` başlığı altında her değişiklik bir satır; mevzuata dayanan değişikliklerde dayanak (RG tarihi, tebliğ) yazılır.
 
+## 2026-12-19
+
+- Sitede tek telefon numarası 0538 515 44 54 (SNS kurumsal hattı; hem telefon hem WhatsApp). 0212 444 88 87 bütün sayfalardan, KVKK metninin "Veri sorumlusu" satırından ve bülten altbilgisinden kaldırıldı; tel: bağlantıları yeni hatta gidiyor; yapılandırılmış veriye telephone eklendi (SNS-ILETISIM-002, Serdar Bey kararı 19.12.2026)
+- Kurumsal WhatsApp: bütün wa.me bağlantıları 0538 515 44 54'e, dile göre hazır mesaj, sağ altta sabit WhatsApp düğmesi; eski cep numarası kaldırıldı (SNS-ILETISIM-001, 179fead)
+
 ## 2026-12-11
 
 - Yazı tipleri artık sitenin kendi sunucusundan yükleniyor; Google Fonts'a istek gitmiyor (SNS-UI-008, SNS-MASTER-R06; Serdar Bey onayı). Aynı yazı tipleri, piksel düzeyinde aynı görünüm; Arapça sayfalarda ilk ziyarette sayfa kayması giderildi (5acd1bd, 4c593c8)

@@ -1,14 +1,14 @@
-// SNS-ILETISIM-001 iletişim testi (19.12.2026)
+// SNS-ILETISIM-001/002 iletişim testi (19.12.2026)
 // Kullanım (depo kökünde, site yerelde sunulurken): node araclar/iletisim_testi.js http://localhost:8765 [ekran_klasoru]
-// Denetlenenler: sabit WhatsApp düğmesi (varlık, dil, hazır mesaj, boyut, etiket), eski numaranın DOM'da olmaması,
-// yeni numaranın görünen metinde yer almaması, bütün wa.me bağlantılarının yeni hatta gitmesi,
+// Denetlenenler: sabit WhatsApp düğmesi (varlık, dil, hazır mesaj, boyut, etiket), eski numaraların (eski cep, 0212 444 88 87) DOM'da olmaması,
+// tel: bağlantılarının yalnız 0538 515 44 54'e gitmesi, bütün wa.me bağlantılarının yeni hatta gitmesi,
 // harici WhatsApp isteği / çerez olmaması, düğmenin menü ve etkileşimli öğeleri kapatmaması.
 const { chromium } = require('playwright');
 const fs = require('fs');
 const KOK = process.argv[2] || 'http://localhost:8765';
 const EKRAN = process.argv[3] || '';
 const YENI = '905385154454';
-const ESKI = /532\D{0,3}624\D{0,3}99\D{0,3}33|5326249933/;
+const ESKI = /532\D{0,3}624\D{0,3}99\D{0,3}33|5326249933|444\D{0,3}88\D{0,3}87|444\D{0,3}8\D{0,3}887|4448887/;  // SNS-ILETISIM-002: 0212 444 88 87 de yasak
 const MESAJ = {
   tr: 'Merhaba, SNS Danışmanlık hakkında bilgi almak istiyorum.',
   en: 'Hello, I would like to get information about SNS Consulting.',
@@ -92,9 +92,8 @@ function ok(kosul, mesaj) { kontrol++; if (!kosul) { hata++; sonuc.push('HATA  '
         if (v.ortu.length) bilgi.push(`BİLGİ ${ad}: ilk görünümde düğmenin altından kayan öğe (kaydırınca açılıyor): ${v.ortu.join(' | ')}`);
       }
       ok(!ESKI.test(v.dom), `${ad}: eski numara sayfa kaynağında`);
-      ok(!v.metin.includes(YENI) && !/538\D{0,3}515\D{0,3}44\D{0,3}54/.test(v.metin), `${ad}: yeni numara görünen metinde`);
       ok(v.hepsi.every(h => h.startsWith('https://wa.me/' + YENI)), `${ad}: eski/yanlış WhatsApp bağlantısı: ${v.hepsi.filter(h => !h.startsWith('https://wa.me/' + YENI)).join(' ')}`);
-      ok(v.tel.every(t => !/5326249933|5385154454/.test(t)), `${ad}: cep numarası tel: bağlantısı: ${v.tel.join(' ')}`);
+      ok(v.tel.every(t => t === 'tel:+905385154454'), `${ad}: tel: bağlantısı kurumsal hatta gitmiyor: ${v.tel.join(' ')}`);  // SNS-ILETISIM-002
       ok(dis.length === 0, `${ad}: harici WhatsApp/widget isteği: ${dis.join(' ')}`);
       ok(!v.cerez, `${ad}: çerez yazıldı: ${v.cerez}`);
       // sayfa sonunda altbilginin son satırı düğmenin altında kalmasın

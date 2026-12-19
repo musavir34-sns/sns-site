@@ -163,8 +163,9 @@ ISLETME_LD = {
     "name": "Serdar Saraç Serbest Muhasebeci Mali Müşavir Bürosu", "alternateName": "SNS Danışmanlık",
     "url": ALAN + "/", "logo": ALAN + "/og-sns.png", "image": ALAN + "/og-sns.png",
     "email": "info@snsdanismanlik.com.tr",
-    # SNS-ILETISIM-001: telefon numarası açık metin yazılmaz; iletişim WhatsApp bağlantısı üzerinden
-    "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "url": iletisim_wa.TEMEL, "availableLanguage": ["tr", "en", "ar", "fa"]},
+    # SNS-ILETISIM-002 (19.12.2026): tek kurumsal hat 0538 515 44 54 (telefon + WhatsApp); 0212 444 88 87 kaldırıldı
+    "telephone": "+90 538 515 44 54",
+    "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "telephone": "+90 538 515 44 54", "url": iletisim_wa.TEMEL, "availableLanguage": ["tr", "en", "ar", "fa"]},
     "address": {"@type": "PostalAddress", "streetAddress": "Hamidiye Mah. Girne Cad. Çelik Özer İş Merkezi No: 49/1 İç Kapı No: 2",
                 "addressLocality": "Kağıthane", "addressRegion": "İstanbul", "postalCode": "34408", "addressCountry": "TR"},
     "geo": {"@type": "GeoCoordinates", "latitude": 41.092933, "longitude": 28.975068},
@@ -598,7 +599,7 @@ BT_LOGO = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 76" width="
            '<rect y="33" width="80" height="10" fill="#F4F4F2"/><rect x="70" y="38" width="10" height="38" fill="#3DDC97"/><rect y="66" width="80" height="10" fill="#3DDC97"/>'
            '<text x="104" y="42" font-family="Fraunces" font-size="40" fill="#F4F4F2">SNS</text><text x="105" y="68" font-family="Manrope" font-size="11.5" letter-spacing="3.4" fill="#A9AEB3">DANIŞMANLIK</text></svg>')
 BT_ALT = ('<div><b>SNS Danışmanlık</b> · Serdar Saraç, Serbest Muhasebeci Mali Müşavir · İSMMMO Sicil No 60446</div>'
-          '<div>Hamidiye Mah., Girne Cad. Çelik Özer İş Merkezi No: 49/1 İç Kapı No: 2, 34408 Kâğıthane / İstanbul · <a href="' + iletisim_wa.baglanti('tr') + '" style="color:#157A4F">WhatsApp</a> · 0212 444 88 87 · serdar.sarac@snsdanismanlik.com.tr · snsdanismanlik.com.tr</div>'
+          '<div>Hamidiye Mah., Girne Cad. Çelik Özer İş Merkezi No: 49/1 İç Kapı No: 2, 34408 Kâğıthane / İstanbul · <a href="' + iletisim_wa.baglanti('tr') + '" style="color:#157A4F">WhatsApp</a> · 0538 515 44 54 · serdar.sarac@snsdanismanlik.com.tr · snsdanismanlik.com.tr</div>'
           '<div class="uy">Bu bülten genel bilgilendirme amacıyla hazırlanmıştır; mali veya hukuki görüş niteliği taşımaz. Somut işlemler için lütfen bizimle görüşünüz.</div>')
 bultenler = []
 for dosya in sorted(glob.glob("kaynak/bulten/[0-9]*.html"), reverse=True):

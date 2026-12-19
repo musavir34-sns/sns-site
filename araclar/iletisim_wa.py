@@ -1,7 +1,8 @@
 """SNS-ILETISIM-001 · Kurumsal WhatsApp iletişimi (19.12.2026)
 
 Sitedeki bütün WhatsApp bağlantıları ve sağ alttaki sabit WhatsApp düğmesi buradan üretilir.
-- Numara ziyaretçiye açık metin olarak gösterilmez; yalnız wa.me bağlantısında yer alır.
+- SNS-ILETISIM-002 (19.12.2026, Serdar Bey kararı): sitede tek numara 0538 515 44 54; hem telefon hem WhatsApp.
+  0212 444 88 87 (TVS hattı) ve eski cep numarası sitede yer almaz.
 - Harici widget, takip kodu veya çerez yoktur; düğme düz bir bağlantıdır.
 - Mesaj, ziyaretçinin diline göre önceden doldurulur; gönderimi ziyaretçi yapar.
 """
