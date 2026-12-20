@@ -9,10 +9,20 @@
   function norm(s) { return (s || '').toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i'); }
   // ikon dosyası bu betikle aynı klasörde (önizleme kopyasında da doğru adres)
   var IKB = ((document.currentScript && document.currentScript.src) || '/tasarim/sns-signature.js').replace(/sns-signature\.js.*$/, 'ikonlar.svg');
-  function ikon(k) { return '<svg class="ss-ik" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="' + IKB + '#ss-' + k + '"/></svg>'; }
+  var IKG = {"dis": 96, "vergi": 96, "finans": 92, "personel": 72, "sirket": 98, "ulus": 74, "gayri": 100, "belge": 76, "pratik": 102};                // ikon anahtarı → genişlik (60 birim yükseklik)
+  function ikon(k) { return '<svg class="ss-ik r5-ik" viewBox="0 0 ' + IKG[k] + ' 60" style="--g:' + IKG[k] / 60 + '" aria-hidden="true" focusable="false"><use href="' + IKB + '#r5-' + k + '"/></svg>'; }
 
   // ---------- 1) Finansal Dizin ----------
   function dizin() {
+    // bulunulan bölüm: menüdeki ilk adresi ya da alt bağlantıları bu sayfaya giden başlık işaretlenir (yalnız görünüm)
+    var yer = location.pathname, oge = [].slice.call(document.querySelectorAll('header .mm-item')), secili = null;
+    function yol(a) { return (a.getAttribute('href') || '').split('#')[0]; }
+    if (yer !== '/') {
+      oge.forEach(function (o) { var a = o.querySelector('.mm-giris > a'); if (!secili && a && yol(a).length > 1 && yer.indexOf(yol(a)) === 0) secili = o; });
+      oge.forEach(function (o) { if (!secili && [].some.call(o.querySelectorAll('.mm-panel a'), function (a) { return yol(a) === yer; })) secili = o; });
+      if (!secili && yer.indexOf('/yazilar/') === 0) secili = oge.filter(function (o) { return o.querySelector('a[href^="/yazilar/"]'); })[0];
+    }
+    oge.forEach(function (o) { o.classList.toggle('r5-burada', o === secili); });
     document.querySelectorAll('.mm-item.mm-vurgu').forEach(function (o) {
       if (o.dataset.ss) return; o.dataset.ss = '1';
       o.querySelectorAll('.mm-kart').forEach(function (a) {
@@ -89,7 +99,20 @@
     });
   }
 
-  function hazir() { dizin(); anaArama(); atlas(); icindekiler(); tablolar(); }
+  // ---------- 5) İletişim haritası: Google'a ulaşılamazsa çerçeve gizlenir, altındaki adres ve bağlantı kullanılır ----------
+  function harita() {
+    document.querySelectorAll('.r5-harita-k iframe').forEach(function (f) {
+      var k = f.parentNode;
+      function dene() {
+        if (navigator.onLine === false) { k.classList.add('r5-hy'); return; }
+        fetch(f.src, { mode: 'no-cors', credentials: 'omit', referrerPolicy: 'no-referrer' }).then(function () { if (k.classList.contains('r5-hy')) { f.src = f.src; k.classList.remove('r5-hy'); } }, function () { k.classList.add('r5-hy'); });
+      }
+      if (!('IntersectionObserver' in window)) return;
+      var io = new IntersectionObserver(function (x) { if (x[0].isIntersecting) { io.disconnect(); dene(); window.addEventListener('online', dene); window.addEventListener('offline', dene); } }, { rootMargin: '200px 0px' }); io.observe(k);
+    });
+  }
+
+  function hazir() { dizin(); anaArama(); atlas(); icindekiler(); tablolar(); harita(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hazir); else hazir();
   // menü betiği mega menüyü sayfa sonunda kurar; ertelenmiş (defer) bu betik ondan sonra çalışır. Yine de geç kurulursa:
   setTimeout(dizin, 0);

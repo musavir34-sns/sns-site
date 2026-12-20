@@ -25,7 +25,7 @@ Depo herkese açıktır: müşteri adı, şifre, anahtar, kişisel bilgi yazılm
 - Üretilen `index.html` dosyaları elle düzenlenmez; kaynak `kaynak/` altındadır.
 - `PYTHONUTF8=1 python araclar/sayfala.py` (Windows'ta `PYTHONUTF8=1` gerekir).
 - Signature görsel katmanı: `kaynak/ui/sns-signature.css` + `.js` + `araclar/ui_signature.py` (yalnız `taslak/ui010-*` dallarında).
-- R05 katmanı (yalnız TR ana sayfa + Hesaplama Merkezi dizini): `araclar/ui_signature_r05.py` + `kaynak/ui/sns-r05.css`; iki sayfayı üretmek için `PYTHONUTF8=1 python araclar/r05_derle.py`.
+- R05 katmanı (bütün sayfalar, dört dil): `araclar/ui_signature_r05.py` + `kaynak/ui/sns-r05-ortak.css` (menü, altbilgi, iç sayfalar) + `kaynak/ui/sns-r05.css` (ana sayfalar, dizin). Hızlı deneme: `PYTHONUTF8=1 python araclar/r05_derle.py [yol …]`; esas olan tam derlemedir.
 - **Windows:** derleme `sitemap.xml` ve `llms.txt` satır sırasını, `_belgeler/HESAPLAMA-KAYNAKLARI.md` ile `SITE-ENVANTERI.md`
   yol ayırıcılarını değiştirir. İçerik aynıysa geri alın:
   `git checkout -- sitemap.xml llms.txt _belgeler/HESAPLAMA-KAYNAKLARI.md _belgeler/SITE-ENVANTERI.md`

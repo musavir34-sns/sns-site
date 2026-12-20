@@ -73,6 +73,10 @@ for y in SA:
     if y.startswith("hesaplama-merkezi/"):
         hm_say += 1
         ba, bs = betikler(ta), betikler(ts)
+        if y == "hesaplama-merkezi/index.html":  # R05: dizine yalnız "Tüm araçlar" açma betiği eklendi; eski betikler birebir ve aynı sırada
+            ek = [x for x in bs if x not in ba]
+            ok(len(ek) <= 1 and all("r5-" in x and "HM." not in x for x in ek), y + ": beklenmeyen yeni betik")
+            bs = [x for x in bs if x in ba]
         ok(ba == bs, "%s: satır içi betikler (hesap kodu) farklı (%d/%d)" % (y, len(ba), len(bs)))
         ok(ta.count("HM.sayi") == ts.count("HM.sayi"), y + ": HM.sayi sayısı farklı")
 

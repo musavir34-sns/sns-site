@@ -37,7 +37,7 @@ const kaydir = p => p.evaluate(() => { const e = document.scrollingElement, o = 
     const btn = p.locator('header .mm-vurgu .mm-btn').first();
     await btn.focus(); await p.keyboard.press('Enter'); await p.waitForTimeout(200);
     ok(await btn.getAttribute('aria-expanded') === 'true', 'menü Enter ile açılmadı');
-    ok(await p.locator('.mm-vurgu .mm-kart .ss-ik').count() === 9, 'menüde 9 özgün ikon yok');
+    ok(await p.locator('.mm-vurgu .mm-kart .r5-ik').count() === 9, 'menüde 9 özgün ikon yok');
     const ara = p.locator('.mm-vurgu .ss-ara input');
     ok(await ara.count() === 1, 'menüde araç arama yok');
     ok(await p.evaluate(() => { const i = document.querySelector('.mm-vurgu .ss-ara input'); const l = i && document.querySelector('label[for="' + i.id + '"]'); return !!l; }), 'arama kutusunun etiketi yok');
@@ -59,40 +59,40 @@ const kaydir = p => p.evaluate(() => { const e = document.scrollingElement, o = 
     ok(/ithalat-maliyeti/.test(p.url()), 'Enter ilk sonuca gitmedi: ' + p.url());
     await c.close();
   }
-  // 2b) R04 ana sayfa: Finansal Dizin bölümü, arama, 9 kategori, deneyim bandı, bölüm sırası
+  // 2b) R05 ana sayfa: Finansal Dizin bölümü, arama, 9 kategori, mesleki bant, bölüm sırası
   {
     const c = await b.newContext({ viewport: { width: 1440, height: 900 } }); const p = await c.newPage();
     await p.goto(K + '/'); await p.waitForTimeout(400);
-    ok(await p.locator('#ss-hm .ss-kart').count() === 9, 'ana sayfa Finansal Dizin 9 kategori değil');
-    ok(await p.locator('#ss-hm .ss-kart .ss-ik').count() === 9, 'ana sayfa dizin ikonları eksik');
+    ok(await p.locator('#ss-hm a.r5-h').count() === 9, 'ana sayfa Finansal Dizin 9 kategori değil');
+    ok(await p.locator('#ss-hm a.r5-h .r5-ik').count() === 9, 'ana sayfa dizin ikonları eksik');
     const gi = p.locator('#ss-hm .ss-ara input'); ok(await gi.count() === 1, 'ana sayfa araç araması yok');
     await gi.fill('kur farkı'); await p.waitForTimeout(150);
     ok((await p.locator('#ss-hm .ss-ara-s a').allTextContents()).some(t => /Kur farkı/i.test(t)), 'ana sayfa araması "kur farkı" bulmadı');
     const sira = await p.evaluate(() => ['ust', 'canli', 'hizmetler', 'ss-hm', 'ulus-bolum', 'yazilar', 'hakkimizda', 'iletisim', 'erisim-bolum'].map(i => { const e = document.getElementById(i); return e ? e.getBoundingClientRect().top + scrollY : -1; }));
-    ok(sira.every((v, i) => v >= 0 && (i === 0 || v > sira[i - 1])), 'R04 bölüm sırası bozuk: ' + sira.join(','));
-    ok(await p.locator('.ss-bant a[href="/hakkimizda/#hak-deneyim"]').count() === 1, 'Serdar Saraç, SMMM bandı / deneyim bağlantısı yok');
-    ok(await p.locator('#ust a[href="/hakkimizda/#hak-deneyim"]').count() >= 1, 'giriş alanında mesleki deneyim bağlantısı yok');
-    ok(await p.evaluate(() => [...document.querySelectorAll('#yazilar article .ss-yz-g')].length === 3), 'yazı dizininde temsili işaretler eksik');
-    const kucuk = await p.evaluate(() => [...document.querySelectorAll('#ust a, #ss-hm a, .ss-bant a')].filter(a => { const r = a.getBoundingClientRect(); return r.width && r.height < 24; }).map(a => a.textContent.trim().slice(0, 30)));
+    ok(sira.every((v, i) => v >= 0 && (i === 0 || v > sira[i - 1])), 'R05 bölüm sırası bozuk: ' + sira.join(','));
+    ok(await p.locator('#hakkimizda a[href="/hakkimizda/#hak-deneyim"]').count() >= 1, 'Serdar Saraç, SMMM bandı / deneyim bağlantısı yok');
+    ok(await p.locator('#ust a[href="/hizmetler/"], #ust a[href="/hesaplama-merkezi/"]').count() === 2, 'giriş alanında Hizmetler ve Hesaplama Merkezi bağlantısı yok');
+    ok(await p.evaluate(async () => { const g = [...document.querySelectorAll('#yazilar article img')]; g.forEach(i => { i.loading = 'eager'; }); await Promise.all(g.map(i => i.decode().catch(() => 0))); return g.length >= 2 && g.every(i => i.naturalWidth > 0); }), 'yazı fotoğrafları yüklenmedi');
+    const kucuk = await p.evaluate(() => [...document.querySelectorAll('#ust a, #ss-hm a, #hakkimizda a')].filter(a => { const r = a.getBoundingClientRect(); return r.width && r.height < 24; }).map(a => a.textContent.trim().slice(0, 30)));
     ok(kucuk.length === 0, 'dokunma alanı 24 px altında: ' + kucuk.join(' | '));
     await c.close();
   }
   // 2c) dört dilde giriş alanı ve altbilgi aynı; bağlantılar geometrinin krem alanına taşmıyor; iletişim başlığı okunur
   {
-    for (const w of [1024, 1280, 1440, 1920]) {
+    for (const w of [360, 390, 768, 1024, 1280, 1440, 1920]) {
       const c = await b.newContext({ viewport: { width: w, height: 900 }, reducedMotion: 'reduce' }); const p = await c.newPage();
       for (const y of ['/', '/en/', '/ar/', '/fa/']) {
         await p.goto(K + y); await p.evaluate(() => document.fonts.ready);
         const v = await p.evaluate(() => {
-          const h = document.querySelector('.ss-hero'), g = h.querySelector('.ss-geo').getBoundingClientRect(), rtl = document.dir === 'rtl' || getComputedStyle(h).direction === 'rtl';
+          const h = document.querySelector('.r5-hero'), sekil = [...h.querySelectorAll('.r5-geo svg')].filter(s => s.getBoundingClientRect().width).flatMap(s => [...s.querySelectorAll('polygon,path,rect')]);
+          const icinde = (x, y) => sekil.some(e => { const s = e.ownerSVGElement.getBoundingClientRect(); if (x < s.left || x > s.right || y < s.top || y > s.bottom) return false; const m = e.getScreenCTM().inverse(), q = e.ownerSVGElement.createSVGPoint(); q.x = x; q.y = y; return e.isPointInFill(q.matrixTransform(m)); }); // metin yalnız yeşil zeminde durur; krem, siyah ve yeşil şekillere değmez
           const tas = [], yur = document.createTreeWalker(h, NodeFilter.SHOW_TEXT); // blok kutusu değil, yalnız metnin kendisi ölçülür
-          for (let n; (n = yur.nextNode());) { if (!n.data.trim()) continue; const r = document.createRange(); r.selectNodeContents(n); if ([...r.getClientRects()].some(q => rtl ? q.left < g.right : q.right > g.left)) tas.push(n.data.trim().slice(0, 30)); }
-          return { zemin: getComputedStyle(h).backgroundColor, once: getComputedStyle(h, '::before').content, tas, alt: getComputedStyle(document.querySelector('footer')).backgroundColor };
+          for (let n; (n = yur.nextNode());) { if (!n.data.trim()) continue; const r = document.createRange(); r.selectNodeContents(n); if ([...r.getClientRects()].some(q => [q.left, (q.left + q.right) / 2, q.right].some(x => [q.top, q.bottom].some(y => icinde(x, y))))) tas.push(n.data.trim().slice(0, 30)); }
+          return { zemin: getComputedStyle(h).backgroundColor, sekil: sekil.length, tas, alt: getComputedStyle(document.querySelector('footer')).backgroundColor };
         });
-        ok(v.zemin === 'rgb(14, 75, 54)' && v.once === 'none', `${w} ${y}: giriş zemini orman yeşili değil (${v.zemin}, ::before ${v.once})`);
+        ok(v.zemin === 'rgb(7, 64, 44)' && v.sekil > 0, `${w} ${y}: giriş zemini orman yeşili değil ya da geometri yok (${v.zemin}, ${v.sekil})`);
         ok(v.tas.length === 0, `${w} ${y}: giriş metni geometriye taşıyor: ${v.tas.join(' | ')}`);
         ok(v.alt === 'rgba(0, 0, 0, 0)', `${w} ${y}: altbilgi zemini diğer dillerden farklı (${v.alt})`);
-        if (y === '/') ok(await p.evaluate(() => getComputedStyle(document.querySelector('#iletisim h2')).color === 'rgb(255, 255, 255)'), `${w}: iletişim başlığı koyu zeminde okunmuyor`);
       }
       await c.close();
     }
@@ -101,16 +101,10 @@ const kaydir = p => p.evaluate(() => { const e = document.scrollingElement, o = 
   {
     const c = await b.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' }); const p = await c.newPage();
     await p.goto(K + '/'); await p.waitForTimeout(50);
-    const an = await p.evaluate(() => [...document.querySelectorAll('.ss-geo .ss-c')].map(e => getComputedStyle(e).animationName));
-    ok(an.length >= 5 && an.length % 5 === 0 && an.every(x => x === 'none'), 'hareket azaltmada geometri animasyonu çalışıyor: ' + an.join(','));
-    ok(await p.evaluate(() => { const h = document.querySelector('.ss-hero h1'); const s = getComputedStyle(h); return s.opacity === '1' && s.visibility === 'visible'; }), 'H1 ilk anda görünür değil');
+    const an = await p.evaluate(() => [...document.querySelectorAll('.r5-geo, .r5-geo *')].map(e => getComputedStyle(e).animationName));
+    ok(an.length >= 5 && an.every(x => x === 'none'), 'giriş geometrisi hareketsiz olmalı: ' + an.join(','));
+    ok(await p.evaluate(() => { const h = document.querySelector('.r5-hero h1'); const s = getComputedStyle(h); return s.opacity === '1' && s.visibility === 'visible'; }), 'H1 ilk anda görünür değil');
     await c.close();
-    const c2 = await b.newContext({ viewport: { width: 1440, height: 900 } }); const p2 = await c2.newPage();
-    await p2.goto(K + '/');
-    const sure = await p2.evaluate(() => Math.max(...[...document.querySelectorAll('.ss-geo .ss-c')].map(e => { const s = getComputedStyle(e); return parseFloat(s.animationDuration) + parseFloat(s.animationDelay); })));
-    ok(sure > 0 && sure <= 1.2, 'geometri hareketi 1,2 sn sınırını aşıyor: ' + sure);
-    ok(await p2.evaluate(() => [...document.querySelectorAll('.ss-geo .ss-c')].every(e => getComputedStyle(e).animationIterationCount === '1')), 'geometri hareketi tekrarlı');
-    await c2.close();
   }
   // 4) %200 büyütme (1280 px ekranda %200 = 640 CSS px)
   {
@@ -128,11 +122,35 @@ const kaydir = p => p.evaluate(() => { const e = document.scrollingElement, o = 
       ok(await p.locator('.ss-atlas svg.atlas path.at-tr').count() === 1, y + ': Türkiye şekli yok');
       ok(await p.evaluate(() => getComputedStyle(document.querySelector('.ss-atlas-h')).direction === 'ltr'), y + ': harita coğrafyası yön değiştirdi');
     }
-    const r = await p.request.get(K + '/tasarim/ikonlar.svg'); ok(r.ok() && (await r.text()).split('<symbol').length - 1 === 9, 'ikon dosyası 9 sembol değil');
-    await p.goto(K + '/hesaplama-merkezi/'); ok(await p.locator('.ss-dizin .hk-kart .ss-ik').count() === 9, 'HM dizininde 9 ikon yok');
+    const r = await p.request.get(K + '/tasarim/ikonlar.svg'); ok(r.ok() && (await r.text()).split('<symbol id="r5-').length - 1 === 9, 'ikon dosyasında 9 R05 sembolü yok');
+    await p.goto(K + '/hesaplama-merkezi/'); ok(await p.locator('a.r5-h .r5-ik').count() === 9, 'HM dizininde 9 ikon yok');
     ok(await p.locator('#hk-ara').count() === 1, 'HM sayfa araması kayboldu');
     await p.fill('#hk-ara', 'kira'); await p.waitForTimeout(300);
     ok(await p.evaluate(() => !document.getElementById('hk-sonuc').hidden), 'HM sayfa araması çalışmıyor');
+    await c.close();
+  }
+  // 6) R05: mobil menü ve üst çubuk, ana ekrana ekle bildirimi, kompakt gündem, harita yedeği
+  for (const w of [320, 360, 390]) {
+    const c = await b.newContext({ viewport: { width: w, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' }); const p = await c.newPage();
+    for (const y of ['/', '/en/', '/ar/', '/fa/', '/hesaplama-merkezi/kredi-hesaplama/', '/uluslararasi-ticaret/']) {
+      await p.goto(K + y); await p.evaluate(() => document.fonts.ready);
+      const v = await p.evaluate(() => { const a = document.querySelector('header .sns-wa').getBoundingClientRect(), m = document.querySelector('.menu-btn,.dl-mbtn').getBoundingClientRect(), g = document.querySelector('header > a'), yr = document.createRange(); yr.selectNodeContents(g); const z = [...yr.getClientRects()]; const kes = (p, q) => p.right > q.left + 1 && p.left < q.right - 1 && p.bottom > q.top + 1 && p.top < q.bottom - 1; return { kes: z.some(q => kes(q, a) || kes(q, m)) || kes(a, m), boy: Math.min(a.width, a.height, m.width, m.height) }; });
+      ok(!v.kes, `${w} ${y}: logo, WhatsApp ve menü düğmesi çakışıyor`); ok(v.boy >= 44, `${w} ${y}: üst çubuk dokunma alanı ${v.boy}`);
+    }
+    await p.goto(K + '/'); await p.locator('.menu-btn').click(); await p.locator('header .mm-vurgu .mm-btn').click(); await p.waitForTimeout(250);
+    ok(await p.evaluate(() => getComputedStyle(document.querySelector('.mm-vurgu .mm-panel')).boxShadow === 'none'), `${w}: alt menü gölgesi üst öğeleri kapatıyor`);
+    ok(await p.locator('.mm-vurgu .mm-kart').last().isVisible(), `${w}: son kategori görünmüyor`);
+    await p.goto(K + '/'); await p.waitForTimeout(400);
+    ok(await p.locator('#canli a:visible').filter({ hasText: /Tüm|tamamı/ }).count() >= 4, `${w}: gündemin tamamına giden bağlantılar eksik`);
+    await c.close();
+  }
+  {
+    const c = await b.newContext({ viewport: { width: 1440, height: 900 } }); const p = await c.newPage();
+    await p.route(/maps\.google|google\.com\/maps/, r => r.abort());
+    for (const y of ['/', '/iletisim/']) {
+      await p.goto(K + y); await p.locator('.r5-harita-k').scrollIntoViewIfNeeded(); await p.waitForSelector('.r5-harita-k.r5-hy', { timeout: 5000 }).catch(() => {});
+      ok(await p.evaluate(() => { const f = document.querySelector('.r5-harita-k iframe'), a = document.querySelector('.r5-harita-y a'), r = a.getBoundingClientRect(), e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return getComputedStyle(f).visibility === 'hidden' && /google\.com\/maps|maps\.app\.goo\.gl/.test(a.href) && e === a && /Girne Cad/.test(document.querySelector('.r5-harita-y').textContent); }), y + ': harita açılmayınca adres ve bağlantı kullanılamıyor');
+    }
     await c.close();
   }
   await b.close();

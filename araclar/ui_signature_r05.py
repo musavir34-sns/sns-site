@@ -1,9 +1,9 @@
-"""SNS-UI-010-R05 · Türkçe ana sayfa ve Hesaplama Merkezi (dizin) — görsel prototip katmanı
+"""SNS-UI-010-R05 · SNS Signature tasarım sistemi: bütün sayfalar, dört dil
 
-ui_signature.uygula() sonunda YALNIZ iki sayfada çalışır: index.html ve hesaplama-merkezi/index.html.
+ui_signature.uygula() sonunda çalışır. Ortak katman (menü, altbilgi, iç sayfalar) her sayfaya; ana sayfa bileşenleri dört dilin ana sayfasına uygulanır.
 Tasarım ölçüsü: birleşik masaüstü/mobil referans ve "SNS Finansal Dizin" referansı (oranlar görsellerden ölçüldü).
-Değişmeyenler: logo SVG'si, menü, hesap betikleri, duyuru/takvim/mesai betikleri, bağlantı adresleri, başlık etiketi, meta ve JSON-LD.
-Uzun metinler silinmez; giriş alanından ilgili alt bölüme taşınır. Stil: kaynak/ui/sns-r05.css
+Değişmeyenler: logo SVG'si, menü bağlantıları, hesap betikleri, duyuru/takvim/mesai betikleri, bağlantı adresleri, başlık etiketi, meta ve JSON-LD.
+Uzun metinler silinmez; giriş alanından ilgili alt bölüme taşınır. Stil: kaynak/ui/sns-r05-ortak.css (her sayfa) ve sns-r05.css (ana sayfalar, dizin)
 """
 import html, json, math, re
 from pathlib import Path
@@ -13,7 +13,7 @@ import ui_signature_ikon as IK
 
 e = html.escape
 KOK = Path(__file__).resolve().parent.parent
-SAYFALAR = ("index.html", "hesaplama-merkezi/index.html")
+ANA_DL = {"en/index.html": "en", "ar/index.html": "ar", "fa/index.html": "fa"}
 
 # ---------------- dokuz ikon (60 birim yükseklik, değişken genişlik; ölçüler Finansal Dizin referansından) ----------------
 K, O, Y, Z = "var(--i1,#171B1A)", "var(--i2,#0E4B36)", "var(--i3,#1FA86D)", "var(--i0,#F6F4EF)"
@@ -64,6 +64,11 @@ IKON = {  # anahtar: (genişlik, çizim)
 def ikon(k):
     g, ic = IKON[k]
     return '<svg class="r5-ik" viewBox="0 0 %d 60" style="--g:%g" aria-hidden="true" focusable="false">%s</svg>' % (g, g / 60, ic)
+
+
+def semboller():
+    """Mega menü için aynı dokuz ikon (tasarim/ikonlar.svg içinde r5-* sembolleri)."""
+    return "".join('<symbol id="r5-%s" viewBox="0 0 %d 60">%s</symbol>' % (k, g, c) for k, (g, c) in IKON.items())
 
 
 # ---------------- giriş geometrisi: logonun beş çubuğundan 45° kesimli kütle ----------------
@@ -137,9 +142,13 @@ def _css_suz(css, desen):
     return "".join(cikti)
 
 
+def _css(ad):
+    css = (KOK / "kaynak/ui" / ad).read_text(encoding="utf-8")
+    return re.sub(r"\s*\n\s*", "", re.sub(r"/\*.*?\*/", "", css, flags=re.S))
+
+
 def _stil(t, desen):
-    css = (KOK / "kaynak/ui/sns-r05.css").read_text(encoding="utf-8")
-    css = re.sub(r"\s*\n\s*", "", re.sub(r"/\*.*?\*/", "", css, flags=re.S))
+    css = _css("sns-r05.css")
     t = re.sub(r"(<style[^>]*>)(.*?)(</style>)", lambda m: m.group(1) + _css_suz(m.group(2), desen) + m.group(3), t, flags=re.S)
     return t.replace("</head>", '<style id="ss-r05">%s</style>\n</head>' % css, 1)
 
@@ -208,6 +217,12 @@ def _hm(t):
     serit = t[a:t.find("</nav>", a) + 6]
     t = t[:a] + t[a + len(serit):]
     t = t.replace('<p class="r5-hm-giris">', serit + '<p class="r5-hm-giris">', 1)
+    # "Ana ekrana ekle" bildirimi sayfanın üstüne sabitlenmez; dizinin altında akış içinde durur (betik ve metin aynı)
+    a = t.find('<div class="kur-bant" id="kur-bant"')
+    b = ui_a1plus._kapanis(t, a, "div") + len("</div>")
+    bildirim = t[a:b]
+    t = t[:a] + t[b:]
+    t = t.replace(serit + '<p class="r5-hm-giris">', serit + bildirim + '<p class="r5-hm-giris">', 1)
     t = _kunye(t)
     return _stil(t, r"hk-kart|hk-kat\b|hk-ara|ss-dizin|ss-hm-bol|ss-kart|ss-kat|\.nf\{")
 
@@ -348,8 +363,8 @@ def _iletisim(t):
     return _degistir(t, "iletisim", '<section id="iletisim" class="r5-b r5-ilet" aria-labelledby="r5-il"><div><h2 id="r5-il">İletişim bilgileri</h2><dl>'
                      '<div><dt>Telefon</dt><dd class="r5-tel">%s</dd></div><div><dt>E-posta</dt><dd>%s<br>%s</dd></div><div><dt>Adres</dt><dd>%s</dd></div></dl>'
                      '<p class="r5-dugme">%sWhatsApp ile iletişim</a><a href="/iletisim/">İletişim sayfası →</a></p></div>'
-                     '<div class="r5-harita"><div class="r5-harita-k"><p class="r5-harita-y">%s</p>%s</div><p>Çelik Özer İş Merkezi, Kağıthane / İstanbul %sGoogle Haritalar’da aç →</a></p></div></section>'
-                     % (tel, m1, m2, adres, wa.replace("<a ", '<a class="r5-wa" ', 1), adres, ifr, yol))
+                     '<div class="r5-harita"><div class="r5-harita-k"><p class="r5-harita-y">%s<br>%sGoogle Haritalar’da aç →</a></p>%s</div><p>Çelik Özer İş Merkezi, Kağıthane / İstanbul %sGoogle Haritalar’da aç →</a></p></div></section>'
+                     % (tel, m1, m2, adres, wa.replace("<a ", '<a class="r5-wa" ', 1), adres, yol, ifr, yol))
 
 
 def _son(t):
@@ -362,9 +377,13 @@ def _son(t):
 
 
 def _kunye(t):
+    if ">Büro sahibi<" not in t:
+        return t
     k = t.rfind("<section", 0, t.find(">Büro sahibi<"))
     k2 = ui_a1plus._kapanis(t, k, "section") + len("</section>")
-    ku = _sade(t[k:k2]).replace("<section>", '<section class="r5-b r5-kun" aria-label="Büro künyesi">', 1)
+    ku = re.sub(r"^<section( id=\"[^\"]+\")?>", r'<section\1 class="r5-kun" aria-label="Büro künyesi">', _sade(t[k:k2]), count=1)
+    if 'class="r5-kun"' not in ku:
+        raise ValueError("R05: künye bölümü tanınmadı")
     f = t.find("<footer", k2)
     f2 = t.find("</footer>", f)
     wa = '<a class="r5-wa" href="%s" target="_blank" rel="noopener">' % _bul(r'<a class="sns-wa" href="([^"]+)"', t)
@@ -388,8 +407,176 @@ def _ana(t):
     return _stil(t, r"#ust|#canli|#hizmetler|#yazilar|#ulus-bolum|#iletisim|#hakkimizda|ss-hero|dl-hero|ss-geo|ss-kim|ss-hz|ss-deneyim|ss-atlas|\.at-|ss-bant|ss-yz|ss-dizin|ss-hm-bol|ss-kart|ss-kat|ss-sik|ss-tum|dy-oge|\.hb\b")
 
 
-def uygula(t, yol):
-    if yol not in SAYFALAR or 'id="ss-r05"' in t:
+# ---------------- EN / AR / FA ----------------
+DL = {  # yalnız yeni yardımcı etiketler; bütün metinler sayfanın kendi içeriğinden alınır
+    "en": {"kunye": "Office details", "incele": "Read →", "wa": "WhatsApp"},
+    "ar": {"kunye": "بيانات المكتب", "incele": "اقرأ ←", "wa": "واتساب"},
+    "fa": {"kunye": "مشخصات دفتر", "incele": "بخوانید ←", "wa": "واتس‌اپ"},
+}
+
+
+def _dl_kunye(t, dil):
+    if '<div class="dl-bilgi">' not in t:
         return t
-    t = _ana(t) if yol == "index.html" else _hm(t)
-    return t.replace('<html class="sig"', '<html class="sig r05"', 1)
+    t = re.sub(r'<section class="dl-w"><div class="dl-bilgi">', lambda _: '<section class="r5-kun" aria-label="%s"><div>' % DL[dil]["kunye"], t, count=1)
+    wa = _bul(r'<a class="sns-wa" href="([^"]+)"', t)
+    f = t.find('<footer class="dl-alt">')
+    f2 = t.find("</footer>", f)
+    return (t[:f] + '<footer class="r5-alt-b"><div>' + t[f + len('<footer class="dl-alt">'):f2]
+            + '<a class="r5-wa" href="%s" target="_blank" rel="noopener">%s</a></div>' % (wa, DL[dil]["wa"]) + t[f2:])
+
+
+def _dl_ana(t, dil):
+    """EN/AR/FA ana sayfası Türkçe ana sayfanın bileşenleriyle kurulur; metin, bağlantı ve H1 aynıdır."""
+    a, b = t.find('<section class="dl-w"><div class="dl-hero'), t.find('<section class="r5-kun"')
+    s = t[a:b]
+    oda, h1 = _bul(r'<p class="dl-ey">(.*?)</p>', s), _bul(r"<h1>(.*?)</h1>", s)
+    unvan = _bul(r'<p class="ss-kim">Serdar Saraç<span>(.*?)</span>', s)
+    tanitim = _sade(_bul(r'<p class="dl-lead">(.*?)</p>', s))
+    hm, hm_dil = re.search(r'<a class="dl-btn ui-birinci"[^>]*>(.*?)<span class="ui-dil">\s*(.*?)</span>', s, re.S).groups()
+    il_u, il = re.search(r'<a class="dl-btn ui-cerceve" href="([^"]+)">(.*?)</a>', s, re.S).groups()
+    wa_a, wa = re.search(r'(<a href="https://wa\.me/[^"]+"[^>]*?)(?: style="[^"]*")?>(.*?)</a>', s, re.S).groups()
+    bol = {k: _bul(r'(<section class="dl-w dl-sec" aria-labelledby="%s">.*?</section>)' % k, s) for k in ("h-services", "h-intl", "h-guides", "h-about")}
+    bas = lambda k: _bul(r'<h2 id="%s">(.*?)</h2>' % k, bol[k])
+    kucuk = lambda k: _bul(r'<p class="dl-kucuk">(.*?)</p>', bol[k])
+    # hizmetler
+    oge = re.findall(r'<h3>(.*?)</h3><ul>(.*?)</ul>', bol["h-services"], re.S)
+    hiz_u = _bul(r'href="([^"]+)"', kucuk("h-services"))
+    hero = ('<section class="r5-hero r5-hero-dl"><div class="r5-hero-ic"><h1>%s</h1><p class="r5-kim">Serdar Saraç<span class="r5-unv">%s</span></p><p class="r5-alan">%s</p>'
+            '<p class="r5-bag"><a href="%s">%s</a><a href="/hesaplama-merkezi/" hreflang="tr">%s <small>%s</small></a></p></div>%s</section>'
+            % (h1, unvan, " ".join("<span>%s</span>" % x for x, _ in oge[:4]), hiz_u, _bul(r'<p class="dl-ey">(.*?)</p>', bol["h-services"]), hm, hm_dil, geometri()))
+    hizmet = ('<section class="r5-b" aria-labelledby="h-services"><header class="r5-bas"><h2 id="h-services">%s</h2><p class="r5-git">%s</p></header><div class="r5-hiz">%s</div></section>'
+              % (bas("h-services"), kucuk("h-services"), "".join("<div><h3>%s</h3><ul>%s</ul></div>" % x for x in oge)))
+    # Atlas ve uluslararası
+    at = bol["h-intl"]
+    li = dict(re.findall(r'(?:<li data-k="([A-Z]{3})"><span aria-hidden="true">\d+</span>)(.*?)</li>', at, re.S))
+    if set(li) != set(SIRA):
+        raise ValueError("R05: hedef ülke listesi değişmiş (%s)" % dil)
+    atlas = ('<section class="r5-b r5-ulus" aria-labelledby="r5-at"><figure class="ss-atlas r5-atlas">%s<figcaption><h2 id="r5-at">%s</h2><ol>%s</ol><small>%s</small></figcaption></figure>'
+             '<div class="r5-ikili"><div><h3 id="h-intl">%s</h3><p>%s</p><p>%s</p><p class="r5-git">%s</p></div><div class="r5-dort">%s</div></div></section>'
+             % (_bul(r'(<div class="ss-atlas-h"[^>]*></div>)', at), _bul(r'<p class="ss-atlas-b">(.*?)</p>', at),
+                "".join('<li data-k="%s">%s</li>' % (k, li[k]) for k in SIRA), _bul(r"<small>(.*?)</small></figcaption>", at),
+                bas("h-intl"), tanitim, _bul(r'<p class="dl-p">(.*?)</p>', at), kucuk("h-intl"),
+                "".join("<div><h4>%s</h4><p>%s</p></div>" % x for x in re.findall(r'<h3>(.*?)</h3><p>(.*?)</p>', at, re.S))))
+    # yazılar: aynı başlıklar; açıklama yazının kendi meta açıklamasından, görseller Türkçe ana sayfadakilerle aynı lisanslı fotoğraflar
+    kart = ""
+    for (et, u, b_), f in zip(re.findall(r'<li><b>(.*?)</b><span><a href="([^"]+)"[^>]*>(.*?)</a>', bol["h-guides"], re.S), ("cephe", "liman")):
+        ack = _bul(r'<meta name="description" content="([^"]*)"', (KOK / u.strip("/") / "index.html").read_text(encoding="utf-8"))
+        kart += ('<article>%s<div><p class="r5-kay">%s</p><h3><a href="%s">%s</a></h3><p>%s</p><p class="r5-git"><a href="%s" tabindex="-1" aria-hidden="true">%s</a></p></div></article>'
+                 % (_foto(f, "(max-width:700px) 42vw, 600px"), et, u, b_, ack, u, DL[dil]["incele"]))
+    yazi = ('<section class="r5-b" id="yazilar" aria-labelledby="h-guides"><header class="r5-bas"><h2 id="h-guides">%s</h2><p>%s</p></header><div class="r5-yz">%s</div></section>'
+            % (bas("h-guides"), kucuk("h-guides"), kart))
+    # mesleki bölüm
+    hk = bol["h-about"]
+    hak = ('<section id="hakkimizda" aria-labelledby="h-about"><div class="r5-bant"><div class="r5-bant-ic"><h2 id="h-about">%s</h2><p>%s</p><p>%s</p></div>%s</div>'
+           '<div class="r5-b r5-hak-dl"><p>%s</p><ol class="r5-yil">%s</ol><p class="r5-dugme">%s class="r5-wa">%s</a><a href="%s">%s</a></p></div></section>'
+           % (bas("h-about"), oda, kucuk("h-about"), bant_geometri(), _bul(r'<p class="dl-p">(.*?)</p>', hk),
+              "".join("<li>%s<span>%s</span></li>" % x for x in re.findall(r"<li>(<b[^>]*>.*?</b>)<span>(.*?)</span></li>", hk, re.S)), wa_a, wa, il_u, il))
+    i = t.find('<nav class="sg"')
+    serit = t[i:t.find("</nav>", i) + 6]
+    t = t[:a] + hero + '<div class="r5-sg">' + serit + "</div>" + hizmet + atlas + yazi + hak + t[b:]
+    t = t[:i] + t[i + len(serit):]
+    return _stil(t, r"#canli|#hizmetler|#yazilar|#ulus-bolum|#iletisim|#hakkimizda|ss-hero|dl-hero|ss-geo|ss-kim|ss-hz|ss-deneyim|ss-atlas|\.at-|ss-bant|ss-yz|ss-dizin|ss-hm-bol|ss-kart|ss-kat|ss-sik|ss-tum|dy-oge|\.hb\b|\.dl-(?:card|grid|sec|cta|btn|tl|no|lead|bilgi|alt)")
+
+
+# ---------------- her sayfa ----------------
+def _ust(t):
+    """WhatsApp bağlantısı başlığın içine alınır: dar ekranda üst çubukta durur (içeriğin üstünü kapatmaz), geniş ekranda sağ altta sabit kalır."""
+    m = re.search(r'\s*(<a class="sns-wa".*?</a>)', t, re.S)
+    h = re.search(r'<header[^>]*>\s*<a [^>]*>.*?</a>', t, re.S)
+    if not m or not h or m.start() < h.end():
+        return t
+    t = t[:m.start()] + t[m.end():]
+    bas = re.sub(r"<header([^>]*)>", lambda x: "<header%s>" % (x.group(1).replace('class="', 'class="r5-ust ') if 'class="' in x.group(1) else ' class="r5-ust"' + x.group(1)), h.group(0), count=1)
+    t = t[:h.start()] + bas + t[h.end():]
+    son = h.start() + len(bas)
+    return t[:son] + '\n<span class="r5-ust-wa">' + m.group(1) + "</span>" + t[son:]
+
+
+def _harita_ic(t):
+    """İletişim sayfası: haritanın arkasında adres ve bağlantı (harita açılmazsa görünür)."""
+    if "r5-harita-k" in t or 'src="https://maps.google.com' not in t:
+        return t
+    m = re.search(r'<div style="position: relative;([^"]*)">\s*<iframe', t)
+    adres = _bul(r">(Hamidiye Mah\., Girne Cad\.<br/>.*?)</p>", t)
+    u = _bul(r'<a href="(https://www\.google\.com/maps/search/[^"]+)"', t)
+    kart = '<div class="r5-harita-k" style="position: relative;%s">\n<p class="r5-harita-y">%s<br><a href="%s">Google Haritalar’da aç →</a></p><iframe' % (m.group(1), adres, u)
+    return t[:m.start()] + kart + t[m.end():]
+
+
+def _arac_ikon(t, yol):
+    """Araç iç ekranı: sayfa yolundaki kategori bağlantısından aynı kategori ikonu."""
+    if not yol.startswith("hesaplama-merkezi/") or yol.count("/") != 2:
+        return t
+    m = re.search(r'<p class="hm-yol">.*?#(k-[a-z-]+)"', t, re.S)
+    k = IK.KATEGORI.get(m.group(1)) if m else None
+    return t.replace('<p class="hm-ust">', '<span class="r5-hm-ik" aria-hidden="true">%s</span><p class="hm-ust">' % ikon(k), 1) if k else t
+
+
+def _kullanilmayan(t):
+    """Sayfada hiç geçmeyen bileşen sınıflarının kurallarını o sayfadan çıkarır (satır içi stil küçülür, görünüm değişmez)."""
+    govde = re.sub(r"<style[^>]*>.*?</style>", "", t, flags=re.S)
+    var = set(re.findall(r"[A-Za-z][\w-]*", govde))
+    js = (KOK / "kaynak/ui/sns-signature.js").read_text(encoding="utf-8")
+    var |= set(re.findall(r"(?:ss|r5)-[\w-]+", js))
+
+    def parcala(sec):
+        c, d, b = [], 0, 0
+        for n, x in enumerate(sec):
+            d += (x in "([") - (x in ")]")
+            if x == "," and not d:
+                c.append(sec[b:n]); b = n + 1
+        return c + [sec[b:]]
+
+    def gerekli(s1):
+        yalin = s1
+        while re.search(r":(?:is|not|where|has)\([^()]*\)", yalin):
+            yalin = re.sub(r":(?:is|not|where|has)\([^()]*\)", "", yalin)
+        return all(x in var for x in re.findall(r"[.#]((?:ss|r5|dl|hk|hm|yz|bt|gd|mm|nf|ms|kur|dy|rh)-[\w-]+)", yalin))
+
+    def suz(css):
+        cikti, i = [], 0
+        while i < len(css):
+            a = css.find("{", i)
+            if a < 0:
+                cikti.append(css[i:]); break
+            d, k = 1, a + 1
+            while k < len(css) and d:
+                d += (css[k] == "{") - (css[k] == "}"); k += 1
+            sec, g = css[i:a], css[a + 1:k - 1]
+            if sec.strip().startswith(("@media", "@supports")):
+                ic = suz(g)
+                if ic.strip():
+                    cikti.append(sec + "{" + ic + "}")
+            elif sec.strip().startswith("@") or "/*" in sec:
+                cikti.append(css[i:k])
+            else:
+                kalan = [x for x in parcala(sec) if gerekli(x)]
+                if kalan:
+                    cikti.append(",".join(kalan) + "{" + g + "}")
+            i = k
+        return "".join(cikti)
+
+    return re.sub(r'(<style id="(?:ss-sig|ss-r05|ss-r05o)">)(.*?)(</style>)', lambda m: m.group(1) + suz(m.group(2)) + m.group(3), t, flags=re.S)
+
+
+def uygula(t, yol):
+    if 'id="ss-r05o"' in t or "</header>" not in t:
+        return t
+    dil = yol.split("/")[0] if yol.split("/")[0] in DL else "tr"
+    if yol == "index.html":
+        t = _ana(t)
+    elif yol == "hesaplama-merkezi/index.html":
+        t = _hm(t)
+    elif dil != "tr":
+        t = _dl_kunye(t, dil)
+        if yol in ANA_DL:
+            t = _dl_ana(t, dil)
+    else:
+        t = _arac_ikon(_harita_ic(_kunye(t)), yol)
+    t = _ust(t)
+    t = t.replace('<html class="sig"', '<html class="sig r05"', 1)
+    ek = '<style id="ss-r05o">%s</style>\n' % _css("sns-r05-ortak.css")
+    k = t.find('<style id="ss-r05">')
+    t = t[:k] + ek + t[k:] if k > 0 else t.replace("</head>", ek + "</head>", 1)
+    return _kullanilmayan(t)

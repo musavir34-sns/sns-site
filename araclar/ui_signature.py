@@ -53,8 +53,9 @@ def varliklari_yaz():
     css = (KOK / "kaynak/ui/sns-signature.css").read_text(encoding="utf-8")
     js = ((KOK / "kaynak/ui/sns-signature.js").read_text(encoding="utf-8")
           .replace("__ARACLAR__", json.dumps(_araclar(), ensure_ascii=False))
-          .replace("__IKON__", json.dumps(IK.KATEGORI)))
-    sp = IK.sprite()
+          .replace("__IKON__", json.dumps(IK.KATEGORI))
+          .replace("__IKON_G__", json.dumps({k: v[0] for k, v in ui_signature_r05.IKON.items()})))
+    sp = IK.sprite().replace("</defs>", ui_signature_r05.semboller() + "</defs>")
     d = KOK / "tasarim"
     d.mkdir(exist_ok=True)
     CSS = re.sub(r"\s*\n\s*", "", re.sub(r"/\*.*?\*/", "", css, flags=re.S))
@@ -314,4 +315,4 @@ def uygula(t, yol):
         t = _hm_dizin(t)
     if '<article class="yz"' in t:
         t = _icindekiler(t, dil)
-    return ui_signature_r05.uygula(t, yol)  # R05: yalnız TR ana sayfa ve Hesaplama Merkezi dizini
+    return ui_signature_r05.uygula(t, yol)  # R05: bütün sayfalar, dört dil
