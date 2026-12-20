@@ -16,6 +16,7 @@ Bu klasör sitenin **geliştirme belgeleridir**. Adı alt çizgiyle başladığ�
 
 | Dosya | İçerik |
 | --- | --- |
+| [DEVAM.md](DEVAM.md) | Nerede kalındı, sıradaki adım (her oturum sonunda güncellenir) |
 | [CALISMA-KURALLARI.md](CALISMA-KURALLARI.md) | Ortak kurallar: yedek, test, yayın, güvenlik, meslek kuralları, öneri değerlendirme |
 | [MIMARI.md](MIMARI.md) | Sitenin teknik yapısı, dosyalar, otomatik işler, yeni araç/yazı/bülten ekleme |
 | [YOL-HARITASI.md](YOL-HARITASI.md) | Tamamlananlar, sıradakiler, bekleyenler, reddedilen/ertelenen öneriler |

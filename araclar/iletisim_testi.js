@@ -1,4 +1,4 @@
-// SNS-ILETISIM-001/002 iletişim testi (19.12.2026)
+// SNS-ILETISIM-001/002 iletişim testi (19.12.2026; R05: 1400 px altında düğme üst çubukta durur, içerik ve formların üstüne binmez)
 // Kullanım (depo kökünde, site yerelde sunulurken): node araclar/iletisim_testi.js http://localhost:8765 [ekran_klasoru]
 // Denetlenenler: sabit WhatsApp düğmesi (varlık, dil, hazır mesaj, boyut, etiket), eski numaraların (eski cep, 0212 444 88 87) DOM'da olmaması,
 // tel: bağlantılarının yalnız 0538 515 44 54'e gitmesi, bütün wa.me bağlantılarının yeni hatta gitmesi,
@@ -66,7 +66,7 @@ function ok(kosul, mesaj) { kontrol++; if (!kosul) { hata++; sonuc.push('HATA  '
         const header = document.querySelector('header');
         const hR = header && header.getBoundingClientRect();
         return {
-          var: !!a, href: a && a.href, aria: a && a.getAttribute('aria-label'), target: a && a.target, rel: a && a.rel,
+          basta: !!(a && a.closest('header')), bantVar: !!bant, bantPos: bant && getComputedStyle(bant).position, var: !!a, href: a && a.href, aria: a && a.getAttribute('aria-label'), target: a && a.target, rel: a && a.rel,
           w: r && r.width, h: r && r.height, sag: r && (innerWidth - r.right), alt: r && (innerHeight - r.bottom), pos: cs && cs.position,
           etiketGorunur: !!(spanR && spanR.width > 2), etiket: span && span.textContent,
           dom: document.documentElement.outerHTML, metin: document.body.innerText, hepsi, tel, ortu,
@@ -79,17 +79,19 @@ function ok(kosul, mesaj) { kontrol++; if (!kosul) { hata++; sonuc.push('HATA  '
         const u = new URL(v.href);
         ok(u.origin + u.pathname === 'https://wa.me/' + YENI, `${ad}: düğme yanlış numara ${v.href}`);
         ok(u.searchParams.get('text') === MESAJ[dil], `${ad}: hazır mesaj dil uyumsuz: ${u.searchParams.get('text')}`);
-        ok(v.pos === 'fixed' && v.sag <= 24 && (v.alt <= 24 || (v.bantUst !== null && v.alt <= 130)), `${ad}: sağ altta sabit değil (sağ ${v.sag}, alt ${v.alt})`);
+        if (gad !== 'genis') ok(v.basta && v.pos !== 'fixed', `${ad}: dar ekranda düğme üst çubukta değil (${v.pos})`);
+        else ok(v.pos === 'fixed' && v.sag <= 24 && v.alt <= 24, `${ad}: sağ altta sabit değil (sağ ${v.sag}, alt ${v.alt})`);
+        ok(!v.bantVar || v.bantPos === 'static', `${ad}: uygulama bildirimi sayfanın üstüne sabitlenmiş (${v.bantPos})`);
+        ok(v.ortu.length === 0, `${ad}: düğme etkileşimli öğenin üstünde: ${v.ortu.join(' | ')}`);
         ok(v.aria && /WhatsApp|واتساب|واتس‌اپ/.test(v.aria), `${ad}: erişilebilirlik etiketi yok`);
         ok(v.aria && v.aria.includes(v.etiket), `${ad}: görünen ad etiket içinde değil (label-in-name)`);
         ok(v.target === '_blank' && /noopener/.test(v.rel), `${ad}: yeni sekme/noopener eksik`);
         ok(v.w >= 44 && v.h >= 44, `${ad}: dokunma alanı küçük ${v.w}x${v.h}`);
         if (gad === 'genis') ok(v.etiketGorunur, `${ad}: geniş ekranda etiket görünmüyor`);
         else ok(!v.etiketGorunur && v.w <= 56, `${ad}: kompakt değil (${v.w}px)`);
-        if (gad !== 'mobil') ok(v.icerikKenar === null || v.solKenar >= v.icerikKenar, `${ad}: düğme içerik sütununa taşıyor (düğme sol ${v.solKenar}, içerik sağ ${v.icerikKenar})`);
-        ok(v.bantUst === null || v.bantUst >= v.altKenar, `${ad}: düğme uygulama bandıyla çakışıyor`);
-        ok(!v.headerCakisma, `${ad}: düğme menüyle çakışıyor`);
-        if (v.ortu.length) bilgi.push(`BİLGİ ${ad}: ilk görünümde düğmenin altından kayan öğe (kaydırınca açılıyor): ${v.ortu.join(' | ')}`);
+        if (gad === 'genis') ok(v.icerikKenar === null || v.solKenar >= v.icerikKenar, `${ad}: düğme içerik sütununa taşıyor (düğme sol ${v.solKenar}, içerik sağ ${v.icerikKenar})`);
+        ok(v.bantUst === null || v.bantPos === 'static' || v.bantUst >= v.altKenar, `${ad}: düğme uygulama bandıyla çakışıyor`);
+        if (gad === 'genis') ok(!v.headerCakisma, `${ad}: düğme menüyle çakışıyor`);
       }
       ok(!ESKI.test(v.dom), `${ad}: eski numara sayfa kaynağında`);
       ok(v.hepsi.every(h => h.startsWith('https://wa.me/' + YENI)), `${ad}: eski/yanlış WhatsApp bağlantısı: ${v.hepsi.filter(h => !h.startsWith('https://wa.me/' + YENI)).join(' ')}`);
@@ -111,16 +113,16 @@ function ok(kosul, mesaj) { kontrol++; if (!kosul) { hata++; sonuc.push('HATA  '
       }
       await p.close();
     }
-    // mobil menü açıkken düğme perdenin altında kalmalı (menüyü kapatmamalı)
+    // mobil menü açıkken düğme üst çubukta kalır ve menü öğelerini kapatmaz
     if (gad === 'mobil') {
       const p = await ctx.newPage(); await p.route(/metricool|cloudflareinsights/, r => r.abort());
       await p.goto(KOK + '/', { waitUntil: 'load' });
       const btn = await p.$('header button[aria-expanded], header .mm-dugme, header button');
       if (btn) {
         await btn.click(); await p.waitForTimeout(250);
-        const ust = await p.evaluate(() => { const a = document.querySelector('a.sns-wa'); const r = a.getBoundingClientRect(); const el = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !!(el && (el === a || a.contains(el))); });
+        const kapali = await p.evaluate(() => { const r = document.querySelector('a.sns-wa').getBoundingClientRect(); return [...document.querySelectorAll('header nav a, header nav button, header .menu-btn')].filter(e => { const q = e.getBoundingClientRect(); return q.width && q.right > r.left && q.left < r.right && q.bottom > r.top && q.top < r.bottom; }).length; });
         const menuAcik = await p.evaluate(() => !!document.querySelector('header.acik'));
-        ok(!menuAcik || !ust, 'mobil: menü açıkken düğme menü perdesinin üstünde');
+        ok(menuAcik && kapali === 0, 'mobil: menü açıkken düğme menü öğesini kapatıyor');
         if (EKRAN) await p.screenshot({ path: `${EKRAN}/mobil-tr-menu-acik.jpg`, type: 'jpeg', quality: 82 });
       }
       await p.close();

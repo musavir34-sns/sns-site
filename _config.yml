@@ -4,3 +4,4 @@ exclude:
   - kaynak
   - araclar
   - README.md
+  - CLAUDE.md
