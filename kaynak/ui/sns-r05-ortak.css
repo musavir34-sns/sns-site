@@ -160,6 +160,8 @@ html.r05 .r5-harita-k iframe{position:absolute;inset:0;width:100%;height:100%;bo
 html.r05 .r5-harita-k .r5-harita-y{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;text-align:center;margin:0;padding:20px;border:0;font:600 15.5px/1.55 var(--r-sans);color:var(--r-metin)}
 html.r05 .r5-harita-y a{display:inline-flex;align-items:center;min-height:44px;color:var(--r-metin);font-weight:700;text-decoration-color:var(--ss-yesil);text-decoration-thickness:2px;text-underline-offset:6px}
 html.r05 .r5-hy iframe,html.r05 .r5-hy > a{visibility:hidden}
+/* harita bağlantısı aynı anda tek yerde: harita açıkken altındaki/üstündeki, açılmazsa kutudaki */
+html.r05 .r5-harita-k:not(.r5-hy) .r5-harita-y a,html.r05 .r5-harita > .r5-hy + p a{display:none}
 /* büro künyesi ve altbilgi */
 html.r05 .r5-kun{max-width:1296px;margin:56px auto 0;padding:0 24px 30px;box-sizing:border-box;font-family:var(--r-sans)}
 html.r05 .r5-kun > div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--r-cizgi)}

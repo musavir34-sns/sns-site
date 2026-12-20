@@ -150,6 +150,8 @@ const kaydir = p => p.evaluate(() => { const e = document.scrollingElement, o = 
     for (const y of ['/', '/iletisim/']) {
       await p.goto(K + y); await p.locator('.r5-harita-k').scrollIntoViewIfNeeded(); await p.waitForSelector('.r5-harita-k.r5-hy', { timeout: 5000 }).catch(() => {});
       ok(await p.evaluate(() => { const f = document.querySelector('.r5-harita-k iframe'), a = document.querySelector('.r5-harita-y a'), r = a.getBoundingClientRect(), e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return getComputedStyle(f).visibility === 'hidden' && /google\.com\/maps|maps\.app\.goo\.gl/.test(a.href) && e === a && /Girne Cad/.test(document.querySelector('.r5-harita-y').textContent); }), y + ': harita açılmayınca adres ve bağlantı kullanılamıyor');
+      ok(await p.evaluate(() => [...document.querySelectorAll('a')].filter(a => /Google Haritalar/.test(a.textContent) && a.checkVisibility({ visibilityProperty: true })).length === 1), y + ': harita bağlantısı tam bir kez görünmeli');
+      ok(await p.evaluate(() => [...document.querySelectorAll('p a[href^="/erisilebilirlik/"], p a[href^="/kvkk-ve-cerezler/"]')].every(a => a.checkVisibility({ visibilityProperty: true }))), y + ': harita yedeği başka bağlantıyı gizledi');
     }
     await c.close();
   }
