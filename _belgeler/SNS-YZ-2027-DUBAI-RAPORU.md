@@ -1,6 +1,6 @@
 # SNS-YZ-2027-DUBAI — iki yazı, taslak raporu (20.12.2026)
 
-Dal: `taslak/yazi-2027-hazirlik-dubai` (temel: `origin/main` 7d8d312, R05 yayında). **Yayınlanmadı**; ana dala birleştirme Serdar Bey'in açık "yayınla" talimatını bekler.
+Dal: `taslak/yazi-2027-hazirlik-dubai` (temel: `origin/main` 7d8d312, R05 yayında). Serdar Bey'in "yayınla" talimatıyla (20.12.2026 12:02) yayına alındı; geri dönüş dalı `yedek/2026-12-20-yz-2027-dubai-oncesi`.
 
 ## Eklenenler
 | Adres | Kaynak dosya | Liste etiketi |
@@ -31,7 +31,7 @@ Dal: `taslak/yazi-2027-hazirlik-dubai` (temel: `origin/main` 7d8d312, R05 yayın
 Doğrulandı: 599 s. VUK GT (RG 24.11.2026/33440, %27,83); VUK geçici 37 (7571 s.K. md. 34, RG 25.12.2025; 2025–2027); 589 s. VUK GT (basit usul ve işletme hesabında e-Arşiv tutar sınırı 1.1.2027'de kalkıyor); 598 s. VUK GT (YN ÖKC, taksi mali cihazı, mobil ödeme); KVK 32/C (7524 s.K.); KEOA yürürlüğü 1.9.2023; BAE kurumlar vergisi %0/%9, 375.000 AED, nitelikli serbest bölge %0/%9; TÜRMOB 14.12.2026 duyurusu (2027 hadleri tahmini); TR–BAE ÇVÖA md. 23 mahsup yöntemi (TBMM metni).
 
 Açık kalan:
-- Kaynak listesindeki GİB, Resmî Gazete ve FTA adresleri bu ortamdan açılamadı (ağ izin listesi). Adresler pakettekiyle aynı; yayın günü tarayıcıda tek tek açılıp kontrol edilecek.
+- Yayın öncesi (20.12.2026) iki yazıdaki 18 dış kaynak bağlantısı tarayıcıda tek tek açıldı; hepsi yanıt verdi ve doğru belgeye gidiyor. Paketteki `kars.gib.gov.tr/mevzuat/kanun/435` adresi Kars Defterdarlığı sayfasına gidip içerik göstermediği için KVK bağlantısı `mevzuat.gov.tr/MevzuatMetin/1.5.5520.htm` ile değiştirildi. FTA SSS sayfaları geç yükleniyor; içerik (%0/%9, 375.000 AED, %5 VAT, nitelikli serbest bölge şartları) sayfada doğrulandı.
 - ÇVÖA md. 4, 5 ve 7 numaraları anlaşmanın standart yapısına uygun; metinden ayrıca okunmadı. (md. 12 ve 23, GİB özelgesinde de geçiyor.)
 - Önceki bekleyen SNS-YZ-BAE (Türkiye–BAE ÇVÖA yazısı) ile konu örtüşüyor; o yazı gelirse bu yazıya bağlanmalı.
 
