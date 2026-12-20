@@ -1,6 +1,6 @@
 # SNS-UI-010-R05 · Son revizyon, tam uygulama ve test raporu
 
-**Tarih:** 20.12.2026 · **Dal:** `taslak/ui010-signature-r05` · **Durum:** tasarım yönü onaylı; bütün siteye uygulandı; **yayın onayı bekliyor**, canlıya alınmadı. İlk prototip: `SNS-UI-010-R05-PROTOTIP-RAPORU.md`.
+**Tarih:** 20.12.2026 · **Dal:** `taslak/ui010-signature-r05` · **Durum:** onaylandı ve **20.12.2026'da yayına alındı** (`5c34feb`). İlk prototip: `SNS-UI-010-R05-PROTOTIP-RAPORU.md`.
 
 ## 1. İstenen yedi düzenleme
 | # | İstek | Yapılan |
@@ -30,7 +30,7 @@
 |---|---|
 | Sayfa regresyonu (120 sayfa, A1 Plus ile) | 952 kontrol, 0 hata |
 | 54 araç dökümü (A1 Plus ile karşılaştırma) | fark 0 |
-| Etkileşim (320–1920 px, dört dil) | 418 kontrol, 0 hata |
+| Etkileşim (320–1920 px, dört dil) | 422 kontrol, 0 hata |
 | İletişim (16 sayfa × 3 görünüm) | 897 kontrol, 0 hata |
 | axe WCAG 2.2 A/AA (119 sayfa × 2 görünüm) | 0 bulgu |
 | Harita | Gerçek Chrome'da açık; engellenince yedek adres ve bağlantı çalışıyor |
@@ -55,6 +55,9 @@ Test sırasında bulunup düzeltilenler: bej kutularda düşük kontrast (49 say
 ## 5. Değişmeyenler
 Logo, hesap motorları, `HM.sayi`, mevzuat metinleri ve parametreler, `kurlar.json`, kur/duyuru botları, `sitemap.xml`, `robots.txt`, `llms.txt`, title/meta/JSON-LD/H1.
 
-## 6. Yayın sırası (yalnız açık "yayınla" talimatıyla)
-1. Ana daldaki yeni kur/duyuru kayıtlarını taslağa al, tam derle, regresyonu yinele.
-2. `yedek/…-yayin-oncesi` dalı aç, birleştir, canlıda ana sayfa, bir araç, iletişim ve dört dili denetle.
+## 6. Yayın (20.12.2026)
+- **Yayın commit'i:** `5c34feb`; geri dönüş: `yedek/2026-12-20-r05-oncesi` (`19aa258`).
+- **Yayın öncesi kontrol:** AR/FA girişindeki marka geometrisi 180° döndürülmüş (aynalanmamış) "S"; harita bağlantısı aynı anda tek yerde; kredi örneği (100.000 TL, 12 ay, %2,49) bağımsız hesapla aynı: taksit 10.188,86 TL, toplam 122.841,36 TL, yıllık maliyet %48,23. Bölüm 4'teki işlev testleri bu düzeltmeden sonra yinelendi; performans yinelenmedi.
+- **Kur botu denemesi:** sahte yeni bültenle 116 sayfada yalnız kur/gündem bandı değişti, denetim geçti.
+- **Canlı doğrulama:** 119 sayfa + 14 veri/görsel dosyası 200 ve test edilen içerikle aynı; 10 sayfa × 2 görünümde betik hatası, kırık dosya ve yatay taşma yok; harita açık; WhatsApp numarası doğru.
+- **GitHub iş akışları:** Pages ve IndexNow başarılı; erişilebilirlik testi başarılı.

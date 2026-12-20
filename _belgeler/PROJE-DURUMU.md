@@ -4,7 +4,7 @@
 > Bu dosya herkese açık depodadır: müşteri adı, özel LinkedIn istatistikleri, erişim bilgisi ve kişisel bilgi içermez.
 > Ayrıntılı karar kaydı: `ONERI-DEGERLENDIRME.md` · Yol haritası: `YOL-HARITASI.md` · Değişiklikler: `DEGISIKLIK-GECMISI.md` · SEO: `SEO-GEO-DURUMU.md`
 
-**R09–R11 sabit kuralları:** A1 Plus tasarımı, logo ve renk paleti değişmez; yeni tasarım açılmaz. Geri dönüş dalları silinmez. Kod değişiklikleri ayrı dalda hazırlanır; test ve onay olmadan canlıya alınmaz. Canlı hesap motorları ve `HM.sayi` değişmez; resmen açıklanmamış değer tahmin edilmez. Formül ve testler onaylanmadan hesap düzeltmesi yayımlanmaz (R11).
+**R09–R11 sabit kuralları:** Logo değişmez; yayındaki tasarım SNS Signature R05'tir (20.12.2026), onaysız yeni tasarım açılmaz. Geri dönüş dalları silinmez. Kod değişiklikleri ayrı dalda hazırlanır; test ve onay olmadan canlıya alınmaz. Canlı hesap motorları ve `HM.sayi` değişmez; resmen açıklanmamış değer tahmin edilmez. Formül ve testler onaylanmadan hesap düzeltmesi yayımlanmaz (R11).
 
 ## 1. Proje kalemleri
 
@@ -28,12 +28,12 @@
 | SNS-YZ-BAE | Türkiye–BAE (Dubai) ÇVÖA yazısı (TR/EN/AR/FA) | 🕓 ChatGPT metni bekleniyor; mevzuat ön kontrolü başladı (RG 27.12.1994/22154; md. 10; GVK mük. 20/D) | — | 19.12.2026 | Metin gelince ayrı taslak dal, 4 dil önizleme, denetim paketi; onaysız yayın yok |
 | SNS-ILETISIM-001 | Kurumsal iletişim hattı: eski cep numarası kaldırıldı, WhatsApp Business bağlantıları | ✅ **Yayında (19.12.2026)**: eski numara 4 dilde bütün aktif kaynaklardan (HTML, şablon, schema, llms.txt, bülten PDF'leri) kaldırıldı; yeni numara açık metin değil, yalnız wa.me bağlantısı; sağ altta sabit WhatsApp düğmesi (harici hizmet/çerez yok, 4 dilde hazır mesaj ve erişilebilirlik etiketi); schema `telephone` → `contactPoint`; 0212 444 88 87 sabit hat korundu | Geri dönüş `geri-donus/iletisim-001-oncesi` (`b26745e`); yayın `179fead`; `araclar/iletisim_testi.js` 897 kontrol, 0 hata (16 sayfa × 3 görünüm); 54 araç dökümü ana dalla birebir; 154 JSON-LD geçerli; 4.687 iç bağlantı, 0 kırık; axe 50534082723 ✅ (119 sayfa × 2 görünüm); Pages 50534832226 ✅; canlı kontrol 14 adres, eski numara 0 | 19.12.2026 | Google İşletme Profili ve sosyal medya profillerindeki numaranın Serdar Bey tarafından güncellenmesi |
 | SNS-ILETISIM-002 | Tek numara 0538 515 44 54: hem yazılı (tel:) hem WhatsApp | ✅ **Yayında (19.12.2026)**: Serdar Bey kararı ("sadece 538 kalsın", numara yazılı mı WhatsApp mı sorusuna "ikisi de"). 0212 444 88 87 tüm sayfalardan ve KVKK metninden kaldırıldı; numara yazılı ve tel:+905385154454, WhatsApp düğmesi aynı hatta. Bu karar SNS-ILETISIM-001'deki "açık metin yok" kuralının ve yayına alınmamış `taslak/iletisim-001b` dalının (numarayı gizleyen) yerine geçer; o dal birleştirilmemeli. Bülten PDF'leri o daldan alındı (0212 444 yok, WhatsApp bağlantılı; numara yazısı yok), sonraki PDF üretiminde `sayfala.py` altbilgisindeki 0538 de PDF'e girer. |
-| SNS-UI-010 | SNS Signature tasarımı (R04 bütünleşik prototip) | ❌ **R04 görsel değerlendirmeden geçmedi** (teknik sonuçlar geçerli); ana dal birleştirilmedi, canlı site A1 Plus | Dal `taslak/ui010-signature-r04`; regresyon 951/0, 54 araç fark 0, etkileşim 341/0, iletişim 849/0, axe 119 sayfa × 2 görünüm 0 bulgu; mobil LCP açık (TR/AR/FA 2,5–2,7 sn, kesin değil); `SNS-UI-010-R04-PROTOTIP-RAPORU.md` §5 | 20.12.2026 | Serdar Bey görsel incelemesi → mobil LCP → açık "yayınla" talimatı |
-| SNS-UI-010-R05 | SNS Signature R05 (bütün site, dört dil) | 🕓 **Tasarım yönü onaylı, tam uygulandı; yayın onayı bekliyor**; canlıya alınmadı | Dal `taslak/ui010-signature-r05`; rapor `SNS-UI-010-R05-RAPORU.md`; fotoğraflar CC0 (`GORSEL-LISANSLARI.md`) | 20.12.2026 | Yayın yalnız açık "yayınla" talimatıyla |
+| SNS-UI-010 | SNS Signature tasarımı (R04 bütünleşik prototip) | ❌ **R04 görsel değerlendirmeden geçmedi** (teknik sonuçlar geçerli); yerini R05 aldı | Dal `taslak/ui010-signature-r04`; regresyon 951/0, 54 araç fark 0, etkileşim 341/0, iletişim 849/0, axe 119 sayfa × 2 görünüm 0 bulgu; mobil LCP açık (TR/AR/FA 2,5–2,7 sn, kesin değil); `SNS-UI-010-R04-PROTOTIP-RAPORU.md` §5 | 20.12.2026 | Serdar Bey görsel incelemesi → mobil LCP → açık "yayınla" talimatı |
+| SNS-UI-010-R05 | SNS Signature R05 (bütün site, dört dil) | ✅ **Yayında (20.12.2026)**, Serdar Bey onayı | Yayın `5c34feb`; regresyon 952/0, 54 araç fark 0, etkileşim 422/0, iletişim 897/0, axe 0; canlıda 133 adres aynı; rapor `SNS-UI-010-R05-RAPORU.md` | 20.12.2026 | 21–23.12 kur botunun ilk R05 çalışması izlenecek |
 | SNS-UI-005 | Kur bandı güncelliği | ✅ Yayında (19.12.2026) | `dec232b`; Pages 50478067665 | 19.12.2026 | 21–23.12 bot çalışmaları izlenecek (R09 madde 9) |
 | SNS-UI-001 / kur | Kur botu güncel HTML üretir | ✅ 14–18.12 bültenleri işlendi; yedek zamanlamalar eklendi | `029d751`; `bc7e674`, `6ec4585`, `0863b22`, `7e8228a` | 18.12.2026 | 21–23.12: mükerrer commit ve yanlış "güncel değil" uyarısı olmamalı |
 | SNS-UI-009 | Hakkımızda profil fotoğrafı kadrajı | 🕓 Orijinal yüksek çözünürlüklü fotoğraf bekleniyor | Sitedeki görsel 360×360, zaten sıkı kırpılmış | 19.12.2026 | Fotoğraf gelince önce/sonra onaya |
-| SNS-UI-001 | A1 Plus kurumsal tasarım | ✅ Yayında (11.12.2026); R09: tasarım, logo, renk paleti değişmez | `c264205`, `f4345dc`; axe temiz | 11.12.2026 | — |
+| SNS-UI-001 | A1 Plus kurumsal tasarım | ✅ 11–20.12.2026 arasında yayındaydı; yerini SNS Signature R05 aldı | `c264205`, `f4345dc`; axe temiz | 11.12.2026 | — |
 | SNS-UI-008 | Yazı tiplerinin yerel barındırılması | ✅ Yayında (11.12.2026); gizlilik metni düzeltmesi 12.12'de yapıldı | `5acd1bd`, `4c593c8`; `48e6b3f` | 12.12.2026 | — |
 | SNS-UI-006 | Mobil ve dil denetimi | ✅ Düzeltmeler yayında (12.12.2026) · Farsça unvan ve TR `tel:` biçimi ertelendi | `7e20431`; axe 48962266257 | 12.12.2026 | Onay bekleyen küçük kalemler |
 | SNS-R07-GS | R07 gün sonu düzeltmeleri | ✅ Yayında (12.12.2026) | `7e20431`; Pages 48963006297 | 12.12.2026 | — |
@@ -77,6 +77,7 @@
 
 | Dal | Commit | Anlamı |
 |---|---|---|
+| `yedek/2026-12-20-r05-oncesi` | `19aa258` | SNS Signature R05 yayınından hemen önceki canlı sürüm (A1 Plus) |
 | `yedek/2026-12-19-ui005-oncesi` | `7e8228a` | SNS-UI-005 kur bandı düzeltmesinden hemen önceki sürüm |
 | `yedek/2026-12-12-r07-gunsonu-oncesi` | `c70bccb` | R07 gün sonu düzeltmelerinden hemen önceki sürüm |
 | `yedek/2026-12-12-kv001-oncesi` | `ad514ee` | Gizlilik metni düzeltmesinden önceki sürüm |

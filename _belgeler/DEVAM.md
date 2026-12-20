@@ -3,15 +3,14 @@
 > Son güncelleme: 20.12.2026. Her oturum sonunda güncellenir. Komutlar: `CLAUDE.md`.
 
 ## Nerede kalındı
-- **İş:** SNS-UI-010-R05. Tasarım yönü 20.12.2026'da onaylandı; yedi son düzenleme yapıldı ve tasarım sistemi dört dilde bütün siteye uygulandı.
-- **Dal:** `taslak/ui010-signature-r05`. Canlı site A1 Plus ile devam ediyor.
-- **Durum:** Kapsamlı testler yapıldı; nihai önizleme sunuldu. Ayrıntı ve sonuçlar: `SNS-UI-010-R05-RAPORU.md`.
+- **İş:** SNS-UI-010-R05 (SNS Signature tasarımı) **20.12.2026'da yayına alındı**; dört dil, bütün site.
+- **Yayın commit'i:** `5c34feb`. **Geri dönüş dalı:** `yedek/2026-12-20-r05-oncesi` (`19aa258`, A1 Plus).
+- **Canlı doğrulama:** 133 adres test edilen sürümle aynı; 10 sayfa × 2 görünüm tarayıcıda hatasız. Ayrıntı: `SNS-UI-010-R05-RAPORU.md`.
+- **Geri alma:** ana dalda `git revert -m 1 5c34feb`. Kur botu sonradan sayfa ürettiyse `index.html` çakışmaları `sayfala.py` ile yeniden üretilerek çözülür; güncel `kurlar.json` ve `duyurular.json` korunur.
 
 ## Sıradaki adımlar
-1. Serdar Bey'in nihai önizleme değerlendirmesi; küçük düzeltmede `r05_derle.py [yol]` ile dene, sonra tam derle.
-2. Yayın yalnız açık "yayınla" talimatıyla. Önce ana daldaki yeni kur/duyuru commit'lerini taslağa al, yeniden derle, regresyonu yinele ve yedek dal aç.
+1. 21–23.12: kur botunun ilk R05 çalışması izlenir (yayın öncesi denemede denetimi geçti); `kur_derleme_denetimi.py` uyarısı olmamalı.
+2. Saha hızı (LCP/CLS) izlenir; yerel ölçümde mobil çoğu sayfada A1 Plus'tan 0,2–0,5 sn yavaş, hedef içinde.
 
 ## Serdar Bey'in kararını bekleyenler
-- R05 için yayın onayı. Numara kararı verildi: açık metin + WhatsApp.
 - EN/AR/FA sayfalarında numara görünür metin olarak da yazılsın mı? (Şu an canlıda da yalnız WhatsApp bağlantısı.)
-- A1 Plus'taki kur bandı yatay taşma düzeltmesi canlıya ayrıca alınsın mı?

@@ -5,6 +5,10 @@
 
 Kayıt biçimi: `## YYYY-AA-GG` başlığı altında her değişiklik bir satır; mevzuata dayanan değişikliklerde dayanak (RG tarihi, tebliğ) yazılır.
 
+## 2026-12-20
+
+- SNS Signature R05 tasarımı dört dilde bütün sitede yayına alındı (SNS-UI-010-R05; Serdar Bey onayı): yeni giriş alanı, üst ve mega menüler, geometrik ikonlu Hesaplama Merkezi dizini, SNS Atlas, CC0 fotoğraflar, mobilde kompakt gündem ve altbilgi, harita açılmayınca adres yedeği. Logo, hesap motorları, mevzuat parametreleri, iletişim bilgileri ve sitemap değişmedi (5c34feb; geri dönüş: `yedek/2026-12-20-r05-oncesi`)
+
 ## 2026-12-19
 
 - Sitede tek telefon numarası 0538 515 44 54 (SNS kurumsal hattı; hem telefon hem WhatsApp). 0212 444 88 87 bütün sayfalardan, KVKK metninin "Veri sorumlusu" satırından ve bülten altbilgisinden kaldırıldı; tel: bağlantıları yeni hatta gidiyor; yapılandırılmış veriye telephone eklendi (SNS-ILETISIM-002, Serdar Bey kararı 19.12.2026)
