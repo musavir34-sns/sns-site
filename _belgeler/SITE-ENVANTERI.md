@@ -7,14 +7,14 @@
 | Bölüm | Sayfa |
 | --- | ---: |
 | Hesaplama Merkezi | 55 |
-| Yazılar | 23 |
+| Yazılar | 25 |
 | Bölüm sayfaları | 13 |
 | AR | 8 |
 | EN | 8 |
 | FA | 8 |
 | Bülten | 3 |
 | Ana sayfa | 1 |
-| **Toplam** | **119** |
+| **Toplam** | **121** |
 
 ## Kontrol bulguları
 
@@ -196,7 +196,9 @@
 | `/hesaplama-merkezi/yurt-disi-odeme-stopaj/` | tr | Yurt dışı ödemelerde stopaj, gross-up ve sorumlu sıfatıyla KDV · SNS İş Dünyası Hesaplama  | 240 | ar en fa | WebApplication, BreadcrumbList |
 | `/hesaplama-merkezi/yurt-disi-proje-teklifi/` | tr | Yurt dışı proje teklif maliyeti hesaplama · SNS İş Dünyası Hesaplama Merkezi | 222 | ar en fa | WebApplication, BreadcrumbList |
 | `/yazilar/` | tr | Yazılar · SNS Danışmanlık | 134 | ar en fa | – |
+| `/yazilar/2027-mali-hazirlik-yil-sonu-kontrol-listesi/` | tr | 2027'ye Girerken Şirketlerin Yapması Gereken 10 Mali Hazırlık · SNS Danışmanlık | 147 | ar en fa | Person, Article |
 | `/yazilar/bilgi-fisi-kalkiyor-yazarkasadan-e-arsiv-fatura-2027/` | tr | Bilgi Fişi Dönemi Kapanıyor: 1 Ocak 2027'den İtibaren Yazarkasadan e-Arşiv Fatura · SNS Da | 329 | ar en fa | Person, Article |
+| `/yazilar/dubai-turkiye-ticaret-ve-vergilendirme/` | tr | Dubai–Türkiye Arasında Ticaret ve Vergilendirme: Şirketler Nelere Dikkat Etmeli? · SNS Dan | 142 | ar en fa | Person, Article |
 | `/yazilar/e-ticaret-yeni-gumruk-kurallari/` | tr | Türkiye'de E-Ticaretin Yeni Gümrük Kuralları: Tüketici ve Firmaları Neler Bekliyor? · SNS  | 184 | ar en fa | Person, Article |
 | `/yazilar/emeklilik-prim-gunu-mu-kazanc-mi/` | tr | Emeklilik Planlamasında "Prim Günü" mü, "Kazanç Matrahı" mı Daha Önemli? · SNS Danışmanlık | 173 | ar en fa | Person, Article |
 | `/yazilar/gecici-ihracat-4-kritik-husus/` | tr | Geçici İhracat Süreçlerinde Dikkat Edilmesi Gereken 4 Kritik Husus · SNS Danışmanlık | 163 | ar en fa | Person, Article |
