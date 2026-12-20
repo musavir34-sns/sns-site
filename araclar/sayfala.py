@@ -328,6 +328,8 @@ YAZI_ARAC = {
     "kamera-arkasindaki-gizli-kahraman": ["uluslararasi-proje-karliligi", "kur-farki-hesaplama", "gercek-vergi-yuku"],
     "turk-dizi-sektorunun-finansal-analizi": ["uluslararasi-proje-karliligi", "cifte-vergilendirme-anlasmalari", "kur-farki-hesaplama"],
     "sinema-salon-isletmeciligi": ["basa-bas-noktasi", "nakit-akis-projeksiyonu"],
+    "2027-mali-hazirlik-yil-sonu-kontrol-listesi": ["yeniden-degerleme", "kurumlar-vergisi", "nakit-akis-projeksiyonu"],
+    "dubai-turkiye-ticaret-ve-vergilendirme": ["cifte-vergilendirme-anlasmalari", "yurt-disi-odeme-stopaj", "uluslararasi-proje-karliligi"],
 }
 # Yabancı dil yazıları yalnızca o dilde çalışan araçlara bağlanır (dil uyumu): Türkçe yazı slug'ı -> [(araç, {dil: başlık})]
 YAZI_ARAC_DIL = {
