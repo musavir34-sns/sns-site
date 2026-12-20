@@ -81,7 +81,7 @@
 | `/yazilar/bilgi-fisi-kalkiyor-yazarkasadan-e-arsiv-fatura-2027/` | açıklama uzun (329 karakter; arama sonucunda kesilebilir) |
 | `/yazilar/e-ticaret-yeni-gumruk-kurallari/` | açıklama uzun (184 karakter; arama sonucunda kesilebilir) |
 | `/yazilar/emeklilik-prim-gunu-mu-kazanc-mi/` | açıklama uzun (173 karakter; arama sonucunda kesilebilir) |
-| `/yazilar/gecikme-zammi-yuzde-3-2-tecil-faizi-yuzde-29/` | açıklama uzun (282 karakter; arama sonucunda kesilebilir) |
+| `/yazilar/gecikme-zammi-yuzde-3-2-tecil-faizi-yuzde-29/` | açıklama uzun (353 karakter; arama sonucunda kesilebilir) |
 | `/yazilar/gelir-vergisi-beyannamesinde-cozum-yollari/` | açıklama uzun (195 karakter; arama sonucunda kesilebilir) |
 | `/yazilar/hizmet-ihracati-yuzde-100-kazanc-indirimi/` | açıklama uzun (204 karakter; arama sonucunda kesilebilir) |
 | `/yazilar/ihracatta-vergisel-avantajlar/` | açıklama uzun (210 karakter; arama sonucunda kesilebilir) |
@@ -202,7 +202,7 @@
 | `/yazilar/e-ticaret-yeni-gumruk-kurallari/` | tr | Türkiye'de E-Ticaretin Yeni Gümrük Kuralları: Tüketici ve Firmaları Neler Bekliyor? · SNS  | 184 | ar en fa | Person, Article |
 | `/yazilar/emeklilik-prim-gunu-mu-kazanc-mi/` | tr | Emeklilik Planlamasında "Prim Günü" mü, "Kazanç Matrahı" mı Daha Önemli? · SNS Danışmanlık | 173 | ar en fa | Person, Article |
 | `/yazilar/gecici-ihracat-4-kritik-husus/` | tr | Geçici İhracat Süreçlerinde Dikkat Edilmesi Gereken 4 Kritik Husus · SNS Danışmanlık | 163 | ar en fa | Person, Article |
-| `/yazilar/gecikme-zammi-yuzde-3-2-tecil-faizi-yuzde-29/` | tr | Gecikme Zammı Aylık %3,2'ye, Tecil Faizi %29'a İndi: Ne Değişti, Ne Yapmalı? · SNS Danışma | 282 | ar en fa | Person, Article |
+| `/yazilar/gecikme-zammi-yuzde-3-2-tecil-faizi-yuzde-29/` | tr | Gecikme Zammı Aylık %3,2'ye, Tecil Faizi %29'a İndi: Ne Değişti, Ne Yapmalı? · SNS Danışma | 353 | ar en fa | Person, Article |
 | `/yazilar/gelir-vergisi-beyannamesinde-cozum-yollari/` | tr | Gelir Vergisi Beyannamesinde Çözüm Yolları · SNS Danışmanlık | 195 | ar en fa | Person, Article |
 | `/yazilar/hizmet-ihracati-yuzde-100-kazanc-indirimi/` | tr | Yazılım, Tasarım ve Mimarlıkta %100 Kazanç İndirimi · SNS Danışmanlık | 204 | ar en fa | Person, Article |
 | `/yazilar/ihracatta-vergisel-avantajlar/` | tr | İhracat Yapan Bir İşletme Hangi Vergisel Avantajlardan Yararlanabilir? · SNS Danışmanlık | 210 | ar en fa tr | Person, Article |
