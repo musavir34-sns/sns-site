@@ -284,3 +284,39 @@ ChatGPT (veya başka kaynak) önerileri burada kayda geçer. Değerlendirmeyi Cl
 - Testler: iletişim testi 897/0; 54 araç dökümü birebir; JSON-LD 154/0 bozuk; iç bağlantı 4.687/0 kırık; axe başarılı; canlı kontrol 14 adres.
 - Site dışı: Google İşletme Profili, LinkedIn, Facebook, Instagram, X profillerindeki numara Serdar Bey tarafından güncellenmeli (depo dışı).
 
+
+### SNS-MASTER-R09 madde 4 · Analitik karşılaştırma: Search Console, Metricool, Cloudflare (dönem 07–21.12.2026)
+Rapor tarihi: 22.12.2026 (zamanlanmış görev 21.12.2026'da tetiklendi). Salt okuma; hiçbir ayara dokunulmadı.
+
+**Kaynakların durumu**
+- Search Console (`https://snsdanismanlik.com.tr/` URL öneki mülkü): okundu. Alan mülkü (`sc-domain:`) bu hesapta tanımlı değil.
+- Metricool (marka 8444078, web WTEV/WTSO/WTPA/WTCO): API ile okundu.
+- Cloudflare Web Analytics: panel oturumu kapalı (giriş sayfası açıldı); giriş yapılmadı, veri alınamadı. Bir sonraki karşılaştırmada Serdar Bey oturum açarsa eklenecek.
+
+**Özet (07–21.12.2026)**
+| Ölçü | Search Console | Metricool |
+|---|---|---|
+| Arama tıklaması / ziyaret | 7 tıklama, 790 gösterim, TO %0,9, ort. konum 28,3 | 43 ziyaret, 43 tekil ziyaretçi, 75 sayfa görüntüleme |
+| Google'dan gelen | 7 tıklama | google.com 7 oturum (uyumlu) |
+| Eksik/şüpheli gün | — | 10.12 ve 18.12 sıfır; 10–11.12 bilinen eksik veri |
+
+**Trafik kaynakları (Metricool, oturum):** Doğrudan 39, google.com 7, yahoo.com 4, bing.com 2, linkedin.com 2, facebook.com 1.
+
+**Ülkeler:** Search Console gösterim: Türkiye 620 (7 tıklama), ABD 104, İran 10, Hindistan 6, Brezilya 5, Almanya 4. Metricool ziyaretçi: Türkiye 26, ABD 14, Hindistan 2, İspanya 1.
+
+**Sayfalar:** Metricool görüntüleme: `/` 25, `/en/` 11, `/hakkimizda/` 8, `/hesaplama-merkezi/` 7; 2'şer: `/ar/`, kâr dağıtımı aracı, e-ticaret gümrük, Libya akreditif, 72 ay taksit yazıları. Search Console tıklama: e-ticaret gümrük yazısı 2 (23 gösterim, konum 6,6); faktoring aracı, leasing–kredi aracı, Türk dizi sektörü yazısı, ÇVÖA aracı, medya-film-dizi 1'er. En çok gösterim: `/en/articles/tax-incentives-for-exporters/` 115 (konum 57,4), faktoring aracı 51, `/` 43, leasing aracı 38, `/en/` 37, kur farkı aracı 34, mevduat net getiri aracı 33, dizi sektörü yazısı 33.
+
+**Sorgular (Search Console, 128 sorgu):** tıklama alan tek sorgu "yüzde kaç". Gösterim alıp tıklanmayanlar: "secretarial services turkey" 21 (konum 82), "faktoring hesaplama" 12 (18,4), "mevduat faizi hesaplama net" 9 (10,8), "yeniden değerleme" 9 (90,3), İngilizce ihracat/KDV iadesi sorguları 5–7 gösterim (konum 40–77), "tapu satış vergi hesaplama" 5 (32,2), "kur farkı hesaplama" 5 (63,4).
+
+**Farkların açıklaması**
+1. Search Console yalnız Google arama sonuçlarındaki gösterim ve tıklamayı sayar; ziyaret değildir. Metricool sayfada çalışan betikle ziyaret ve görüntüleme sayar. Google kaynaklı 7 tıklama ile Metricool'daki 7 google.com oturumu birebir örtüşüyor.
+2. Metricool'da doğrudan trafik (%71) yüksek: WhatsApp/uygulama içi bağlantılar, yer imleri ve yönlendiren bilgisi taşımayan ziyaretler bu gruba düşer. Büronun kendi ziyaretleri `sns-sayma` işaretiyle hariç tutulduğundan iç trafik etkisi sınırlı olmalı.
+3. Metricool'daki 14 ABD ziyaretçisinin Search Console'da tıklama karşılığı yok; tarayıcı tabanlı botlar, VPN/bulut çıkışları veya doğrudan ziyaretler olabilir. Search Console'daki ABD gösterimleri (104) ağırlıkla İngilizce ihracat sorgularından geliyor ve tıklamaya dönüşmüyor.
+4. Search Console günleri Pasifik saatine göre, Metricool İstanbul saatine göre keser; gün bazında küçük kaymalar normaldir. Reklam engelleyiciler betik tabanlı ölçümü (Metricool, Cloudflare) düşürür, Search Console'u etkilemez.
+5. Cloudflare Web Analytics de çerezsiz betik ölçümüdür; erişildiğinde Metricool'a yakın, ancak bot filtrelemesi farklı olduğu için daha düşük ziyaret göstermesi beklenir.
+
+**Öneriler (onay gerektirir, uygulanmadı)**
+- Konumu 10–20 arasında olan araçlarda başlık ve açıklama iyileştirmesi: mevduat net getiri (10,8), faktoring (18,4), leasing–kredi (15,2), kur farkı aracı (16,2).
+- `/en/articles/tax-incentives-for-exporters/` en çok gösterim alan sayfa ama konum 57; İngilizce ihracat teşvikleri ve KDV iadesi sorgularına göre içerik ve başlık güncellemesi.
+- "secretarial services turkey" ve "accounting experts turkey" sorguları için İngilizce hizmet sayfasında ilgili ifadelerin değerlendirilmesi (TÜRMOB reklam yasağı gözetilerek).
+- Cloudflare verisinin bir sonraki karşılaştırmaya eklenmesi için Serdar Bey'in panel oturumu.
