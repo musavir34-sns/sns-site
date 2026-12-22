@@ -106,6 +106,17 @@ for href, ic in re.findall(r'<a href="([^"]+)"[^>]*>(.*?)</a>', ol, re.S):
     sp = [re.sub(r"<[^>]+>", "", x).strip() for x in re.findall(r"<span[^>]*>(.*?)</span>", ic, re.S)]
     yazilar.append({"tur": "yazi", "konu": sp[0] if sp else "", "baslik": sp[1] if len(sp) > 1 else "",
                     "url": adres(href[1:]) if href.startswith("#") else href})
+# SNS-UI-011 · Önemli Gelişmeler: META'sında "onemli" olan yazılar gündemde ayrı türle (büro haberi) listelenir
+import glob, datetime as _dt
+ONEMLI = {}
+for _d in glob.glob("kaynak/yazilar/*.html"):
+    _m = json.loads(re.match(r"<!--META (\{.*?\}) -->\n", open(_d, encoding="utf-8").read(), re.S).group(1))
+    if _m.get("onemli"):
+        ONEMLI[_m["slug"]] = _m
+for _y in yazilar:
+    _sl = _y["url"].strip("/").split("/")[-1]
+    if _sl in ONEMLI:
+        _y.update(tur="onemli", konu=ONEMLI[_sl]["onemli"]["kategori"], tarih=ONEMLI[_sl]["onemli"]["yayin"])
 eski = re.search(r"var ol=document\.querySelector\('#yazilar-sayfa ol'\);\n if\(ol\).*?\n", gundem_js).group(0)
 gundem_js = gundem_js.replace(eski, "yazilar=" + json.dumps(yazilar, ensure_ascii=False) + ";\n")
 gundem_js = gundem_js.replace("fetch('duyurular.json'", "fetch('/duyurular.json'")
@@ -473,7 +484,35 @@ YZ_CSS = (".yz-tablo{overflow-x:auto;margin:10px 0 18px}.yz table{width:100%;min
           ".yz-araclar ul{list-style:none;margin:0;padding:0}.yz .yz-araclar li{margin:0 0 12px;font-size:16px;line-height:1.5}"
           ".yz-araclar a{color:#157A4F;font-weight:600}.yz-araclar small{display:block;color:#5F656B;font-size:14px;line-height:1.5}"
           "[dir=rtl] .yz-araclar h2{letter-spacing:0;text-transform:none;font-size:15px}@media print{.yz-araclar{display:none}}"
-          "@media(max-width:700px){.yz{padding:40px 16px 0}.yz p{font-size:16.5px}}")
+          ".yz-rakam{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0 0 30px;border-top:2px solid #07402C;border-bottom:1px solid #E1E4DE}"
+          ".yz-rakam div{padding:16px 14px 14px 0}.yz-rakam dt{order:2;font:600 12.5px/1.35 Manrope,sans-serif;color:#4A5056;margin-top:6px}"
+          ".yz-rakam dd{margin:0;font:700 clamp(21px,2.4vw,27px)/1.1 Fraunces,serif;color:#07402C;letter-spacing:-.01em;white-space:nowrap}.yz-rakam div{display:flex;flex-direction:column}"
+          ".yz-sd{display:inline-block;margin-left:10px;padding:3px 8px;background:#07402C;color:#fff;font:700 11px/1.4 Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;border-radius:3px;vertical-align:middle}"
+          ".yz-dogrula{margin:-18px 0 28px;font-size:13.5px;line-height:1.6;color:#5F656B}"
+          ".og-arsiv{list-style:none;margin:0 0 24px;padding:0;border-top:2px solid #07402C}.yz .og-arsiv li{margin:0;padding:18px 0;border-bottom:1px solid #E1E4DE}"
+          ".og-arsiv small{display:block;font:600 12.5px/1.4 Manrope,sans-serif;letter-spacing:.06em;color:#157A4F;margin-bottom:6px}"
+          ".og-arsiv a{color:#121614;text-decoration:none;font:600 21px/1.35 Fraunces,serif}.og-arsiv a:hover{color:#157A4F}.yz .og-arsiv p{margin:8px 0 0;font-size:15.5px;line-height:1.6;color:#3F4542}"
+          "@media(max-width:700px){.yz{padding:40px 16px 0}.yz p{font-size:16.5px}.yz-rakam{grid-template-columns:1fr 1fr}.yz-rakam dd{font-size:22px}}")
+def _iso(t):
+    return "-".join(reversed(t.split(".")))
+
+
+def son_dakika_bitis(o):
+    """'Son dakika' ibaresi yalnız doğrulanmış (kaynak bilgisi olan) yeni gelişmede ve yayından sonraki kısa süre için."""
+    if not (o.get("son_dakika") and o.get("dogrulama")):
+        return None
+    return (_dt.date.fromisoformat(_iso(o["yayin"])) + _dt.timedelta(hours=int(o.get("son_dakika_saat", 48)))).isoformat()
+
+
+def one_cikan_bitis(o):
+    return (_dt.date.fromisoformat(_iso(o["yayin"])) + _dt.timedelta(days=int(o.get("one_cikan_gun", 7)))).isoformat()
+
+
+def rakam_yap(o, n=None):
+    r_ = o.get("rakamlar", [])[:n] if n else o.get("rakamlar", [])
+    return ('<dl class="yz-rakam">' + "".join('<div><dt>%s</dt><dd>%s</dd></div>' % (esc(e), esc(d)) for d, e in r_) + "</dl>\n") if r_ else ""
+
+
 def kisaca_yap(meta):
     if not meta.get("kisaca"):
         return ""
@@ -493,15 +532,29 @@ for i, slug in enumerate(YAZI_SIRASI):
         raise SystemExit("İşaretli taslak yayımlanamaz: " + slug)
     yol = "/yazilar/%s/" % slug
     tarih_iso = "-".join(reversed(meta["guncelleme"].split(".")))
-    ld = {"@context": "https://schema.org", "@type": "Article", "headline": meta["baslik"], "description": meta["ozet"],
+    og = meta.get("onemli")
+    ld = {"@context": "https://schema.org", "@type": "NewsArticle" if og else "Article", "headline": meta["baslik"], "description": meta["ozet"],
           "dateModified": tarih_iso, "inLanguage": "tr", "mainEntityOfPage": ALAN + yol, "image": ALAN + "/og/yazilar/%s.png" % slug,
           "author": {"@type": "Person", "name": "Serdar Saraç", "jobTitle": "Serbest Muhasebeci Mali Müşavir"},
           "publisher": {"@type": "Organization", "name": "SNS Danışmanlık", "url": ALAN}}
+    if og:
+        ld["datePublished"] = _iso(og["yayin"]); ld["articleSection"] = "Önemli Gelişmeler · " + og["kategori"]
+        sd = son_dakika_bitis(og)
+        yol_html = '<a href="/onemli-gelismeler/">Önemli Gelişmeler</a> › %s' % og["kategori"]
+        ust_html = 'Önemli Gelişmeler' + ('<span class="yz-sd" data-sd-bitis="%s">Son dakika</span>' % sd if sd else "")
+        meta_html = ('Serdar Saraç, Serbest Muhasebeci Mali Müşavir · Yayın: %s · Son güncelleme: %s%s'
+                     % (og["yayin"], meta["guncelleme"], (" · Yürürlük: %s" % og["yururluk"]) if og.get("yururluk") else ""))
+        ek_ust = rakam_yap(og) + ('<p class="yz-dogrula">Kaynak doğrulama: %s · Son kontrol: %s</p>\n' % (esc(og["dogrulama"]), og.get("son_kontrol", meta["guncelleme"])) if og.get("dogrulama") else "")
+    else:
+        yol_html = '<a href="/yazilar/">Yazılar</a> › %s' % meta["kategori"]
+        ust_html = meta["kategori"].split(" · ")[0]
+        meta_html = "Serdar Saraç, Serbest Muhasebeci Mali Müşavir · Son güncelleme: %s" % meta["guncelleme"]
+        ek_ust = ""
     diger = [YAZI_SIRASI[(i + j) % len(YAZI_SIRASI)] for j in (1, 2, 3)]
     govde = (re.sub(r'<div class="sayfa"[^>]*>', '<div class="sayfa" id="yazi-%s">' % slug, yz_ust, count=1)
-             + '\n<article class="yz"><p class="yz-yol"><a href="/yazilar/">Yazılar</a> › %s</p><p class="yz-ust">%s</p><h1>%s</h1>'
-               '<p class="yz-meta">Serdar Saraç, Serbest Muhasebeci Mali Müşavir · Son güncelleme: %s</p>\n%s%s\n'
-             % (meta["kategori"], meta["kategori"].split(" · ")[0], meta["baslik"], meta["guncelleme"], kisaca_yap(meta), icerik)
+             + '\n<article class="yz"><p class="yz-yol">%s</p><p class="yz-ust">%s</p><h1>%s</h1>'
+               '<p class="yz-meta">%s</p>\n%s%s%s\n'
+             % (yol_html, ust_html, meta["baslik"], meta_html, ek_ust, kisaca_yap(meta), icerik)
              + ('<p class="yz-dayanak"><b>Dayanak:</b> %s</p>' % kaynak.group(1).strip() if kaynak else "")
              + '<p class="yz-not">Bu yazı genel bilgilendirme amaçlıdır; mevzuat değişebileceğinden somut durumlar için güncel mevzuat ayrıca değerlendirilmelidir.</p>'
              + yazi_arac_kutu(slug)
@@ -531,6 +584,16 @@ for dosya in sorted(glob.glob("kaynak/sayfalar/*.html")):
         # Sayfanın "Son güncelleme" tarihi, en son yayımlanan yanıtın tarihinden eski kalmasın
         gun = lambda t: tuple(reversed([int(x) for x in t.split(".")]))
         meta["guncelleme"] = max([meta["guncelleme"]] + [yz_meta[d][0]["guncelleme"] for d in sorular], key=gun)
+    if "<!--ONEMLI-->" in icerik:
+        sira = sorted(ONEMLI.values(), key=lambda m_: (_iso(m_["onemli"]["yayin"]), m_["guncelleme"][-4:] + m_["guncelleme"][3:5] + m_["guncelleme"][:2]), reverse=True)
+        liste = ('<ul class="og-arsiv">' + "".join(
+            '<li><small>%s · Yayın %s%s%s</small><a href="/yazilar/%s/">%s</a><p>%s</p></li>'
+            % (esc(m_["onemli"]["kategori"]), m_["onemli"]["yayin"], (" · Güncelleme %s" % m_["guncelleme"]) if m_["guncelleme"] != m_["onemli"]["yayin"] else "",
+               (" · Yürürlük %s" % m_["onemli"]["yururluk"]) if m_["onemli"].get("yururluk") else "", m_["slug"], esc(m_["baslik"]), esc(m_["ozet"]))
+            for m_ in sira) + "</ul>") if sira else '<p class="yz-bos">Henüz yayımlanmış önemli gelişme yok.</p>'
+        icerik = icerik.replace("<!--ONEMLI-->", liste)
+        gun = lambda t: tuple(reversed([int(x) for x in t.split(".")]))
+        meta["guncelleme"] = max([meta["guncelleme"]] + [m_["guncelleme"] for m_ in sira], key=gun)
     kaynak = re.search(r"<!--KAYNAK (.*?) -->", icerik, re.S)
     icerik = re.sub(r"<!--KAYNAK .*? -->", "", icerik, flags=re.S).strip()
     govde = (re.sub(r'<div class="sayfa"[^>]*>', '<div class="sayfa" id="ozel-%s">' % os.path.basename(dosya)[:-5], yz_ust, count=1)
@@ -879,6 +942,43 @@ RH_CSS = (".rh-bant{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;
           ".rh-e{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#157A4F;font-weight:600}"
           ".rh-bant a{color:#2B2F33;text-decoration:none;border-bottom:1px solid #1FA86D}.rh-bant a:hover,.rh-bant a:focus-visible{color:#157A4F}"
           ".rh-n{color:#8A9096}.rh-3{font-weight:600}@media (max-width:640px){.rh-n,.rh-2{display:none}.rh-3{margin-left:6px}.rh-bant{padding:7px 12px}}")
+OG_CSS = ("#onemli{padding-top:56px}#onemli .og-ic{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px 56px;align-items:end;border-top:3px solid var(--r-koyu,#07402C);padding-top:26px}"
+          "#onemli .og-et{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 14px;font:700 13px/1.3 var(--r-sans,Manrope,sans-serif);letter-spacing:.14em;text-transform:uppercase;color:var(--r-koyu,#07402C)}"
+          "#onemli .og-sd{padding:4px 8px;background:var(--r-koyu,#07402C);color:#fff;border-radius:3px;letter-spacing:.12em}"
+          "#onemli .og-tar{font-weight:600;letter-spacing:.02em;text-transform:none;color:var(--r-ikincil,#3F4542)}"
+          "#onemli h2{margin:0 0 14px;font:700 clamp(28px,3.2vw,44px)/1.12 var(--r-serif,Fraunces,serif);letter-spacing:-.02em;color:var(--r-metin,#121614)}"
+          "#onemli h2 a{color:inherit;text-decoration:none}#onemli h2 a:hover{color:var(--r-koyu,#07402C);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}"
+          "#onemli .og-oz{margin:14px 0 0!important;max-width:62ch;font:500 17px/1.6 var(--r-sans,Manrope,sans-serif);color:var(--r-ikincil,#3F4542)}"
+          "#onemli dl{display:grid;grid-template-columns:1fr;margin:0;border-top:1px solid var(--r-cizgi,#CFCABE)}"
+          "#onemli dl div{display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid var(--r-cizgi,#CFCABE)}#onemli dt{font:600 14px/1.35 var(--r-sans,Manrope,sans-serif);color:var(--r-ikincil,#3F4542)}"
+          "#onemli dd{margin:0;font:700 clamp(24px,2.5vw,36px)/1.05 var(--r-serif,Fraunces,serif);color:var(--r-koyu,#07402C);letter-spacing:-.015em;white-space:nowrap}"
+          "#onemli .og-git{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 28px;margin:0;padding:0 0 4px}"
+          "#onemli .og-git a{font:700 15px/1.4 var(--r-sans,Manrope,sans-serif);color:var(--r-koyu,#07402C)}"
+          "@media(max-width:860px){#onemli .og-ic{grid-template-columns:1fr;gap:20px}#onemli{padding-top:40px}}"
+          "@media(max-width:520px){#onemli dl div{flex-direction:column-reverse;align-items:flex-start;gap:4px}}")
+
+
+def onemli_blok():
+    """Öne çıkarma süresi dolmamış en yeni önemli gelişme; süre dolunca blok çıkmaz (haber arşivde kalır)."""
+    bugun = _dt.date.today().isoformat()
+    aday = sorted((m_ for m_ in ONEMLI.values() if one_cikan_bitis(m_["onemli"]) >= bugun), key=lambda m_: _iso(m_["onemli"]["yayin"]), reverse=True)
+    if not aday:
+        return ""
+    m_ = aday[0]; o = m_["onemli"]; sd = son_dakika_bitis(o)
+    oz = re.split(r"(?<=[^\d])\.\s+", m_["ozet"])
+    oz = ". ".join(oz[:2]).rstrip(".") + "."
+    return ('<section id="onemli" class="r5-b" aria-labelledby="og-baslik" data-bitis="%s"><style>%s</style><div class="og-ic"><div>'
+            '<p class="og-et"><span>Önemli gelişme</span>%s<span class="og-tar">%s · %s</span></p>'
+            '<h2 id="og-baslik"><a href="/yazilar/%s/">%s</a></h2><p class="og-oz">%s</p></div>'
+            '<dl>%s</dl><p class="og-git"><a href="/yazilar/%s/">Haberin tamamı ve hesaplamalar →</a><a href="/onemli-gelismeler/">Tüm önemli gelişmeler →</a></p></div>'
+            "<script>(function(){var d=new Date(),b=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);"
+            "var s=document.getElementById('onemli');if(s&&b>s.getAttribute('data-bitis'))s.hidden=true;"
+            "document.querySelectorAll('[data-sd-bitis]').forEach(function(e){if(b>e.getAttribute('data-sd-bitis'))e.remove()})})();</script></section>\n"
+            % (one_cikan_bitis(o), OG_CSS, ('<span class="og-sd" data-sd-bitis="%s">Son dakika</span>' % sd) if sd and sd >= bugun else "",
+               esc(o["kategori"]), o["yayin"], m_["slug"], esc(m_["baslik"]), esc(oz),
+               "".join('<div><dt>%s</dt><dd>%s</dd></div>' % (esc(e), esc(d)) for d, e in o.get("rakamlar", [])[:3]), m_["slug"]))
+
+
 import ui_a1plus
 import yazi_tipleri
 import ui_signature
@@ -944,6 +1044,9 @@ for h, y, n in uretilen:
     t2 = iletisim_wa.uygula(t2, h)
     # SNS-UI-010-R03 · Signature tasarım katmanı (PROTOTİP; yalnız taslak/ui010-signature-r03 dalında)
     t2 = ui_signature.uygula(t2, h)
+    # SNS-UI-011 · ana sayfada giriş görselinden sonra, SNS Gündem'in üstünde öne çıkan önemli gelişme
+    if h == "index.html" and 'id="onemli"' not in t2:
+        t2 = t2.replace('<section id="canli"', onemli_blok() + '<section id="canli"', 1)
     if t2 != t:
         open(h, "w", encoding="utf-8").write(t2)
 

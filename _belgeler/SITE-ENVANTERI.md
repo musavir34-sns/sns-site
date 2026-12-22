@@ -7,14 +7,14 @@
 | Bölüm | Sayfa |
 | --- | ---: |
 | Hesaplama Merkezi | 55 |
-| Yazılar | 25 |
-| Bölüm sayfaları | 13 |
+| Yazılar | 26 |
+| Bölüm sayfaları | 14 |
 | AR | 8 |
 | EN | 8 |
 | FA | 8 |
 | Bülten | 3 |
 | Ana sayfa | 1 |
-| **Toplam** | **121** |
+| **Toplam** | **123** |
 
 ## Kontrol bulguları
 
@@ -77,7 +77,9 @@
 | `/hesaplama-merkezi/yurt-disi-odeme-stopaj/` | açıklama uzun (240 karakter; arama sonucunda kesilebilir) |
 | `/hesaplama-merkezi/yurt-disi-proje-teklifi/` | açıklama uzun (222 karakter; arama sonucunda kesilebilir) |
 | `/kvkk-ve-cerezler/` | H1 sayısı 0 (1 olmalı) |
+| `/onemli-gelismeler/` | açıklama uzun (202 karakter; arama sonucunda kesilebilir) |
 | `/sirket-islemleri-rehberi/` | açıklama uzun (202 karakter; arama sonucunda kesilebilir) |
+| `/yazilar/2027-asgari-ucret-aciklandi/` | açıklama uzun (271 karakter; arama sonucunda kesilebilir) |
 | `/yazilar/bilgi-fisi-kalkiyor-yazarkasadan-e-arsiv-fatura-2027/` | açıklama uzun (329 karakter; arama sonucunda kesilebilir) |
 | `/yazilar/e-ticaret-yeni-gumruk-kurallari/` | açıklama uzun (184 karakter; arama sonucunda kesilebilir) |
 | `/yazilar/emeklilik-prim-gunu-mu-kazanc-mi/` | açıklama uzun (173 karakter; arama sonucunda kesilebilir) |
@@ -117,6 +119,7 @@
 | `/kvkk-ve-cerezler/` | tr | KVKK Aydınlatma Metni ve Çerez Politikası · SNS Danışmanlık | 75 | ar en fa tr | – |
 | `/medya-film-dizi/` | tr | Medya, film ve dizi sektörü · SNS Danışmanlık | 114 | – | – |
 | `/okuyucu-sorulari/` | tr | Okuyucu soruları · SNS Danışmanlık | 127 | ar en fa | – |
+| `/onemli-gelismeler/` | tr | Önemli Gelişmeler · SNS Danışmanlık | 202 | ar en fa | – |
 | `/pratik-bilgiler/` | tr | Hesaplama araçları ve 2026 oranları · SNS Danışmanlık | 153 | ar en fa | – |
 | `/sirket-islemleri-rehberi/` | tr | Şirket İşlemleri Rehberi: Genel Kurul, Yönetim Kurulu ve Ortaklık Değişiklikleri · SNS Dan | 202 | ar en fa | – |
 | `/uluslararasi-ticaret/` | tr | Uluslararası ticaret ve yabancı sermayeli şirketler · SNS Danışmanlık | 130 | ar en fa tr | FAQPage |
@@ -196,6 +199,7 @@
 | `/hesaplama-merkezi/yurt-disi-odeme-stopaj/` | tr | Yurt dışı ödemelerde stopaj, gross-up ve sorumlu sıfatıyla KDV · SNS İş Dünyası Hesaplama  | 240 | ar en fa | WebApplication, BreadcrumbList |
 | `/hesaplama-merkezi/yurt-disi-proje-teklifi/` | tr | Yurt dışı proje teklif maliyeti hesaplama · SNS İş Dünyası Hesaplama Merkezi | 222 | ar en fa | WebApplication, BreadcrumbList |
 | `/yazilar/` | tr | Yazılar · SNS Danışmanlık | 134 | ar en fa | – |
+| `/yazilar/2027-asgari-ucret-aciklandi/` | tr | 2027 Asgari Ücret Açıklandı: Kıdem Tazminatı, SGK Primleri ve İşveren Maliyetleri Nasıl De | 271 | ar en fa | Person |
 | `/yazilar/2027-mali-hazirlik-yil-sonu-kontrol-listesi/` | tr | 2027'ye Girerken Şirketlerin Yapması Gereken 10 Mali Hazırlık · SNS Danışmanlık | 147 | ar en fa | Person, Article |
 | `/yazilar/bilgi-fisi-kalkiyor-yazarkasadan-e-arsiv-fatura-2027/` | tr | Bilgi Fişi Dönemi Kapanıyor: 1 Ocak 2027'den İtibaren Yazarkasadan e-Arşiv Fatura · SNS Da | 329 | ar en fa | Person, Article |
 | `/yazilar/dubai-turkiye-ticaret-ve-vergilendirme/` | tr | Dubai–Türkiye Arasında Ticaret ve Vergilendirme: Şirketler Nelere Dikkat Etmeli? · SNS Dan | 142 | ar en fa | Person, Article |
