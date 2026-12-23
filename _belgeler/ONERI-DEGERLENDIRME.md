@@ -320,3 +320,21 @@ Rapor tarihi: 22.12.2026 (zamanlanmış görev 21.12.2026'da tetiklendi). Salt o
 - `/en/articles/tax-incentives-for-exporters/` en çok gösterim alan sayfa ama konum 57; İngilizce ihracat teşvikleri ve KDV iadesi sorgularına göre içerik ve başlık güncellemesi.
 - "secretarial services turkey" ve "accounting experts turkey" sorguları için İngilizce hizmet sayfasında ilgili ifadelerin değerlendirilmesi (TÜRMOB reklam yasağı gözetilerek).
 - Cloudflare verisinin bir sonraki karşılaştırmaya eklenmesi için Serdar Bey'in panel oturumu.
+
+### SNS-MASTER-R09 madde 9 · Kur botu izlemesi (21–23.12.2026)
+Denetim tarihi: 23.12.2026 (zamanlanmış görev). Kodda değişiklik yapılmadı; öneri ayrı dalda.
+
+| Kontrol | Sonuç |
+|---|---|
+| Bülten başına tek commit, mükerrer yok | ✅ 21.12 `6f41a9f`, 22.12 `3798c7e`, 23.12 `4dc583a` (her bülten için bir commit) |
+| Yedek zamanlamalar yeni bülten yokken commit üretmiyor | ✅ 22.12 19:39 ve 20:53 UTC çalışmaları dosya değiştirmedi |
+| Zamanlama | 🟡 GitHub gecikmeleri sürüyor: ana çalışmalar 21.12 22:39, 22.12 14:14, 23.12 13:57 UTC (plan 12:50). 21.12 21:19 çalışması TCMB'ye erişemedi ("Network is unreachable"); veri korundu, 22:39 çalışması bülteni aldı. 06:20 UTC yedek çalışmaları listede görünmüyor |
+| Pages yayını | ✅ Üç commit için de başarılı |
+| Commit mesajı "TCMB kurlari ve sayfa kur bandi" | ❌ Üçü de "TCMB kurlari": **kur derleme denetimi geçmedi**, iş akışı sayfaları geri alıp yalnız `kurlar.json`'ı kaydetti |
+| Canlı sayfalarda tarih | 🟡 JavaScript bandı doğru gösteriyor ("TCMB döviz alış · 23.12.2026", "güncel değil" uyarısı yok). Statik HTML'de `data-tarih` 22.12.2026 (JS çalıştırmayan okuyucular için bir bülten geride; 22.12'deki elle yayınlar sayesinde yalnız bir gün) |
+| `araclar/kur_onceki_testi.js` (yerel, ana dal) | 11/12: tek hata statik HTML bülten tarihi (22.12 ≠ 23.12); JS senaryolarının tamamı geçti |
+| `is/r07/kur_bant_testi.js` | 5/15: senaryolar 18.12 verisine göre yazılmış (19.12), bugünkü veriyle beklentiler eskimiş. Gözlenen davranış doğru: güncel veride uyarı yok, eski veride ve `kurlar.json` alınamadığında uyarı çıkıyor |
+
+**Kök neden:** `araclar/kur_derleme_denetimi.py` değişen satırın kur bandıyla (`<div class="fb fb-hareket"`) ya da gündem bandıyla (`<nav class="sg"`) **başlamasını** şart koşuyor. R05 katmanında ana sayfa ve Hesaplama Merkezi'nde SNS Gündem bandı satır başında değil (`</section><section aria-labelledby="r5-dis">…` ve `</nav><div class="hk-sonuc"…` ile aynı satırda). Duyuru botu gündeme yeni TÜRMOB/İSMMMO öğesi eklediğinde bu iki sayfadaki satır değişiyor ve denetim, bant dışında değişiklik var sanarak düşüyor. Sorun 20.12'deki R05 yayınından sonraki ilk bot çalışmasından (21.12) beri sürüyor; 18.12'ye kadar bütün bültenler "ve sayfa kur bandi" ile işlenmişti.
+
+**Öneri (onay gerektirir; kur botu değişmeyenler arasında):** dal `oneri/kur-denetimi-r05` (`7ad11f7`). Denetim bantları satır konumundan bağımsız, dengeli etiket eşlemesiyle çıkarıp kalan sayfa metnini karşılaştırıyor; kur bandı tarih kuralı aynen korunuyor. Testler: gerçek yeniden üretim (23.12 bülteni, yeni gündem öğeleri) → geçti, 120 sayfa; başlık değişikliği → düştü; ana sayfada gündem bandıyla aynı satırdaki bant dışı metin değişikliği → düştü; bülten tarihi uyumsuzluğu → düştü; eski betik aynı yeniden üretimde → düşüyor (sorun yeniden üretildi). Yalnız `araclar/kur_derleme_denetimi.py` değişiyor; iş akışı, `kurlar.py` ve sayfalar değişmiyor.
