@@ -1,6 +1,20 @@
 {
  "turmob": [
   {
+   "tarih": "23.12.2026",
+   "no": "148",
+   "konu": "Vergi",
+   "baslik": "2027 Yılında Tutulacak Defterler ve Tasdik Durumları, E-Defter, Defter Beyan Sistemi ve Finansal Raporlama Düzenlemeleri",
+   "url": "https://www.turmob.org.tr/sirkuler/detailPdf/a2b776f6-b219-49ab-974c-a57064db00b5/2027-yilinda-tutulacak-defterler-ve-tasdik-durumlari--e-defter--defter-beyan-sistemi-ve-finansal-rap"
+  },
+  {
+   "tarih": "23.12.2026",
+   "no": "147",
+   "konu": "Sosyal Güvenlik",
+   "baslik": "01/01/2027 Tarihinden İtibaren Uygulanacak Asgari Ücret ve Prime Esas Kazanç Tutarı Belli Oldu",
+   "url": "https://www.turmob.org.tr/sirkuler/detailPdf/cc5d6846-e5ac-4cde-9cd6-3da1d0a0f9c7/01-01-2027-tarihinden-itibaren-uygulanacak-asgari-ucret-ve-prime-esas-kazanc-tutari-belli-oldu"
+  },
+  {
    "tarih": "21.12.2026",
    "no": "146",
    "konu": "Vergi",
@@ -55,20 +69,6 @@
    "konu": "Vergi",
    "baslik": "Malttan Üretilen Biraların Asgari Maktu Vergi Tutarı Artırıldı",
    "url": "https://www.turmob.org.tr/sirkuler/detailPdf/aaace41b-ee6f-4adb-9a1a-54bc62cbea2e/malttan-uretilen-biralarin-asgari-maktu-vergi-tutari-artirildi"
-  },
-  {
-   "tarih": "21.12.2026",
-   "no": "138",
-   "konu": "Vergi",
-   "baslik": "Bahamalar ve Curaçao’da Yerleşik Olan veya Faaliyette Bulunanlara Yapılacak Ödemelere İlişkin Vergi Kesintisi Oranları Belirlendi",
-   "url": "https://www.turmob.org.tr/sirkuler/detailPdf/4524a05a-12c4-4a12-8980-66e72fb47cf8/bahamalar-ve-curacao-da-yerlesik-olan-veya-faaliyette-bulunanlara-yapilacak-odemelere-iliskin-vergi-"
-  },
-  {
-   "tarih": "10.12.2026",
-   "no": "137",
-   "konu": "Sosyal Güvenlik",
-   "baslik": "6111 Kanun Numaralı Teşvikten Yararlanma Süresi 31/12/2028 Tarihi Sonuna Kadar Uzatıldı",
-   "url": "https://www.turmob.org.tr/sirkuler/detailPdf/efe0d068-04ae-4ff3-863d-e8b919ce062a/6111-kanun-numarali-tesvikten-yararlanma-suresi-31-12-2028-tarihi-sonuna-kadar-uzatildi"
   }
  ],
  "ismmmo": [
@@ -79,5 +79,5 @@
    "url": "https://www.ismmmo.org.tr/dosya/6354/Kurumsal-Dosya/10122026-e-defter-ve-tekduzen-hesap-uygulamalari.pdf"
   }
  ],
- "guncelleme": "21.12.2026 15:53"
+ "guncelleme": "23.12.2026 15:11"
 }
