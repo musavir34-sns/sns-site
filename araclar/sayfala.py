@@ -920,11 +920,13 @@ EN_TERIM = ["Commercial Invoice", "Proforma Invoice", "Packing List", "packing l
 _EN_RE = re.compile(r"\b(" + "|".join(re.escape(x) for x in sorted(EN_TERIM, key=len, reverse=True)) + r")\b")
 _ATLA = ("script", "style", "title", "option", "textarea", "head", "svg")
 # Metricool: sosyal medya + site ziyaret raporu (çerezsiz). IP saklama: sözleşme 16.2.1'e göre en fazla 36 saat; yardım sayfası farklı beyan eder (SNS-3568-R04/R05 B017)
-# SNS-3568-R05-11: iki ölçüm aracı derlemede bağımsız açılıp kapatılabilir. Varsayılan: ikisi de açık (önceki davranış).
-#   SNS_METRICOOL=0   → Metricool web takibi eklenmez
-#   SNS_CLOUDFLARE=0  → Cloudflare Web Analytics eklenmez
-ANALITIK_METRICOOL = os.environ.get("SNS_METRICOOL", "1").strip() != "0"
-ANALITIK_CLOUDFLARE = os.environ.get("SNS_CLOUDFLARE", "1").strip() != "0"
+# SNS-3568-R05-11: iki ölçüm aracı derlemede bağımsız açılıp kapatılabilir.
+# SNS-3568-RC02: varsayılan KAPALI. Kur botu dahil ortam değişkeni verilmeyen her derleme ölçüm kodu eklemez.
+#   SNS_METRICOOL=1   → Metricool web takibi eklenir
+#   SNS_CLOUDFLARE=1  → Cloudflare Web Analytics eklenir
+# Açmadan önce gizlilik ve çerez metinleri (dört dil) yeniden düzenlenmelidir; metinler şu an ölçüm aracı olmadığını söyler.
+ANALITIK_METRICOOL = os.environ.get("SNS_METRICOOL", "0").strip() == "1"
+ANALITIK_CLOUDFLARE = os.environ.get("SNS_CLOUDFLARE", "0").strip() == "1"
 SAYMA = '<script>(function(){var k="sns-sayma",m=/[?&]sayma=([01])/.exec(location.search);try{if(m){m[1]==="1"?localStorage.setItem(k,"1"):localStorage.removeItem(k)}}catch(e){}})();</script>'
 # Ölçüm kodları yalnızca snsdanismanlik.com.tr alan adında ve otomasyon tarayıcısı (navigator.webdriver: Playwright/CI testleri) değilken çalışır; localhost ve test trafiği sayılmaz
 METRICOOL = """<script>(function(){if(!/(^|\.)snsdanismanlik\.com\.tr$/.test(location.hostname)||navigator.webdriver)return;try{if(localStorage.getItem("sns-sayma")==="1")return}catch(e){}var s=document.createElement("script");s.src="https://tracker.metricool.com/resources/be.js";s.async=true;s.onload=function(){try{beTracker.t({hash:"de2276775d9301ec198b5cbb857b9904"})}catch(e){}};document.head.appendChild(s)})();</script>\n"""

@@ -225,3 +225,11 @@ Kayıt biçimi: `## YYYY-AA-GG` başlığı altında her değişiklik bir satır
 ## 2026-11-13
 
 - SNS Danışmanlık sitesi: ilk yayın
+
+## 2026-12-25 (taslak: `taslak/sns-3568-rc02`, yayımlanmadı)
+RC01 (`94ede51`) son kontrolü; temel uzak main `7180198`. Canlı yayın onayı yoktur.
+- Bültenler: aylık turizm payı satırları “(kapsamdaki kurumlar vergisi mükellefleri)” ile sınırlandı (Kasım: Ekim 2026 · 30.11.2026; Aralık: Kasım 2026 · 31.12.2026); düzeltme listelerine “turizm payı kapsamı” eklendi.
+- Kasım bülteni META özeti ve başlık listesindeki İstanbul’a özgü e-Beyan geçiş ifadesi, DEN-086 genel uyarısıyla uyumlu hâle getirildi.
+- SGK istisnaları notu: dayanağı bulunamayan “Nakit ödenen yemek bedeline KDV eklenmez” cümlesi çıkarıldı; nakit ödeme hâli tablo satırında (“nakit veya kart … 300,00 TL”, SGK Genelgesi 2026/12) zaten yer alır.
+- Gizlilik ve çerez metinleri (TR/EN/AR/FA) ve EN/AR/FA iletişim notları: ölçüm araçları (Metricool, Cloudflare Web Analytics) kapalı olduğundan bu araçlara ilişkin cümle ve maddeler çıkarıldı; barındırma, harita, Forms ve WhatsApp açıklamaları korundu. “Son güncelleme” alanı yayın günü işlenecek.
+- `araclar/sayfala.py`: ölçüm kodları varsayılan olarak kapalı (`SNS_METRICOOL=1` / `SNS_CLOUDFLARE=1` ile açılır); kur botunun ortam değişkeni vermeden yaptığı derleme artık kodları geri getirmez. İş akışı dosyalarına dokunulmadı.
