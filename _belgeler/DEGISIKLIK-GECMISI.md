@@ -5,6 +5,15 @@
 
 Kayıt biçimi: `## YYYY-AA-GG` başlığı altında her değişiklik bir satır; mevzuata dayanan değişikliklerde dayanak (RG tarihi, tebliğ) yazılır.
 
+## 2026-12-25 (taslak: `taslak/sns-3568-rc01`, yayımlanmadı)
+
+- SNS-3568-RC01: R02–R06 kaynak düzeltmeleri güncel ana dal (7180198) üzerine taşındı; üretilmiş sayfalar güncel kur ve duyuru verisiyle yeniden derlendi
+- Kasım 2026 bülteni: KDV e-Beyan maddesi genel uyarıya çevrildi (İstanbul'a özgü GİB duyurusu birincil kaynaktan açılamadı); Aralık ajandasına "22 Aralık 2026 güncellemesi" (ÇSGB, 2027 net asgari ücret 36.521,10 TL)
+- Pratik Bilgiler: muhtasar ve prim hizmet beyannamesi damga vergisi 939,70 TL (Damga Vergisi Kanunu Genel Tebliği Seri No 71, RG 31.12.2025/33124 5. Mükerrer; önceki metinde 949,70 TL)
+- İhracat belgeleri aracında önizlemenin altına genel bilgilendirme notu
+- Yazı şablonu: tek ana içerik bölgesi (`<main>`); Dubai yazısındaki tabloya açıklayıcı başlık (ekran okuyucular için)
+- Yerel aday ölçüm kodları kapalı derlendi (`SNS_METRICOOL=0`, `SNS_CLOUDFLARE=0`)
+
 ## 2026-12-24 (taslak: `taslak/sns-3568-r05`, yayımlanmadı)
 
 - SNS-3568-R05: İhbar hesaplayıcısında tam 18 aylık hizmette 6 haftalık hesaplama varsayımı açıklaması ve 4 haftalık karşılaştırma tablosu (hafta, gün, brüt tutar, brüt fark; iki sonuç toplanmaz); "işçi lehine" gerekçesi kaldırıldı; çıkış tarihinin bildirim tarihi kabul edildiği senaryo açıklamada (4857 m. 17, TBK m. 92/2 benzetmesi). Kıdem, gelir ve damga formülleri değişmedi

@@ -1021,6 +1021,11 @@ for h, y, n in uretilen:
     t2 = t2.replace('<div class="kurdis" style=', '<div class="kurdis" role="region" aria-label="TCMB döviz kurları ve pariteler" style=')
     if h.startswith("hesaplama-merkezi/"):
         t2 = re.sub(r'class="hm-izgara"(?![^>]*aria-live)', 'class="hm-izgara" aria-live="polite"', t2, count=1)
+    # SNS-3568-RC01: yazı şablonunda ana içerik bölgesi (tek <main>; "İçeriğe geç" hedefi #icerik korunur)
+    if re.search(r'^(yazilar/[^/]+|(en|ar|fa)/articles/[^/]+)/index\.html$', h) and "<main" not in t2:
+        ma = t2.find('<article class="yz'); mb = t2.find('</article>', ma)
+        if ma > 0 and mb > ma:
+            t2 = t2[:ma] + '<main class="yz-ana">\n' + t2[ma:mb + 10] + '\n</main>' + t2[mb + 10:]
     if h.startswith("yazilar/") and h != "yazilar/index.html":
         a = t2.find('<article class="yz">'); b = t2.find('</article>', a)
         # düz <h3> ve yalnız id taşıyan <h3 id="..."> ara başlık olur (içindekiler bağlantıları için); sınıflı h3'ler (SSS soruları) korunur
