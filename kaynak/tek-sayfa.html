@@ -1777,8 +1777,6 @@ function hDv(){var t=sayi(_v('d-t'));if(!(t>0))return _hata('d-c','Geçerli bir 
    h+='</div></div>';o.innerHTML=h;a.replaceWith(o);
    var b=o.querySelector('.mm-btn');
    b.addEventListener('click',function(e){e.stopPropagation();if(o.classList.contains('acik'))kapat();else ac(o);});
-   o.addEventListener('mouseenter',function(){if(!masaustu.matches)return;clearTimeout(kapaZ);ac(o);});
-   o.addEventListener('mouseleave',function(){if(!masaustu.matches)return;kapaZ=setTimeout(kapat,220);});
    o.querySelector('.mm-panel').addEventListener('click',function(e){if(e.target.closest('a'))kapat();});
   });
  });
@@ -1786,6 +1784,8 @@ function hDv(){var t=sayi(_v('d-t'));if(!(t>0))return _hata('d-c','Geçerli bir 
  document.addEventListener('click',function(e){if(acikOge&&!e.target.closest('.mm-item'))kapat();});
  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&acikOge){var b=acikOge.querySelector('.mm-btn');kapat();b.focus();}});
  window.addEventListener('hashchange',kapat);
+ // Masaüstü: menüler fareyle açılmaz, yalnız tıklamayla açılır; tekrar tıklama, dışarı tıklama, Escape ve sayfa kaydırma kapatır (SNS-YAYIN-01)
+ window.addEventListener('scroll',function(){if(acikOge&&masaustu.matches)kapat();},{passive:true});
 })();
 </script>
 <script>

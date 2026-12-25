@@ -607,6 +607,13 @@ for dosya in sorted(glob.glob("kaynak/sayfalar/*.html")):
     open(hedef, "w", encoding="utf-8").write(sayfa)
     uretilen.append((hedef, meta["yol"], len(sayfa))); ek_adresler.append(meta["yol"])
 
+# --- Mali İncelemeler (araclar/mali_incelemeler.py): yalnız kaynak/mali-incelemeler/yayin.json izin listesindeki yazılar; liste boşsa hiçbir şey üretilmez ---
+import mali_incelemeler
+MI_YAZILAR = mali_incelemeler.yayinda()
+for _mi in mali_incelemeler.sayfalar({"bas_yap": bas_yap, "govde_on": govde_on, "yz_ust": yz_ust, "yz_alt": yz_alt, "css": YZ_CSS,
+                                      "js": [yeni_yonlendirme, canli_js, menu_js]}):
+    uretilen.append(_mi); ek_adresler.append(_mi[1])
+
 # --- Aylık bülten (kaynak/bulten/<yyyy-aa>.html): /bulten/ arşivi ve ay sayfaları; ayrıca A4 baskı HTML'i (PDF için) ---
 BT_AYLAR = {"01": ("Ocak", "Ocak"), "02": ("Şubat", "Subat"), "03": ("Mart", "Mart"), "04": ("Nisan", "Nisan"), "05": ("Mayıs", "Mayis"), "06": ("Haziran", "Haziran"),
             "07": ("Temmuz", "Temmuz"), "08": ("Ağustos", "Agustos"), "09": ("Eylül", "Eylul"), "10": ("Ekim", "Ekim"), "11": ("Kasım", "Kasim"), "12": ("Aralık", "Aralik")}
@@ -1072,6 +1079,8 @@ for h, y, n in uretilen:
     # SNS-UI-011 · ana sayfada giriş görselinden sonra, SNS Gündem'in üstünde öne çıkan önemli gelişme
     if h == "index.html" and 'id="onemli"' not in t2:
         t2 = t2.replace('<section id="canli"', onemli_blok() + '<section id="canli"', 1)
+    # Mali İncelemeler · D Plus (izin listesi boşsa sayfa değişmez)
+    t2 = mali_incelemeler.uygula(t2, h, MI_YAZILAR)
     if t2 != t:
         open(h, "w", encoding="utf-8").write(t2)
 
@@ -1088,12 +1097,14 @@ def _baslik_aciklama(y):
     b = re.search(r"<title>(.*?)</title>", t, re.S).group(1)
     a = re.search(r'<meta name="description" content="(.*?)">', t, re.S).group(1)
     return html.unescape(b).split(" · SNS")[0], html.unescape(a)
-_gruplar = [("Ana sayfalar", lambda y: not y.startswith(("/yazilar/", "/hesaplama-merkezi/", "/en/", "/ar/", "/fa/")) or y == "/yazilar/"),
+_gruplar = [("Ana sayfalar", lambda y: not y.startswith(("/yazilar/", "/hesaplama-merkezi/", "/en/", "/ar/", "/fa/", "/mali-incelemeler/")) or y == "/yazilar/"),
             ("English pages", lambda y: y.startswith("/en/")),
             ("صفحات باللغة العربية (Arabic pages)", lambda y: y.startswith("/ar/")),
             ("صفحات به زبان فارسی (Persian pages)", lambda y: y.startswith("/fa/")),
             ("Yazılar ve okuyucu soruları", lambda y: y.startswith("/yazilar/") and y != "/yazilar/"),
             ("Hesaplama Merkezi", lambda y: y.startswith("/hesaplama-merkezi/"))]
+if MI_YAZILAR:
+    _gruplar.insert(5, ("Mali İncelemeler", lambda y: y.startswith("/mali-incelemeler/")))
 _tum = [v[0] for v in SAYFALAR.values()] + ek_adresler
 _llms = ("# SNS Danışmanlık · Serdar Saraç, Serbest Muhasebeci Mali Müşavir\n\n"
          "> Serdar Saraç Serbest Muhasebeci Mali Müşavir Bürosu (İSMMMO sicil no 60446), Kağıthane / İstanbul. "
