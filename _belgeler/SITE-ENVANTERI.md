@@ -24,8 +24,8 @@
 | `/ar/articles/tax-incentives-for-exporters/` | açıklama uzun (211 karakter; arama sonucunda kesilebilir) |
 | `/ar/` | açıklama uzun (181 karakter; arama sonucunda kesilebilir) |
 | `/ar/services/` | açıklama uzun (176 karakter; arama sonucunda kesilebilir) |
-| `/bulten/2026-11/` | açıklama uzun (187 karakter; arama sonucunda kesilebilir) |
-| `/bulten/2026-12/` | açıklama uzun (238 karakter; arama sonucunda kesilebilir) |
+| `/bulten/2026-11/` | açıklama uzun (181 karakter; arama sonucunda kesilebilir) |
+| `/bulten/2026-12/` | açıklama uzun (211 karakter; arama sonucunda kesilebilir) |
 | `/en/articles/how-foreigners-set-up-a-company-in-turkiye/` | açıklama uzun (227 karakter; arama sonucunda kesilebilir) |
 | `/en/articles/tax-incentives-for-exporters/` | açıklama uzun (224 karakter; arama sonucunda kesilebilir) |
 | `/en/` | açıklama uzun (196 karakter; arama sonucunda kesilebilir) |
@@ -76,8 +76,7 @@
 | `/hesaplama-merkezi/yillik-izin/` | açıklama uzun (227 karakter; arama sonucunda kesilebilir) |
 | `/hesaplama-merkezi/yurt-disi-odeme-stopaj/` | açıklama uzun (240 karakter; arama sonucunda kesilebilir) |
 | `/hesaplama-merkezi/yurt-disi-proje-teklifi/` | açıklama uzun (222 karakter; arama sonucunda kesilebilir) |
-| `/kvkk-ve-cerezler/` | H1 sayısı 0 (1 olmalı) |
-| `/onemli-gelismeler/` | açıklama uzun (202 karakter; arama sonucunda kesilebilir) |
+| `/onemli-gelismeler/` | açıklama uzun (195 karakter; arama sonucunda kesilebilir) |
 | `/sirket-islemleri-rehberi/` | açıklama uzun (202 karakter; arama sonucunda kesilebilir) |
 | `/yazilar/2027-asgari-ucret-aciklandi/` | açıklama uzun (271 karakter; arama sonucunda kesilebilir) |
 | `/yazilar/bilgi-fisi-kalkiyor-yazarkasadan-e-arsiv-fatura-2027/` | açıklama uzun (329 karakter; arama sonucunda kesilebilir) |
@@ -119,14 +118,14 @@
 | `/kvkk-ve-cerezler/` | tr | KVKK Aydınlatma Metni ve Çerez Politikası · SNS Danışmanlık | 75 | ar en fa tr | – |
 | `/medya-film-dizi/` | tr | Medya, film ve dizi sektörü · SNS Danışmanlık | 114 | – | – |
 | `/okuyucu-sorulari/` | tr | Okuyucu soruları · SNS Danışmanlık | 127 | ar en fa | – |
-| `/onemli-gelismeler/` | tr | Önemli Gelişmeler · SNS Danışmanlık | 202 | ar en fa | – |
+| `/onemli-gelismeler/` | tr | Önemli Gelişmeler · SNS Danışmanlık | 195 | ar en fa | – |
 | `/pratik-bilgiler/` | tr | Hesaplama araçları ve 2026 oranları · SNS Danışmanlık | 153 | ar en fa | – |
 | `/sirket-islemleri-rehberi/` | tr | Şirket İşlemleri Rehberi: Genel Kurul, Yönetim Kurulu ve Ortaklık Değişiklikleri · SNS Dan | 202 | ar en fa | – |
 | `/uluslararasi-ticaret/` | tr | Uluslararası ticaret ve yabancı sermayeli şirketler · SNS Danışmanlık | 130 | ar en fa tr | FAQPage |
 | `/yat-tekne/` | tr | Yat ve tekne işletmeleri · SNS Danışmanlık | 85 | – | – |
 | `/bulten/` | tr | Aylık bülten: vergi takvimi ve mevzuat özeti · SNS Danışmanlık | 138 | ar en fa | – |
-| `/bulten/2026-11/` | tr | Kasım 2026 aylık bülteni: vergi takvimi ve önemli gelişmeler · SNS Danışmanlık | 187 | ar en fa | – |
-| `/bulten/2026-12/` | tr | Aralık 2026 aylık bülteni: vergi takvimi ve önemli gelişmeler · SNS Danışmanlık | 238 | ar en fa | – |
+| `/bulten/2026-11/` | tr | Kasım 2026 aylık bülteni: vergi takvimi ve önemli gelişmeler · SNS Danışmanlık | 181 | ar en fa | – |
+| `/bulten/2026-12/` | tr | Aralık 2026 aylık bülteni: vergi takvimi ve önemli gelişmeler · SNS Danışmanlık | 211 | ar en fa | – |
 | `/en/` | en | Certified Public Accountant in Istanbul · Serdar Saraç · SNS Danışmanlık | 196 | ar en fa tr | AccountingService, Person |
 | `/en/about/` | en | About · Serdar Saraç, Certified Public Accountant · SNS Danışmanlık | 138 | ar en fa tr | AccountingService, Person |
 | `/en/articles/how-foreigners-set-up-a-company-in-turkiye/` | en | How Can a Foreigner Set Up a Company in Türkiye? A Step-by-Step Guide (2026) · SNS Danışma | 227 | ar en fa tr | Person, Article |

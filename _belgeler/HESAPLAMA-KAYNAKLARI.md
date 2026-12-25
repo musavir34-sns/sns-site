@@ -535,7 +535,7 @@ Huzur hakkı ödenebilmesi için anonim şirkette genel kurul kararı, limited �
 
 - Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/ihracat-belgeleri/`
 - Kaynak dosya: `kaynak/hesap/ihracat-belgeleri.html`
-- Son değişiklik (Git): 2026-12-05
+- Son değişiklik (Git): 2026-12-25
 
 ### Nasıl hesaplanır
 
@@ -546,6 +546,8 @@ Huzur hakkı ödenebilmesi için anonim şirkette genel kurul kararı, limited �
 **Menşe beyanı kontrolü** fatura toplamı TCMB kurlarıyla EUR'ya çevrilir; `≤ 6.000 EUR` ise her ihracatçı, üzerindeyse yalnız onaylanmış ihracatçı (yetki numarasıyla) menşe beyanı düzenleyebilir; aksi hâlde EUR.1 dolaşım belgesi alınır.
 
 ### Uyarılar ve sınırlar
+
+Bu araç genel bilgilendirme amacıyla hazırlanmıştır. Somut işlemlerde sözleşme hükümleri, ilgili ülke mevzuatı, teslim şekli ve güncel gümrük düzenlemeleri ayrıca değerlendirilmelidir.
 
 Bu araç belge hazırlamaya yardımcı olur; belgelerdeki bilgilerin doğruluğu, GTİP sınıflandırması ve gümrük beyanıyla uyumu düzenleyen firmanın sorumluluğundadır. Ticari faturanın vergi mevzuatı karşısındaki durumu (e-Arşiv / e-Fatura ihracat faturası) ayrıca değerlendirilmelidir.
 
@@ -563,7 +565,7 @@ Bu araç belge hazırlamaya yardımcı olur; belgelerdeki bilgilerin doğruluğu
 
 - Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/incoterms/`
 - Kaynak dosya: `kaynak/hesap/incoterms.html`
-- Son değişiklik (Git): 2026-12-05
+- Son değişiklik (Git): 2026-12-25
 
 ### Nasıl hesaplanır
 
@@ -576,6 +578,10 @@ Kendi tutarlarınızla hesaplamak için FOB · CFR · CIF kıymet aracını kull
 **Her taşıma şekli** `EXW · FCA · CPT · CIP · DAP · DPU · DDP`
 **Yalnız deniz ve iç su yolu** `FAS · FOB · CFR · CIF`
 **Risk ve masraf** tabloları her kural için ICC metnindeki A (satıcı) ve B (alıcı) yükümlülüklerinin özetidir; risk, teslim noktasında alıcıya geçer, masrafın geçtiği nokta (C kurallarında) ondan farklı olabilir.
+
+### Uyarılar ve sınırlar
+
+Bu sayfa Incoterms® 2020 kurallarını genel bilgilendirme amacıyla özetler. Teslim şekli, risk ve masraf paylaşımı; satış sözleşmesi, akreditif şartları ve ilgili mevzuat dikkate alınarak ayrıca değerlendirilmelidir.
 
 ### Kaynaklar
 
@@ -592,7 +598,7 @@ Kendi tutarlarınızla hesaplamak için FOB · CFR · CIF kıymet aracını kull
 
 - Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/turkiyede-is-kurma-maliyeti/`
 - Kaynak dosya: `kaynak/hesap/is-kurma-maliyeti.html`
-- Son değişiklik (Git): 2026-12-05
+- Son değişiklik (Git): 2026-12-25
 
 ### Nasıl hesaplanır
 
@@ -734,7 +740,7 @@ Stopaj, kâr payının nakden ödendiği tarihe bakılmaksızın genel kurulun d
 
 - Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/kar-marji/`
 - Kaynak dosya: `kaynak/hesap/kar-marji.html`
-- Son değişiklik (Git): 2026-12-11
+- Son değişiklik (Git): 2026-12-25
 
 ### Nasıl hesaplanır
 
@@ -743,6 +749,10 @@ Stopaj, kâr payının nakden ödendiği tarihe bakılmaksızın genel kurulun d
 **Hedef marjdan fiyat** `= maliyet ÷ (1 − marj − gider oranı)`
 **Hedef orandan fiyat** `= maliyet × (1 + oran) ÷ (1 − gider oranı)` — giderler satış fiyatı üzerinden alındığı için
 **KDV dahil fiyat** `= satış fiyatı × (1 + KDV oranı)`
+
+### Uyarılar ve sınırlar
+
+Sonuçlar, girdiğiniz veriler üzerinden yapılan genel bilgilendirme amaçlı hesaplamalardır. Somut işlemler, ilgili mevzuat ve işlemin kendine özgü koşulları dikkate alınarak ayrıca değerlendirilmelidir.
 
 ### Kaynaklar
 
@@ -757,7 +767,7 @@ Stopaj, kâr payının nakden ödendiği tarihe bakılmaksızın genel kurulun d
 
 - Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/kdv-tevkifati/`
 - Kaynak dosya: `kaynak/hesap/kdv-tevkifat.html`
-- Son değişiklik (Git): 2026-12-03
+- Son değişiklik (Git): 2026-12-25
 
 ### Nasıl hesaplanır
 
@@ -767,6 +777,8 @@ Stopaj, kâr payının nakden ödendiği tarihe bakılmaksızın genel kurulun d
 **Sınır:** kısmi tevkifata tabi işlemlerde KDV dahil bedel, VUK 232. maddedeki fatura düzenleme sınırını aşmıyorsa tevkifat uygulanmaz; aşıyorsa tutarın tamamı üzerinden uygulanır. İşlem bedeli bu sınırın altında kalacak şekilde kasıtlı olarak bölünemez.
 
 ### Uyarılar ve sınırlar
+
+Sonuçlar, girdiğiniz veriler üzerinden yapılan genel bilgilendirme amaçlı hesaplamalardır. Somut işlemler, ilgili mevzuat ve işlemin kendine özgü koşulları dikkate alınarak ayrıca değerlendirilmelidir.
 
 Tevkifat oranı ve kapsamı işlemin niteliğine ve alıcıya göre değişir. Listede bulunmayan ya da tereddüt edilen işlemlerde Gelir İdaresi düzenlemelerini kontrol edin veya bir meslek mensubuna danışın.
 
@@ -783,7 +795,7 @@ Tevkifat oranı ve kapsamı işlemin niteliğine ve alıcıya göre değişir. L
 
 - Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/kira-geliri-vergisi/`
 - Kaynak dosya: `kaynak/hesap/kira-geliri.html`
-- Son değişiklik (Git): 2026-12-04
+- Son değişiklik (Git): 2026-12-25
 
 ### Nasıl hesaplanır
 
@@ -795,6 +807,8 @@ Tevkifat oranı ve kapsamı işlemin niteliğine ve alıcıya göre değişir. L
 **Ödenecek** `= vergi − işyeri kirasından kesilen %20 stopaj`; eksi çıkarsa fark mahsup veya iade konusu olur
 
 ### Uyarılar ve sınırlar
+
+Sonuçlar, girdiğiniz veriler üzerinden yapılan genel bilgilendirme amaçlı hesaplamalardır. Somut işlemler, ilgili mevzuat ve işlemin kendine özgü koşulları dikkate alınarak ayrıca değerlendirilmelidir.
 
 Götürü gider yöntemini seçenler iki yıl geçmeden gerçek gider yöntemine dönemez; yöntem tüm taşınmazlar için birlikte seçilir. Hakkını kiraya verenler götürü gider yöntemini kullanamaz. Konut istisnası, beyannamenin süresinde verilmemesi veya eksik beyan halinde kaybedilir. Tevkifatsız işyeri kirası (kiracı stopaj yapmıyorsa) 22.000 TL'yi aşarsa beyan edilir; bu araçta ayrıca hesaplanmaz. Beyannamenin damga vergisi ayrıca ödenir. Hisseli taşınmazlarda her ortak kendi payını ayrı beyan eder ve istisnayı ayrı kullanır.
 
@@ -837,7 +851,7 @@ Stopaj, ödemenin yapıldığı ayı izleyen ayın 26'sına kadar muhtasar ve pr
 
 - Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/fob-cif/`
 - Kaynak dosya: `kaynak/hesap/kiymet.html`
-- Son değişiklik (Git): 2026-12-11
+- Son değişiklik (Git): 2026-12-25
 
 ### Nasıl hesaplanır
 
@@ -848,6 +862,8 @@ Sigorta tutarı girilirse: `CIF = CFR + sigorta tutarı`
 CIF biliniyorsa: `CFR = CIF × (1 − 1,1 × oran)`, `FOB = CFR − navlun`
 
 ### Uyarılar ve sınırlar
+
+Sonuçlar, girdiğiniz veriler üzerinden yapılan genel bilgilendirme amaçlı hesaplamalardır. Somut işlemler, ilgili mevzuat ve işlemin kendine özgü koşulları dikkate alınarak ayrıca değerlendirilmelidir.
 
 Prim oranı, teminat kapsamı ve emtiaya göre değişir; poliçedeki oran esastır.
 
@@ -946,13 +962,17 @@ Değerleme, bilanço esasına göre defter tutanlar için dönem sonlarında zor
 
 - Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/kur-donusumu/`
 - Kaynak dosya: `kaynak/hesap/kur.html`
-- Son değişiklik (Git): 2026-12-03
+- Son değişiklik (Git): 2026-12-25
 
 ### Nasıl hesaplanır
 
 **Dönem sonu değerleme** (VUK md. 280): yabancı paralar ve döviz cinsinden alacak ve borçlar için uygulamada TCMB döviz alış kuru kullanılır.
 **İthalatta gümrük kıymeti:** gümrük yükümlülüğünün doğduğu tarihteki TCMB döviz satış kuru.
 **Döviz cinsinden fatura:** taraflar sözleşmede kuru belirleyebilir; belirlenmemişse uygulamada genellikle fatura tarihindeki TCMB döviz alış kuru kullanılır.
+
+### Uyarılar ve sınırlar
+
+Sonuçlar, girdiğiniz veriler üzerinden yapılan genel bilgilendirme amaçlı hesaplamalardır. Somut işlemler, ilgili mevzuat ve işlemin kendine özgü koşulları dikkate alınarak ayrıca değerlendirilmelidir.
 
 ### Kaynaklar
 
@@ -1250,7 +1270,7 @@ Geçmişe dönük hesapta gerçekleşen enflasyonu (TÜİK TÜFE; işletme girdi
 
 - Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/sahis-limited-karsilastirma/`
 - Kaynak dosya: `kaynak/hesap/sahis-limited.html`
-- Son değişiklik (Git): 2026-12-04
+- Son değişiklik (Git): 2026-12-25
 
 ### Nasıl hesaplanır
 
@@ -1263,6 +1283,8 @@ Geçmişe dönük hesapta gerçekleşen enflasyonu (TÜİK TÜFE; işletme girdi
 **Ortak müdür ücreti** ücret tarifesiyle vergilenir, asgari ücret istisnası düşülür, 33.030 TL'yi aşan aylık kısım için binde 7,59 damga vergisi
 
 ### Uyarılar ve sınırlar
+
+Sonuçlar, girdiğiniz veriler üzerinden yapılan genel bilgilendirme amaçlı hesaplamalardır. Somut işlemler, ilgili mevzuat ve işlemin kendine özgü koşulları dikkate alınarak ayrıca değerlendirilmelidir.
 
 Karşılaştırma yalnızca vergi yüküne bakar. Bağ-Kur primi her iki yapıda da ödendiği için dahil edilmemiştir. Şahıs işletmesinde işletme sahibi borçlardan sınırsız sorumludur; limited şirkette sorumluluk kural olarak sermaye ile sınırlıdır, ancak ortaklar amme alacakları için 6183 sayılı Kanun md. 35 ve mükerrer 35 uyarınca sorumlu tutulabilir. Kârın şirkette bırakılması stopajı ortadan kaldırmaz, erteler; kâr dağıtıldığında stopaj doğar. Ortakların başka gelirleri, geçmiş yıl zararları, genç girişimci istisnası, ihracat ve üretim kazançlarındaki kurumlar vergisi indirimleri (sanayi sicil belgeli üretim kazancında 2027'den itibaren %12,5) hesaba katılmamıştır. Karar için ayrıca değerlendirme yapın.
 
@@ -1308,7 +1330,7 @@ Stopajı ve tevkif edilen KDV'yi hizmeti alan kesip muhtasar ve prim hizmet beya
 
 - Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/sirket-degerleme/`
 - Kaynak dosya: `kaynak/hesap/sirket-degerleme.html`
-- Son değişiklik (Git): 2026-12-04
+- Son değişiklik (Git): 2026-12-25
 
 ### Nasıl hesaplanır
 
@@ -1320,7 +1342,9 @@ Stopajı ve tevkif edilen KDV'yi hizmeti alan kesip muhtasar ve prim hizmet beya
 
 ### Uyarılar ve sınırlar
 
-Bu araç bir ön tahmin aracıdır ve değerleme raporu değildir. Sonuç girilen varsayımlara çok duyarlıdır; özellikle iskonto oranı ve uç dönem büyümedeki küçük değişiklikler değeri büyük ölçüde değiştirir. Azınlık payı ve likidite iskontosu, kontrol primi, şarta bağlı borçlar, vergi riskleri ve sektör çarpanlarının güncelliği hesaba katılmamıştır. Pay devrinde vergi matrahı, sermaye artırımında ayni sermaye konulması veya birleşme gibi işlemlerde mevzuatın aradığı değerleme ya da bilirkişi raporu ayrıca hazırlanmalıdır.
+Bu hesaplama, girilen veriler ve seçilen varsayımlar üzerinden tahmini bir değer aralığı sunar. Resmî değerleme veya bilirkişi raporu niteliği taşımaz. İşlemin türüne ve ilgili mevzuata göre ayrıca değerleme veya uzman incelemesi gerekebilir.
+
+Bu araç bir ön tahmin aracıdır ve değerleme raporu değildir. Sonuç girilen varsayımlara çok duyarlıdır; özellikle iskonto oranı ve uç dönem büyümedeki küçük değişiklikler değeri büyük ölçüde değiştirir. Azınlık payı ve likidite iskontosu, kontrol primi, şarta bağlı borçlar, vergi riskleri ve sektör çarpanlarının güncelliği hesaba katılmamıştır.
 
 ### Kaynaklar
 
@@ -1335,7 +1359,7 @@ Bu araç bir ön tahmin aracıdır ve değerleme raporu değildir. Sonuç girile
 
 - Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/sirketim-ne-kadar-eder/`
 - Kaynak dosya: `kaynak/hesap/sirketim-ne-kadar.html`
-- Son değişiklik (Git): 2026-12-04
+- Son değişiklik (Git): 2026-12-25
 
 ### Nasıl hesaplanır
 
@@ -1347,7 +1371,9 @@ Bu araç bir ön tahmin aracıdır ve değerleme raporu değildir. Sonuç girile
 
 ### Uyarılar ve sınırlar
 
-Sonuç bir ön tahmindir, değerleme raporu değildir. Baz çarpanlar ABD'de halka açık şirketlerin Ocak 2026 sektör değerleridir; Türkiye'deki halka açık olmayan, daha küçük ölçekli şirketlere doğrudan uygulanamaz, bu nedenle iskontolar ayarlanabilir bırakılmıştır. Gerçek alım satımlarda müşteri yoğunluğu, ortaklara bağımlılık, kayıt dışılık, vergi riskleri, sözleşmeler ve sektördeki emsal işlemler değeri belirgin biçimde değiştirir. Pay devri, birleşme veya ayni sermaye işlemlerinde bağımsız değerleme ya da bilirkişi raporu gerekir.
+Bu hesaplama, girilen veriler ve seçilen varsayımlar üzerinden tahmini bir değer aralığı sunar. Resmî değerleme veya bilirkişi raporu niteliği taşımaz. İşlemin türüne ve ilgili mevzuata göre ayrıca değerleme veya uzman incelemesi gerekebilir.
+
+Sonuç bir ön tahmindir, değerleme raporu değildir. Baz çarpanlar ABD'de halka açık şirketlerin Ocak 2026 sektör değerleridir; Türkiye'deki halka açık olmayan, daha küçük ölçekli şirketlere doğrudan uygulanamaz, bu nedenle iskontolar ayarlanabilir bırakılmıştır. Gerçek alım satımlarda müşteri yoğunluğu, ortaklara bağımlılık, kayıt dışılık, vergi riskleri, sözleşmeler ve sektördeki emsal işlemler değeri belirgin biçimde değiştirir.
 
 ### Kaynaklar
 
@@ -1386,7 +1412,7 @@ Bedelin gerçeğe aykırı düşük beyanı, eksik harcın vergi ziyaı cezası 
 
 - Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/tasima-karsilastirma/`
 - Kaynak dosya: `kaynak/hesap/tasima.html`
-- Son değişiklik (Git): 2026-12-11
+- Son değişiklik (Git): 2026-12-25
 
 ### Nasıl hesaplanır
 
@@ -1400,6 +1426,8 @@ Bedelin gerçeğe aykırı düşük beyanı, eksik harcın vergi ziyaı cezası 
 **İthalatta navlunun vergi etkisi:** `gümrük vergisi = navlun × GV oranı` · `KDV = (navlun + GV) × KDV oranı`
 
 ### Uyarılar ve sınırlar
+
+Sonuçlar, girdiğiniz veriler üzerinden yapılan genel bilgilendirme amaçlı hesaplamalardır. Somut işlemler, ilgili mevzuat ve işlemin kendine özgü koşulları dikkate alınarak ayrıca değerlendirilmelidir.
 
 Araç, girdiğiniz tekliflere göre karşılaştırma yapar; fiyat önermez. Örnek veriler yalnızca aracın kullanımını göstermek içindir, piyasa fiyatı değildir. Taşıyıcının teklif ve tarife koşulları esastır.
 
@@ -1499,7 +1527,7 @@ Nakit katkıya yalnız bu yatırımın yarattığı ek gelir ve ek giderleri yaz
 
 - Adres: `https://snsdanismanlik.com.tr/hesaplama-merkezi/yillik-izin/`
 - Kaynak dosya: `kaynak/hesap/yillik-izin.html`
-- Son değişiklik (Git): 2026-12-04
+- Son değişiklik (Git): 2026-12-25
 
 ### Nasıl hesaplanır
 
@@ -1510,6 +1538,8 @@ Nakit katkıya yalnız bu yatırımın yarattığı ek gelir ve ek giderleri yaz
 **Kullanılmayan izin ücreti** `= kalan gün × son brüt ücret ÷ 30`; yalnızca iş sözleşmesi herhangi bir nedenle sona erdiğinde ödenir
 
 ### Uyarılar ve sınırlar
+
+Sonuçlar, girdiğiniz veriler üzerinden yapılan genel bilgilendirme amaçlı hesaplamalardır. Somut işlemler, ilgili mevzuat ve işlemin kendine özgü koşulları dikkate alınarak ayrıca değerlendirilmelidir.
 
 Hafta tatili, ulusal bayram ve genel tatil günleri izin süresinden sayılmaz; izin iş günü üzerinden kullanılır. Kullanılmayan izin ücreti gelir vergisi, damga vergisi ve SGK primine tabidir; araç brüt tutarı gösterir. İzin hakkından vazgeçilemez; çalışma devam ederken kullanılmayan izin paraya çevrilemez. Kullanılmayan izin ücretinde zamanaşımı sözleşmenin sona erdiği tarihten itibaren 5 yıldır. Kalan izin, kullanılan izin kayıtlarına (izin defteri, imzalı izin formları) göre kontrol edilmelidir.
 
