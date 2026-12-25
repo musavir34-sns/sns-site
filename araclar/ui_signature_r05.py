@@ -343,14 +343,14 @@ def _hakkimizda(t):
     i, j = _bolum(t, "hakkimizda")
     s = _sade(t[i:j])
     img = _bul(r'(<img alt="Serdar Saraç"[^>]*>)', s).replace("<img ", '<img width="360" height="360" loading="lazy" ', 1)
-    cumle = _bul(r"<p>(2000 yılından bu yana.*?)</p>", s)
+    cumle = _bul(r"<p>(Serdar Saraç, 2000 yılından.*?)</p>", s)  # SNS-3568-R02 B003
     sicil = _bul(r"<p>(İstanbul SMMM Odası · Sicil No \d+)</p>", s)
     oge = "".join("<article><h4>%s</h4><p>%s</p></article>" % x for x in re.findall(r"<h4>(.*?)</h4>\s*<p>(.*?)</p>", s, re.S))
     ol = "".join("<li><b>%s</b>%s</li>" % x for x in re.findall(r"<li><span>(.*?)</span>\s*<br\s*/?>\s*<span>(.*?)</span></li>", s, re.S))
     return _degistir(t, "hakkimizda", '<section id="hakkimizda" aria-labelledby="r5-hak"><div class="r5-bant"><div class="r5-bant-ic"><h2 id="r5-hak">Serdar Saraç, SMMM</h2>'
                      '<p>Serbest Muhasebeci Mali Müşavir · %s</p><p><a href="/hakkimizda/#hak-deneyim">Mesleki deneyim →</a></p></div>%s</div>'
                      '<div class="r5-b r5-hak"><div class="r5-hak-s">%s<p>%s</p><p class="r5-git"><a href="/hakkimizda/">Özgeçmişin tamamı →</a></p></div>'
-                     '<div><h3>Mesleki deneyim</h3><div class="r5-den">%s</div><ol class="r5-yil">%s</ol></div></div></section>' % (sicil, bant_geometri(), img, cumle, oge, ol))
+                     '<div><h3>Mesleki deneyim</h3><div class="r5-den">%s</div>%s</div></div></section>' % (sicil, bant_geometri(), img, cumle, oge, ('<ol class="r5-yil">%s</ol>' % ol) if ol else ""))
 
 
 def _iletisim(t):
@@ -359,7 +359,7 @@ def _iletisim(t):
     wa = _bul(r'(<a href="https://wa\.me/[^"]*"[^>]*>)', s)
     tel, m1, m2 = _bul(r'(<a href="tel:.*?</a>)', s), _bul(r'(<a href="mailto:serdar.*?</a>)', s), _bul(r'(<a href="mailto:info.*?</a>)', s)
     adres, yol = _bul(r"<span>(Hamidiye.*?)</span>", s), _bul(r'(<a href="https://maps\.app[^>]*>)Yol', s)
-    ifr = _bul(r"(<iframe.*?</iframe>)", s)
+    ifr = _bul(r'(<div class="harita-yer".*?</button></div>)', s)  # SNS-3568-R04: harita tıklayınca yüklenir
     return _degistir(t, "iletisim", '<section id="iletisim" class="r5-b r5-ilet" aria-labelledby="r5-il"><div><h2 id="r5-il">İletişim bilgileri</h2><dl>'
                      '<div><dt>Telefon</dt><dd class="r5-tel">%s</dd></div><div><dt>E-posta</dt><dd>%s<br>%s</dd></div><div><dt>Adres</dt><dd>%s</dd></div></dl>'
                      '<p class="r5-dugme">%sWhatsApp ile iletişim</a><a href="/iletisim/">İletişim sayfası →</a></p></div>'
@@ -469,9 +469,9 @@ def _dl_ana(t, dil):
     # mesleki bölüm
     hk = bol["h-about"]
     hak = ('<section id="hakkimizda" aria-labelledby="h-about"><div class="r5-bant"><div class="r5-bant-ic"><h2 id="h-about">%s</h2><p>%s</p><p>%s</p></div>%s</div>'
-           '<div class="r5-b r5-hak-dl"><p>%s</p><ol class="r5-yil">%s</ol><p class="r5-dugme">%s class="r5-wa">%s</a><a href="%s">%s</a></p></div></section>'
+           '<div class="r5-b r5-hak-dl"><p>%s</p>%s<p class="r5-dugme">%s class="r5-wa">%s</a><a href="%s">%s</a></p></div></section>'
            % (bas("h-about"), oda, kucuk("h-about"), bant_geometri(), _bul(r'<p class="dl-p">(.*?)</p>', hk),
-              "".join("<li>%s<span>%s</span></li>" % x for x in re.findall(r"<li>(<b[^>]*>.*?</b>)<span>(.*?)</span></li>", hk, re.S)), wa_a, wa, il_u, il))
+              (lambda y: ('<ol class="r5-yil">%s</ol>' % y) if y else "")("".join("<li>%s<span>%s</span></li>" % x for x in re.findall(r"<li>(<b[^>]*>.*?</b>)<span>(.*?)</span></li>", hk, re.S))), wa_a, wa, il_u, il))
     i = t.find('<nav class="sg"')
     serit = t[i:t.find("</nav>", i) + 6]
     t = t[:a] + hero + '<div class="r5-sg">' + serit + "</div>" + hizmet + atlas + yazi + hak + t[b:]
@@ -495,12 +495,12 @@ def _ust(t):
 
 def _harita_ic(t):
     """İletişim sayfası: haritanın arkasında adres ve bağlantı (harita açılmazsa görünür)."""
-    if "r5-harita-k" in t or 'src="https://maps.google.com' not in t:
+    if "r5-harita-k" in t or 'data-harita-src="https://maps.google.com' not in t:
         return t
-    m = re.search(r'<div style="position: relative;([^"]*)">\s*<iframe', t)
+    m = re.search(r'<div style="position: relative;([^"]*)">\s*<div class="harita-yer"', t)
     adres = _bul(r">(Hamidiye Mah\., Girne Cad\.<br/>.*?)</p>", t)
     u = _bul(r'<a href="(https://www\.google\.com/maps/search/[^"]+)"', t)
-    kart = '<div class="r5-harita-k" style="position: relative;%s">\n<p class="r5-harita-y">%s<br><a href="%s">Google Haritalar’da aç →</a></p><iframe' % (m.group(1), adres, u)
+    kart = '<div class="r5-harita-k" style="position: relative;%s">\n<p class="r5-harita-y">%s<br><a href="%s">Google Haritalar’da aç →</a></p><div class="harita-yer"' % (m.group(1), adres, u)
     return t[:m.start()] + kart + t[m.end():]
 
 

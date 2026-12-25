@@ -337,3 +337,14 @@ html.r05 .yz .bt-one .yz-dugme{background:#FBF9F3;color:var(--r-koyu)}
 @media (prefers-reduced-motion:reduce){html.r05 header *{transition:none!important}}
 }
 @media print{.r5-hm-ik{display:none!important}}
+/* SNS-3568-R04: tıklayarak etkinleşen harita */
+html.r05 .r5-harita-k:not(.r5-acik){display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;padding:24px 20px;box-sizing:border-box;text-align:center}
+html.r05 .r5-harita-k:not(.r5-acik) .r5-harita-y{position:static;padding:0}
+html.r05 .r5-harita-k:not(.r5-acik) .r5-harita-y a{display:inline-flex}
+html.r05 .harita-yer{display:flex;flex-direction:column;align-items:center;gap:12px;max-width:440px}
+html.r05 .harita-not{margin:0;font:500 14px/1.55 var(--r-sans);color:#3A3F44}
+html.r05 .harita-ac{min-height:48px;padding:0 22px;border:1px solid #0F6B43;background:#fff;color:#0F6B43;font:700 15px var(--r-sans);cursor:pointer;border-radius:0}
+html.r05 .harita-ac:hover{background:#0F6B43;color:#fff}html.r05 .harita-ac:focus-visible{outline:3px solid #2B2F33;outline-offset:3px}
+html.r05 .r5-harita-k:not(.r5-acik) ~ p a,html.r05 .r5-harita-k:not(.r5-acik) ~ a{display:none}
+html.r05 .r5-harita-k:not(.r5-acik) > a{display:none}
+html.r05 .harita-yer[hidden]{display:none}

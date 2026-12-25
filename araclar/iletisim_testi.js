@@ -11,7 +11,7 @@ const YENI = '905385154454';
 const ESKI = /532\D{0,3}624\D{0,3}99\D{0,3}33|5326249933|444\D{0,3}88\D{0,3}87|444\D{0,3}8\D{0,3}887|4448887/;  // SNS-ILETISIM-002: 0212 444 88 87 de yasak
 const MESAJ = {
   tr: 'Merhaba, SNS Danışmanlık hakkında bilgi almak istiyorum.',
-  en: 'Hello, I would like to get information about SNS Consulting.',
+  en: 'Hello, I would like to get information about SNS Danışmanlık.',
   ar: 'مرحباً، أود الاستفسار عن خدمات SNS للاستشارات.',
   fa: 'سلام، مایل هستم درباره خدمات مشاوره SNS اطلاعات بیشتری کسب کنم.',
 };

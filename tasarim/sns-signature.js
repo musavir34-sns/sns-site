@@ -99,16 +99,22 @@
     });
   }
 
-  // ---------- 5) İletişim haritası: Google'a ulaşılamazsa çerçeve gizlenir, altındaki adres ve bağlantı kullanılır ----------
+  // ---------- 5) İletişim haritası (SNS-3568-R04): harita yalnızca "Haritayı görüntüle" düğmesiyle yüklenir.
+  //   Sayfa açılışında, kaydırmada, odakta veya üzerine gelince Google'a hiçbir istek yapılmaz. Etkinleştirildikten sonra
+  //   bağlantı kurulamazsa çerçeve gizlenir; adres ve "Google Haritalar'da aç" bağlantısı kullanılabilir kalır.
   function harita() {
-    document.querySelectorAll('.r5-harita-k iframe').forEach(function (f) {
-      var k = f.parentNode;
-      function dene() {
-        if (navigator.onLine === false) { k.classList.add('r5-hy'); return; }
-        fetch(f.src, { mode: 'no-cors', credentials: 'omit', referrerPolicy: 'no-referrer' }).then(function () { if (k.classList.contains('r5-hy')) { f.src = f.src; k.classList.remove('r5-hy'); } }, function () { k.classList.add('r5-hy'); });
-      }
-      if (!('IntersectionObserver' in window)) return;
-      var io = new IntersectionObserver(function (x) { if (x[0].isIntersecting) { io.disconnect(); dene(); window.addEventListener('online', dene); window.addEventListener('offline', dene); } }, { rootMargin: '200px 0px' }); io.observe(k);
+    document.querySelectorAll('.harita-yer').forEach(function (y) {
+      var b = y.querySelector('.harita-ac'); if (!b) return;
+      y.hidden = false; // JavaScript kapalıysa düğme ve açıklama görünmez; adres ve harici bağlantı kalır (SNS-3568-R05-09)
+      b.addEventListener('click', function () {
+        var k = y.parentNode, f = document.createElement('iframe');
+        f.src = y.getAttribute('data-harita-src'); f.title = y.getAttribute('data-harita-baslik') || 'Harita';
+        f.setAttribute('referrerpolicy', 'strict-origin'); f.setAttribute('allowfullscreen', '');
+        k.classList.add('r5-acik'); y.replaceWith(f); f.setAttribute('tabindex', '0'); f.focus();
+        function hata() { k.classList.add('r5-hy'); var a = k.querySelector('.r5-harita-y a'); if (a && document.activeElement === f) a.focus(); }
+        if (navigator.onLine === false) { hata(); return; }
+        fetch(f.src, { mode: 'no-cors', credentials: 'omit', referrerPolicy: 'no-referrer' }).then(function () {}, hata);
+      });
     });
   }
 

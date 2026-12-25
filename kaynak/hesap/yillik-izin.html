@@ -23,6 +23,7 @@
 <div class="hm-kutu vurgu"><small>Kalan izin</small><b id="r-kal">–</b><span id="r-kal-alt"></span></div>
 <div class="hm-kutu"><small>Kullanılmayan izin ücreti (brüt)</small><b id="r-uc">–</b><span id="r-uc-alt"></span></div>
 </div>
+<div class="hm-uyari" data-not="genel-bilgi">Sonuçlar, girdiğiniz veriler üzerinden yapılan genel bilgilendirme amaçlı hesaplamalardır. Somut işlemler, ilgili mevzuat ve işlemin kendine özgü koşulları dikkate alınarak ayrıca değerlendirilmelidir.</div>
 <h2>Hizmet yıllarına göre izin hakkı</h2>
 <div class="hm-tablo-kap"><table class="hm-tablo" style="min-width:0"><caption class="sr">Hizmet yıllarına göre yıllık izin hakkı</caption><thead><tr><th>Hizmet yılı</th><th>Hak kazanma tarihi</th><th class="sag">Yaş</th><th class="sag">İzin (iş günü)</th><th>Dayanak</th></tr></thead><tbody id="y-tab"></tbody><tfoot id="y-top"></tfoot></table></div>
 <div class="hm-dugmeler"><button type="button" class="hm-btn ana" id="y-pdf">PDF olarak kaydet</button></div>
@@ -46,7 +47,7 @@
   var son=ekle(g,n),ay=0;var t=new Date(son);while(true){var nx=new Date(t.getFullYear(),t.getMonth()+1,t.getDate());if(nx>h)break;t=nx;ay++}var gk=Math.round((h-t)/864e5);
   el('r-hz').textContent=n+' yıl '+ay+' ay';el('r-hz-alt').textContent=gk+' gün · işe giriş '+tf(g);
   var rows=[],top=0;
-  for(var k=1;k<=n;k++){var d=ekle(g,k),b=k<=5?14:k<15?20:26,a=dg?yas(dg,d):null,ne=k<=5?'1–5 yıl':k<15?'5–15 yıl':'15 yıl ve üzeri',z=b;
+  for(var k=1;k<=n;k++){var d=ekle(g,k),b=k<=5?14:k<15?20:26,a=dg?yas(dg,d):null,ne=k<=5?'1–5 yıl':k<15?'5 yıldan fazla, 15 yıldan az':'15 yıl ve üzeri',z=b;
    if(a!=null&&(a<=18||a>=50)&&z<20){z=20;ne+=' · yaş '+(a<=18?'18 ve altı':'50 ve üstü')+' en az 20'}
    if(ya){z+=4;ne+=' · yer altı +4'}if(ek>0){z+=ek;ne+=' · sözleşme +'+ek}top+=z;
    rows.push('<tr><td>'+k+'. yıl</td><td>'+tf(d)+'</td><td class="sag">'+(a!=null?a:'–')+'</td><td class="sag"><b>'+z+'</b></td><td>'+ne+'</td></tr>')}

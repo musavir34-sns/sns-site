@@ -5,6 +5,36 @@
 
 Kayıt biçimi: `## YYYY-AA-GG` başlığı altında her değişiklik bir satır; mevzuata dayanan değişikliklerde dayanak (RG tarihi, tebliğ) yazılır.
 
+## 2026-12-24 (taslak: `taslak/sns-3568-r05`, yayımlanmadı)
+
+- SNS-3568-R05: İhbar hesaplayıcısında tam 18 aylık hizmette 6 haftalık hesaplama varsayımı açıklaması ve 4 haftalık karşılaştırma tablosu (hafta, gün, brüt tutar, brüt fark; iki sonuç toplanmaz); "işçi lehine" gerekçesi kaldırıldı; çıkış tarihinin bildirim tarihi kabul edildiği senaryo açıklamada (4857 m. 17, TBK m. 92/2 benzetmesi). Kıdem, gelir ve damga formülleri değişmedi
+- Yat ve tekne sayfasında dört cümle edilgen anlatıma çevrildi (teknik ayrıntılar korundu)
+- "Sonucu metin olarak kopyala" düğmesi ve kopyalanan metnin altbilgisi bileşenin diline göre (TR/EN/AR/FA); iş kurma aracında dil değişiminde girilen sayıların değeri korunur (formül değişmedi)
+- Konum haritası düğmesi yalnız JavaScript çalışınca görünür; adres ve harici bağlantı her durumda erişilebilir
+- Derleme: Metricool ve Cloudflare ölçüm kodları için bağımsız anahtarlar (`SNS_METRICOOL=0`, `SNS_CLOUDFLARE=0`; varsayılan ikisi de açık, yayındaki davranış değişmedi)
+- Aralık 2026 bülteni: takvime "Kasım 2026 – Aylık işgücü çizelgesi (kapsamdaki işverenler)" satırı (31.12.2026; İŞKUR Türkçe açıklaması); Seri B Sıra No 21 (RG 03.12.2026/33449) kapsam, kapsam dışı alacaklar (m. 3/2 tam metin), başvuru, %18 faiz, değerlendirme ve m. 5 taksit tablosu için ayrı sayfa (PDF 4 sayfa). Bültenlerde düzeltme tarihi tek kaynaktan; taslakta "yayın günü işlenecek" olarak işaretli
+
+## 2026-12-24 (taslak: `taslak/sns-3568-r04`, yayımlanmadı)
+
+- SNS-3568-R04: Pratik Bilgiler ihbar hesaplayıcısı takvim ayıyla çalışır (4857 m. 17; ay sonunda TBK m. 92/2); tam 18 ayda araç 6 haftayı uygular ve sınır açıklaması gösterir; hatalı tarihte tutar üretilmez (kıdem formülü değişmedi)
+- Konum haritası yalnız “Haritayı görüntüle” düğmesiyle yüklenir; önce adres ve Google’a bağlantı kurulacağı açıklaması görünür; KVKK metninde harita satırı dört dilde buna göre
+- İş kurma maliyeti aracında ücret alanı etiketleri ve açıklaması dört dilde; yat ve tekne SSS cümlesi; KVKK ve çerez sayfasında tek H1
+- Aralık 2026 bülteni: Seri B Sıra No 21 tecilinin kapsamı, kapsam dışı vergiler, taksit koşulları ve başvuru tarihi; VUK 598 ile kalkan ÖKC ve e-Bilet bilgi fişleri ve e-Arşiv seçenekleri. Kasım bülteni: SGK gecikme cezası ve gecikme zammı cümlesi (5510 m. 89)
+
+## 2026-12-24 (taslak: `taslak/sns-3568-r03`, yayımlanmadı)
+
+- SNS-3568-R03: iş kurma maliyeti aracından teklif düğmesi ve teklif isteyen cümle dört dilde kaldırıldı; 54 aracın "İlgili araçlar" kutusundaki "bize yazın" cümlesi ortak kaynaktan kaldırıldı; Hakkımızda bölümünde hedef müşteri ve ekip ifadeleri yerine büronun çalışma alanı; Okuyucu Soruları sayfasında aydınlatma metni bağlantısı; makale niteliğindeki içerikte "büromuz tarafından" ifadeleri kaldırıldı; Hizmetler kart 08 metni dört dilde sadeleştirildi; yıllık izin aracında kıdem dilimi etiketi "5 yıldan fazla, 15 yıldan az" (formül değişmedi)
+- Aylık bülten düzeltmesi (Kasım ve Aralık 2026; ilk yayın 04.12.2026, düzeltme 24.12.2026): SGK yemek bedeli istisnası 17.04.2026'dan itibaren 300 TL (7577 sayılı Kanun, SGK Genelgesi 2026/12); yemek bedeli kutusunda "KDV dahil" ifadesi kaldırıldı, "günlük gelir vergisi istisnası"; Kasım bülteninde gecikme zammı maddesi vergi (6183 m. 51; 13.11.2025'ten %3,7, 27.11.2026'dan %3,2) ve SGK (5510 m. 89) olarak ayrıldı; muhtasar ve prim hizmet beyannamesi damga vergisi 939,70 TL (DVK Genel Tebliği Seri No 71); ihbar tablosu 4857 m. 17 ifadesiyle ve belirsiz süreli sözleşme notuyla
+
+## 2026-12-24 (taslak: `taslak/sns-3568-r02`, yayımlanmadı)
+
+- SNS-3568-R02 meslek mevzuatı uyum düzeltmeleri (Haksız Rekabet ve Reklam Yasağı Yönetmeliği m. 8, 13, 19, 21, 22): ana sayfa özgeçmiş metni ve işveren adı tekrarlarının azaltılması, makalelerde kişisel deneyim vurgusunun kaldırılması, geçmiş görev tanımı ("Mali İşler ve Sözleşme Süreçleri") dört dilde, uluslararası koordinasyon metni dört dilde, ruhsat tarihi etiketi, EN/AR/FA unvanın ilk kullanımında Türkiye ve SMMM
+- Yapılandırılmış veri: büro kaydında `areaServed` TR; araçlarda sıfır fiyatlı `Offer` kaldırıldı; makalelerde yazar ve yayıncı gerçek kişi
+- Hesaplama araçları: 9 araçta sonuç yanına genel bilgilendirme notu; iki değerleme aracında değerleme/bilirkişi raporu notu yenilendi (formüller değişmedi)
+- Hizmetler: "Finansal raporlama, bütçe ve mali uzman görüşü" (HMK m. 293, taraf talebiyle; bilirkişilikten ayrı) dört dilde
+- KVKK ve çerez metni dört dilde: geniş iddialar fiilî işleyişe göre daraltıldı (Metricool, Cloudflare, GitHub Pages, Microsoft Forms, WhatsApp)
+- Aylık bülten PDF revizyonu (Kasım ve Aralık 2026; yayın tarihleri aynı): altbilgide iletişim çağrısı yerine bilgilendirme metni; Aralık bülteninde büroya belge iletim hatırlatması kamuya açık sürümden çıkarıldı; yıllık izin tablosu sınırları 4857 m. 53'e göre düzeltildi. Önceki sürümler Git geçmişinde (`d647ff0`) durur
+
 ## 2026-12-20
 
 - SNS Signature R05 tasarımı dört dilde bütün sitede yayına alındı (SNS-UI-010-R05; Serdar Bey onayı): yeni giriş alanı, üst ve mega menüler, geometrik ikonlu Hesaplama Merkezi dizini, SNS Atlas, CC0 fotoğraflar, mobilde kompakt gündem ve altbilgi, harita açılmayınca adres yedeği. Logo, hesap motorları, mevzuat parametreleri, iletişim bilgileri ve sitemap değişmedi (5c34feb; geri dönüş: `yedek/2026-12-20-r05-oncesi`)

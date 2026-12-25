@@ -13,7 +13,7 @@ TEMEL = "https://wa.me/" + NUMARA
 
 MESAJ = {
     "tr": "Merhaba, SNS Danışmanlık hakkında bilgi almak istiyorum.",
-    "en": "Hello, I would like to get information about SNS Consulting.",
+    "en": "Hello, I would like to get information about SNS Danışmanlık.",
     "ar": "مرحباً، أود الاستفسار عن خدمات SNS للاستشارات.",
     "fa": "سلام، مایل هستم درباره خدمات مشاوره SNS اطلاعات بیشتری کسب کنم.",
 }

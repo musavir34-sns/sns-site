@@ -8,6 +8,8 @@ import html, json, os, re
 import iletisim_wa  # SNS-ILETISIM-001: kurumsal WhatsApp bağlantıları ve sabit düğme
 
 ALAN = "https://snsdanismanlik.com.tr"
+# SNS-3568-R02 B015: makalelerde yazar ve yayıncı gerçek kişidir; büro adı yayıncı olarak kullanılmaz (Haksız Rekabet ve Reklam Yasağı Yön. m. 19)
+YAZAR_KISI = {"@type": "Person", "name": "Serdar Saraç", "jobTitle": "Serbest Muhasebeci Mali Müşavir", "url": ALAN + "/hakkimizda/"}
 KAYNAK = "kaynak/tek-sayfa.html"
 
 SAYFALAR = {  # bölüm kimliği: (adres, başlık, açıklama)
@@ -180,7 +182,7 @@ ISLETME_LD = {
     "address": {"@type": "PostalAddress", "streetAddress": "Hamidiye Mah. Girne Cad. Çelik Özer İş Merkezi No: 49/1 İç Kapı No: 2",
                 "addressLocality": "Kağıthane", "addressRegion": "İstanbul", "postalCode": "34408", "addressCountry": "TR"},
     "geo": {"@type": "GeoCoordinates", "latitude": 41.092933, "longitude": 28.975068},
-    "areaServed": ["TR", "LY", "QA", "IQ", "EG", "IR"], "knowsLanguage": ["tr", "en"],
+    "areaServed": "TR", "knowsLanguage": ["tr", "en"],
     "sameAs": ["https://share.google/wuSox0PQlExN3fpbv", "https://www.instagram.com/serdar.sarac2026/", "https://www.facebook.com/serdarsaracsmmm"],  # Google İşletme Profili
     "knowsAbout": ["Muhasebe ve defter tutma", "Vergi danışmanlığı", "Dış ticaret ve ihracat vergilendirmesi", "Akreditif ve ihracat bedelinin tahsili",
                    "KDV iadesi", "Libya, Katar, Irak, Mısır ve İran ile ticaret", "Yabancı sermayeli şirketler", "Şirket işlemleri ve genel kurul (TTK)"],
@@ -387,7 +389,7 @@ def hm_ilgili(yol, n=4):
     sec = sec[:n]
     if not sec: return ""
     return ('<nav class="hm-ilgili" aria-label="İlgili araçlar"><h2>İlgili araçlar</h2><ul>' + "".join('<li><a href="%s">%s</a></li>' % x for x in sec)
-            + '</ul><p>Sonucu kendi durumunuza göre birlikte değerlendirmek isterseniz <a href="/iletisim/">bize yazın</a>.</p></nav>\n')
+            + '</ul></nav>\n')  # SNS-3568-R03 B028: hizmete yönlendiren kapanış cümlesi kaldırıldı
 HM_ILGILI_CSS = (".hm-ilgili{margin:28px 0 8px;padding:18px 20px;background:#FFFFFF;border-radius:14px}.hm-ilgili h2{margin:0 0 10px;font:500 20px/1.3 Fraunces,serif}"
                  ".hm-ilgili ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px 18px}"
                  ".hm-ilgili li a{color:#157A4F;font-weight:600}.hm-yazilar ul{grid-template-columns:1fr}.hm-ilgili p{margin:12px 0 0;color:#4A5055;font-size:14.5px}"
@@ -398,7 +400,7 @@ def hm_ld(yol, baslik, aciklama, tarih):
     ad = baslik.split(" · ")[0]
     uyg = {"@context": "https://schema.org", "@type": "WebApplication", "name": ad, "url": ALAN + yol, "description": aciklama,
            "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "tr", "isAccessibleForFree": True,
-           "dateModified": tarih, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TRY"},
+           "dateModified": tarih,
            "author": {"@id": ALAN + "/#serdar-sarac"}, "publisher": {"@id": ALAN + "/#buro"}}
     iz = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Hesaplama Merkezi", "item": ALAN + "/hesaplama-merkezi/"}]
@@ -535,8 +537,7 @@ for i, slug in enumerate(YAZI_SIRASI):
     og = meta.get("onemli")
     ld = {"@context": "https://schema.org", "@type": "NewsArticle" if og else "Article", "headline": meta["baslik"], "description": meta["ozet"],
           "dateModified": tarih_iso, "inLanguage": "tr", "mainEntityOfPage": ALAN + yol, "image": ALAN + "/og/yazilar/%s.png" % slug,
-          "author": {"@type": "Person", "name": "Serdar Saraç", "jobTitle": "Serbest Muhasebeci Mali Müşavir"},
-          "publisher": {"@type": "Organization", "name": "SNS Danışmanlık", "url": ALAN}}
+          "author": YAZAR_KISI, "publisher": YAZAR_KISI}  # SNS-3568-R02 B015: yazar ve yayıncı gerçek kişi (Yönetmelik m. 19)
     if og:
         ld["datePublished"] = _iso(og["yayin"]); ld["articleSection"] = "Önemli Gelişmeler · " + og["kategori"]
         sd = son_dakika_bitis(og)
@@ -614,7 +615,7 @@ BT_CSS = (".yz.bt{max-width:980px}.bt-eylem{display:flex;flex-wrap:wrap;gap:12px
           ".bt-govde .kutu{background:#FFF;border:1px solid #E1E4DE;border-radius:14px;padding:22px 24px;margin:0 0 20px}"
           ".bt-govde .koyu{background:#2B2F33;border:0;color:#F4F4F2}"
           ".bt-govde h2{display:flex;align-items:center;gap:10px;margin:0 0 14px;font:400 22px/1.3 Fraunces,serif;color:inherit}"
-          ".bt-govde h2:before{content:'';flex:none;width:4px;height:20px;border-radius:2px;background:#1FA86D}.bt-govde .koyu h2:before{background:#3DDC97}"
+          ".bt-govde h2:before{content:'';flex:none;width:4px;height:20px;border-radius:2px;background:#1FA86D}.bt-govde .koyu h2:before{background:#3DDC97}.yz .bt-govde .koyu p.not{color:#C9CDD0}"
           ".bt-govde h3{margin:0 0 6px;font:500 18px/1.35 Fraunces,serif}"
           ".bt-tablo{overflow-x:auto}.yz .bt-govde table{min-width:0;width:100%;border-collapse:collapse;font-size:15px;line-height:1.5}"
           ".bt-govde th{padding:8px 10px;border-bottom:2px solid #1FA86D;text-align:left;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#5F656B}"
@@ -651,7 +652,7 @@ BT_BASKI_CSS = ("@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;fo
     ".ub{text-align:right;display:flex;flex-direction:column;gap:1mm}.ub span{font-size:7.5pt;letter-spacing:.28em;color:#3DDC97;font-weight:700}.ub b{font-family:Fraunces;font-weight:400;font-size:21pt}.ub i{font-style:normal;font-size:7.5pt;color:#B9BEC2}"
     ".ic{padding:6mm 13mm 0}.kutu{background:#fff;border-radius:3.5mm;padding:4.5mm 6mm;margin-bottom:4mm;border:0.25mm solid #E1E4DE}"
     ".koyu{background:#2B2F33;color:#F4F4F2;border:0}.koyu li{color:#E4E5E2}"
-    "h2{font-family:Fraunces;font-weight:400;font-size:14.5pt;margin:0 0 3mm;display:flex;align-items:center;gap:2.5mm}h2:before{content:'';width:1mm;height:5mm;background:#1FA86D;border-radius:1mm}.koyu h2:before{background:#3DDC97}"
+    "h2{font-family:Fraunces;font-weight:400;font-size:14.5pt;margin:0 0 3mm;display:flex;align-items:center;gap:2.5mm}h2:before{content:'';width:1mm;height:5mm;background:#1FA86D;border-radius:1mm}.koyu h2:before{background:#3DDC97}.koyu .not{color:#C9CDD0}"
     "h3{font-family:Fraunces;font-weight:500;font-size:11pt;margin:0 0 1.5mm}"
     "table{width:100%;border-collapse:collapse;font-size:8.6pt}th{font-size:7pt;letter-spacing:.12em;text-transform:uppercase;color:#5F656B;font-weight:700;padding:1.6mm 2mm;border-bottom:0.4mm solid #1FA86D;text-align:left}td{padding:1.35mm 2mm;border-bottom:0.2mm solid #E9EBE6}tr:last-child td{border-bottom:0}.sag{text-align:right;white-space:nowrap}"
     ".rakgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5mm}.rak{background:#F4F4F2;border-radius:2.5mm;padding:3mm;display:flex;flex-direction:column;gap:.8mm}.rak span{font-size:6.8pt;letter-spacing:.06em;text-transform:uppercase;color:#5F656B;font-weight:600}.rak b{font-family:Fraunces;font-weight:500;font-size:13pt}.rak i{font-style:normal;font-size:7pt;color:#666C72}"
@@ -665,7 +666,7 @@ BT_LOGO = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 76" width="
            '<text x="104" y="42" font-family="Fraunces" font-size="40" fill="#F4F4F2">SNS</text><text x="105" y="68" font-family="Manrope" font-size="11.5" letter-spacing="3.4" fill="#A9AEB3">DANIŞMANLIK</text></svg>')
 BT_ALT = ('<div><b>SNS Danışmanlık</b> · Serdar Saraç, Serbest Muhasebeci Mali Müşavir · İSMMMO Sicil No 60446</div>'
           '<div>Hamidiye Mah., Girne Cad. Çelik Özer İş Merkezi No: 49/1 İç Kapı No: 2, 34408 Kâğıthane / İstanbul · <a href="' + iletisim_wa.baglanti('tr') + '" style="color:#157A4F">WhatsApp</a> · 0538 515 44 54 · serdar.sarac@snsdanismanlik.com.tr · snsdanismanlik.com.tr</div>'
-          '<div class="uy">Bu bülten genel bilgilendirme amacıyla hazırlanmıştır; mali veya hukuki görüş niteliği taşımaz. Somut işlemler için lütfen bizimle görüşünüz.</div>')
+          '<div class="uy">Bu bülten genel bilgilendirme amacıyla hazırlanmıştır. Somut işlemler, ilgili mevzuat ve işlemin kendine özgü koşulları dikkate alınarak ayrıca değerlendirilmelidir.</div>')
 bultenler = []
 for dosya in sorted(glob.glob("kaynak/bulten/[0-9]*.html"), reverse=True):
     metin = open(dosya, encoding="utf-8").read()
@@ -675,6 +676,8 @@ for dosya in sorted(glob.glob("kaynak/bulten/[0-9]*.html"), reverse=True):
     for isaret, ek in (("<!--TABLOLAR2026-->", "kaynak/bulten/_tablolar-%s.html" % yil), ("<!--SURELER-->", "kaynak/bulten/_sureler.html")):
         if isaret in govde:
             govde = govde.replace(isaret, open(ek, encoding="utf-8").read())
+    # SNS-3568-R05: düzeltme tarihi tek yerden (META "duzeltme"); yayın günü yalnız META güncellenir
+    govde = govde.replace("%DUZELTME%", meta.get("duzeltme", ""))
     meta["parcalar"] = [p.strip() for p in govde.split("<!--SAYFA-->")]
     meta["yol"] = "/bulten/%s/" % meta["ay"]
     meta["pdf"] = "/bulten/pdf/SNS-Bulten-%s-%s.pdf" % (BT_AYLAR[ay][1], yil)
@@ -706,10 +709,10 @@ for i, b in enumerate(bultenler):
              + ('<a href="%s" style="text-align:right"><small>Sonraki bülten →</small>%s</a>' % (yeni["yol"], yeni["ad"]) if yeni else '<a href="/bulten/" style="text-align:right"><small>Arşiv</small>Tüm bültenler</a>')
              + '</nav>')
     ic = ('<p class="yz-yol"><a href="/">Ana sayfa</a> › <a href="/bulten/">Aylık bülten</a> › %s</p><p class="yz-ust">Aylık bülten</p><h1>%s bülteni</h1>'
-          '<p class="yz-meta">Hazırlayan: Serdar Saraç, Serbest Muhasebeci Mali Müşavir</p>'
+          '<p class="yz-meta">Hazırlayan: Serdar Saraç, Serbest Muhasebeci Mali Müşavir%s</p>'
           '<div class="bt-eylem">%s<a class="bt-ikinci" href="/bulten/">Tüm bültenler</a></div>\n<div class="bt-govde">\n%s\n</div>'
           '<p class="bt-son">Bu bülten genel bilgilendirme amacıyla hazırlanmıştır; mali veya hukuki görüş niteliği taşımaz. Tarih ve tutarlar bültenin hazırlandığı aydaki mevzuata göredir.</p>%s'
-          % (b["ad"], b["ad"], bt_pdf_bag(b, "yz-dugme"), tablolu, gezin))
+          % (b["ad"], b["ad"], ((" · İlk yayın: %s" % b["yayin"]) if b.get("yayin") else "") + ((" · Düzeltme: %s" % b["duzeltme"]) if b.get("duzeltme") else ""), bt_pdf_bag(b, "yz-dugme"), tablolu, gezin))
     bt_sayfa(b["yol"], "%s aylık bülteni: vergi takvimi ve önemli gelişmeler · SNS Danışmanlık" % b["ad"], b["ozet"], ic, "bulten-" + b["ay"])
 if bultenler:
     s0 = bultenler[0]
@@ -732,42 +735,42 @@ if bultenler:
 # Her kaynak dosya: <!--META {"yol": "/en/...", "tr": "/turkce-karsiligi/", "baslik": ..., "aciklama": ..., "tur": "sayfa"|"yazi"} --> + gövde
 DILLER = {
     "en": {"ad": "English", "kisa": "EN", "dir": "ltr", "locale": "en_US",
-           "unvan": "Certified Public Accountant",
+           "unvan": "Certified Public Accountant", "unvan_ust": "Certified Public Accountant (SMMM, Türkiye)",
            "menu": [("Services", "/en/services/"), ("International", "/en/international/"), ("About", "/en/about/"), ("Calculators <span class=\"dl-tr\">(Turkish)</span>", "/hesaplama-merkezi/")],
            "iletisim": ("Contact", "/en/contact/"), "menu_ad": "Main menu", "atla": "Skip to content",
            "yaz_meta": "Serdar Saraç, Certified Public Accountant · Last updated: %s", "kisaca": "In brief",
            "dayanak": "Legal basis", "yazi_not": "This article is for general information only. Legislation may change; specific cases should be assessed under the legislation in force at the time.",
-           "alt": [("Office holder", "Serdar Saraç<br/>Certified Public Accountant (<span lang=\"tr\">Serbest Muhasebeci Mali Müşavir</span>)"),
+           "alt": [("Office holder", "Serdar Saraç<br/>Certified Public Accountant (<span lang=\"tr\">SMMM</span>, Türkiye · <span lang=\"tr\">Serbest Muhasebeci Mali Müşavir</span>)"),
                    ("Registered office", "<span lang=\"tr\">Serdar Saraç Serbest Muhasebeci Mali Müşavir Bürosu</span><br/>Office reg. no 27853 · Trade name used: <span lang=\"tr\">SNS Danışmanlık</span>"),
-                   ("Professional chamber", "Istanbul Chamber of Certified Public Accountants (<span lang=\"tr\">İSMMMO</span>)<br/>Reg. no 60446 · Licence no 342135321<br/>Registered: 05.03.2024"),
+                   ("Professional chamber", "Istanbul Chamber of Certified Public Accountants (<span lang=\"tr\">İSMMMO</span>)<br/>Reg. no 60446 · Licence no 342135321<br/>Licence date: 05.03.2024"),
                    ("Languages", "Turkish · English"),
                    ("Address", "<span lang=\"tr\">Hamidiye Mah., Girne Cad. Çelik Özer İş Merkezi No: 49/1 İç Kapı No: 2, 34408 Kağıthane / İstanbul</span>, Türkiye"),
                    ("Contact", "<a href=\"%s\" target=\"_blank\" rel=\"noopener\">WhatsApp</a><br/>" % iletisim_wa.baglanti("en") + "serdar.sarac@snsdanismanlik.com.tr<br/>info@snsdanismanlik.com.tr")],
            "alt_link": [("Privacy &amp; cookies", "/en/privacy/"), ("Accessibility (in Turkish)", "/erisilebilirlik/"),
                         ("LinkedIn", "https://www.linkedin.com/in/serdar-sara%C3%A7-3660466a/"), ("X", "https://x.com/SerdarSaracSMMM"), ("Instagram", "https://www.instagram.com/serdar.sarac2026/"), ("Facebook", "https://www.facebook.com/serdarsaracsmmm")]},
     "ar": {"ad": "العربية", "kisa": "AR", "dir": "rtl", "locale": "ar_AR",
-           "unvan": "محاسب قانوني معتمد",
+           "unvan": "محاسب قانوني معتمد", "unvan_ust": "محاسب قانوني معتمد (SMMM، تركيا)",
            "menu": [("الخدمات", "/ar/services/"), ("التجارة الدولية", "/ar/international/"), ("من نحن", "/ar/about/"), ("مركز الحسابات <span class=\"dl-tr\">(بالتركية)</span>", "/hesaplama-merkezi/")],
            "iletisim": ("اتصل بنا", "/ar/contact/"), "menu_ad": "القائمة الرئيسية", "atla": "انتقل إلى المحتوى",
            "yaz_meta": "سردار سراج، محاسب قانوني معتمد · آخر تحديث: %s", "kisaca": "باختصار",
            "dayanak": "السند القانوني", "yazi_not": "هذا المقال لأغراض المعلومات العامة فقط. قد تتغير التشريعات، لذا يجب تقييم كل حالة بعينها وفق التشريعات السارية وقت التقييم.",
-           "alt": [("صاحب المكتب", "سردار سراج (<span lang=\"tr\">Serdar Saraç</span>)<br/>محاسب قانوني معتمد (<span lang=\"tr\">Serbest Muhasebeci Mali Müşavir</span>)"),
+           "alt": [("صاحب المكتب", "سردار سراج (<span lang=\"tr\">Serdar Saraç</span>)<br/>محاسب قانوني معتمد في تركيا (<span lang=\"tr\" dir=\"ltr\">Serbest Muhasebeci Mali Müşavir</span>)"),
                    ("الاسم الرسمي للمكتب", "<span lang=\"tr\" dir=\"ltr\">Serdar Saraç Serbest Muhasebeci Mali Müşavir Bürosu</span><br/>رقم تسجيل المكتب 27853 · الاسم المستخدم: <span lang=\"tr\" dir=\"ltr\">SNS Danışmanlık</span>"),
-                   ("الغرفة المهنية", "غرفة المحاسبين القانونيين المعتمدين في إسطنبول (<span lang=\"tr\">İSMMMO</span>)<br/>رقم التسجيل 60446 · رقم الترخيص 342135321<br/>تاريخ التسجيل: 05.03.2024"),
+                   ("الغرفة المهنية", "غرفة المحاسبين القانونيين المعتمدين في إسطنبول (<span lang=\"tr\">İSMMMO</span>)<br/>رقم التسجيل 60446 · رقم الترخيص 342135321<br/>تاريخ الترخيص: 05.03.2024"),
                    ("لغات العمل", "التركية · الإنجليزية"),
                    ("العنوان", "<span lang=\"tr\" dir=\"ltr\">Hamidiye Mah., Girne Cad. Çelik Özer İş Merkezi No: 49/1 İç Kapı No: 2, 34408 Kağıthane / İstanbul</span>، تركيا"),
                    ("التواصل", "<a href=\"%s\" target=\"_blank\" rel=\"noopener\">واتساب</a><br/>" % iletisim_wa.baglanti("ar") + "<span dir=\"ltr\">serdar.sarac@snsdanismanlik.com.tr</span><br/><span dir=\"ltr\">info@snsdanismanlik.com.tr</span>")],
            "alt_link": [("الخصوصية وملفات تعريف الارتباط", "/ar/privacy/"), ("إمكانية الوصول (بالتركية)", "/erisilebilirlik/"),
                         ("LinkedIn", "https://www.linkedin.com/in/serdar-sara%C3%A7-3660466a/"), ("X", "https://x.com/SerdarSaracSMMM"), ("Instagram", "https://www.instagram.com/serdar.sarac2026/"), ("Facebook", "https://www.facebook.com/serdarsaracsmmm")]},
     "fa": {"ad": "فارسی", "kisa": "FA", "dir": "rtl", "locale": "fa_IR",
-           "unvan": "حسابدار رسمی و مشاور مالی",
+           "unvan": "حسابدار رسمی و مشاور مالی", "unvan_ust": "حسابدار رسمی و مشاور مالی (SMMM، ترکیه)",
            "menu": [("خدمات", "/fa/services/"), ("تجارت بین‌المللی", "/fa/international/"), ("درباره ما", "/fa/about/"), ("مرکز محاسبات <span class=\"dl-tr\">(به ترکی)</span>", "/hesaplama-merkezi/")],
            "iletisim": ("تماس با ما", "/fa/contact/"), "menu_ad": "منوی اصلی", "atla": "رفتن به محتوا",
            "yaz_meta": "سردار ساراچ، حسابدار رسمی و مشاور مالی · آخرین به‌روزرسانی: %s", "kisaca": "به طور خلاصه",
            "dayanak": "مبنای قانونی", "yazi_not": "این مطلب صرفاً جنبه اطلاع‌رسانی عمومی دارد. مقررات ممکن است تغییر کند؛ بنابراین هر مورد مشخص باید بر اساس مقررات جاری بررسی شود.",
-           "alt": [("مدیر دفتر", "سردار ساراچ (<span lang=\"tr\">Serdar Saraç</span>)<br/>حسابدار رسمی و مشاور مالی (<span lang=\"tr\">Serbest Muhasebeci Mali Müşavir</span>)"),
+           "alt": [("مدیر دفتر", "سردار ساراچ (<span lang=\"tr\">Serdar Saraç</span>)<br/>حسابدار رسمی و مشاور مالی ترکیه (<span lang=\"tr\" dir=\"ltr\">Serbest Muhasebeci Mali Müşavir</span>)"),
                    ("نام رسمی دفتر", "<span lang=\"tr\" dir=\"ltr\">Serdar Saraç Serbest Muhasebeci Mali Müşavir Bürosu</span><br/>شماره ثبت دفتر 27853 · نام مورد استفاده: <span lang=\"tr\" dir=\"ltr\">SNS Danışmanlık</span>"),
-                   ("کانون حرفه‌ای", "کانون حسابداران رسمی و مشاوران مالی استانبول (<span lang=\"tr\">İSMMMO</span>)<br/>شماره عضویت 60446 · شماره پروانه 342135321<br/>تاریخ ثبت: 05.03.2024"),
+                   ("کانون حرفه‌ای", "کانون حسابداران رسمی و مشاوران مالی استانبول (<span lang=\"tr\">İSMMMO</span>)<br/>شماره عضویت 60446 · شماره پروانه 342135321<br/>تاریخ پروانه: 05.03.2024"),
                    ("زبان‌های کاری", "ترکی · انگلیسی"),
                    ("نشانی", "<span lang=\"tr\" dir=\"ltr\">Hamidiye Mah., Girne Cad. Çelik Özer İş Merkezi No: 49/1 İç Kapı No: 2, 34408 Kağıthane / İstanbul</span>، ترکیه"),
                    ("تماس", "<a href=\"%s\" target=\"_blank\" rel=\"noopener\">واتس‌اپ</a><br/>" % iletisim_wa.baglanti("fa") + "<span dir=\"ltr\">serdar.sarac@snsdanismanlik.com.tr</span><br/><span dir=\"ltr\">info@snsdanismanlik.com.tr</span>")],
@@ -849,7 +852,7 @@ for meta in dil_sayfalar:
     ust = ('<div class="sayfa" id="%s"><div class="dl" dir="%s">\n<header class="dl-ust">\n<a class="dl-logo" href="/%s/">%s<span><b lang="tr">SNS Danışmanlık</b><small>Serdar Saraç · %s</small></span></a>\n'
            '<nav class="dl-menu" aria-label="%s">%s<span class="dl-dil">%s</span>'
            '<a class="dl-ilet" href="%s"%s>%s</a></nav>\n</header>\n'
-           % ("%s-%s" % (dil, yol.strip("/").replace("/", "-") or "ana"), D["dir"], dil, LOGO_SVG, D["unvan"], D["menu_ad"], menu, secici,
+           % ("%s-%s" % (dil, yol.strip("/").replace("/", "-") or "ana"), D["dir"], dil, LOGO_SVG, D["unvan_ust"], D["menu_ad"], menu, secici,
               D["iletisim"][1], ' aria-current="page"' if yol == D["iletisim"][1] else "", D["iletisim"][0]))
     alt = ('<section class="dl-w"><div class="dl-bilgi">' + "".join('<div><p>%s</p><p>%s</p></div>' % x for x in D["alt"]) + '</div></section>\n'
            '<footer class="dl-alt"><span>© 2026 <span lang="tr">SNS Danışmanlık</span></span><span>'
@@ -868,8 +871,7 @@ for meta in dil_sayfalar:
         tarih_iso = "-".join(reversed(meta["guncelleme"].split(".")))
         ld = {"@context": "https://schema.org", "@type": "Article", "headline": meta["baslik"], "description": meta["aciklama"],
               "dateModified": tarih_iso, "inLanguage": dil, "mainEntityOfPage": ALAN + yol,
-              "author": {"@type": "Person", "name": "Serdar Saraç", "jobTitle": D["unvan"]},
-              "publisher": {"@type": "Organization", "name": "SNS Danışmanlık", "url": ALAN}}
+              "author": dict(YAZAR_KISI, jobTitle=D["unvan_ust"]), "publisher": dict(YAZAR_KISI, jobTitle=D["unvan_ust"])}
         ek_bas += '<script type="application/ld+json">%s</script>\n' % json.dumps(ld, ensure_ascii=False)
     elif meta.get("buro_kaydi"):
         ek_bas += ISLETME_LD_HTML
@@ -917,7 +919,13 @@ def menu_etiket(html):
 EN_TERIM = ["Commercial Invoice", "Proforma Invoice", "Packing List", "packing list", "Origin Declaration", "Incoterms", "Cash Flow", "Notify"]
 _EN_RE = re.compile(r"\b(" + "|".join(re.escape(x) for x in sorted(EN_TERIM, key=len, reverse=True)) + r")\b")
 _ATLA = ("script", "style", "title", "option", "textarea", "head", "svg")
-# Metricool: sosyal medya + site ziyaret raporu (çerezsiz, IP saklamaz, cihaza veri yazmaz)
+# Metricool: sosyal medya + site ziyaret raporu (çerezsiz). IP saklama: sözleşme 16.2.1'e göre en fazla 36 saat; yardım sayfası farklı beyan eder (SNS-3568-R04/R05 B017)
+# SNS-3568-R05-11: iki ölçüm aracı derlemede bağımsız açılıp kapatılabilir. Varsayılan: ikisi de açık (önceki davranış).
+#   SNS_METRICOOL=0   → Metricool web takibi eklenmez
+#   SNS_CLOUDFLARE=0  → Cloudflare Web Analytics eklenmez
+ANALITIK_METRICOOL = os.environ.get("SNS_METRICOOL", "1").strip() != "0"
+ANALITIK_CLOUDFLARE = os.environ.get("SNS_CLOUDFLARE", "1").strip() != "0"
+SAYMA = '<script>(function(){var k="sns-sayma",m=/[?&]sayma=([01])/.exec(location.search);try{if(m){m[1]==="1"?localStorage.setItem(k,"1"):localStorage.removeItem(k)}}catch(e){}})();</script>'
 # Ölçüm kodları yalnızca snsdanismanlik.com.tr alan adında ve otomasyon tarayıcısı (navigator.webdriver: Playwright/CI testleri) değilken çalışır; localhost ve test trafiği sayılmaz
 METRICOOL = """<script>(function(){if(!/(^|\.)snsdanismanlik\.com\.tr$/.test(location.hostname)||navigator.webdriver)return;try{if(localStorage.getItem("sns-sayma")==="1")return}catch(e){}var s=document.createElement("script");s.src="https://tracker.metricool.com/resources/be.js";s.async=true;s.onload=function(){try{beTracker.t({hash:"de2276775d9301ec198b5cbb857b9904"})}catch(e){}};document.head.appendChild(s)})();</script>\n"""
 # "Beni sayma": büro cihazlarında adrese ?sayma=1 eklenip bir kez açılınca o tarayıcının ziyaretleri istatistiğe girmez (?sayma=0 geri alır)
@@ -982,15 +990,18 @@ def onemli_blok():
 import ui_a1plus
 import yazi_tipleri
 import ui_signature
+print("ölçüm araçları: Metricool %s · Cloudflare %s" % ("açık" if ANALITIK_METRICOOL else "KAPALI", "açık" if ANALITIK_CLOUDFLARE else "KAPALI"))
 ui_signature.varliklari_yaz()
 for h, y, n in uretilen:
     t = open(h, encoding="utf-8").read()
     t2 = menu_etiket(kur_bandi(t))
     t2 = ingilizce_isaretle(t2)
     # ziyaret sayacı: Cloudflare Web Analytics (çerezsiz, kişiyi tanımlamaz)
-    if "cloudflareinsights" not in t2:
+    if ANALITIK_CLOUDFLARE and "cloudflareinsights" not in t2:
         t2 = t2.replace("</body>", CF_ANALIZ + "</body>", 1)
-    if "tracker.metricool.com" not in t2:
+    elif not ANALITIK_CLOUDFLARE and ANALITIK_METRICOOL and "sns-sayma" not in t2:
+        t2 = t2.replace("</body>", SAYMA + "</body>", 1)  # "beni sayma" ayarı Cloudflare kapalıyken de çalışsın
+    if ANALITIK_METRICOOL and "tracker.metricool.com" not in t2:
         t2 = t2.replace("</body>", METRICOOL + "</body>", 1)
     # erişilebilirlik: içeriğe geç bağlantısı, kur bandı etiketi, hesap sonuçlarının ekran okuyucuya bildirilmesi
     if 'class="atla"' not in t2:
