@@ -677,7 +677,14 @@ for dosya in sorted(glob.glob("kaynak/bulten/[0-9]*.html"), reverse=True):
         if isaret in govde:
             govde = govde.replace(isaret, open(ek, encoding="utf-8").read())
     # SNS-3568-R05: düzeltme tarihi tek yerden (META "duzeltme"); yayın günü yalnız META güncellenir
-    govde = govde.replace("%DUZELTME%", meta.get("duzeltme", ""))
+    # SNS-3568-RC02b: META "duzeltme" boşsa tarih uydurulmaz; "Düzeltme: … (konular)" satırı tarihsiz
+    #   "Düzeltilen konular: …" olarak kalır (web ve PDF aynı kaynaktan). Yer tutucu kalırsa derleme durur.
+    if meta.get("duzeltme", "").strip():
+        govde = govde.replace("%DUZELTME%", meta["duzeltme"].strip())
+    else:
+        govde = re.sub(r"Düzeltme: %DUZELTME% \(([^)]*)\)", r"Düzeltilen konular: \1", govde)
+    if "%DUZELTME%" in govde:
+        raise SystemExit("HATA: %s içinde çözülmemiş %%DUZELTME%% yer tutucusu" % dosya)
     meta["parcalar"] = [p.strip() for p in govde.split("<!--SAYFA-->")]
     meta["yol"] = "/bulten/%s/" % meta["ay"]
     meta["pdf"] = "/bulten/pdf/SNS-Bulten-%s-%s.pdf" % (BT_AYLAR[ay][1], yil)

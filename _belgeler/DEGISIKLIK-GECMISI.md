@@ -233,3 +233,8 @@ RC01 (`94ede51`) son kontrolü; temel uzak main `7180198`. Canlı yayın onayı 
 - SGK istisnaları notu: dayanağı bulunamayan “Nakit ödenen yemek bedeline KDV eklenmez” cümlesi çıkarıldı; nakit ödeme hâli tablo satırında (“nakit veya kart … 300,00 TL”, SGK Genelgesi 2026/12) zaten yer alır.
 - Gizlilik ve çerez metinleri (TR/EN/AR/FA) ve EN/AR/FA iletişim notları: ölçüm araçları (Metricool, Cloudflare Web Analytics) kapalı olduğundan bu araçlara ilişkin cümle ve maddeler çıkarıldı; barındırma, harita, Forms ve WhatsApp açıklamaları korundu. “Son güncelleme” alanı yayın günü işlenecek.
 - `araclar/sayfala.py`: ölçüm kodları varsayılan olarak kapalı (`SNS_METRICOOL=1` / `SNS_CLOUDFLARE=1` ile açılır); kur botunun ortam değişkeni vermeden yaptığı derleme artık kodları geri getirmez. İş akışı dosyalarına dokunulmadı.
+
+## 2026-12-25 (taslak: `taslak/sns-3568-rc02b`, yayımlanmadı)
+Temel güncel uzak main `344ddeb` (duyuru botu). RC02 kaynak düzeltmeleri bu temel üzerine aynen uygulandı.
+- Tarih yer tutucuları kaldırıldı (R02 talimatı 1.2): düzeltme tarihi belirlenmediği için bültenlerde “Düzeltme: …” satırı tarihsiz “Düzeltilen konular: …” olarak kalır; gizlilik ve çerez metinlerinde (dört dil) “son güncelleme” satırı gizlendi. Tarih uydurulmadı. Gerçek gün verildiğinde META `duzeltme` ve dört dildeki son güncelleme satırı doldurulup yeniden derlenir.
+- `araclar/sayfala.py`: çözülmemiş `%DUZELTME%` kalırsa derleme durur.
