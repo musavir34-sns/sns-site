@@ -87,6 +87,11 @@ Adres: Hamidiye Mah. Girne Cad. Çelik Özer İş Merkezi No: 49/1 İç Kapı No
 - [Kamera Arkasındaki Gizli Kahraman: Sağlıklı Bir Mali Yapı ve Vergi Planlaması](https://snsdanismanlik.com.tr/yazilar/kamera-arkasindaki-gizli-kahraman/): Film ve dizi yapımında telif-ticari kazanç ayrımı, KDV iadesi, ekipman ve yurt dışı ödemelerde stopaj, TCMB döviz dönüşüm desteği.
 - [Sinema Salon İşletmeciliği Mücadelesi](https://snsdanismanlik.com.tr/yazilar/sinema-salon-isletmeciligi/): Akıllı sinema salonları, yeşil sinema ve cadde sinemalarına dönüş için vergisel öneriler; eğlence vergisinin sıfırlanmasıyla açılan mali alan.
 
+## Mali İncelemeler
+
+- [Mali İncelemeler](https://snsdanismanlik.com.tr/mali-incelemeler/): Ticari uyuşmazlıklarda muhasebe kayıtlarının, finansal verilerin ve hesaplama yöntemlerinin incelenmesine ilişkin mesleki yazılar ve örnek çalışmalar.
+- [Kâr kaybı nasıl hesaplanır? HMK m. 293 kapsamında mali uzman görüşü](https://snsdanismanlik.com.tr/mali-incelemeler/kar-kaybi-hmk-293/): Yapılamayan satıştan vergi öncesi faaliyet farkına hangi kalemlerle geçildiğini adım adım gösterir.
+
 ## Hesaplama Merkezi
 
 - [Amortisman hesaplama: normal ve azalan bakiyeler, binek otomobil sınırı](https://snsdanismanlik.com.tr/hesaplama-merkezi/amortisman/): Faydalı ömre göre normal veya azalan bakiyeler yöntemiyle yıllık amortisman tablosu; binek otomobilde kıst amortisman, 2026 amortisman sınırı ve kanunen kabul edilmeyen gider.
