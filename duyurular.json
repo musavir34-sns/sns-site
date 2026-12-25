@@ -1,6 +1,13 @@
 {
  "turmob": [
   {
+   "tarih": "25.12.2026",
+   "no": "153",
+   "konu": "Vergi",
+   "baslik": "Taksi İşletmeleri İçin Hasılat Esaslı Vergilendirme Usulünde Katma Değer Vergisi Oranı %1,5 Olarak Belirlendi",
+   "url": "https://www.turmob.org.tr/sirkuler/detailPdf/83304b5a-697d-47d8-928d-5e0b8006ab92/taksi-isletmeleri-icin-hasilat-esasli-vergilendirme-usulunde-katma-deger-vergisi-orani--1-5-olarak-b"
+  },
+  {
    "tarih": "24.12.2026",
    "no": "152",
    "konu": "Vergi",
@@ -62,16 +69,15 @@
    "konu": "Vergi",
    "baslik": "1 Ocak 2027 Tarihinden İtibaren Ödemenin YN ÖKC’lerden Yapılması Durumunda Kağıt Çıktı Alınması Zorunluluğu Getirildi",
    "url": "https://www.turmob.org.tr/sirkuler/detailPdf/4cbcf7c6-b0bd-4890-a4c4-6370f45a9b91/1-ocak-2027-tarihinden-itibaren-odemenin-yn-okc-lerden-yapilmasi-durumunda-kagit-cikti-alinmasi-zoru"
-  },
-  {
-   "tarih": "21.12.2026",
-   "no": "143",
-   "konu": "Vergi",
-   "baslik": "Reeskont İşlemlerinde Uygulanacak İskonto Faiz Oranları İndirildi",
-   "url": "https://www.turmob.org.tr/sirkuler/detailPdf/0d89db9e-7b1d-4160-9742-1bb16960378f/reeskont-islemlerinde-uygulanacak-iskonto-faiz-oranlari-indirildi"
   }
  ],
  "ismmmo": [
+  {
+   "tarih": "25.12.2026",
+   "konu": "Mevzuat",
+   "baslik": "2027 Yılında Uygulanacak Asgari Ücret ve Sigorta Primine Esas Kazanç Tutarları",
+   "url": "https://www.ismmmo.org.tr/dosya/6393/Mevzuat-Dosya/25122026-asgari-ucret.pdf"
+  },
   {
    "tarih": "21.12.2023",
    "konu": "Mevzuat",
@@ -79,5 +85,5 @@
    "url": "https://www.ismmmo.org.tr/dosya/6374/Mevzuat-Dosya/21122023-envanter-defteri-bilgilendirme-duyurusu.pdf"
   }
  ],
- "guncelleme": "24.12.2026 23:35"
+ "guncelleme": "25.12.2026 23:30"
 }
