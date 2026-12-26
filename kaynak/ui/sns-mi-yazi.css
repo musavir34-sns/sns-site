@@ -1,0 +1,24 @@
+/* Mali Mütalaa 02 R01 · yalnız META "tablo_duzeni" taşıyan yazı (.mi-yazi). Premium R04-01'deki tablo çözümünün aynısıdır;
+   R04 yayımlanmadığı için 01'e ve diğer sayfalara uygulanmaz. Sayı sütunu başlıkları sözcük aralarından kırılır, rakam hücreleri
+   bölünmez ve sağa hizalı kalır; dar ekranda iç boşluk daralır (yazı boyutu aynı). Taşan tablo yalnız kendi bölgesinde kayar,
+   üstünde açıklama görünür (betik gerçek taşmayı ölçer). Yazdırmada bütün sütunlar görünür, açıklama çıkar. */
+.mi-yazi .yz-tablo th.sag{white-space:normal;overflow-wrap:normal;hyphens:manual}
+.mi-yazi .yz-tablo td.sag{white-space:nowrap;font-variant-numeric:tabular-nums}
+.mi-yazi .yz-tablo{overscroll-behavior-x:contain}
+.mi-yazi .yz-kaydir-not{margin:22px 0 -8px!important;font:500 14px/1.45 var(--r-sans)!important;color:#3F5249!important}
+.mi-yazi .yz-kaydir-not[hidden]{display:none}
+.mi-yazi .yz-kaydir-not::before{content:"↔" / "";display:inline-block;margin-inline-end:7px;color:var(--ss-yesil-m,#157A4F)}
+.mi-yazi .yz-tablo:focus-visible{outline:3px solid var(--ss-yesil,#1FA86D);outline-offset:2px}
+.mi-yazi .yz-tablo tbody tr:last-child td b{font-weight:700}
+/* formül satırları: sayılar ve işaretler bölünmez, satır gerekirse işaretten önce kırılır */
+.mi-yazi .mi-formul{font-variant-numeric:tabular-nums}
+.mi-yazi .mi-formul b{font-weight:700}
+/* görsel: tam oran, kırpma yok; özgün dosyayı açan bağlantı */
+.mi-yazi .mi-sekil{margin:30px 0}
+.mi-yazi .mi-sekil img{max-width:560px;margin-inline:auto}
+.mi-yazi .mi-sekil-ac{margin:10px 0 0!important;text-align:center;font:600 14.5px/1.4 var(--r-sans)!important}
+.mi-yazi .mi-sekil-ac a{color:var(--ss-yesil-m,#157A4F)}
+.mi-yazi .mi-sekil-ac span{font-weight:500;color:#5B6762}
+.mi-yazi .mi-bag{margin:10px 0!important}
+@media (max-width:480px){.mi-yazi .yz-tablo td,.mi-yazi .yz-tablo th{padding:8px 5px}.mi-yazi .yz-tablo tr > :first-child{padding-inline-start:0}.mi-yazi .yz-tablo tr > :last-child{padding-inline-end:0}}
+@media print{.mi-yazi .yz-kaydir-not,.mi-yazi .mi-sekil-ac{display:none!important}.mi-yazi .yz-tablo{overflow:visible!important}}
