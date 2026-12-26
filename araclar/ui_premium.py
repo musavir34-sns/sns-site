@@ -251,7 +251,7 @@ def _mm_iki(yazilar):
             kucuk = '<a class="pr-mm-kucuk" href="%s" tabindex="-1" aria-hidden="true">%s</a>' % (u, img)
         kart += ('<article class="pr-mm-kart">%s<div class="pr-mm-kart-m"><p class="pr-mm-et">Mali inceleme %s <span>Kurgusal örnek</span></p>'
                  '<h3><a href="%s">%s</a></h3><p>%s</p><p class="pr-mm-git"><a href="%s" tabindex="-1" aria-hidden="true">Makaleyi oku %s</a></p></div></article>'
-                 % (kucuk, m["no"], u, MI._bolunmez(e(m["kart_baslik"])), e(m["ozet"]), u, OK_SAG))
+                 % (kucuk, m["no"], u, MI._bolunmez(e(m["kart_baslik"])), MI._bolunmez(e(m["ozet"])), u, OK_SAG))
     return ('<section id="mali-incelemeler" class="r5-b pr-mm pr-mm-iki" aria-labelledby="mi-b"><div class="pr-mm-kutu"><div class="pr-mm-sol">'
             '<p class="pr-ust">HMK 293</p><h2 id="mi-b">%s</h2><p class="pr-mm-alt">%s</p><p class="pr-mm-ack">%s</p></div>'
             '<div class="pr-mm-kartlar">%s</div><p class="pr-eylem pr-mm-tum"><a class="pr-ince" href="%s">Tüm mali mütalaalar %s</a></p></div></section>\n'
