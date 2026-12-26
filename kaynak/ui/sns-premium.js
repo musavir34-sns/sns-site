@@ -1,4 +1,5 @@
 /* SNS Premium R02 · Türkçe ana sayfa davranışları (YEREL TASLAK). Harici istek, çerez veya ölçüm yok.
+   0) Telefon kapağı: kur bandı + üst menü yüksekliği --pr-ust değişkenine yazılır (R04-03).
    1) Kapak: 7 sn'de bir geçiş; sekme gizli, kapak ekran dışında, menü/pencere açık, odak kapakta veya kullanıcı durdurduysa beklemede.
       Hareket azaltma tercihinde otomatik geçiş kapalı başlar. Oklar, ilerleme çizgileri, durdur/başlat ve yatay kaydırma.
    2) Hizmet kartları: tıklamayla altta bilgi alanı; tek detay açık; tekrar tıklama kapatır.
@@ -9,6 +10,17 @@
   // ---------- 1) kapak ----------
   var hero = document.querySelector('.pr-hero');
   if (hero) {
+    // R04-03: kur bandı ve üst menünün gerçek yüksekliği (sayfa başındayken ölçülür); telefonda kapak yüksekliği bununla sınırlanır
+    var ust = function () {
+      if (window.scrollY > 2) return;
+      var y = Math.ceil(hero.getBoundingClientRect().top + window.scrollY);
+      if (y > 0 && y < 320) kok.style.setProperty('--pr-ust', y + 'px');
+    };
+    ust();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(ust);
+    window.addEventListener('load', ust);
+    window.addEventListener('resize', ust);
+    window.addEventListener('orientationchange', ust);
     var slayt = [].slice.call(hero.querySelectorAll('.pr-slayt')), foto = [].slice.call(hero.querySelectorAll('.pr-shot')),
       bar = [].slice.call(hero.querySelectorAll('.pr-bar')), no = hero.querySelector('.pr-no'), dur = hero.querySelector('.pr-dur'),
       kontrol = hero.querySelector('.pr-kontrol'), ix = 0, zaman = null, gorunur = true, son = null;

@@ -1,0 +1,12 @@
+/* Premium R04-01 · yalnız Mali Mütalaa yazıları (.mi-yazi): sayı sütunu başlıkları sözcük aralarından satır kırar (rakam hücreleri
+   bölünmez, sağa hizalı kalır); dar ekranda hücre iç boşluğu daralır, yazı boyutu aynı kalır. Taşan tablo yalnız kendi bölgesinde
+   kayar ve üstünde açıklama görünür (betik gerçek taşmayı ölçer). Yazdırmada bütün sütunlar görünür, açıklama çıkar. */
+.mi-yazi .yz-tablo th.sag{white-space:normal;overflow-wrap:normal;hyphens:manual}
+.mi-yazi .yz-tablo td.sag{white-space:nowrap;font-variant-numeric:tabular-nums}
+.mi-yazi .yz-tablo{overscroll-behavior-x:contain}
+.mi-yazi .yz-kaydir-not{margin:22px 0 -10px;font:500 14px/1.45 var(--r-sans);color:#3F5249}
+.mi-yazi .yz-kaydir-not[hidden]{display:none}
+.mi-yazi .yz-kaydir-not::before{content:"↔" / "";display:inline-block;margin-inline-end:7px;color:var(--ss-yesil-m,#157A4F)}
+.mi-yazi .yz-tablo:focus-visible{outline:3px solid var(--ss-yesil,#1FA86D);outline-offset:2px}
+@media (max-width:480px){.mi-yazi .yz-tablo td,.mi-yazi .yz-tablo th{padding:8px 5px}.mi-yazi .yz-tablo tr > :first-child{padding-inline-start:0}.mi-yazi .yz-tablo tr > :last-child{padding-inline-end:0}}
+@media print{.mi-yazi .yz-kaydir-not{display:none!important}.mi-yazi .yz-tablo{overflow:visible!important}}
