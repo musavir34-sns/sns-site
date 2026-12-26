@@ -89,7 +89,7 @@ Adres: Hamidiye Mah. Girne Cad. Çelik Özer İş Merkezi No: 49/1 İç Kapı No
 
 ## Mali Mütalaa
 
-- [Mali Mütalaa](https://snsdanismanlik.com.tr/mali-incelemeler/): Ticari uyuşmazlıklarda muhasebe kayıtlarının, finansal verilerin ve hesaplama yöntemlerinin incelenmesine ilişkin mesleki yazılar ve örnek çalışmalar.
+- [Mali Mütalaa](https://snsdanismanlik.com.tr/mali-incelemeler/): Ticari uyuşmazlıklarda kâr kaybı, alacak bakiyesi, bilirkişi raporlarındaki mali hesaplar ve muhasebe kayıtlarının incelenmesine ilişkin örnek çalışmalar.
 - [Kâr kaybı nasıl hesaplanır? HMK m. 293 kapsamında mali uzman görüşü](https://snsdanismanlik.com.tr/mali-incelemeler/kar-kaybi-hmk-293/): Yapılamayan satıştan vergi öncesi faaliyet farkına hangi kalemlerle geçildiğini adım adım gösterir.
 
 ## Hesaplama Merkezi
