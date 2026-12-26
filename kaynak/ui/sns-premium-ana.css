@@ -157,7 +157,9 @@ html.pr-ana body:has(.pr-pencere[open]){overflow:hidden}
 
 /* ---------- telefon ---------- */
 @media (max-width:740px){
-  .pr-hero{min-height:clamp(492px,calc(100svh - 104px),590px)}
+  /* R04-03: kapak, görünür ekran yüksekliğinden kur bandı ve üst menünün gerçek yüksekliği (--pr-ust, betik ölçer) çıkarılarak
+     sınırlanır; 492 px alt sınırı kısa ekranda iki kutuyu ilk ekranın altına itiyordu. İçerik daha uzunsa kapak doğal yüksekliğini alır. */
+  .pr-hero{min-height:min(590px,calc(100vh - var(--pr-ust,116px)));min-height:min(590px,calc(100svh - var(--pr-ust,116px)))}
   .pr-shot{object-position:74% center}
   .pr-perde{background:linear-gradient(0deg,#022E25FA 0%,#022E25E3 40%,#022E258C 70%,#022E2506 98%)}
   .pr-hero-w{min-height:0;justify-content:flex-end;padding:56px 0 18px}
@@ -251,3 +253,14 @@ html.pr-ana #pr-s3 .pr-ust{font-size:14px;letter-spacing:.12em}
 @media (max-width:740px){html.pr-ana #pr-s3 .pr-ust{font-size:13px;letter-spacing:.08em}}
 @media (prefers-reduced-motion:reduce){.pr-shot,.pr-slayt,.pr-kart,.pr-kat-k,.pr-detay,.pr-pencere[open]{transition:none!important;animation:none!important}.pr-shot.on{transform:none}.pr-bar.calis::after{animation:none}}
 @media print{.pr-kontrol,.pr-cift,.pr-foto,.pr-perde{display:none!important}.pr-hero{height:auto;color:#000;background:none}}
+/* R04-03 · kısa telefon ekranı (yükseklik 640 px ve altı): yalnız dikey boşluklar daralır; yazı boyutları, renkler, metinler,
+   dokunma alanları (oklar 42 px, göstergeler 40 px) ve masaüstü aynı kalır. */
+@media (max-width:740px) and (max-height:640px){
+  .pr-hero-w{padding:12px 0 10px}
+  .pr-h1{margin:0 0 8px!important}
+  .pr-baslik{margin:8px 0!important}
+  html.pr-ana .pr-eylem{margin-top:12px}
+  .pr-cta{padding-block:10px}
+  .pr-kontrol{margin-top:8px}
+  .pr-cift a{padding-block:9px;min-height:0}
+}

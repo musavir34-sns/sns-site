@@ -152,6 +152,9 @@ html.pr header nav .mm-link:focus-visible,html.pr header nav .mm-btn:focus-visib
   html.pr body.kaydi header.r5-ust:not(.acik){padding-block:9px!important}
 }
 html.pr .pr-unvan-k{display:none}
+/* R04 son: telefonda kısaltılmış unvan satırı ("Serdar Saraç · SMMM") tek satırda kalır; logo ve yazı boyutu aynı.
+   Ölçüldü: 320–520 px'te satır logonun yanındaki alana sığıyor (WhatsApp düğmesine en az 8 px boşluk). */
+@media (max-width:520px){html.pr header.r5-ust > a > span > span:last-child:has(.pr-unvan-k){white-space:nowrap}}
 @media (max-width:520px){html.pr header.r5-ust .pr-unvan{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}html.pr header.r5-ust .pr-unvan-k{display:inline}}
 @media (prefers-reduced-motion:reduce){html.pr header.r5-ust,html.pr .rh-bant,html.pr .mm-panel{transition:none!important;animation:none!important}}
 @media print{html.pr header.r5-ust{position:static!important}}

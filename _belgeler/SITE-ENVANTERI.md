@@ -116,7 +116,7 @@
 | `/hizmetler/` | tr | Hizmetler · SNS Danışmanlık | 152 | ar en fa tr | – |
 | `/iletisim/` | tr | İletişim · SNS Danışmanlık | 146 | ar en fa tr | AccountingService, Person |
 | `/kvkk-ve-cerezler/` | tr | KVKK Aydınlatma Metni ve Çerez Politikası · SNS Danışmanlık | 75 | ar en fa tr | – |
-| `/mali-incelemeler/` | tr | Mali Mütalaa · SNS Danışmanlık | 150 | ar en fa | Article, BreadcrumbList, CollectionPage |
+| `/mali-incelemeler/` | tr | Mali Mütalaa · SNS Danışmanlık | 154 | ar en fa | Article, BreadcrumbList, CollectionPage |
 | `/mali-incelemeler/kar-kaybi-hmk-293/` | tr | Kâr kaybı nasıl hesaplanır? HMK m. 293 kapsamında mali uzman görüşü · SNS Danışmanlık | 99 | ar en fa | Person, Article, BreadcrumbList, CollectionPage |
 | `/medya-film-dizi/` | tr | Medya, film ve dizi sektörü · SNS Danışmanlık | 114 | – | – |
 | `/okuyucu-sorulari/` | tr | Okuyucu soruları · SNS Danışmanlık | 127 | ar en fa | – |

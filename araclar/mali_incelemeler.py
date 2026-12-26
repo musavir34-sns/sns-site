@@ -22,6 +22,10 @@ ALT = "HMK m. 293 kapsamında mali uzman görüşü"
 ANA_MENU = True
 ACIKLAMA = ("Ticari uyuşmazlıklarda muhasebe kayıtlarının, finansal verilerin ve hesaplama yöntemlerinin incelenmesine ilişkin "
             "mesleki yazılar ve örnek çalışmalar.")
+# Premium R04-04: Türkçe arşiv sayfasının girişi, meta açıklaması ve yapılandırılmış verisi (ana sayfa bölümü ve menü ACIKLAMA ile kalır)
+ARSIV_ACIKLAMA = ("Ticari uyuşmazlıklarda kâr kaybı, alacak bakiyesi, bilirkişi raporlarındaki mali hesaplar ve muhasebe kayıtlarının "
+                  "incelenmesine ilişkin örnek çalışmalar.")
+KAYDIR_NOT = "Tablonun devamı için yana kaydırabilirsiniz."
 YAZAR = "Serdar Saraç"
 UNVAN = "Serbest Muhasebeci Mali Müşavir"
 DILLER = ("en/", "ar/", "fa/")
@@ -130,6 +134,29 @@ def _icindekiler(govde):
             % "".join('<li><a href="#%s">%s</a></li>' % (i, b) for i, b in h2))
 
 
+_TABLO = re.compile(r'<div class="yz-tablo" tabindex="0" role="region" aria-label="([^"]+)">')
+# Premium R04-01: tablo yalnız gerçekten taşıyorsa açıklama görünür ve bölgeye aria-describedby ile bağlanır
+# (ilk yükleme, yazı tipleri, yeniden boyutlanma ve ekran yönü değişiminde yeniden ölçülür; yazdırmada açıklama çıkmaz)
+_TABLO_BETIK = """<script>(function(){var t=[].slice.call(document.querySelectorAll('.mi-yazi .yz-tablo[id]'));if(!t.length)return;
+function d(){t.forEach(function(x){var n=document.getElementById(x.id+'-not');if(!n)return;var k=x.scrollWidth-x.clientWidth>1;if(n.hidden===k){n.hidden=!k}
+ if(k)x.setAttribute('aria-describedby',n.id);else x.removeAttribute('aria-describedby')})}
+d();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(d);window.addEventListener('load',d);window.addEventListener('resize',d);window.addEventListener('orientationchange',d);
+if(window.ResizeObserver){var r=new ResizeObserver(d);t.forEach(function(x){r.observe(x)})}})();</script>
+"""
+
+
+def _tablolar(govde):
+    """Yazıdaki her .yz-tablo bölgesine kimlik ve (başlangıçta gizli) kaydırma açıklaması ekler; tablo içeriği değişmez."""
+    n = [0]
+
+    def f(m):
+        n[0] += 1
+        k = "yz-t%d" % n[0]
+        return ('<p class="yz-kaydir-not" id="%s-not" hidden>%s</p><div class="yz-tablo" id="%s" tabindex="0" role="region" aria-label="%s">'
+                % (k, KAYDIR_NOT, k, m.group(1)))
+    return _TABLO.sub(f, govde), n[0]
+
+
 def sayfalar(ortak):
     """Arşiv ve yazı sayfalarını yazar; [(hedef, yol, bayt), ...] döndürür. ortak: sayfala.py'deki şablon parçaları."""
     yazilar = yayinda()
@@ -146,18 +173,19 @@ def sayfalar(ortak):
         uretilen.append((hedef, u, len(sayfa)))
 
     # arşiv
-    ld = (_ld({"@context": "https://schema.org", "@type": "CollectionPage", "name": AD, "description": ACIKLAMA, "url": ALAN + ARSIV,
+    ld = (_ld({"@context": "https://schema.org", "@type": "CollectionPage", "name": AD, "description": ARSIV_ACIKLAMA, "url": ALAN + ARSIV,
                "inLanguage": "tr", "hasPart": [{"@type": "Article", "headline": m["baslik"], "url": ALAN + yol(m)} for m, _ in yazilar]})
           + _ld(_iz([("Ana sayfa", "/"), (AD, ARSIV)])))
     govde = (re.sub(r'<div class="sayfa"[^>]*>', '<div class="sayfa" id="mali-incelemeler-arsiv">', yz_ust, count=1)
              + '\n<article class="yz mi-arsiv"><p class="yz-yol"><a href="/">Ana sayfa</a> › %s</p><h1>%s</h1><p class="mi-alt-b">%s</p>' % (AD, AD, ALT)
-             + '<p class="mi-giris">%s</p>%s' % (ACIKLAMA, _kartlar(yazilar, "h2"))
+             + '<p class="mi-giris">%s</p>%s' % (ARSIV_ACIKLAMA, _kartlar(yazilar, "h2"))
              + '<p class="mi-not">Yazılar genel bilgilendirme ve mesleki eğitim amacı taşır. Örnek hesaplar kurgusaldır.</p></article>\n' + yz_alt)
-    yaz(ARSIV, bas_yap(ARSIV, AD + " · SNS Danışmanlık", ACIKLAMA, ld) + govde_on + "<style>%s</style>\n" % css + govde + "\n" + betikler + "</body>\n</html>\n")
+    yaz(ARSIV, bas_yap(ARSIV, AD + " · SNS Danışmanlık", ARSIV_ACIKLAMA, ld) + govde_on + "<style>%s</style>\n" % css + govde + "\n" + betikler + "</body>\n</html>\n")
 
     # yazılar
     for n, (m, govde_y) in enumerate(yazilar):
         u = yol(m)
+        govde_y, tablo_sayisi = _tablolar(govde_y)
         ilk = govde_y.find('<h2 class="yz-ara"')
         giris, kalan = govde_y[:ilk], govde_y[ilk:]
         gw, gh = m["gorsel_boyut"]
@@ -170,13 +198,14 @@ def sayfalar(ortak):
                    "author": {"@type": "Person", "name": YAZAR, "jobTitle": UNVAN}})
               + _ld(_iz([("Ana sayfa", "/"), (AD, ARSIV), (m["baslik"], u)])))
         govde = (re.sub(r'<div class="sayfa"[^>]*>', '<div class="sayfa" id="mi-%s">' % m["slug"], yz_ust, count=1)
-                 + '\n<article class="yz ss-ic-var"><p class="yz-yol"><a href="/">Ana sayfa</a> › <a href="%s">%s</a> › Mali inceleme %s</p>' % (ARSIV, AD, m["no"])
+                 + '\n<article class="yz ss-ic-var mi-yazi"><p class="yz-yol"><a href="/">Ana sayfa</a> › <a href="%s">%s</a> › Mali inceleme %s</p>' % (ARSIV, AD, m["no"])
                  + '<p class="yz-ust">Mali inceleme %s · %s</p><h1>%s</h1><p class="yz-meta">%s, %s</p>\n' % (m["no"], e(m["konu"]), e(m["baslik"]), YAZAR, UNVAN)
                  + giris + sekil + _icindekiler(kalan) + kalan
                  + '<p class="yz-dayanak"><b>Dayanak:</b> %s</p>' % e(m["dayanak"])
                  + '<aside class="mi-yazar" aria-label="Yazar"><b>%s</b><span>%s</span></aside>%s</article>\n' % (YAZAR, UNVAN, seri) + yz_alt)
         yaz(u, bas_yap(u, m["baslik"] + " · SNS Danışmanlık", m["ozet"], ld, (m["gorsel"], m["baslik"]), "article")
-            + govde_on + "<style>%s</style>\n" % css + govde + "\n" + betikler + "</body>\n</html>\n")
+            + govde_on + "<style>%s</style>\n" % css + ('<style id="ss-mi-yazi">%s</style>\n' % _css("sns-mi-yazi.css") if tablo_sayisi else "")
+            + govde + "\n" + betikler + (_TABLO_BETIK if tablo_sayisi else "") + "</body>\n</html>\n")
     return uretilen
 
 
@@ -203,9 +232,22 @@ uy();m.addEventListener?m.addEventListener('change',uy):m.addListener(uy);
 """
 
 
-def _css():
-    css = open(os.path.join(KOK, "kaynak", "ui", "sns-mi.css"), encoding="utf-8").read()
+def _css(ad="sns-mi.css"):
+    css = open(os.path.join(KOK, "kaynak", "ui", ad), encoding="utf-8").read()
     return re.sub(r"\s*\n\s*", "", re.sub(r"/\*.*?\*/", "", css, flags=re.S))
+
+
+def _gundem_bandi_yok(t):
+    """Premium R04-02: Mali Mütalaa arşivi ve yazılarında üst menünün altındaki hareketli SNS Gündem bandı (nav.sg) yer almaz.
+    Öğe bütünüyle çıkarılır (boşluk, odak noktası yok); bant betiği öğe yoksa zamanlayıcı kurmaz (if(sg)). Kur bandı, menüdeki
+    Gündem bağlantısı, ana sayfadaki SNS Gündem bölümü ve diğer sayfalardaki duyuru bandı aynı kalır."""
+    i = t.find('<nav class="sg"')
+    if i < 0:
+        return t
+    j = t.find("</nav>", i) + len("</nav>")
+    if "<nav" in t[i + 4:j]:
+        raise SystemExit("Mali Mütalaa: SNS Gündem bandı beklenen biçimde değil")
+    return t[:i] + t[j:]
 
 
 def uygula(t, h, yazilar):
@@ -213,6 +255,8 @@ def uygula(t, h, yazilar):
     if not yazilar or h.startswith(DILLER) or 'class="rh-bant"' not in t or 'id="ss-mi"' in t:
         return t
     cur = ' aria-current="page"' if h.startswith("mali-incelemeler/") else ""
+    if h.startswith("mali-incelemeler/"):
+        t = _gundem_bandi_yok(t)
     r = '<a class="rh-3" href="/bulten/">Aylık bülten</a>'
     if r not in t:
         raise SystemExit("Mali İncelemeler: Rehberler satırı beklenen biçimde değil: " + h)
