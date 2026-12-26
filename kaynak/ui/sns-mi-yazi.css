@@ -4,7 +4,7 @@
 .mi-yazi .yz-tablo th.sag{white-space:normal;overflow-wrap:normal;hyphens:manual}
 .mi-yazi .yz-tablo td.sag{white-space:nowrap;font-variant-numeric:tabular-nums}
 .mi-yazi .yz-tablo{overscroll-behavior-x:contain}
-.mi-yazi .yz-kaydir-not{margin:22px 0 -10px;font:500 14px/1.45 var(--r-sans);color:#3F5249}
+.mi-yazi .yz-kaydir-not{margin:22px 0 -8px!important;font:500 14px/1.45 var(--r-sans)!important;color:#3F5249!important}
 .mi-yazi .yz-kaydir-not[hidden]{display:none}
 .mi-yazi .yz-kaydir-not::before{content:"↔" / "";display:inline-block;margin-inline-end:7px;color:var(--ss-yesil-m,#157A4F)}
 .mi-yazi .yz-tablo:focus-visible{outline:3px solid var(--ss-yesil,#1FA86D);outline-offset:2px}
