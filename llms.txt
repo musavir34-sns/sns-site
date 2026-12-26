@@ -91,6 +91,7 @@ Adres: Hamidiye Mah. Girne Cad. Çelik Özer İş Merkezi No: 49/1 İç Kapı No
 
 - [Mali Mütalaa](https://snsdanismanlik.com.tr/mali-incelemeler/): Ticari uyuşmazlıklarda kâr kaybı, alacak bakiyesi, bilirkişi raporlarındaki mali hesaplar ve muhasebe kayıtlarının incelenmesine ilişkin örnek çalışmalar.
 - [Kâr kaybı nasıl hesaplanır? HMK m. 293 kapsamında mali uzman görüşü](https://snsdanismanlik.com.tr/mali-incelemeler/kar-kaybi-hmk-293/): Yapılamayan satıştan vergi öncesi faaliyet farkına hangi kalemlerle geçildiğini adım adım gösterir.
+- [Bilirkişi raporundaki mali hesap nasıl denetlenir?](https://snsdanismanlik.com.tr/mali-incelemeler/bilirkisi-raporunda-mali-hesap-denetimi/): Bilirkişi raporundaki 2.400.000 TL bakiyeyi faturalar, banka hareketleri ve iade belgeleriyle iki yoldan kontrol eden kurgusal örnek.
 
 ## Hesaplama Merkezi
 
