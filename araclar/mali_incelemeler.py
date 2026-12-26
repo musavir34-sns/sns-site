@@ -22,7 +22,7 @@ ALT = "HMK m. 293 kapsamında mali uzman görüşü"
 ANA_MENU = True
 ACIKLAMA = ("Ticari uyuşmazlıklarda muhasebe kayıtlarının, finansal verilerin ve hesaplama yöntemlerinin incelenmesine ilişkin "
             "mesleki yazılar ve örnek çalışmalar.")
-# Premium R04-04: yalnız Türkçe arşiv sayfasının görünür girişi (ana sayfa bölümü, menü, meta ve yapılandırılmış veri ACIKLAMA ile kalır)
+# Premium R04-04: Türkçe arşiv sayfasının girişi, meta açıklaması ve yapılandırılmış verisi (ana sayfa bölümü ve menü ACIKLAMA ile kalır)
 ARSIV_ACIKLAMA = ("Ticari uyuşmazlıklarda kâr kaybı, alacak bakiyesi, bilirkişi raporlarındaki mali hesaplar ve muhasebe kayıtlarının "
                   "incelenmesine ilişkin örnek çalışmalar.")
 KAYDIR_NOT = "Tablonun devamı için yana kaydırabilirsiniz."
@@ -173,14 +173,14 @@ def sayfalar(ortak):
         uretilen.append((hedef, u, len(sayfa)))
 
     # arşiv
-    ld = (_ld({"@context": "https://schema.org", "@type": "CollectionPage", "name": AD, "description": ACIKLAMA, "url": ALAN + ARSIV,
+    ld = (_ld({"@context": "https://schema.org", "@type": "CollectionPage", "name": AD, "description": ARSIV_ACIKLAMA, "url": ALAN + ARSIV,
                "inLanguage": "tr", "hasPart": [{"@type": "Article", "headline": m["baslik"], "url": ALAN + yol(m)} for m, _ in yazilar]})
           + _ld(_iz([("Ana sayfa", "/"), (AD, ARSIV)])))
     govde = (re.sub(r'<div class="sayfa"[^>]*>', '<div class="sayfa" id="mali-incelemeler-arsiv">', yz_ust, count=1)
              + '\n<article class="yz mi-arsiv"><p class="yz-yol"><a href="/">Ana sayfa</a> › %s</p><h1>%s</h1><p class="mi-alt-b">%s</p>' % (AD, AD, ALT)
              + '<p class="mi-giris">%s</p>%s' % (ARSIV_ACIKLAMA, _kartlar(yazilar, "h2"))
              + '<p class="mi-not">Yazılar genel bilgilendirme ve mesleki eğitim amacı taşır. Örnek hesaplar kurgusaldır.</p></article>\n' + yz_alt)
-    yaz(ARSIV, bas_yap(ARSIV, AD + " · SNS Danışmanlık", ACIKLAMA, ld) + govde_on + "<style>%s</style>\n" % css + govde + "\n" + betikler + "</body>\n</html>\n")
+    yaz(ARSIV, bas_yap(ARSIV, AD + " · SNS Danışmanlık", ARSIV_ACIKLAMA, ld) + govde_on + "<style>%s</style>\n" % css + govde + "\n" + betikler + "</body>\n</html>\n")
 
     # yazılar
     for n, (m, govde_y) in enumerate(yazilar):
