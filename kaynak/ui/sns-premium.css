@@ -92,12 +92,34 @@ html.pr header nav .mm-link:focus-visible,html.pr header nav .mm-btn:focus-visib
   html.pr .mm-mut .mm-panel .mm-grup li:last-child a{color:var(--pr-yesil)!important;font-weight:700!important}
   html.pr body.mm-acik .mm-perde{background:transparent!important}
 }
+/* ---------- R03 okunurluk: ana menü 16 px/600, öncelikli iki giriş aynı punto 700 (geniş ekranda 17 px), yardımcı satır 14 px, panel 15/14 px ---------- */
+@media (min-width:1101px){
+  html.pr header nav[aria-label="Ana menü"] > a:not(:last-child),html.pr header nav[aria-label="Ana menü"] .mm-item:not(.mm-yarik) > .mm-btn{font:600 16px/1.2 var(--r-sans)!important;letter-spacing:0!important}
+  html.pr header nav .mm-link{font:700 16px/1.2 var(--r-sans)!important;letter-spacing:0!important}
+  html.pr header nav .mm-sim{width:19px;height:19px}
+  html.pr header nav[aria-label="Ana menü"] > a:last-child{font:700 15.5px/1.2 var(--r-sans)!important;padding:0 18px!important}
+  html.pr .rh-bant,html.pr .rh-bant a,html.pr .rh-bant .rh-et,html.pr .mi-rh-btn,html.pr .mi-rh-list a{font-size:14px!important}
+  html.pr header nav[aria-label="Ana menü"] > span,html.pr header nav[aria-label="Ana menü"] > span a,html.pr header nav[aria-label="Ana menü"] > span span{font-size:14px!important}
+  html.pr .mm-panel .mm-giris > p{font:500 14px/1.5 var(--r-sans)!important}
+  html.pr .mm-mut .mm-panel .mm-giris > p{font:600 14.5px/1.5 var(--r-sans)!important}
+  html.pr .mm-panel .mm-giris > a{font:700 15px/1.35 var(--r-sans)!important}
+  html.pr .mm-panel .mm-kart b{font:600 15px/1.35 var(--r-sans)!important}
+  html.pr .mm-panel .mm-grup li a,html.pr .mm-panel .mm-sik li a{font:600 15px/1.4 var(--r-sans)!important}
+  html.pr .mm-panel .mm-grup h4,html.pr .mm-panel .mm-sik h4{font-size:12px!important}
+  html.pr .mm-panel .ss-ara label{font-size:14px!important}
+}
+@media (min-width:1680px){
+  html.pr header nav .mm-link{font-size:17px!important}html.pr header nav .mm-sim{width:20px;height:20px}
+  html.pr header.r5-ust:not(.dl-ust){column-gap:28px!important}
+  html.pr header.r5-ust:not(.dl-ust) nav[aria-label="Ana menü"]{justify-content:space-between!important;gap:0 12px!important}
+}
 @keyframes prPanel{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-/* 1101–1599 px: öncelikli girişlerle menü logonun yanına sığmıyor; logo ve yardımcı satır üstte, ana menü tam genişlikte ikinci satırda */
-@media (min-width:1101px) and (max-width:1599px){
+/* 1101–1679 px: öncelikli girişlerle menü logonun yanına sığmıyor; logo ve yardımcı satır üstte, ana menü tam genişlikte ikinci satırda
+   (R03: 16 px menüyle tek satır 1680 px'te sığıyor; R02'de eşik 1600 px idi) */
+@media (min-width:1101px) and (max-width:1679px){
   html.pr header.r5-ust:not(.dl-ust) > a:first-child{grid-row:1!important}
   html.pr header.r5-ust:not(.dl-ust) nav[aria-label="Ana menü"]{grid-column:1/-1!important;justify-content:space-between!important;gap:0 12px!important}
-  html.pr header.r5-ust:not(.dl-ust){padding-block:5px!important;row-gap:2px!important;min-height:0}
+  html.pr header.r5-ust:not(.dl-ust){padding-block:5px!important;padding-inline:0!important;row-gap:2px!important;min-height:0}
   html.pr header.r5-ust:not(.dl-ust) > a:first-child svg{width:40px!important;height:38px!important}
   html.pr header.r5-ust:not(.dl-ust) nav[aria-label="Ana menü"] > a:last-child{min-height:40px}
   html.pr body.kaydi header.r5-ust:not(.dl-ust){padding-block:4px!important}
@@ -114,9 +136,9 @@ html.pr header nav .mm-link:focus-visible,html.pr header nav .mm-btn:focus-visib
   html.pr header.acik{max-height:100dvh!important}
   html.pr :is(.menu-btn,.dl-mbtn){border-color:var(--pr-yesil)!important;color:var(--pr-yesil)!important;border-radius:5px!important}
   html.pr header.acik nav .mm-item.mm-yarik{flex-direction:row!important;flex-wrap:wrap;align-items:stretch!important}
-  html.pr header.acik nav .mm-yarik .mm-link{flex:1 1 0;min-width:0;min-height:56px;padding:6px 0;border-bottom:1px solid var(--r-cizgi);font-size:17px;gap:10px}
+  html.pr header.acik nav .mm-yarik .mm-link{flex:1 1 0;min-width:0;min-height:56px;padding:6px 0;border-bottom:1px solid var(--r-cizgi);font-size:17px;font-weight:700;gap:10px}
   html.pr header.acik nav .mm-yarik .mm-sim{width:21px;height:21px}
-  html.pr header.acik nav .mm-yarik .mm-alt{display:block;font:500 12.5px/1.3 var(--r-sans);color:#4E605A;margin-top:3px;white-space:normal}
+  html.pr header.acik nav .mm-yarik .mm-alt{display:block;font:500 14px/1.35 var(--r-sans);color:#3F5A50;margin-top:3px;white-space:normal}
   html.pr header.acik nav .mm-item.mm-yarik .mm-btn.mm-ok{width:52px!important;min-width:52px;min-height:56px!important;border-bottom:1px solid var(--r-cizgi)!important;border-inline-start:1px solid var(--r-cizgi)!important}
   html.pr header.acik nav .mm-yarik .mm-panel{flex:0 0 100%}
   html.pr header.acik nav .mm-link::after,html.pr header.acik nav .mm-btn::after{content:none!important}

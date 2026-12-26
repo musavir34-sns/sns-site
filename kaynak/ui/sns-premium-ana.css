@@ -44,28 +44,12 @@ html.pr-ana .pr-eylem{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28
 .pr-oklar button:hover,.pr-dur:hover{background:#FFFFFF32}
 @keyframes prIlerle{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 /* öne çıkan bağlantılar: masaüstünde sağda tek Mali Mütalaa kutusu (Hesaplama Merkezi menüde ve ilk kapakta), telefonda kapağın alt kenarında eşit çift */
-.pr-cift{position:absolute;right:max(6vw,calc((100% - 1460px)/2));bottom:92px;display:flex;flex-direction:column;gap:10px;width:min(340px,30vw)}
-.pr-cift a{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:9px;background:#03241CB8;border:1px solid #FFFFFF2E;color:#fff!important;text-decoration:none!important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .2s,border-color .2s,opacity .4s,visibility .4s}
-.pr-cift a:hover{background:#03241CE6;border-color:var(--pr-nane)}
-.pr-cift span{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
-.pr-cift b{font:700 15px/1.25 var(--r-sans);color:#fff}
-.pr-cift small{font:500 13px/1.4 var(--r-sans);color:#D5E6DE}
-.pr-cift-ik{width:26px;height:26px;flex:none;color:var(--pr-nane)}
-.pr-cift a > svg:last-child{flex:none;color:var(--pr-nane)}
-.pr-cift-hm{display:none!important}
-.pr-hero[data-s="3"] .pr-cift-mm{opacity:0;visibility:hidden}
-@media (max-width:1260px){.pr-cift{right:4vw}}
 @media (max-width:1100px){.pr-ic{max-width:560px}html.pr-ana .pr-ack{max-width:440px}}
 /* 1100 px ve altı (ana menü Menü düğmesinde): iki öncelikli giriş kapağın alt kenarında eşit ve sabit çift; ilk kapakta Hizmetlerimiz kalır */
 @media (max-width:1100px){
   .pr-hero{height:auto;display:flex;flex-direction:column}
   .pr-hero-w{flex:1;height:auto;min-height:clamp(420px,46vw,520px);padding:40px 0 96px}
   .pr-mob-yok{display:none!important}
-  .pr-cift{position:static;width:auto;flex-direction:row;gap:1px;background:#FFFFFF26}
-  .pr-cift a{flex:1 1 0;border-radius:0;border:0;padding:14px max(5.5vw,14px);gap:12px;background:#03241C;backdrop-filter:none;-webkit-backdrop-filter:none;min-height:64px;box-sizing:border-box}
-  .pr-cift a:hover{background:#06382B}
-  .pr-cift-hm{display:flex!important}
-  .pr-hero[data-s="3"] .pr-cift-mm{opacity:1;visibility:visible}
 }
 
 /* ---------- hizmetlerimiz ---------- */
@@ -187,12 +171,6 @@ html.pr-ana body:has(.pr-pencere[open]){overflow:hidden}
   .pr-kontrol{position:static;margin-top:18px}
   .pr-sira{gap:6px}.pr-bar{width:29px;height:40px}.pr-bar::before,.pr-bar::after{top:18px}
   .pr-oklar button{width:42px;height:42px}
-  .pr-cift a{padding:13px max(5.5vw,14px);gap:10px}
-  .pr-cift b{font-size:14px;white-space:nowrap}
-  .pr-cift small{font-size:11.5px;line-height:1.3}
-  .pr-cift-ik{width:22px;height:22px}
-  .pr-cift-mm small{font-size:0}.pr-cift-mm small::after{content:"Mali uzman görüşü";font-size:11.5px}
-  .pr-cift a > svg:last-child{display:none}
   .pr-kartlar{gap:10px;margin-top:20px}
   .pr-kart{padding:16px 12px;gap:10px}
   .pr-kart strong{font-size:20px}
@@ -216,12 +194,58 @@ html.pr-ana body:has(.pr-pencere[open]){overflow:hidden}
   html.pr-ana .pr-mm-sag{margin-top:26px}
   .pr-mm-gorsel{max-width:none;padding:10px}
 }
-@media (max-width:440px){.pr-cift-ik{display:none}.pr-cift a{padding:12px 14px}}
 @media (max-width:370px){
-  .pr-cift b{white-space:normal}
   .pr-kartlar,.pr-kat{grid-template-columns:1fr}
   .pr-eylem .pr-ince svg{display:none}
-  .pr-cift a{padding-inline:12px}
 }
+/* ---------- öne çıkan bağlantılar (R03) ----------
+   Masaüstü (1101 px ve üzeri): sağ altta açık kırık beyaz Mali Mütalaa kutusu; üçüncü kapakta gizlenir (aynı hedef kapakta var).
+   1100 px ve altı: kapağın alt kenarında eşit çift — solda açık nane zeminli Mali Mütalaa, sağda koyu yeşil Hesaplama Merkezi; üç kapakta da sabit.
+   Bağlantı adı: "Mali Mütalaa · HMK 293 · Mali uzman görüşü" (görünen metinle aynı sözcükler). */
+.pr-cift{position:absolute;right:max(6vw,calc((100% - 1460px)/2));bottom:92px;display:flex;flex-direction:column;width:min(380px,30vw)}
+.pr-cift a{display:flex;align-items:center;gap:16px;padding:18px 20px;border-radius:9px;text-decoration:none!important;transition:background .2s,border-color .2s,box-shadow .2s,opacity .4s,visibility .4s}
+.pr-cift-m{display:flex;flex-wrap:wrap;align-items:center;column-gap:10px;row-gap:5px;min-width:0;flex:1}
+.pr-cift-m b{font:700 19.5px/1.2 var(--r-sans)}
+.pr-cift-m small{flex-basis:100%;font:500 14.5px/1.4 var(--r-sans)}
+.pr-et{display:inline-flex;align-items:center;padding:3px 8px 2px;border-radius:4px;background:var(--pr-yesil);color:#fff;font:700 12.5px/1.25 var(--r-sans);font-style:normal;letter-spacing:.03em;white-space:nowrap}
+.pr-ayr{display:none}
+.pr-cift-ik{width:28px;height:28px;flex:none}
+.pr-cift a > svg:last-child{flex:none;width:20px;height:20px;transition:transform .24s}
+.pr-cift a:hover > svg:last-child{transform:translateX(4px)}
+.pr-cift-mm{background:#FFFEFB;border:1px solid #2E8B66;box-shadow:0 10px 28px #00140E40;color:var(--pr-yesil)!important}
+.pr-cift-mm b{color:var(--pr-yesil)}
+.pr-cift-mm small{color:#2B463C}
+.pr-cift-mm .pr-cift-ik,.pr-cift-mm > svg:last-child{color:var(--pr-yesil)}
+.pr-cift-mm:hover{background:#F1FAF5;border-color:var(--pr-yesil);box-shadow:0 12px 32px #00140E52}
+.pr-cift-mm:focus-visible{outline:3px solid var(--pr-nane);outline-offset:3px}
+.pr-cift-hm{display:none!important;background:#03241C;color:#fff!important}
+.pr-cift-hm b{color:#fff}.pr-cift-hm small{color:#D5E6DE}.pr-cift-hm .pr-cift-ik,.pr-cift-hm > svg:last-child{color:var(--pr-nane)}
+.pr-hero[data-s="3"] .pr-cift-mm{opacity:0;visibility:hidden}
+@media (min-width:1101px) and (max-width:1599px){.pr-cift{width:min(360px,31vw)}.pr-cift-m b{font-size:17.5px}.pr-cift a{padding:16px 18px;gap:14px}}
+@media (min-width:1101px) and (max-width:1260px){.pr-cift{right:4vw}}
+@media (min-width:1101px) and (max-width:1439px){.pr-ic{max-width:calc(100% - 410px)}}
+@media (max-width:1100px){
+  .pr-cift{position:static;width:auto;flex-direction:row;gap:0}
+  .pr-cift a{flex:1 1 0;min-width:0;border-radius:0;box-shadow:none;padding:14px max(5.5vw,14px);gap:12px;min-height:72px;box-sizing:border-box}
+  .pr-cift-mm{background:#E3F5EB;border:0;border-top:1px solid #8AE1B4}
+  .pr-cift-mm:hover{background:#D2EFDF;box-shadow:none}
+  .pr-cift-hm{display:flex!important;border-top:1px solid #03241C}
+  .pr-cift-hm:hover{background:#06382B}
+  .pr-hero[data-s="3"] .pr-cift-mm{opacity:1;visibility:visible}
+  .pr-cift-m{column-gap:5px;row-gap:3px}
+  .pr-cift-m b{flex-basis:100%;font-size:16px;line-height:1.25}
+  .pr-cift-m small{flex-basis:auto;font-size:13.5px;line-height:1.35}
+  .pr-cift-mm .pr-et{padding:0;background:none;color:#2B463C;font:600 13.5px/1.35 var(--r-sans);letter-spacing:0}
+  .pr-cift-mm .pr-ayr{display:inline;color:#2B463C;font:600 13.5px/1.35 var(--r-sans)}
+  .pr-cift-mm small{color:#2B463C}
+  .pr-cift-hm small{flex-basis:100%}
+  .pr-cift a > svg:last-child{display:none}
+}
+@media (max-width:740px){.pr-cift a{padding:13px max(5.5vw,14px);gap:10px}.pr-cift-ik{width:24px;height:24px}}
+@media (max-width:440px){.pr-cift-ik{display:none}.pr-cift a{padding:12px 14px}.pr-cift-m b{font-size:15.5px}.pr-cift-m small,.pr-cift-mm .pr-et,.pr-cift-mm .pr-ayr{font-size:13px}}
+@media (max-width:370px){.pr-cift a{padding-inline:12px}}
+/* üçüncü kapak üst etiketi: 11 → 14 px (telefonda 13 px) */
+html.pr-ana #pr-s3 .pr-ust{font-size:14px;letter-spacing:.12em}
+@media (max-width:740px){html.pr-ana #pr-s3 .pr-ust{font-size:13px;letter-spacing:.08em}}
 @media (prefers-reduced-motion:reduce){.pr-shot,.pr-slayt,.pr-kart,.pr-kat-k,.pr-detay,.pr-pencere[open]{transition:none!important;animation:none!important}.pr-shot.on{transform:none}.pr-bar.calis::after{animation:none}}
 @media print{.pr-kontrol,.pr-cift,.pr-foto,.pr-perde{display:none!important}.pr-hero{height:auto;color:#000;background:none}}

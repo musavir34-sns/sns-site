@@ -1,4 +1,4 @@
-"""SNS Premium R02 · Mali Mütalaa — ortak başlık ve Türkçe ana sayfa görsel katmanı (YEREL TASLAK; yayın izni yok)
+"""SNS Premium R02/R03 · Mali Mütalaa — ortak başlık ve Türkçe ana sayfa görsel katmanı (YEREL TASLAK; yayın izni yok)
 
 Son katmandır: sayfala.py'de mali_incelemeler.uygula()'dan sonra çalışır. Kaynak metinler, adresler ve veriler değişmez;
 yalnız görünür ad, yerleşim ve gezinme Premium R02 talimatına göre düzenlenir.
@@ -179,9 +179,10 @@ def _kapak(yazilar):
             '<div class="pr-kontrol" hidden><div class="pr-sira"><span class="pr-no" aria-hidden="true">01</span>%s<span class="pr-top" aria-hidden="true">03</span>'
             '<button type="button" class="pr-dur" aria-label="Kapak geçişlerini durdur" data-dur="Kapak geçişlerini durdur" data-bas="Kapak geçişlerini başlat">%s</button></div>'
             '<div class="pr-oklar"><button type="button" class="pr-onceki" aria-label="Önceki kapak">%s</button><button type="button" class="pr-sonraki" aria-label="Sonraki kapak">%s</button></div></div></div>'
-            '<nav class="pr-cift" aria-label="Öne çıkan bağlantılar"><a class="pr-cift-mm" href="%s">%s<span><b>Mali Mütalaa · HMK 293</b><small>%s</small></span>%s</a>'
-            '<a class="pr-cift-hm" href="/hesaplama-merkezi/">%s<span><b>Hesaplama Merkezi</b><small>Vergi, finans ve dış ticaret araçları</small></span>%s</a></nav></section>'
-            % (fotolar, slaytlar, barlar, DUR, OK_SOL, OK_SAG, MI.ARSIV, MUTALAA_IK.replace('class="mm-sim"', 'class="pr-cift-ik"'), MI.ALT, OK_SAG,
+            '<nav class="pr-cift" aria-label="Öne çıkan bağlantılar"><a class="pr-cift-mm" href="%s" aria-label="Mali Mütalaa · HMK 293 · Mali uzman görüşü">%s<span class="pr-cift-m"><b>Mali Mütalaa</b>'
+            '<em class="pr-et">HMK 293</em><span class="pr-ayr" aria-hidden="true">·</span><small>Mali uzman görüşü</small></span>%s</a>'
+            '<a class="pr-cift-hm" href="/hesaplama-merkezi/">%s<span class="pr-cift-m"><b>Hesaplama Merkezi</b><small>Vergi, finans ve dış ticaret araçları</small></span>%s</a></nav></section>'
+            % (fotolar, slaytlar, barlar, DUR, OK_SOL, OK_SAG, MI.ARSIV, MUTALAA_IK.replace('class="mm-sim"', 'class="pr-cift-ik"'), OK_SAG,
                '<svg class="pr-cift-ik" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 20v-7h3.5v7M10.25 20V5h3.5v15M15.5 20v-10H19v10"/><path d="M3 20.5h18"/></svg>', OK_SAG))
 
 
