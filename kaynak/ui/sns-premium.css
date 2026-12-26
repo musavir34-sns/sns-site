@@ -1,0 +1,135 @@
+/* SNS Premium R02 · Mali Mütalaa — ortak katman (her sayfa, dört dil; html.pr). YEREL TASLAK, yayın izni yok.
+   Renkler: kırık beyaz #FAF9F5, başlık #FFFEFB, metin #152722, koyu yeşil #07513F, kur bandı #10241E, açık yeşil #8AE1B4.
+   Genişlik: masaüstü %88 (üst sınır 1460 px), 1260 px altında %92, telefonda %89.
+   Mobil menü eşiği başlık ve menü kurallarında 1100 px'tir (araclar/ui_premium.py _esik). Fareyle geçiş paneli açmaz; yalnız renk/çizgi değişir. */
+html.pr{--pr-zemin:#FAF9F5;--pr-bas:#FFFEFB;--pr-metin:#152722;--pr-yesil:#07513F;--pr-kur:#10241E;--pr-nane:#8AE1B4;--pr-cizgi:#DCDED6;--pr-gen:min(88%,1460px)}
+@media (max-width:1259px){html.pr{--pr-gen:92%}}
+@media (max-width:740px){html.pr{--pr-gen:89%}}
+
+/* ---------- kur bandı: gerçek TCMB verisi ve düzeni aynı; koyu, ince şerit, kaydırmada doğal biçimde yukarı çıkar ---------- */
+html.pr .fb{background:var(--pr-kur)!important;border-bottom:0!important}
+html.pr .fb .fb-ic{max-width:none!important;width:var(--pr-gen);padding:0!important;height:36px;box-sizing:border-box}
+html.pr .fb .fb-et{color:#91DABA}
+html.pr .fb .fb-pen{border-inline-start-color:#2A3F38}
+html.pr .fb .fb-seri b{font-weight:500}
+html.pr .fb .fb-d.y{color:#74D6A4}html.pr .fb .fb-d.a{color:#FAA894}
+@media (max-width:740px){html.pr .fb .fb-ic{height:32px;gap:10px;font-size:12px}html.pr .fb .fb-dur{width:28px;height:28px}}
+
+/* ---------- yapışkan başlık: masaüstü 94 → 72 px, mobil 72 → 62 px (body.kaydi: 180 px'te girer, 60 px'te çıkar; eşik titremez) ---------- */
+html.pr header.r5-ust{position:sticky!important;top:0;z-index:40;max-width:none!important;width:var(--pr-gen);margin-inline:auto!important;box-sizing:border-box;padding-inline:0!important;transition:padding .28s ease,min-height .28s ease}
+html.pr header.r5-ust::before{background:var(--pr-bas)!important;border-bottom:0!important;box-shadow:0 1px 0 #17262014!important}
+html.pr body.kaydi header.r5-ust::before{box-shadow:0 1px 0 #17262014,0 8px 22px #0f2a2010!important}
+html.pr header.r5-ust > a:first-child svg{transition:width .28s,height .28s}
+html.pr header.r5-ust > a:first-child > span > :first-child{color:var(--pr-metin)!important}
+html.pr header nav[aria-label="Ana menü"],html.pr .dl-menu{color:var(--pr-metin)}
+html.pr header nav[aria-label="Ana menü"] > a:not(:last-child),html.pr header nav .mm-btn{color:var(--pr-metin)!important}
+/* İletişim: koyu yeşil, 5 px köşe */
+html.pr header nav[aria-label="Ana menü"] > a:last-child,html.pr .dl-menu a.dl-ilet{background:var(--pr-yesil)!important;color:#fff!important;border-radius:5px!important;min-height:44px;padding:0 20px!important}
+html.pr header nav[aria-label="Ana menü"] > a:last-child:hover,html.pr .dl-menu a.dl-ilet:hover{background:#127253!important}
+/* yalnız renk ve ince yeşil çizgi: fareyle geçiş hiçbir paneli açmaz */
+html.pr header nav .mm-btn,html.pr header nav .mm-link{position:relative}
+html.pr header nav .mm-btn::after,html.pr header nav .mm-link::after{content:""!important;position:absolute;left:0;right:0;bottom:2px!important;height:2px!important;background:#28956B!important;transform:scaleX(0);transform-origin:left;transition:transform .2s}
+html.pr header nav .mm-btn:hover::after,html.pr header nav .mm-btn[aria-expanded=true]::after,html.pr header nav .mm-link:hover::after,html.pr header nav .mm-yarik.acik .mm-link::after,html.pr header nav .r5-burada .mm-link::after,html.pr header nav .r5-burada .mm-btn:not(.mm-ok)::after{transform:scaleX(1)!important}
+html.pr header nav .mm-ok::after{content:none!important}
+html.pr header nav .mm-item .mm-btn:hover,html.pr header nav .mm-item.acik .mm-btn{color:var(--pr-yesil)!important}
+
+/* ---------- öncelikli iki giriş: Mali Mütalaa ve Hesaplama Merkezi (aynı renk, punto, kalınlık, odak ve etkileşim) ---------- */
+html.pr header nav .mm-yarik{display:flex;align-items:center;gap:0}
+html.pr header nav .mm-link{display:inline-flex;align-items:center;gap:7px;min-height:40px;color:var(--pr-yesil)!important;font-weight:800;text-decoration:none!important;white-space:nowrap}
+html.pr header nav .mm-link:hover{color:#127253!important}
+html.pr header nav .mm-sim{width:18px;height:18px;flex:none}
+html.pr header nav .mm-ad{display:inline-flex;flex-direction:column}
+html.pr header nav .mm-alt{display:none}
+html.pr header nav .mm-item.mm-yarik .mm-btn.mm-ok{color:var(--pr-yesil)!important;width:28px;min-width:28px;justify-content:center;padding:0!important}
+html.pr header nav .mm-item.mm-yarik .mm-btn.mm-ok svg{width:11px;height:11px}
+html.pr header nav .mm-link:focus-visible,html.pr header nav .mm-btn:focus-visible{outline:3px solid #31B888;outline-offset:3px;border-radius:3px}
+
+/* ---------- masaüstü (1101 px ve üzeri) ---------- */
+@media (min-width:1101px){
+  html.pr header.r5-ust:not(.dl-ust){min-height:94px;padding-block:5px!important;column-gap:clamp(22px,2.4vw,40px)!important}
+  html.pr header.r5-ust > a:first-child svg{width:46px!important;height:44px!important}
+  html.pr header.r5-ust > a:first-child > span > :first-child{font-size:24px!important}
+  html.pr header nav[aria-label="Ana menü"]{justify-content:flex-end!important;gap:0 clamp(14px,1.15vw,22px)!important;font-size:14.5px!important}
+  html.pr header nav[aria-label="Ana menü"] > a:last-child{margin-inline-start:6px}
+  html.pr header nav[aria-label="Ana menü"] > span{right:0!important}
+  html.pr .rh-bant{margin-inline-end:170px!important;font-size:13px!important;max-height:44px;transition:max-height .25s ease,opacity .2s ease}
+  /* kaydırınca: yardımcı satır kapanır, logo küçülür (72 px) */
+  html.pr body.kaydi header.r5-ust:not(.dl-ust){padding-block:16px!important;min-height:72px}
+  html.pr body.kaydi header.r5-ust .rh-bant,html.pr body.kaydi header.r5-ust nav[aria-label="Ana menü"] > span{max-height:0;opacity:0;overflow:hidden;visibility:hidden;min-height:0!important}
+  html.pr body.kaydi header.r5-ust > a:first-child svg{width:40px!important;height:38px!important}
+  html.pr header.r5-ust.dl-ust{min-height:94px}
+  html.pr body.kaydi header.r5-ust.dl-ust{padding-block:12px!important;min-height:72px}
+
+  /* kompakt panel: tetikleyicinin altında, 300 px, hafif gölge, 200 ms; eski tam genişlikli panel yok */
+  html.pr header nav .mm-item{position:relative}
+  html.pr .mm-panel,html.pr .mm-item.mm-vurgu .mm-panel{left:-14px!important;right:auto!important;top:calc(100% + 10px)!important;width:300px;box-sizing:border-box;grid-template-columns:none!important;gap:0!important;padding:8px!important;background:#fff!important;border:1px solid #14261E14!important;border-top:1px solid #14261E14!important;border-radius:9px;box-shadow:0 16px 50px #03261C30!important;clip-path:none!important;max-height:min(72vh,600px);overflow:auto;overscroll-behavior:contain;text-align:start}
+  html.pr header nav div.mm-item:nth-last-of-type(-n+2) .mm-panel{left:auto!important;right:-14px!important}
+  html.pr .mm-item.acik .mm-panel{display:flex!important;flex-direction:column;animation:prPanel .2s ease-out}
+  html.pr .mm-panel .mm-giris{display:contents!important}
+  html.pr .mm-panel .mm-giris::before{content:none!important}
+  html.pr .mm-panel .mm-giris h3{display:none}
+  html.pr .mm-panel .mm-giris > p{order:0;margin:0!important;padding:8px 12px 6px;font:500 13px/1.45 var(--r-sans)!important;color:#4E605A!important}
+  html.pr .mm-panel .mm-giris > a{order:1;display:flex;justify-content:space-between;align-items:center;margin:0!important;padding:11px 12px!important;border:0!important;border-radius:5px;font:700 14px/1.3 var(--r-sans)!important;color:var(--pr-yesil)!important}
+  html.pr .mm-panel .ss-ara{order:1;margin:4px 6px 8px!important;padding:0!important;background:none!important}
+  html.pr .mm-panel .ss-ara label{color:#4E605A!important;font-size:12px!important}
+  html.pr .mm-panel .mm-kartlar{order:2;display:flex!important;flex-direction:column;gap:0!important}
+  html.pr .mm-panel .mm-kart,html.pr .mm-vurgu .mm-panel .mm-kart{flex-direction:row!important;align-items:center;gap:12px!important;padding:9px 12px!important;border:0!important;border-radius:5px!important;background:none!important;min-height:0}
+  html.pr .mm-panel .mm-kart span{display:none}
+  html.pr .mm-panel .mm-kart b{font:600 14px/1.3 var(--r-sans)!important}
+  html.pr .mm-vurgu .mm-panel .mm-kart .r5-ik{height:22px!important;width:calc(22px*var(--g))!important;margin:0!important;flex:none}
+  html.pr .mm-vurgu .mm-kartlar{grid-auto-rows:auto!important}
+  html.pr .mm-panel .mm-kolonlar:not([hidden]){order:2;display:block!important;padding:0!important}
+  html.pr .mm-panel .mm-grup{margin:0}
+  html.pr .mm-panel .mm-grup h4{font:700 11px/1.3 var(--r-sans)!important;letter-spacing:.12em!important;text-transform:uppercase!important;color:#6A7A74!important;margin:12px 12px 4px!important}
+  html.pr .mm-panel .mm-grup h4:empty{display:none}
+  html.pr .mm-panel .mm-grup li a,html.pr .mm-panel .mm-sik li a{display:flex;align-items:center;padding:10px 12px!important;border:0!important;border-radius:5px;font:600 14px/1.35 var(--r-sans)!important;color:var(--pr-metin)!important}
+  html.pr .mm-panel .mm-grup li a::after{content:none!important}
+  html.pr .mm-panel .mm-sik{order:3;margin:6px 0 0!important;border-top:1px solid var(--pr-cizgi);padding-top:4px}
+  html.pr .mm-panel .mm-sik h4{font:700 11px/1.3 var(--r-sans)!important;letter-spacing:.12em!important;text-transform:uppercase!important;color:#6A7A74!important;margin:10px 12px 4px!important}
+  html.pr .mm-panel :is(a,.mm-kart):is(:hover,:focus-visible){background:#EFF6F1!important;color:var(--pr-yesil)!important}
+  html.pr .mm-panel :focus-visible{outline:3px solid #31B888!important;outline-offset:-3px}
+  html.pr .mm-mut .mm-panel .mm-giris > p{font:600 13.5px/1.45 var(--r-sans)!important;color:var(--pr-yesil)!important;padding:10px 12px 8px;border-bottom:1px solid var(--pr-cizgi)}
+  html.pr .mm-mut .mm-panel .mm-grup li:last-child a{color:var(--pr-yesil)!important;font-weight:700!important}
+  html.pr body.mm-acik .mm-perde{background:transparent!important}
+}
+@keyframes prPanel{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* 1101–1599 px: öncelikli girişlerle menü logonun yanına sığmıyor; logo ve yardımcı satır üstte, ana menü tam genişlikte ikinci satırda */
+@media (min-width:1101px) and (max-width:1599px){
+  html.pr header.r5-ust:not(.dl-ust) > a:first-child{grid-row:1!important}
+  html.pr header.r5-ust:not(.dl-ust) nav[aria-label="Ana menü"]{grid-column:1/-1!important;justify-content:space-between!important;gap:0 12px!important}
+  html.pr header.r5-ust:not(.dl-ust){padding-block:5px!important;row-gap:2px!important;min-height:0}
+  html.pr header.r5-ust:not(.dl-ust) > a:first-child svg{width:40px!important;height:38px!important}
+  html.pr header.r5-ust:not(.dl-ust) nav[aria-label="Ana menü"] > a:last-child{min-height:40px}
+  html.pr body.kaydi header.r5-ust:not(.dl-ust){padding-block:4px!important}
+  html.pr body.kaydi header.r5-ust:not(.dl-ust) > a:first-child > span > :last-child{display:none}
+}
+@media (min-width:1101px) and (max-width:1399px){html.pr .rh-bant{margin-inline-end:226px!important}html.pr header nav[aria-label="Ana menü"] > span{right:56px!important}html.pr header:not(.dl-ust) .sns-wa{right:0!important}}
+@media (min-width:1240px) and (max-width:1279.98px){html.pr header nav[aria-label="Ana menü"]{gap:0 14px!important}}
+
+/* ---------- mobil ve dar ekran (1100 px ve altı): görünür Menü düğmesi, dikey yapı, 44 px dokunma hedefleri ---------- */
+@media (max-width:1100px){
+  html.pr header.r5-ust{width:100%;padding:14px max(5.5vw,16px)!important;background:var(--pr-bas)!important;transition:padding .28s ease}
+  html.pr body.kaydi header.r5-ust:not(.acik){padding-block:9px!important}
+  html.pr header.r5-ust::before{left:0!important;right:0!important}
+  html.pr header.acik{max-height:100dvh!important}
+  html.pr :is(.menu-btn,.dl-mbtn){border-color:var(--pr-yesil)!important;color:var(--pr-yesil)!important;border-radius:5px!important}
+  html.pr header.acik nav .mm-item.mm-yarik{flex-direction:row!important;flex-wrap:wrap;align-items:stretch!important}
+  html.pr header.acik nav .mm-yarik .mm-link{flex:1 1 0;min-width:0;min-height:56px;padding:6px 0;border-bottom:1px solid var(--r-cizgi);font-size:17px;gap:10px}
+  html.pr header.acik nav .mm-yarik .mm-sim{width:21px;height:21px}
+  html.pr header.acik nav .mm-yarik .mm-alt{display:block;font:500 12.5px/1.3 var(--r-sans);color:#4E605A;margin-top:3px;white-space:normal}
+  html.pr header.acik nav .mm-item.mm-yarik .mm-btn.mm-ok{width:52px!important;min-width:52px;min-height:56px!important;border-bottom:1px solid var(--r-cizgi)!important;border-inline-start:1px solid var(--r-cizgi)!important}
+  html.pr header.acik nav .mm-yarik .mm-panel{flex:0 0 100%}
+  html.pr header.acik nav .mm-link::after,html.pr header.acik nav .mm-btn::after{content:none!important}
+  html.pr header.acik nav .mm-mut .mm-giris{display:block!important;background:none!important;padding:6px 0 0!important}
+  html.pr header.acik nav .mm-mut .mm-giris h3{display:none}
+  html.pr header.acik nav .mm-mut .mm-giris p{display:block;margin:0;font:600 14px/1.45 var(--r-sans);color:var(--pr-yesil)}
+  html.pr header.acik nav .mm-grup h4:empty{display:none}
+}
+@media (max-width:740px){
+  html.pr header.r5-ust{padding-block:14px!important}
+  html.pr body.kaydi header.r5-ust:not(.acik){padding-block:9px!important}
+}
+html.pr .pr-unvan-k{display:none}
+@media (max-width:520px){html.pr header.r5-ust .pr-unvan{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}html.pr header.r5-ust .pr-unvan-k{display:inline}}
+@media (prefers-reduced-motion:reduce){html.pr header.r5-ust,html.pr .rh-bant,html.pr .mm-panel{transition:none!important;animation:none!important}}
+@media print{html.pr header.r5-ust{position:static!important}}

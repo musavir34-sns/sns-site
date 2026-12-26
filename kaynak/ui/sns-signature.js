@@ -43,7 +43,7 @@
     var gir = kut.querySelector('input'), ul = kut.querySelector('ul'), d = kut.querySelector('.ss-ara-d');
     gir.addEventListener('input', function () {
       var q = norm(gir.value).trim(); ul.innerHTML = ''; if (!q) { d.textContent = ''; return; }
-      var t = q.split(/\s+/), bul = ARACLAR.filter(function (x) { var h = norm(x[0] + ' ' + x[2]); return t.every(function (z) { return h.indexOf(z) >= 0; }); });
+      var t = q.split(/\s+/), bul = ARACLAR.filter(function (x) { var h = norm(x[0] + ' ' + x[2] + ' ' + (x[3] || '')); return t.every(function (z) { return h.indexOf(z) >= 0; }); });
       bul.slice(0, 8).forEach(function (x) { var li = document.createElement('li'); li.innerHTML = '<a href="' + x[1] + '"></a>'; li.firstChild.textContent = x[0]; var sm = document.createElement('small'); sm.textContent = x[2]; li.firstChild.appendChild(sm); ul.appendChild(li); });
       d.textContent = bul.length ? (bul.length + ' sonuç' + (bul.length > 8 ? ', ilk 8 gösteriliyor' : '')) : 'Sonuç yok. Tüm araçlar için “Tümüne git”.';
     });

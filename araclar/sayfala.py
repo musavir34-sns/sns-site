@@ -1006,6 +1006,7 @@ def onemli_blok():
 import ui_a1plus
 import yazi_tipleri
 import ui_signature
+import ui_premium
 print("ölçüm araçları: Metricool %s · Cloudflare %s" % ("açık" if ANALITIK_METRICOOL else "KAPALI", "açık" if ANALITIK_CLOUDFLARE else "KAPALI"))
 ui_signature.varliklari_yaz()
 for h, y, n in uretilen:
@@ -1081,6 +1082,8 @@ for h, y, n in uretilen:
         t2 = t2.replace('<section id="canli"', onemli_blok() + '<section id="canli"', 1)
     # Mali İncelemeler · D Plus (izin listesi boşsa sayfa değişmez)
     t2 = mali_incelemeler.uygula(t2, h, MI_YAZILAR)
+    # SNS Premium R02 · Mali Mütalaa (YEREL TASLAK): ortak başlık ve Türkçe ana sayfa görsel katmanı
+    t2 = ui_premium.uygula(t2, h, MI_YAZILAR)
     if t2 != t:
         open(h, "w", encoding="utf-8").write(t2)
 
@@ -1104,7 +1107,7 @@ _gruplar = [("Ana sayfalar", lambda y: not y.startswith(("/yazilar/", "/hesaplam
             ("Yazılar ve okuyucu soruları", lambda y: y.startswith("/yazilar/") and y != "/yazilar/"),
             ("Hesaplama Merkezi", lambda y: y.startswith("/hesaplama-merkezi/"))]
 if MI_YAZILAR:
-    _gruplar.insert(5, ("Mali İncelemeler", lambda y: y.startswith("/mali-incelemeler/")))
+    _gruplar.insert(5, (mali_incelemeler.AD, lambda y: y.startswith("/mali-incelemeler/")))
 _tum = [v[0] for v in SAYFALAR.values()] + ek_adresler
 _llms = ("# SNS Danışmanlık · Serdar Saraç, Serbest Muhasebeci Mali Müşavir\n\n"
          "> Serdar Saraç Serbest Muhasebeci Mali Müşavir Bürosu (İSMMMO sicil no 60446), Kağıthane / İstanbul. "

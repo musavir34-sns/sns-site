@@ -15,6 +15,11 @@ KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KAYNAK = os.path.join(KOK, "kaynak", "mali-incelemeler")
 ALAN = "https://snsdanismanlik.com.tr"
 ARSIV = "/mali-incelemeler/"
+# SNS Premium R02: görünür ad "Mali Mütalaa" (adresler ve sayfa içi #mali-incelemeler hedefi aynı kalır); giriş ana menüde,
+# Rehberler satırında ve kapakta ikinci giriş yoktur (araclar/ui_premium.py)
+AD = "Mali Mütalaa"
+ALT = "HMK m. 293 kapsamında mali uzman görüşü"
+ANA_MENU = True
 ACIKLAMA = ("Ticari uyuşmazlıklarda muhasebe kayıtlarının, finansal verilerin ve hesaplama yöntemlerinin incelenmesine ilişkin "
             "mesleki yazılar ve örnek çalışmalar.")
 YAZAR = "Serdar Saraç"
@@ -102,9 +107,9 @@ def _kartlar(yazilar, baslik_etiketi="h3"):
 
 def ana_bolum(yazilar):
     """Ana sayfa: Hesaplama Merkezi'nin hemen ardından, genel yazılardan önce; en fazla dört kart."""
-    return ('<section id="mali-incelemeler" class="r5-b mi-bolum" aria-labelledby="mi-b"><header class="r5-bas"><h2 id="mi-b">Mali İncelemeler</h2>'
-            '<p>%s</p></header>%s<p class="r5-git r5-git-y"><a href="%s">Tüm mali incelemeler →</a></p></section>\n'
-            % (ACIKLAMA, _kartlar(yazilar[:4]), ARSIV))
+    return ('<section id="mali-incelemeler" class="r5-b mi-bolum" aria-labelledby="mi-b"><header class="r5-bas"><h2 id="mi-b">%s</h2>'
+            '<p>%s</p></header>%s<p class="r5-git r5-git-y"><a href="%s">Tüm mali mütalaalar →</a></p></section>\n'
+            % (AD, ACIKLAMA, _kartlar(yazilar[:4]), ARSIV))
 
 
 # ---------------- sayfalar ----------------
@@ -141,14 +146,14 @@ def sayfalar(ortak):
         uretilen.append((hedef, u, len(sayfa)))
 
     # arşiv
-    ld = (_ld({"@context": "https://schema.org", "@type": "CollectionPage", "name": "Mali İncelemeler", "description": ACIKLAMA, "url": ALAN + ARSIV,
+    ld = (_ld({"@context": "https://schema.org", "@type": "CollectionPage", "name": AD, "description": ACIKLAMA, "url": ALAN + ARSIV,
                "inLanguage": "tr", "hasPart": [{"@type": "Article", "headline": m["baslik"], "url": ALAN + yol(m)} for m, _ in yazilar]})
-          + _ld(_iz([("Ana sayfa", "/"), ("Mali İncelemeler", ARSIV)])))
+          + _ld(_iz([("Ana sayfa", "/"), (AD, ARSIV)])))
     govde = (re.sub(r'<div class="sayfa"[^>]*>', '<div class="sayfa" id="mali-incelemeler-arsiv">', yz_ust, count=1)
-             + '\n<article class="yz mi-arsiv"><p class="yz-yol"><a href="/">Ana sayfa</a> › Mali İncelemeler</p><h1>Mali İncelemeler</h1>'
+             + '\n<article class="yz mi-arsiv"><p class="yz-yol"><a href="/">Ana sayfa</a> › %s</p><h1>%s</h1><p class="mi-alt-b">%s</p>' % (AD, AD, ALT)
              + '<p class="mi-giris">%s</p>%s' % (ACIKLAMA, _kartlar(yazilar, "h2"))
              + '<p class="mi-not">Yazılar genel bilgilendirme ve mesleki eğitim amacı taşır. Örnek hesaplar kurgusaldır.</p></article>\n' + yz_alt)
-    yaz(ARSIV, bas_yap(ARSIV, "Mali İncelemeler · SNS Danışmanlık", ACIKLAMA, ld) + govde_on + "<style>%s</style>\n" % css + govde + "\n" + betikler + "</body>\n</html>\n")
+    yaz(ARSIV, bas_yap(ARSIV, AD + " · SNS Danışmanlık", ACIKLAMA, ld) + govde_on + "<style>%s</style>\n" % css + govde + "\n" + betikler + "</body>\n</html>\n")
 
     # yazılar
     for n, (m, govde_y) in enumerate(yazilar):
@@ -159,13 +164,13 @@ def sayfalar(ortak):
         sekil = '<figure class="mi-sekil"><img src="%s" width="%d" height="%d" alt="%s" decoding="async"></figure>' % (m["gorsel"], gw, gh, e(m["alt"]))
         onceki = '<a href="%s">← Önceki: Mali inceleme %s</a>' % (yol(yazilar[n - 1][0]), yazilar[n - 1][0]["no"]) if n > 0 else ""
         sonraki = '<a href="%s">Sonraki: Mali inceleme %s →</a>' % (yol(yazilar[n + 1][0]), yazilar[n + 1][0]["no"]) if n + 1 < len(yazilar) else ""
-        seri = '<nav class="mi-seri" aria-label="Seri gezinmesi">%s<a href="%s">%sMali İncelemeler arşivi</a>%s</nav>' % (onceki, ARSIV, "" if onceki else "← ", sonraki)
+        seri = '<nav class="mi-seri" aria-label="Seri gezinmesi">%s<a href="%s">%s%s arşivi</a>%s</nav>' % (onceki, ARSIV, "" if onceki else "← ", AD, sonraki)
         ld = (_ld({"@context": "https://schema.org", "@type": "Article", "headline": m["baslik"], "description": m["ozet"], "inLanguage": "tr",
-                   "mainEntityOfPage": ALAN + u, "image": ALAN + m["gorsel"], "isPartOf": {"@type": "CollectionPage", "name": "Mali İncelemeler", "url": ALAN + ARSIV},
+                   "mainEntityOfPage": ALAN + u, "image": ALAN + m["gorsel"], "isPartOf": {"@type": "CollectionPage", "name": AD, "url": ALAN + ARSIV},
                    "author": {"@type": "Person", "name": YAZAR, "jobTitle": UNVAN}})
-              + _ld(_iz([("Ana sayfa", "/"), ("Mali İncelemeler", ARSIV), (m["baslik"], u)])))
+              + _ld(_iz([("Ana sayfa", "/"), (AD, ARSIV), (m["baslik"], u)])))
         govde = (re.sub(r'<div class="sayfa"[^>]*>', '<div class="sayfa" id="mi-%s">' % m["slug"], yz_ust, count=1)
-                 + '\n<article class="yz ss-ic-var"><p class="yz-yol"><a href="/">Ana sayfa</a> › <a href="%s">Mali İncelemeler</a> › Mali inceleme %s</p>' % (ARSIV, m["no"])
+                 + '\n<article class="yz ss-ic-var"><p class="yz-yol"><a href="/">Ana sayfa</a> › <a href="%s">%s</a> › Mali inceleme %s</p>' % (ARSIV, AD, m["no"])
                  + '<p class="yz-ust">Mali inceleme %s · %s</p><h1>%s</h1><p class="yz-meta">%s, %s</p>\n' % (m["no"], e(m["konu"]), e(m["baslik"]), YAZAR, UNVAN)
                  + giris + sekil + _icindekiler(kalan) + kalan
                  + '<p class="yz-dayanak"><b>Dayanak:</b> %s</p>' % e(m["dayanak"])
@@ -205,18 +210,20 @@ def _css():
 
 def uygula(t, h, yazilar):
     """Liste doluysa Türkçe sayfalara Rehberler bağlantısı, stil ve düğme betiği; ana sayfaya kapak bağlantısı ve bölüm."""
-    if not yazilar or h.startswith(DILLER) or 'class="rh-bant"' not in t or 'class="rh-4"' in t:
+    if not yazilar or h.startswith(DILLER) or 'class="rh-bant"' not in t or 'id="ss-mi"' in t:
         return t
     cur = ' aria-current="page"' if h.startswith("mali-incelemeler/") else ""
     r = '<a class="rh-3" href="/bulten/">Aylık bülten</a>'
     if r not in t:
         raise SystemExit("Mali İncelemeler: Rehberler satırı beklenen biçimde değil: " + h)
-    t = t.replace(r, r + '<span class="rh-n" aria-hidden="true">·</span><a class="rh-4" href="%s"%s>Mali İncelemeler</a>' % (ARSIV, cur), 1)
+    if not ANA_MENU:
+        t = t.replace(r, r + '<span class="rh-n" aria-hidden="true">·</span><a class="rh-4" href="%s"%s>Mali İncelemeler</a>' % (ARSIV, cur), 1)
     if h == "index.html":
         k = '<a href="/hesaplama-merkezi/">Hesaplama Merkezi</a></p>'
         if k not in t or '<section id="ulus-bolum"' not in t:
             raise SystemExit("Mali İncelemeler: ana sayfa kapak veya bölüm yeri bulunamadı")
-        t = t.replace(k, '<a href="/hesaplama-merkezi/">Hesaplama Merkezi</a><a class="mi-kapak-b" href="%s">Mali İncelemeler</a></p>' % ARSIV, 1)
+        if not ANA_MENU:
+            t = t.replace(k, '<a href="/hesaplama-merkezi/">Hesaplama Merkezi</a><a class="mi-kapak-b" href="%s">Mali İncelemeler</a></p>' % ARSIV, 1)
         t = t.replace('<section id="ulus-bolum"', ana_bolum(yazilar) + '<section id="ulus-bolum"', 1)
     t = re.sub(r'<html([^>]*?)class="([^"]*)"', lambda x: '<html%sclass="%s mi-plus"' % (x.group(1), x.group(2)), t, count=1)
     t = t.replace("</head>", '<style id="ss-mi">%s</style>\n</head>' % _css(), 1)

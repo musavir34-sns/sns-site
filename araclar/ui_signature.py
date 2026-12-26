@@ -48,11 +48,17 @@ def _araclar():
     return liste
 
 
+def _mutalaa():
+    """SNS Premium R02: yayımlanmış Mali Mütalaa yazıları aynı aramada bulunur; eski ad, yeni ad ve "HMK 293" tek kayda gider (4. alan yalnız aranır, gösterilmez)."""
+    import mali_incelemeler as MI
+    return [[m["baslik"], MI.yol(m), MI.AD + " · HMK 293", "Mali İncelemeler Mali Mütalaa HMK m. 293 " + " ".join(m.get("konular", []))] for m, _ in MI.yayinda()]
+
+
 def varliklari_yaz():
     global SURUM, CSS
     css = (KOK / "kaynak/ui/sns-signature.css").read_text(encoding="utf-8")
     js = ((KOK / "kaynak/ui/sns-signature.js").read_text(encoding="utf-8")
-          .replace("__ARACLAR__", json.dumps(_araclar(), ensure_ascii=False))
+          .replace("__ARACLAR__", json.dumps(_araclar() + _mutalaa(), ensure_ascii=False))
           .replace("__IKON__", json.dumps(IK.KATEGORI))
           .replace("__IKON_G__", json.dumps({k: v[0] for k, v in ui_signature_r05.IKON.items()})))
     sp = IK.sprite().replace("</defs>", ui_signature_r05.semboller() + "</defs>")
