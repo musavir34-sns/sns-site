@@ -244,6 +244,8 @@ html.pr-ana body:has(.pr-pencere[open]){overflow:hidden}
 @media (max-width:740px){.pr-cift a{padding:13px max(5.5vw,14px);gap:10px}.pr-cift-ik{width:24px;height:24px}}
 @media (max-width:440px){.pr-cift-ik{display:none}.pr-cift a{padding:12px 14px}.pr-cift-m b{font-size:15.5px}.pr-cift-m small,.pr-cift-mm .pr-et,.pr-cift-mm .pr-ayr{font-size:13px}}
 @media (max-width:370px){.pr-cift a{padding-inline:12px}}
+/* R03 son: ilk kapak başlığında harf aralığı -0,045em → -0,03em (yalnız 01. kapak; yazı ailesi, boyut, satır ve kapak yüksekliği aynı) */
+html.pr-ana #pr-s1 .pr-baslik{letter-spacing:-.03em!important}
 /* üçüncü kapak üst etiketi: 11 → 14 px (telefonda 13 px) */
 html.pr-ana #pr-s3 .pr-ust{font-size:14px;letter-spacing:.12em}
 @media (max-width:740px){html.pr-ana #pr-s3 .pr-ust{font-size:13px;letter-spacing:.08em}}
