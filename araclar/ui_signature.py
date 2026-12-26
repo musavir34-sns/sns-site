@@ -51,7 +51,7 @@ def _araclar():
 def _mutalaa():
     """SNS Premium R02: yayımlanmış Mali Mütalaa yazıları aynı aramada bulunur; eski ad, yeni ad ve "HMK 293" tek kayda gider (4. alan yalnız aranır, gösterilmez)."""
     import mali_incelemeler as MI
-    return [[m["baslik"], MI.yol(m), MI.AD + " · HMK 293", "Mali İncelemeler Mali Mütalaa HMK m. 293 " + " ".join(m.get("konular", []))] for m, _ in MI.yayinda()]
+    return [[m["baslik"], MI.yol(m), MI.AD + " · HMK 293", "Mali İncelemeler Mali Mütalaa HMK m. 293 " + " ".join(m.get("konular", [])) + ((" " + m["arama"]) if m.get("arama") else "")] for m, _ in MI.yayinda()]
 
 
 def varliklari_yaz():

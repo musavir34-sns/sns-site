@@ -137,7 +137,7 @@ def _mm_menu(t, yazilar):
     if t.count(hm) != 1 or "var M={" not in t or " var IK={dis:" not in t:
         raise SystemExit("Premium R02: ana menü beklenen biçimde değil")
     t = t.replace(hm, '<a class="mm-on" href="%s">%s</a>\n' % (MI.ARSIV, MI.AD) + hm, 1)
-    l = [[m["baslik"].split("?")[0] + ("?" if "?" in m["baslik"] else ""), MI.yol(m)] for m, _ in yazilar] + [["Tüm mali mütalaalar →", MI.ARSIV]]
+    l = [[m.get("menu_baslik") or (m["baslik"].split("?")[0] + ("?" if "?" in m["baslik"] else "")), MI.yol(m)] for m, _ in yazilar] + [["Tüm mali mütalaalar →", MI.ARSIV]]
     veri = {"t": MI.AD, "y": 1, "c2": "mm-mut", "i": MUTALAA_IK, "alt": "HMK m. 293 · Mali uzman görüşü", "g": MI.AD, "a": MI.ALT,
             "h": MI.ARSIV, "tg": 0, "k": [{"b": "", "l": l}]}
     return t.replace(" var IK={dis:", " M[%s]=%s;\n var IK={dis:" % (json.dumps(MI.ARSIV), json.dumps(veri, ensure_ascii=False)), 1)
@@ -236,6 +236,28 @@ def _hm(t):
     return t[:i] + yeni + t[j:]
 
 
+def _mm_iki(yazilar):
+    """Mali Mütalaa 02 R01: iki veya daha çok yayımlanmış yazıda bölüm aynı yerde kalır; başlık alanının altında yazı başına bir kart
+    (01 ardından 02). 01'in görseli ve büyütme penceresi korunur; diğer yazıların küçük görseli yazıya gider (yinelenen sekme durağı yok)."""
+    kart = ""
+    for n, (m, _) in enumerate(yazilar[:4]):
+        u = MI.yol(m)
+        gw, gh = m["gorsel_boyut"]
+        img = '<img src="%s" width="%d" height="%d" alt="" loading="lazy" decoding="async">' % (m["gorsel"], gw, gh)
+        if n == 0:
+            kucuk = ('<a class="pr-mm-kucuk" href="%s" data-pr-buyut aria-haspopup="dialog" aria-label="Görseli büyüt: Mali inceleme %s">%s'
+                     '<span class="pr-mm-buyut">Görseli büyüt <span aria-hidden="true">⤢</span></span></a>' % (m["gorsel"], m["no"], img))
+        else:
+            kucuk = '<a class="pr-mm-kucuk" href="%s" tabindex="-1" aria-hidden="true">%s</a>' % (u, img)
+        kart += ('<article class="pr-mm-kart">%s<div class="pr-mm-kart-m"><p class="pr-mm-et">Mali inceleme %s <span>Kurgusal örnek</span></p>'
+                 '<h3><a href="%s">%s</a></h3><p>%s</p><p class="pr-mm-git"><a href="%s" tabindex="-1" aria-hidden="true">Makaleyi oku %s</a></p></div></article>'
+                 % (kucuk, m["no"], u, MI._bolunmez(e(m["kart_baslik"])), MI._bolunmez(e(m["ozet"])), u, OK_SAG))
+    return ('<section id="mali-incelemeler" class="r5-b pr-mm pr-mm-iki" aria-labelledby="mi-b"><div class="pr-mm-kutu"><div class="pr-mm-sol">'
+            '<p class="pr-ust">HMK 293</p><h2 id="mi-b">%s</h2><p class="pr-mm-alt">%s</p><p class="pr-mm-ack">%s</p></div>'
+            '<div class="pr-mm-kartlar">%s</div><p class="pr-eylem pr-mm-tum"><a class="pr-ince" href="%s">Tüm mali mütalaalar %s</a></p></div></section>\n'
+            % (MI.AD, MI.ALT, MI.ACIKLAMA, kart, MI.ARSIV, OK_SAG))
+
+
 def _mutalaa(t, yazilar):
     i, j = _bolum(t, "mali-incelemeler")
     m = yazilar[0][0]
@@ -253,6 +275,8 @@ def _mutalaa(t, yazilar):
                '<button type="button" class="pr-kapat" aria-label="Görseli kapat">%s</button></div><div class="pr-pencere-ic" tabindex="0">'
                '<img data-src="%s" width="%d" height="%d" alt="%s"></div></dialog>\n'
                % (e(m["kart_baslik"]), _s("M6 6l12 12M18 6 6 18"), m["gorsel"], gw, gh, e(m["alt"])))
+    if len(yazilar) > 1:
+        yeni = _mm_iki(yazilar)
     return t[:i] + yeni + t[j:], pencere
 
 
@@ -264,7 +288,8 @@ def _ana(t, yazilar):
     betik = (KOK / "kaynak/ui/sns-premium.js").read_text(encoding="utf-8")
     t = t.replace("</body>", pencere + "<script>%s</script>\n</body>" % betik, 1)
     ilk = '<link rel="preload" as="image" href="%s01-bogaz.webp" type="image/webp" fetchpriority="high">\n' % FOTO
-    t = t.replace("</head>", ilk + '<style id="ss-pr-ana">%s</style>\n</head>' % _css("sns-premium-ana.css"), 1)
+    ek = '<style id="ss-pr-mm2">%s</style>\n' % _css("sns-premium-mm2.css") if len(yazilar) > 1 else ""
+    t = t.replace("</head>", ilk + '<style id="ss-pr-ana">%s</style>\n' % _css("sns-premium-ana.css") + ek + "</head>", 1)
     return re.sub(r'<html([^>]*?)class="([^"]*)"', lambda x: '<html%sclass="%s pr-ana"' % (x.group(1), x.group(2)), t, count=1)
 
 

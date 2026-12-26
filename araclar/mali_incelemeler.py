@@ -59,10 +59,26 @@ def yayinda():
         govde = metin[m.end():].strip()
         if "<ins>" in govde or "<del>" in govde or "TASLAK" in govde:
             raise SystemExit("Mali İncelemeler: işaretli taslak yayımlanamaz: " + slug)
+        _gorsel_kopyala(meta)
         if not os.path.exists(os.path.join(KOK, meta["gorsel"].lstrip("/"))):
             raise SystemExit("Mali İncelemeler: görsel yok: " + meta["gorsel"])
         cikti.append((meta, govde))
     return sorted(cikti, key=lambda x: x[0]["no"])
+
+
+def _gorsel_kopyala(meta):
+    """Mali Mütalaa 02 R01: görseli yayın klasörü dışında (kaynak/, sitede yayınlanmaz) duran yazının görseli yalnız yazı izin
+    listesindeyse /tasarim/mi/ altına kopyalanır. Böylece listede olmayan yazının görseli yayın çıktısında bulunmaz."""
+    k = meta.get("gorsel_kaynak")
+    if not k:
+        return
+    import shutil
+    kaynak, hedef = os.path.join(KOK, k), os.path.join(KOK, meta["gorsel"].lstrip("/"))
+    if not os.path.exists(kaynak):
+        raise SystemExit("Mali İncelemeler: görsel kaynağı yok: " + k)
+    if not os.path.exists(hedef) or open(hedef, "rb").read() != open(kaynak, "rb").read():
+        os.makedirs(os.path.dirname(hedef), exist_ok=True)
+        shutil.copyfile(kaynak, hedef)
 
 
 def yol(meta):
@@ -76,7 +92,8 @@ RENK = {"k": "#2B2F33", "g": "#A9AFAC", "y": "#1FA86D"}
 def _ozet_svg(meta):
     """Kart için sayıları ve oranları koruyan sade özet (tam bilgi grafiği yazı sayfasında)."""
     satirlar, n = meta["ozet_gorsel"], len(meta["ozet_gorsel"])
-    adim = 82 if n == 4 else 123
+    adim = 82 if n >= 4 else 123
+    yuk = 330 if n <= 4 else 40 + (n - 1) * adim + 44
     s = ""
     for i, (ad, tutar, dilim) in enumerate(satirlar):
         y = 40 + i * adim
@@ -88,7 +105,7 @@ def _ozet_svg(meta):
             a, b, r = d[0], d[1], d[2]
             bosluk = d[3] if len(d) > 3 else 0
             s += '<rect x="%.1f" y="%d" width="%.1f" height="26" fill="%s"/>' % (24 + 552 * a, y + 13, 552 * (b - a) - bosluk, RENK[r])
-    return '<svg viewBox="0 0 600 330" role="img" aria-label="%s">%s</svg>' % (e(meta["ozet_gorsel_alt"]), s)
+    return '<svg viewBox="0 0 600 %d" role="img" aria-label="%s">%s</svg>' % (yuk, e(meta["ozet_gorsel_alt"]), s)
 
 
 def _bolunmez(t):
@@ -135,7 +152,7 @@ def _icindekiler(govde):
 
 
 _TABLO = re.compile(r'<div class="yz-tablo" tabindex="0" role="region" aria-label="([^"]+)">')
-# Premium R04-01: tablo yalnız gerçekten taşıyorsa açıklama görünür ve bölgeye aria-describedby ile bağlanır
+# Premium R04-01 (bütün Mali Mütalaa yazıları; Mali Mütalaa 02'nin "tablo_duzeni" bayrağı birleşik adayda gereksiz): tablo yalnız gerçekten taşıyorsa açıklama görünür ve bölgeye aria-describedby ile bağlanır
 # (ilk yükleme, yazı tipleri, yeniden boyutlanma ve ekran yönü değişiminde yeniden ölçülür; yazdırmada açıklama çıkmaz)
 _TABLO_BETIK = """<script>(function(){var t=[].slice.call(document.querySelectorAll('.mi-yazi .yz-tablo[id]'));if(!t.length)return;
 function d(){t.forEach(function(x){var n=document.getElementById(x.id+'-not');if(!n)return;var k=x.scrollWidth-x.clientWidth>1;if(n.hidden===k){n.hidden=!k}
@@ -186,14 +203,23 @@ def sayfalar(ortak):
     for n, (m, govde_y) in enumerate(yazilar):
         u = yol(m)
         govde_y, tablo_sayisi = _tablolar(govde_y)
+        gw, gh = m["gorsel_boyut"]
+        ac = ('<p class="mi-sekil-ac"><a href="%s">Görseli tam boyutta aç <span>(WebP, %d × %d)</span></a></p>' % (m["gorsel"], gw, gh)
+              if m.get("gorsel_ac") else "")
+        sekil = '<figure class="mi-sekil"><img src="%s" width="%d" height="%d" alt="%s" decoding="async">%s</figure>' % (m["gorsel"], gw, gh, e(m["alt"]), ac)
+        if "<!--GORSEL-->" in govde_y:
+            # görsel metindeki yerinde (ör. 02: dört düzeltmenin toplamı paragrafının ardında)
+            govde_y = govde_y.replace("<!--GORSEL-->", sekil, 1)
+            sekil = ""
         ilk = govde_y.find('<h2 class="yz-ara"')
         giris, kalan = govde_y[:ilk], govde_y[ilk:]
-        gw, gh = m["gorsel_boyut"]
-        sekil = '<figure class="mi-sekil"><img src="%s" width="%d" height="%d" alt="%s" decoding="async"></figure>' % (m["gorsel"], gw, gh, e(m["alt"]))
-        onceki = '<a href="%s">← Önceki: Mali inceleme %s</a>' % (yol(yazilar[n - 1][0]), yazilar[n - 1][0]["no"]) if n > 0 else ""
+        # önceki yazıya metin içinde zaten bağlantı varsa seri gezinmesi aynı bağlantıyı yinelemez
+        onceki = ('<a href="%s">← Önceki: Mali inceleme %s</a>' % (yol(yazilar[n - 1][0]), yazilar[n - 1][0]["no"])
+                  if n > 0 and 'href="%s"' % yol(yazilar[n - 1][0]) not in govde_y else "")
         sonraki = '<a href="%s">Sonraki: Mali inceleme %s →</a>' % (yol(yazilar[n + 1][0]), yazilar[n + 1][0]["no"]) if n + 1 < len(yazilar) else ""
         seri = '<nav class="mi-seri" aria-label="Seri gezinmesi">%s<a href="%s">%s%s arşivi</a>%s</nav>' % (onceki, ARSIV, "" if onceki else "← ", AD, sonraki)
-        ld = (_ld({"@context": "https://schema.org", "@type": "Article", "headline": m["baslik"], "description": m["ozet"], "inLanguage": "tr",
+        aciklama = m.get("aciklama", m["ozet"])
+        ld = (_ld({"@context": "https://schema.org", "@type": "Article", "headline": m["baslik"], "description": aciklama, "inLanguage": "tr",
                    "mainEntityOfPage": ALAN + u, "image": ALAN + m["gorsel"], "isPartOf": {"@type": "CollectionPage", "name": AD, "url": ALAN + ARSIV},
                    "author": {"@type": "Person", "name": YAZAR, "jobTitle": UNVAN}})
               + _ld(_iz([("Ana sayfa", "/"), (AD, ARSIV), (m["baslik"], u)])))
@@ -201,9 +227,9 @@ def sayfalar(ortak):
                  + '\n<article class="yz ss-ic-var mi-yazi"><p class="yz-yol"><a href="/">Ana sayfa</a> › <a href="%s">%s</a> › Mali inceleme %s</p>' % (ARSIV, AD, m["no"])
                  + '<p class="yz-ust">Mali inceleme %s · %s</p><h1>%s</h1><p class="yz-meta">%s, %s</p>\n' % (m["no"], e(m["konu"]), e(m["baslik"]), YAZAR, UNVAN)
                  + giris + sekil + _icindekiler(kalan) + kalan
-                 + '<p class="yz-dayanak"><b>Dayanak:</b> %s</p>' % e(m["dayanak"])
+                 + ('<p class="yz-dayanak"><b>Dayanak:</b> %s</p>' % e(m["dayanak"]) if m.get("dayanak") else "")
                  + '<aside class="mi-yazar" aria-label="Yazar"><b>%s</b><span>%s</span></aside>%s</article>\n' % (YAZAR, UNVAN, seri) + yz_alt)
-        yaz(u, bas_yap(u, m["baslik"] + " · SNS Danışmanlık", m["ozet"], ld, (m["gorsel"], m["baslik"]), "article")
+        yaz(u, bas_yap(u, m["baslik"] + " · SNS Danışmanlık", aciklama, ld, (m["gorsel"], m["baslik"], tuple(m["gorsel_boyut"])), "article")
             + govde_on + "<style>%s</style>\n" % css + ('<style id="ss-mi-yazi">%s</style>\n' % _css("sns-mi-yazi.css") if tablo_sayisi else "")
             + govde + "\n" + betikler + (_TABLO_BETIK if tablo_sayisi else "") + "</body>\n</html>\n")
     return uretilen

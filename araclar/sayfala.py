@@ -152,15 +152,19 @@ def esc(t):
 
 
 def bas_yap(yol, baslik, aciklama, ek="", gorsel_ozel=None, tur="website"):
+    gw, gh = 1200, 630
     if gorsel_ozel:
-        gorsel, galt = gorsel_ozel
+        # isteğe bağlı üçüncü öğe: görselin gerçek ölçüsü (genişlik, yükseklik) — Mali Mütalaa yazıları 1080 × 1350 kullanır
+        gorsel, galt = gorsel_ozel[:2]
+        if len(gorsel_ozel) > 2:
+            gw, gh = gorsel_ozel[2]
     elif yol.startswith("/hesaplama-merkezi/"):
         gorsel, galt = "/og-hesaplama.png", "SNS İş Dünyası Hesaplama Merkezi"
     else:
         gorsel, galt = "/og-sns.png", "SNS Danışmanlık · Serdar Saraç, SMMM"
     ek = ('<meta property="og:site_name" content="SNS Danışmanlık">\n<meta property="og:image" content="%s%s">\n'
-          '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
-          '<meta property="og:image:alt" content="%s">\n<meta name="twitter:card" content="summary_large_image">\n' % (ALAN, gorsel, esc(galt))) + ek
+          '<meta property="og:image:width" content="%d">\n<meta property="og:image:height" content="%d">\n'
+          '<meta property="og:image:alt" content="%s">\n<meta name="twitter:card" content="summary_large_image">\n' % (ALAN, gorsel, gw, gh, esc(galt))) + ek
     ek = FONT_BAS + ek
     return ('<!doctype html>\n<html lang="tr">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'
             '<title>%s</title>\n<meta name="description" content="%s">\n%s<link rel="canonical" href="%s%s">\n'
