@@ -1,6 +1,20 @@
 {
  "turmob": [
   {
+   "tarih": "30.12.2026",
+   "no": "157",
+   "konu": "Vergi",
+   "baslik": "Dijital Hizmet Vergisi Oranı 1 Ocak 2027 Tarihinden İtibaren %2,5 Olarak Uygulanacak",
+   "url": "https://www.turmob.org.tr/sirkuler/detailPdf/ed36fc03-dd4e-4c2e-9088-f145976a2d63/dijital-hizmet-vergisi-orani-1-ocak-2027-tarihinden-itibaren--2-5-olarak-uygulanacak"
+  },
+  {
+   "tarih": "30.12.2026",
+   "no": "156",
+   "konu": "Vergi",
+   "baslik": "İklim Kanunu Kapsamında 2027 Yılında Uygulanacak İdari Para Cezaları",
+   "url": "https://www.turmob.org.tr/sirkuler/detailPdf/d8c9a714-e8a1-4ea9-9cb3-f081ff786740/iklim-kanunu-kapsaminda-2027-yilinda-uygulanacak-idari-para-cezalari"
+  },
+  {
    "tarih": "29.12.2026",
    "no": "155",
    "konu": "Vergi",
@@ -55,20 +69,6 @@
    "konu": "Vergi",
    "baslik": "2027 Yılında Tutulacak Defterler ve Tasdik Durumları, E-Defter, Defter Beyan Sistemi ve Finansal Raporlama Düzenlemeleri",
    "url": "https://www.turmob.org.tr/sirkuler/detailPdf/a2b776f6-b219-49ab-974c-a57064db00b5/2027-yilinda-tutulacak-defterler-ve-tasdik-durumlari--e-defter--defter-beyan-sistemi-ve-finansal-rap"
-  },
-  {
-   "tarih": "23.12.2026",
-   "no": "147",
-   "konu": "Sosyal Güvenlik",
-   "baslik": "01/01/2027 Tarihinden İtibaren Uygulanacak Asgari Ücret ve Prime Esas Kazanç Tutarı Belli Oldu",
-   "url": "https://www.turmob.org.tr/sirkuler/detailPdf/cc5d6846-e5ac-4cde-9cd6-3da1d0a0f9c7/01-01-2027-tarihinden-itibaren-uygulanacak-asgari-ucret-ve-prime-esas-kazanc-tutari-belli-oldu"
-  },
-  {
-   "tarih": "21.12.2026",
-   "no": "146",
-   "konu": "Vergi",
-   "baslik": "Kıymetli Maden Rafinerileri, Petrol Rafinerileri, Tütün Mamulleri ve Alkollü İçki Üreticileri %12,5 Oranındaki İndirimli Kurumlar Vergisinden Yararlanamayacak",
-   "url": "https://www.turmob.org.tr/sirkuler/detailPdf/12406410-d3d0-4fa0-aa23-7cc8e93878ed/kiymetli-maden-rafinerileri--petrol-rafinerileri--tutun-mamulleri-ve-alkollu-icki-ureticileri--12-5-"
   }
  ],
  "ismmmo": [
@@ -85,5 +85,5 @@
    "url": "https://www.ismmmo.org.tr/dosya/6395/Mevzuat-Dosya/25122026-asgari-ucret.pdf"
   }
  ],
- "guncelleme": "30.12.2026 15:44"
+ "guncelleme": "31.12.2026 00:15"
 }
